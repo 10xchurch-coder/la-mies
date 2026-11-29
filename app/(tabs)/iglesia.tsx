@@ -568,8 +568,13 @@ export default function Iglesia() {
         ) : isLeader ? (
           <Text onPress={() => router.push('/anuncios')} style={{ fontSize: 13, fontWeight: '700', color: colors.green }}>{tx('+ Escribir un anuncio para la iglesia')}</Text>
         ) : null}
-        <SectionTitle>{tx('Esta semana te toca')}</SectionTitle>
-        <UpcomingList items={upcoming.slice(0, 4)} />
+        {/* Solo aparece si a la persona le toca algo; si no, no ocupa lugar. */}
+        {upcoming.length ? (
+          <>
+            <SectionTitle>{tx('Esta semana te toca')}</SectionTitle>
+            <UpcomingList items={upcoming.slice(0, 4)} />
+          </>
+        ) : null}
 
         {!menu.top ? menuBlock : null}
 

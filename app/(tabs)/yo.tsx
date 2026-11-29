@@ -98,8 +98,12 @@ export default function Yo() {
           </>
         ) : null}
 
-        <SectionTitle>{tx('Lo que me toca')}</SectionTitle>
-        <UpcomingList items={upcoming} />
+        {upcoming.length ? (
+          <>
+            <SectionTitle>{tx('Lo que me toca')}</SectionTitle>
+            <UpcomingList items={upcoming} />
+          </>
+        ) : null}
 
         {pathOk('/dar') ? (
         <Pressable onPress={() => router.push('/dar')} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 14, backgroundColor: colors.greenSoft, borderWidth: 1.5, borderColor: colors.green }}>
