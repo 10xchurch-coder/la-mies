@@ -45,7 +45,7 @@ export function DemoRibbon() {
   const view = demoViewOfSession(session);
   const first = (segments[0] ?? '') as string;
   // La pantalla de salida de la presentación (lo que va al proyector) queda limpia.
-  if (first === 'presentar' && (segments[1] as string | undefined) === 'salida') return null;
+  if (first === 'presentar' && ((segments as string[])[1]) === 'salida') return null;
   const lift = (first === '(tabs)' ? 86 : 10) + insets.bottom;
   const narrow = width < 520;
 

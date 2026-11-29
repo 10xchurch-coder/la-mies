@@ -565,8 +565,6 @@ export default function Iglesia() {
               </View>
             ))}
           </Card>
-        ) : isLeader ? (
-          <Text onPress={() => router.push('/anuncios')} style={{ fontSize: 13, fontWeight: '700', color: colors.green }}>{tx('+ Escribir un anuncio para la iglesia')}</Text>
         ) : null}
         {/* Solo aparece si a la persona le toca algo; si no, no ocupa lugar. */}
         {upcoming.length ? (
