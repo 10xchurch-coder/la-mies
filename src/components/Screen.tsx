@@ -1,6 +1,6 @@
 // Encabezado y contenedor de pantalla.
-import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, findNodeHandle, type StyleProp, type ViewStyle } from 'react-native';
 import { useRouter, useSegments } from 'expo-router';
 import { tabKeyOfRoute, useTabs } from '../lib/tabsPref';
 import { Feather } from '@expo/vector-icons';
@@ -39,13 +39,44 @@ export function Header({ title, subtitle, back, right }: { title: string; subtit
   );
 }
 
+// En Android nuevo la pantalla ya no se achica sola cuando sale el teclado, y el teclado tapaba lo que se estaba
+// escribiendo (pasaba con el código de la iglesia al crear la cuenta). Acá se mide cuánto tapa de verdad el teclado,
+// se deja ese lugar libre abajo y se corre la pantalla hasta la casilla donde se está escribiendo.
+// Si el teléfono sí achica la pantalla (Android viejo), la medida da cero y no se agrega nada.
+function useKeyboardGap(ref: React.RefObject<unknown>): number {
+  const [gap, setGap] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const show = Keyboard.addListener('keyboardDidShow', (e) => {
+      const sv = ref.current as unknown as { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void } | null;
+      if (!sv?.measureInWindow) return;
+      sv.measureInWindow((_x, y, _w, h) => {
+        const tapado = Math.max(0, Math.round(y + h - e.endCoordinates.screenY));
+        setGap(tapado);
+        setTimeout(() => {
+          const input = TextInput.State.currentlyFocusedInput?.();
+          const node = input ? findNodeHandle(input as never) : null;
+          const resp = ref.current as unknown as { scrollResponderScrollNativeHandleToKeyboard?: (n: number, extra?: number, prevent?: boolean) => void } | null;
+          if (node && tapado > 0) resp?.scrollResponderScrollNativeHandleToKeyboard?.(node, 110, true);
+        }, 60);
+      });
+    });
+    const hide = Keyboard.addListener('keyboardDidHide', () => setGap(0));
+    return () => { show.remove(); hide.remove(); };
+  }, [ref]);
+  return gap;
+}
+
 export function Screen({ children, style, scroll = true, padded = true }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; scroll?: boolean; padded?: boolean }) {
   const insets = useSafeAreaInsets();
+  const ref = useRef<React.ComponentRef<typeof ScrollView> | null>(null);
+  const gap = useKeyboardGap(ref);
   if (!scroll) return <View style={[styles.screen, style]}>{children}</View>;
   return (
     <ScrollView
+      ref={ref}
       style={styles.screen}
-      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24, gap: 16 }, padded && { paddingHorizontal: 16 }, style]}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24, gap: 16 }, padded && { paddingHorizontal: 16 }, style, gap > 0 && { paddingBottom: gap + 24 }]}
       keyboardShouldPersistTaps="handled"
     >
       {children}
