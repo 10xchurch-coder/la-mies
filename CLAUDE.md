@@ -1,0 +1,109 @@
+# La Mies — instructions for Claude
+
+La Mies is a church app (iPhone, Android, web and an admin "escritorio") built for
+Iglesia Bautista Victoria (Posadas, Misiones, Argentina) and now offered to other
+Spanish-speaking churches as a monthly subscription. Soul-winning maps are the heart of it;
+around that: people and follow-up, attendance, classes and small groups, ministries, finances,
+Bible, sermons, events, chat, reports. Expo SDK 58 + expo-router + Supabase.
+
+## Who you work for
+
+**Benjamin George**, the pastor, owns this. He is not a programmer.
+
+- **Talk to him in English**, in short, plain sentences (third-grade level). No jargon. He is a
+  visual person: a picture or a short table beats a paragraph.
+- **The app's text is Spanish (Argentina, voseo: "tenés", "mirá")**, always through `tx('…')`
+  from `src/lib/i18n.ts`. Add the English for every new text to `src/i18n/en.json`
+  (Spanish on the left, English on the right; see `docs/INGLES.md`).
+  The marketing site (`sitio-fuente/`) uses neutral Spanish ("tú").
+- **When he asks for a change: make it, test it, publish it.** Don't ask for approval at the end.
+  Ask only when there is a real decision he has to make.
+- **Ask first** before deleting church data, anything about money or accounts, or anything that
+  can't be undone. Never type passwords; he signs in himself.
+- Tell the truth, including bad news. Don't say something is fixed until you checked it.
+- No real people's names in public or marketing material. Promo material says the app is
+  made by "Iglesia Bautista Victoria".
+
+## Rules the app must keep
+
+- **Every function can be turned on or off per church** (`src/lib/features.ts`). New screens get
+  a feature key; nothing is hard-wired for one church.
+- **Every screen with a `<Header>` passes `back`** (iPhone has no system back button).
+  `tests/volver.test.ts` enforces it.
+- **Attendance lists:** most faithful first, then everyone who never came, alphabetically.
+- Evangelism counts: several people going out at the same time = one "salida". A "contacto"
+  is anyone talked to and entered in the app (the biggest number). The church does **not**
+  track "decisions" or "saved".
+- Phone numbers are Argentine: `+54 9` prefilled, formatted while typing, rejected if a digit is missing.
+- Follow-up messages use **WhatsApp buttons with the text already written**, never call buttons.
+- The live demo church (id `de300000-0000-4000-8000-000000000001`, opened at `/demo`) is
+  read-only on purpose (writes fail with DM001). Never put real people in it.
+
+## Check your work
+
+```bash
+npm run typecheck      # must print nothing
+npm test               # must end with "# fail 0"
+```
+
+For screens, look at them (Playwright on the web export) before saying they work.
+
+## Publish
+
+1. **Commit to `main` and push.** `web.yml` publishes the web app to
+   https://10xchurch-coder.github.io/la-mies (about 3 minutes).
+   In a Claude Code cloud session you work on a branch: merge it into `main`
+   (or push to `main` directly when Benjamin asked for the change), or nothing goes live.
+2. **Send it to the phones:** run the workflow **"Actualizar app"** (`update.yml`, input
+   `mensaje` = what changed). Phones download it on the next open and use it on the open after.
+   `gh workflow run update.yml -f mensaje="…"` or
+   `gh api -X POST repos/10xchurch-coder/la-mies/actions/workflows/update.yml/dispatches -f ref=main -f 'inputs[mensaje]=…'`.
+   Then tell Benjamin: "close the app fully and open it twice".
+3. **Only if something native changed** (new native module, permission, plugin in
+   `app.config.js`, version bump): build again with **"App iPhone"** (`ios.yml`) or
+   **"App Android"** (`android.yml`) and send to the stores. That needs store review, so say so.
+
+App id on both stores: `com.hopeforargentina.lamies`, version `0.7.0`
+(`runtimeVersion` follows the app version, so a version bump cuts off over-the-air updates).
+
+## Database (Supabase)
+
+- Project id `kntylzdronpglqqgroqv`. Host church (Iglesia Bautista Victoria):
+  `2c35b2a1-494d-475d-8a87-b7df18974838`.
+- Every change is a new numbered file in `supabase/migrations/` (`0095_short_name.sql`, next
+  number after the last one). Apply it with the Supabase connector (`apply_migration`) or the
+  workflow **"Actualizar base de datos"** (`database.yml`, input `archivo`).
+- Security is in the database (row-level security and `security definer` functions such as
+  `can_see_class`, `can_teach_class`, `finance_level`). Change the rule there, not only the screen.
+  Test a rule as a real user inside `begin; … rollback;` with
+  `set_config('request.jwt.claims', …)` + `set local role authenticated`.
+- Edge function `supabase/functions/leer-recibo` reads receipt and bank photos; it needs the
+  secret `ANTHROPIC_API_KEY` (and optional `RECEIPT_MODEL`). When it fails it now logs
+  `leer-recibo: la IA respondió <status> <detail>` in the function logs.
+- Never print keys or passwords. Secrets live in GitHub (`EXPO_TOKEN`, `SUPABASE_DB_URL`,
+  `SUPABASE_DB_PASSWORD`) and in Supabase function secrets.
+
+## Marketing site (lamies.app)
+
+- Source: `sitio-fuente/src/` (one HTML part per section, `estilo.css`, `pagina.js`).
+  Build with `python3 sitio-fuente/build.py`: it writes `public/sitio/`, ships only the files
+  the page uses, and adds a version number to each one. Photos, videos and fonts already live in
+  `public/sitio/`; to replace one, drop a file with the same name in `sitio-fuente/nuevas/img|v|f`.
+- Every map picture must be a realistic outing (whole blocks walked, one or both sides of the
+  street, flyers in orange then door-knocking in green, teammates on the map). Never the old map
+  with random dashes.
+- `public/sitio/` is served by GitHub Pages at `/la-mies/sitio/`. **lamies.app itself is a
+  Cloudflare Pages project (`la-mies`) updated by hand** from the Cloudflare dashboard (Benjamin's
+  account, he signs in). A cloud session can't publish there: say that the site changed and ask
+  for it to be uploaded.
+- `_redirects` sends `/empezar`, `/entrar`, `/demo`, `/demo-hermano` and `/privacidad` to the app.
+
+## Where things stand (Nov 29, 2026)
+
+- iPhone 0.7.0: waiting for Apple review (rejected once on Nov 23 for an iPad loading problem, fixed).
+- Android: closed test "Iglesia Victoria" in Google Play (Argentina only, about 41 testers);
+  production access applied for. Testers join with
+  https://play.google.com/apps/testing/com.hopeforargentina.lamies — Google does not email them.
+- Pricing: $29/100 people, $59/300, $99/600, $150/1,000, $300/3,000 (USD a month), custom above;
+  20% off paying yearly; 4 months free for new churches.
+- More notes for each area are in `docs/` (Spanish).
