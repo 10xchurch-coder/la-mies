@@ -39,14 +39,14 @@ export function Header({ title, subtitle, back, right }: { title: string; subtit
   );
 }
 
-// En Android nuevo la pantalla ya no se achica sola cuando sale el teclado, y el teclado tapaba lo que se estaba
-// escribiendo (pasaba con el código de la iglesia al crear la cuenta). Acá se mide cuánto tapa de verdad el teclado,
+// El teclado tapaba lo que se estaba escribiendo: en Android nuevo (el código de la iglesia al crear la cuenta)
+// y en iPhone (el buscador del inicio cuando el menú está abajo). Acá se mide cuánto tapa de verdad el teclado,
 // se deja ese lugar libre abajo y se corre la pantalla hasta la casilla donde se está escribiendo.
 // Si el teléfono sí achica la pantalla (Android viejo), la medida da cero y no se agrega nada.
 function useKeyboardGap(ref: React.RefObject<unknown>): number {
   const [gap, setGap] = useState(0);
   useEffect(() => {
-    if (Platform.OS !== 'android') return;
+    if (Platform.OS === 'web') return;
     const show = Keyboard.addListener('keyboardDidShow', (e) => {
       const sv = ref.current as unknown as { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void } | null;
       if (!sv?.measureInWindow) return;
