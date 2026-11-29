@@ -15,12 +15,14 @@ import { tx } from '@/lib/i18n';
 export default function Recuperar() {
   const router = useRouter();
   const { session } = useAuth();
-  const [pw, setPw] = useState('');
-  const [pw2, setPw2] = useState('');
+  const [pwRaw, setPw] = useState('');
+  const [pw2Raw, setPw2] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
   const save = async () => {
+    // Sin espacios al principio ni al final: el teclado los agrega solo y después la contraseña "no coincide".
+    const pw = pwRaw.trim(), pw2 = pw2Raw.trim();
     const c = checkPassword(pw, [session?.user.email?.split('@')[0] ?? '']);
     if (!c.ok) {
       setMsg(c.problems[0]);
@@ -57,10 +59,10 @@ export default function Recuperar() {
           </>
         ) : (
           <>
-            <PasswordField label={tx('Contraseña nueva')} value={pw} onChangeText={setPw} personal={[session.user.email?.split('@')[0] ?? '']} />
-            <PasswordField label={tx('Repetila')} value={pw2} onChangeText={setPw2} isNew={false} />
+            <PasswordField label={tx('Contraseña nueva')} value={pwRaw} onChangeText={setPw} personal={[session.user.email?.split('@')[0] ?? '']} />
+            <PasswordField label={tx('Repetila')} value={pw2Raw} onChangeText={setPw2} isNew={false} />
             {msg ? <Text style={{ color: colors.red, fontSize: 13 }}>{msg}</Text> : null}
-            <Button title={tx('Guardar contraseña')} onPress={save} loading={busy} disabled={!pw || !pw2} />
+            <Button title={tx('Guardar contraseña')} onPress={save} loading={busy} disabled={!pwRaw || !pw2Raw} />
           </>
         )}
       </Screen>

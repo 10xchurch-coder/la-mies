@@ -1,3 +1,4 @@
+import { PasswordField } from '@/components/PasswordField';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -41,7 +42,16 @@ export default function Login() {
   const signIn = async () => {
     setBusy(true);
     setError(null);
-    const { error: e } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    const mail = email.trim().toLowerCase();
+    let { error: e } = await supabase.auth.signInWithPassword({ email: mail, password });
+    // El teclado del teléfono a veces agrega (o saca) un espacio al final sin que se vea: se prueba también así.
+    if (e && /invalid login credentials|invalid_credentials/i.test(e.message ?? '')) {
+      for (const otra of [password.trim(), `${password.trim()} `]) {
+        if (otra === password || !otra.trim()) continue;
+        const r = await supabase.auth.signInWithPassword({ email: mail, password: otra });
+        if (!r.error) { e = null; break; }
+      }
+    }
     if (e) {
       setBusy(false);
       // El error más común: alguien nuevo escribe su correo acá sin haber creado la cuenta.
@@ -127,7 +137,7 @@ export default function Login() {
           <Text style={styles.warn}>{tx('Falta configurar la conexión (archivo .env). Mirá el README.')}</Text>
         ) : null}
         <Field label={tx('Correo')} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="username" value={email} onChangeText={setEmail} />
-        <Field label={tx('Contraseña')} secureTextEntry autoComplete="password" textContentType="password" value={password} onChangeText={setPassword} />
+        <PasswordField label={tx('Contraseña')} isNew={false} autoComplete="password" value={password} onChangeText={setPassword} />
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <Button title={tx('Entrar')} onPress={signIn} loading={busy} disabled={!email || !password} />
         <Pressable onPress={reset} disabled={resetState !== 'idle'} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}>
