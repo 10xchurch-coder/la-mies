@@ -46,11 +46,16 @@ Deno.serve(async (req) => {
       ] }],
     }),
   });
-  if (!r.ok) return json({ error: 'lectura' }, 502);
+  if (!r.ok) {
+    // Se guarda el motivo para poder ver qué pasó (falta de saldo en la cuenta de la IA, clave vencida, foto rechazada…).
+    const detalle = (await r.text().catch(() => '')).slice(0, 400);
+    console.error('leer-recibo: la IA respondió', r.status, detalle);
+    return json({ error: 'lectura', status: r.status, detalle }, 502);
+  }
   const out = await r.json();
   const text: string = out?.content?.find((c: { type: string }) => c.type === 'text')?.text ?? '';
   const m = text.match(/\{[\s\S]*\}/);
-  if (!m) return json({ error: 'lectura' }, 502);
+  if (!m) { console.error('leer-recibo: respuesta sin JSON', text.slice(0, 300)); return json({ error: 'lectura', detalle: 'sin_json' }, 502); }
   try {
     const p = JSON.parse(m[0]);
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 100) / 100 : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null);
