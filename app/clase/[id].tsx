@@ -1,5 +1,5 @@
 // Una clase: turnos de las próximas semanas (maestro, ayudante, material), maestros y alumnos.
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -63,12 +63,18 @@ export default function Clase() {
     }, [load]),
   );
 
+  const [anyTeacher, setAnyTeacher] = useState(false);
+  useEffect(() => {
+    if (!id) return;
+    supabase.rpc('can_teach_class', { p_class: id }).then(({ data }) => setAnyTeacher(data === true));
+  }, [id]);
   const isTeacher = teachers.some((t) => t.profile_id === profile?.id);
   const canManage = isStaff || can('ens.editar');
   // El que tiene un turno (maestro o ayudante) también toma asistencia, aunque no esté en la lista de maestros.
   const hasTurn = sched.some((s) => s.teacher_id === profile?.id || s.helper_id === profile?.id);
   const canStudents = isStaff || isTeacher;
-  const canAttend = canStudents || hasTurn;
+  // Todo maestro toma asistencia en cualquier clase de la escuela, le toque o no ese día (lo decide el servidor).
+  const canAttend = canStudents || hasTurn || anyTeacher;
   const nameOf = (pid: string | null) => people.find((p) => p.id === pid)?.display_name ?? null;
   const mainTeachers = teachers.filter((t) => !t.is_helper);
   const teacherName = (t: ClassTeacher) => (t.profile_id ? nameOf(t.profile_id) : members.find((m) => m.id === t.contact_id)?.name) ?? tx('Maestro');
