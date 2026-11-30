@@ -39,6 +39,13 @@ export function wixImage(id: string, w: number, h: number): string {
 
 export const KIDS_PAGE = 'https://www.iglesiavictoria.com/libros';
 
+/** Adelanto de la película animada (próximamente). Se abre en el navegador del teléfono. */
+export const KIDS_TRAILER = {
+  video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/afcb1e09-5fb1-4d51-9363-0719e3cd4b15.mp4',
+  poster: 'e60e65_5f6f97b30e5a4d1a9015191050ced5c6~mv2.jpg',
+  seconds: 44,
+};
+
 export function kidsBooks(): KidsBook[] {
   return [
     {
