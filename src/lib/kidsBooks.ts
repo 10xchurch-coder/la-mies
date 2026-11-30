@@ -41,30 +41,30 @@ export const KIDS_PAGE = 'https://www.iglesiavictoria.com/libros';
 
 /** Adelanto de la película animada (próximamente). Se abre en el navegador del teléfono. */
 export const KIDS_TRAILER = {
-  video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/3184b29a-bc6d-4cda-91dd-7b30de272c88.mp4',
-  poster: 'e60e65_e120831705204aeda0e9940e93058d89~mv2.jpg',
-  seconds: 32,
+  video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/1366cf3b-0c06-47c2-a08c-2a832f9fe03e.mp4',
+  poster: 'e60e65_edf2a0a233db42dbba7a8d387206a31f~mv2.jpg',
+  seconds: 39,
 };
 
 export function kidsBooks(): KidsBook[] {
   return [
     {
-      id: 'barrilete',
-      title: tx('El barrilete de Abi'),
+      id: 'avion',
+      title: tx('El avión de Tito'),
       lesson: tx('Compartir'),
-      blurb: tx('Papá le regaló a Abi un barrilete nuevo. Pero cuando su hermanito Tito quiere jugar, Abi dice: «¡Es mío!». Y entonces... ¡crac!'),
+      blurb: tx('Papá le regaló a Tito un avión nuevo. Pero cuando su hermana Abi quiere jugar, Tito dice: «¡Es mío!». Y entonces... ¡crac!'),
       ages: tx('De 3 a 7 años'),
-      cover: 'e60e65_88be93d9cc9047cd860e16435c7364d7~mv2.jpg',
+      cover: 'e60e65_2f6e8996055e4d18a30252d771c2f0a7~mv2.jpg',
       ready: true,
       downloads: [
         { kind: 'libro', title: tx('El libro completo'), detail: tx('32 páginas a todo color, para leer en el celular o imprimir'), forWho: 'familia',
-          url: `${FILES}e60e65_08a4740813f84ccea8b7a06128899a42.pdf`, sizeMb: 10 },
+          url: `${FILES}e60e65_bd189b33ac944b40b2ddb21fd7854646.pdf`, sizeMb: 9 },
         { kind: 'colorear', title: tx('Libro para colorear'), detail: tx('14 páginas para imprimir en hoja A4'), forWho: 'familia',
-          url: `${FILES}e60e65_2f3012b38e35471a9ee50c20f7d507bf.pdf`, sizeMb: 7 },
+          url: `${FILES}e60e65_f56df471c13b4953b8a9be75fdbd5ce6.pdf`, sizeMb: 9 },
         { kind: 'clase', title: tx('Material para la clase de niños'), detail: tx('Lección de 45 minutos con juegos, manualidad y nota para casa'), forWho: 'maestro',
-          url: `${FILES}e60e65_e811864eff794a138daa416679a72650.pdf`, sizeMb: 1.5 },
+          url: `${FILES}e60e65_a6c91ed5131e49de88b04ffa2f0f0478.pdf`, sizeMb: 1.5 },
         { kind: 'presentacion', title: tx('Presentación para la pantalla'), detail: tx('38 diapositivas para el televisor o el proyector'), forWho: 'maestro',
-          url: `${FILES}e60e65_14f46653de19407ba2e2ba91e999547b.pdf`, sizeMb: 11 },
+          url: `${FILES}e60e65_58d85b4605b74f739a80e711332d861b.pdf`, sizeMb: 11 },
       ],
     },
     { id: 'verdad', title: tx('La verdad de Tito'), lesson: tx('Decir la verdad'), blurb: tx('Tito rompe la maceta de Mamá. ¿Dirá la verdad?'),

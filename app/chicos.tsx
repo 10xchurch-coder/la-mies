@@ -99,7 +99,7 @@ function Trailer() {
           <Text style={{ color: '#0E1D28', fontSize: 11, fontWeight: '800' }}>{tx('Próximamente')}</Text>
         </View>
         <View style={{ padding: 14, gap: 4 }}>
-          <Text style={{ color: '#FFF', fontSize: 16, fontWeight: '800' }}>{tx('El barrilete de Abi: la película animada')}</Text>
+          <Text style={{ color: '#FFF', fontSize: 16, fontWeight: '800' }}>{tx('El avión de Tito: la película animada')}</Text>
           <Text style={{ color: '#C9D6DF', fontSize: 13 }}>{tx('Mirá el adelanto ({s} segundos).', { s: KIDS_TRAILER.seconds })}</Text>
         </View>
       </Pressable>
