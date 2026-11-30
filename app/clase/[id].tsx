@@ -76,8 +76,21 @@ export default function Clase() {
   // Todo maestro toma asistencia en cualquier clase de la escuela, le toque o no ese día (lo decide el servidor).
   const canAttend = canStudents || hasTurn || anyTeacher;
   const nameOf = (pid: string | null) => people.find((p) => p.id === pid)?.display_name ?? null;
+  // Nombres que el maestro no puede ver en las fichas (los trae el servidor, solo los nombres).
+  const [extra, setExtra] = useState<{ turnos: Map<string, { t: string | null; h: string | null }>; maestros: Map<string, string> }>({ turnos: new Map(), maestros: new Map() });
+  useEffect(() => {
+    if (!id) return;
+    supabase.rpc('class_people_names', { p_class: id }).then(({ data }) => {
+      const turnos = new Map<string, { t: string | null; h: string | null }>(); const maestros = new Map<string, string>();
+      for (const r of (data ?? []) as { kind: string; ref_date: string | null; ref_id: string; teacher_name: string | null; helper_name: string | null }[]) {
+        if (r.kind === 'turno' && r.ref_date) turnos.set(r.ref_date, { t: r.teacher_name, h: r.helper_name });
+        else if (r.kind === 'maestro' && r.teacher_name) maestros.set(r.ref_id, r.teacher_name);
+      }
+      setExtra({ turnos, maestros });
+    });
+  }, [id, sched]);
   const mainTeachers = teachers.filter((t) => !t.is_helper);
-  const teacherName = (t: ClassTeacher) => (t.profile_id ? nameOf(t.profile_id) : members.find((m) => m.id === t.contact_id)?.name) ?? tx('Maestro');
+  const teacherName = (t: ClassTeacher) => (t.profile_id ? nameOf(t.profile_id) : members.find((m) => m.id === t.contact_id)?.name) ?? extra.maestros.get((t.profile_id ?? t.contact_id) as string) ?? tx('Maestro');
   const sameTeacher = (t: ClassTeacher, s: { teacher_id: string | null; teacher_contact_id: string | null }) => (t.profile_id ? t.profile_id === s.teacher_id : !!t.contact_id && t.contact_id === s.teacher_contact_id);
 
   // Última clase que pasó (o hoy), para tomar asistencia.
@@ -205,7 +218,7 @@ export default function Clase() {
               <RowLink
                 key={d}
                 icon={mine ? 'star' : 'calendar'}
-                title={`${fmtDateShort(d)} · ${scheduleName(s, 'teacher', (p) => nameOf(p) ?? undefined) ?? tx('Sin maestro')}${scheduleName(s, 'helper', (p) => nameOf(p) ?? undefined) ? ` + ${scheduleName(s, 'helper', (p) => nameOf(p) ?? undefined)}` : ''}`}
+                title={`${fmtDateShort(d)} · ${scheduleName(s, 'teacher', (p) => nameOf(p) ?? undefined) ?? extra.turnos.get(d)?.t ?? tx('Sin maestro')}${(scheduleName(s, 'helper', (p) => nameOf(p) ?? undefined) ?? extra.turnos.get(d)?.h) ? ` + ${scheduleName(s, 'helper', (p) => nameOf(p) ?? undefined) ?? extra.turnos.get(d)?.h}` : ''}`}
                 subtitle={m ? `${m.series} · ${m.title}` : tx('Sin material asignado')}
                 onPress={
                   canManage
