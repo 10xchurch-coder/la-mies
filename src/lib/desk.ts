@@ -64,6 +64,7 @@ export const DESK_NAV: DeskGroup[] = [
     { key: 'preguntas', get label() { return tx('Preguntas'); }, icon: 'help-circle', to: '/preguntas', perms: ['com.moderar'] },
     { key: 'musica', get label() { return tx('Música'); }, icon: 'headphones', to: '/musica', perms: [] },
     { key: 'radio', get label() { return tx('Radio'); }, icon: 'radio', to: '/radio', perms: [] },
+    { key: 'chicos', get label() { return tx('Para los chicos'); }, icon: 'smile', to: '/chicos', perms: [] },
   ] },
   { get title() { return tx('Comunidad'); }, tone: 'violet', items: [
     { key: 'anuncios', get label() { return tx('Anuncios'); }, icon: 'bell', to: '/anuncios', perms: ['com.anuncios'] },

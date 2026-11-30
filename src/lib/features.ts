@@ -11,7 +11,7 @@ export type FeatureKey =
   | 'culto' | 'preguntas' | 'ninos' | 'clases' | 'grupos' | 'clase_lecciones' | 'clase_versiculos' | 'ministerios'
   | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
   | 'devocional' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas'
-  | 'plan_lectura' | 'crecimiento' | 'biblioteca'
+  | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
   | 'chat' | 'oracion' | 'oracion_respondidas' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
   | 'directorio' | 'hogares' | 'cumples' | 'anuncios' | 'sugerencias' | 'misioneros' | 'mensajes_pastor' | 'bautismos'
   | 'musica' | 'cancionero' | 'radio' | 'rifas' | 'mensajes' | 'ubicacion_familia'
@@ -194,6 +194,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('Libros por capítulos, artículos, videos cortos y mis notas de estudio.'); },
     get hides() { return tx('La biblioteca, la capacitación y "Mis notas".'); },
     routes: ['/materiales', '/material', '/capacitacion', '/notas'] },
+  { key: 'chicos', get label() { return tx('Para los chicos'); }, group: 'La Biblia y crecer',
+    get hint() { return tx('Los libros de Abi y Tito, libro para colorear, lección para la clase y presentación. Gratis.'); },
+    get hides() { return tx('"Para los chicos" en el menú.'); },
+    routes: ['/chicos'] },
 
   // ---------- Comunidad ----------
   { key: 'anuncios', get label() { return tx('Anuncios'); }, group: 'Comunidad',

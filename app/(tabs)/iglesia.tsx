@@ -185,6 +185,7 @@ export default function Iglesia() {
         { icon: 'heart', label: tx('Oración'), to: '/oracion', show: !tabs.includes('oracion') },
         { icon: 'play-circle', label: tx('Prédicas'), to: '/predicas' as Href, show: !tabs.includes('predicas') },
         { icon: 'help-circle', label: tx('Preguntas'), to: '/preguntas' as Href, show: true },
+        { icon: 'smile', label: tx('Para los chicos'), to: '/chicos' as Href, show: true },
         { icon: 'book-open', label: isLeader ? tx('Clases') : tx('Mis clases'), to: '/clases', show: isLeader || hasClasses },
         { icon: 'home', label: tx('Grupos pequeños'), to: '/grupos' as Href, show: isLeader || hasGroups },
         { icon: 'music', label: tx('Cancionero'), to: '/canciones' as Href, show: true },
