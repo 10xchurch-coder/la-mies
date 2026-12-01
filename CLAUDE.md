@@ -106,4 +106,8 @@ App id on both stores: `com.hopeforargentina.lamies`, version `0.7.0`
   https://play.google.com/apps/testing/com.hopeforargentina.lamies — Google does not email them.
 - Pricing: $29/100 people, $59/300, $99/600, $150/1,000, $300/3,000 (USD a month), custom above;
   20% off paying yearly; 4 months free for new churches.
+- Waiting list (Dec 1, 2026, migration 0097): new churches sign up at lamies.app (#lista) or /empezar into
+  `lista_espera`; the team sees them in Central → "Lista de espera" with WhatsApp buttons. Only an invited email
+  (estado `invitado`) can create its church (`alta_selfserve_create` wraps `alta_selfserve_create_core`), unless the
+  owner opens sign-up (`lista_espera_config.alta_abierta`). The invite link is `/empezar?invitado=1`.
 - More notes for each area are in `docs/` (Spanish).

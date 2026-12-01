@@ -1,5 +1,10 @@
 # Cómo se suma una iglesia nueva a La Mies
 
+> **Desde el 1 de diciembre de 2026 hay lista de espera** (migración 0097). El pastor se anota en lamies.app o en
+> /empezar; el equipo lo ve en La Mies Central → Lista de espera y lo invita con el botón de WhatsApp. Solo con el
+> correo invitado se puede crear la iglesia (enlace `/empezar?invitado=1`). El dueño de la red puede volver a abrir
+> el alta para todos desde esa misma pantalla.
+
 Esta hoja cuenta todo el camino, en palabras simples. Tiene dos partes:
 
 - **A.** Lo que hace la iglesia nueva.
