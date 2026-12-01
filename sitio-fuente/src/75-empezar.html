@@ -1,12 +1,32 @@
-<section class="sec emp" id="empezar">
+<section class="sec emp" id="lista">
   <div class="c">
-    <p class="rot">Cómo empezar</p>
-    <h2>Tres pasos. Cinco minutos.</h2>
+    <p class="rot">Lista de espera</p>
+    <h2>Anota tu iglesia. Te escribimos cuando sea tu turno.</h2>
+    <p class="lead emp-lead">Estamos sumando iglesias de a poco, para acompañar bien a cada una. Las primeras de la lista entran primero, con 4 meses gratis.</p>
+    <form class="espera" id="espera" novalidate>
+      <div class="esp-g">
+        <label>Nombre de la iglesia<input name="iglesia" required maxlength="120" autocomplete="organization" placeholder="Iglesia Bautista Esperanza"></label>
+        <label>Ciudad<input name="ciudad" required maxlength="80" autocomplete="address-level2"></label>
+        <label>Provincia o estado<input name="provincia" maxlength="80" autocomplete="address-level1"></label>
+        <label>País<select name="pais"><option value="AR">Argentina</option><option value="BO">Bolivia</option><option value="CL">Chile</option><option value="CO">Colombia</option><option value="EC">Ecuador</option><option value="ES">España</option><option value="US">Estados Unidos</option><option value="MX">México</option><option value="PY">Paraguay</option><option value="PE">Perú</option><option value="UY">Uruguay</option><option value="VE">Venezuela</option><option value="XX">Otro</option></select></label>
+        <label>Tu nombre<input name="pastor" required maxlength="80" autocomplete="name"></label>
+        <label>Tu WhatsApp<input name="whatsapp" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+54 9 376 400-0000"></label>
+        <label>Tu correo<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>¿Cuántos se reúnen?<select name="tamano"><option value="">Elige una opción</option><option value="1-30">Hasta 30</option><option value="31-80">De 31 a 80</option><option value="81-200">De 81 a 200</option><option value="201-500">De 201 a 500</option><option value="500+">Más de 500</option></select></label>
+      </div>
+      <p class="esp-msg" id="espMsg" role="status" aria-live="polite"></p>
+      <button class="b b-trigo" type="submit" id="espBtn">Anotarme en la lista de espera</button>
+      <p class="esp-nota">Solo usamos tus datos para escribirte sobre La Mies. Nada de publicidad.</p>
+    </form>
+    <div class="espera-ok" id="espOk" hidden>
+      <h3>¡Listo! Tu iglesia está en la lista.</h3>
+      <p>Te vamos a escribir por WhatsApp cuando sea su turno. Mientras tanto, puedes recorrer la iglesia de ejemplo.</p>
+      <a class="b b-trigo" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a>
+    </div>
     <ol class="pasos">
-      <li data-v><h3>Anota tu iglesia</h3><p>Llenas una hoja con el nombre de la iglesia y tus datos. La iglesia queda creada en el momento, sin esperar a nadie.</p></li>
-      <li data-v style="--d:.1s"><h3>Trae a tu gente</h3><p>Subes tu lista desde Excel o la cargas a mano. La app te guía paso a paso y eliges qué funciones usar.</p></li>
-      <li data-v style="--d:.2s"><h3>Invita a los hermanos</h3><p>Compartes el código de la iglesia por WhatsApp o con un cartel con QR. Cada uno entra desde su teléfono.</p></li>
+      <li data-v><h3>Te anotas</h3><p>Llenas esta hoja en un minuto. No hace falta tarjeta ni contraseña.</p></li>
+      <li data-v style="--d:.1s"><h3>Te escribimos</h3><p>Cuando sea el turno de tu iglesia, te mandamos el enlace por WhatsApp y la creas en cinco minutos.</p></li>
+      <li data-v style="--d:.2s"><h3>Traes a tu gente</h3><p>Subes tu lista desde Excel o la cargas a mano, y compartes el código de la iglesia con los hermanos.</p></li>
     </ol>
-    <div class="fila"><a class="b b-trigo" data-cfg="registro" href="#">Sumar mi iglesia</a><a class="b b-tinta" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a></div>
   </div>
 </section>

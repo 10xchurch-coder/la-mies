@@ -426,3 +426,44 @@ ${groups}${services}${churches}
 <p class="foot">Este informe tiene solo cantidades. No incluye datos de personas ni de dinero.${o.printedOn ? tx(' Impreso el {esc}.', { esc: esc(o.printedOn) }) : ''}</p>
 </body></html>`;
 }
+
+// ---------------------------------------------------------------------------
+// Lista de espera (0097): iglesias que se anotaron en lamies.app y esperan que las invitemos.
+// ---------------------------------------------------------------------------
+export type EsperaStatus = 'nuevo' | 'contactado' | 'invitado' | 'activa' | 'descartado';
+export const ESPERA_ORDER: EsperaStatus[] = ['nuevo', 'contactado', 'invitado', 'activa', 'descartado'];
+export const ESPERA_STATUS: Record<EsperaStatus, { label: string; tone: 'red' | 'amber' | 'green' | 'blue' | 'gray' }> = {
+  nuevo: { get label() { return tx('Nueva'); }, tone: 'red' },
+  contactado: { get label() { return tx('Le escribimos'); }, tone: 'amber' },
+  invitado: { get label() { return tx('Invitada'); }, tone: 'blue' },
+  activa: { get label() { return tx('Ya usa La Mies'); }, tone: 'green' },
+  descartado: { get label() { return tx('Descartada'); }, tone: 'gray' },
+};
+
+/** El número para wa.me: los de Argentina se arreglan con el 549; los de otros países se usan como vienen. */
+export function esperaWaNumber(phone: string, country: string): string | null {
+  const digits = (phone ?? '').replace(/\D/g, '');
+  if (digits.length < 8) return null;
+  if (country !== 'AR') return digits;
+  if (digits.startsWith('549')) return digits;
+  if (digits.startsWith('54')) return `549${digits.slice(2)}`;
+  if (digits.startsWith('0')) return `549${digits.slice(1)}`;
+  return `549${digits}`;
+}
+
+const firstName = (name: string) => (name ?? '').trim().split(/\s+/)[0] ?? '';
+
+/** El mensaje de WhatsApp ya escrito: el primer contacto o la invitación para crear la iglesia. */
+export function esperaWhatsApp(
+  row: { pastor: string; iglesia: string; whatsapp: string; pais: string; email: string },
+  kind: 'hola' | 'invitar',
+  signupUrl: string,
+): string | null {
+  const n = esperaWaNumber(row.whatsapp, row.pais);
+  if (!n) return null;
+  const name = firstName(row.pastor);
+  const text = kind === 'hola'
+    ? tx('Buen día {name}. Te escribo de La Mies. Vi que anotaste a {church} en la lista de espera. ¿Tenés unos minutos esta semana para que te cuente cómo funciona? Muchísimas gracias', { name, church: row.iglesia })
+    : tx('Buen día {name}. Te escribo de La Mies: ¡ya es el turno de {church}! Entrá a {url} y creá tu iglesia con el correo {email}. Los primeros 4 meses son gratis. Muchísimas gracias', { name, church: row.iglesia, url: signupUrl, email: row.email });
+  return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+}

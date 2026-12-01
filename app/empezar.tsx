@@ -1,13 +1,15 @@
 // Empezar: una iglesia nueva se anota sola. Un solo formulario: crea la cuenta del pastor y la iglesia, y lo lleva a los primeros pasos.
 // Se abre sin haber entrado. La base decide todo (0084): una iglesia por cuenta, correo confirmado, y un máximo por día.
+// Lista de espera (0097): sin invitación, esta hoja anota a la iglesia en la lista de espera. Con "?invitado=1"
+// (el enlace que mandamos por WhatsApp) o "Ya me invitaron", se crea la iglesia, si el correo está invitado.
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter, type Href } from 'expo-router';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Choice, Field, Loading } from '@/components/ui';
 import { PasswordField } from '@/components/PasswordField';
-import { logHelp } from '@/lib/centralData';
+import { esperaUnirse, logHelp } from '@/lib/centralData';
 import { COUNTRIES, draftFromMeta, helpLinks, signupProblems, SIZES, timezoneForCountry, type SignupDraft, type SignupForm } from '@/lib/alta';
 import { selfServeCreate } from '@/lib/altaData';
 import { checkPassword, leakedCount, LEAKED_MSG } from '@/lib/password';
@@ -27,7 +29,11 @@ const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c.code, get label() { ret
 export default function Empezar() {
   useLang(); // al cambiar de idioma esta pantalla se redibuja sola, sin perder lo escrito
   const router = useRouter();
+  const params = useLocalSearchParams<{ invitado?: string; origen?: string }>();
   const { loading, session, profile, church, refreshProfile } = useAuth();
+  // 'lista' = anotarse en la lista de espera; 'crear' = crear la iglesia (solo si ya la invitamos).
+  const [modo, setModo] = useState<'lista' | 'crear'>(params.invitado === '1' || !!session ? 'crear' : 'lista');
+  const [anotada, setAnotada] = useState(false);
   const [f, setF] = useState<SignupForm>(EMPTY);
   const [password, setPassword] = useState('');
   const [tried, setTried] = useState(false);
@@ -72,6 +78,12 @@ export default function Empezar() {
     if (Object.keys(problems).length) { setMsg(tx('Revisá lo que está marcado en rojo.')); return; }
     setBusy(true);
     try {
+      if (modo === 'lista') {
+        const d = cleanDraft(f);
+        await esperaUnirse({ iglesia: d.church, ciudad: d.city, provincia: d.province, pais: d.country, pastor: d.pastor, whatsapp: d.whatsapp, email: f.email.trim().toLowerCase(), tamano: d.size, origen: String(params.origen ?? 'app').slice(0, 40) });
+        setAnotada(true);
+        return;
+      }
       if (session) { await create(f); return; }
       const check = checkPassword(password, [f.pastor, f.email.split('@')[0] ?? '']);
       if (!check.ok) throw new Error(check.problems[0]);
@@ -121,14 +133,32 @@ export default function Empezar() {
     );
   }
 
+  if (anotada) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.bg }}>
+        <Header title={tx('Lista de espera')} back />
+        <Screen style={{ gap: 16, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+          <Card style={{ gap: 10 }}>
+            <Text style={styles.h2}>{tx('¡Listo! {church} está en la lista de espera.', { church: f.church.trim() })}</Text>
+            <Text style={styles.p}>{tx('Te vamos a escribir por WhatsApp al {phone} cuando sea el turno de tu iglesia. Mientras tanto, podés probar la demostración.', { phone: f.whatsapp.trim() })}</Text>
+            <Button title={tx('Probar la demostración')} icon="play" onPress={() => router.replace('/demo' as Href)} />
+          </Card>
+        </Screen>
+      </View>
+    );
+  }
+
+  const lista = modo === 'lista';
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen style={{ paddingTop: 36, gap: 16, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
         <View style={{ alignItems: 'center', gap: 8 }}>
           <View style={styles.logo}><Feather name="feather" size={30} color="#FFFFFF" /></View>
-          <Text style={styles.title}>{tx('Sumá tu iglesia a La Mies')}</Text>
+          <Text style={styles.title}>{lista ? tx('Anotá tu iglesia en la lista de espera') : tx('Sumá tu iglesia a La Mies')}</Text>
           <Text style={[styles.p, { textAlign: 'center' }]}>
-            {tx('Llenás esta hoja una sola vez. Después la app te lleva de la mano, paso a paso, hasta dejarla lista para tu iglesia.')}
+            {lista
+              ? tx('Estamos sumando iglesias de a poco, para acompañar bien a cada una. Dejanos tus datos y te escribimos por WhatsApp cuando sea tu turno.')
+              : tx('Llenás esta hoja una sola vez. Después la app te lleva de la mano, paso a paso, hasta dejarla lista para tu iglesia.')}
           </Text>
         </View>
         {!session ? <LangSwitch /> : null}
@@ -152,9 +182,14 @@ export default function Empezar() {
           {show('pastor') ? <Text style={styles.bad}>{show('pastor')}</Text> : null}
           <Field label={tx('Tu WhatsApp')} hint={tx('(con el código de área; es para que el equipo te pueda ayudar)')} value={f.whatsapp} onChangeText={set('whatsapp')} keyboardType="phone-pad" autoComplete="tel" placeholder={f.country === 'AR' ? '376 400-0000' : '+595 981 000000'} maxLength={40} />
           {show('whatsapp') ? <Text style={styles.bad}>{show('whatsapp')}</Text> : null}
-          {!session ? (
+          {lista ? (
             <>
-              <Field label={tx('Tu correo')} hint={tx('(con este correo vas a entrar a la app)')} value={f.email} onChangeText={set('email')} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+              <Field label={tx('Tu correo')} value={f.email} onChangeText={set('email')} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+              {show('email') ? <Text style={styles.bad}>{show('email')}</Text> : null}
+            </>
+          ) : !session ? (
+            <>
+              <Field label={tx('Tu correo')} hint={tx('(el mismo correo con el que te anotaste en la lista de espera)')} value={f.email} onChangeText={set('email')} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
               {show('email') ? <Text style={styles.bad}>{show('email')}</Text> : null}
               <PasswordField label={tx('Elegí una contraseña')} value={password} onChangeText={setPassword} personal={[f.pastor, f.email.split('@')[0] ?? '']} />
             </>
@@ -164,15 +199,21 @@ export default function Empezar() {
         </Card>
 
         {msg ? <Text style={styles.msg}>{msg}</Text> : null}
-        <Button title={tx('Crear mi iglesia en La Mies')} icon="check-circle" onPress={submit} loading={busy} disabled={!session && !password} />
+        {lista
+          ? <Button title={tx('Anotarme en la lista de espera')} icon="check-circle" onPress={submit} loading={busy} />
+          : <Button title={tx('Crear mi iglesia en La Mies')} icon="check-circle" onPress={submit} loading={busy} disabled={!session && !password} />}
 
-        <Card style={{ gap: 6 }}>
+        <Pressable onPress={() => { setMsg(null); setTried(false); setModo(lista ? 'crear' : 'lista'); }} accessibilityRole="button" style={styles.link}>
+          <Text style={styles.linkText}>{lista ? tx('¿Ya te invitamos? Creá tu iglesia') : tx('¿Todavía no te invitamos? Anotate en la lista de espera')}</Text>
+        </Pressable>
+
+        {lista ? null : <Card style={{ gap: 6 }}>
           <Text style={styles.h3}>{tx('¿Qué pasa después?')}</Text>
           <Text style={styles.p}>{tx('1. Te mandamos un correo para confirmar que es tuyo.')}</Text>
           <Text style={styles.p}>{tx('2. Entrás, y la app te muestra 8 pasos cortos: reuniones, tu gente, tus líderes y el código para los hermanos.')}</Text>
           <Text style={styles.p}>{tx('3. Si tenés una lista de miembros en una planilla, la subís vos o nos la mandás y la cargamos nosotros. Si no tenés lista, no pasa nada.')}</Text>
           <Text style={styles.small}>{tx('Los datos de tu iglesia los ve solo tu iglesia. El equipo de La Mies ve tu nombre, tu correo y tu WhatsApp para poder ayudarte.')}</Text>
-        </Card>
+        </Card>}
 
         <View style={{ alignItems: 'center', gap: 4 }}>
           {!session ? (

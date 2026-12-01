@@ -28,8 +28,8 @@
      ========================================================================== -->
 <script>
 window.LA_MIES = {
-  // A dónde lleva el botón "Sumar mi iglesia" (la hoja para anotar una iglesia nueva).
-  registro: "https://lamies.app/empezar",
+  // A dónde lleva el botón de anotarse: la lista de espera de esta misma página.
+  registro: "#lista",
   entrar: "https://lamies.app/entrar",
   // La iglesia de ejemplo: se entra sin registrarse y no se guarda nada.
   demo: "https://lamies.app/demo",
@@ -56,7 +56,7 @@ window.LA_MIES = {
   <div class="c">
     <a class="marca" href="#inicio"><img src="img/logo.png" alt="" width="34" height="34">La Mies</a>
     <nav aria-label="Secciones" id="menuN"><a href="#todo">Qué hace</a><a href="#evangelismo">Evangelismo</a><a class="solo-m" href="#camino">Seguimiento de visitas</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a data-cfg="entrar" href="#">Entrar</a><a class="solo-m b b-trigo" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a></nav>
-    <div class="acc"><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a><a class="b b-trigo" data-cfg="registro" href="#">Sumar mi iglesia</a></div>
+    <div class="acc"><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a><a class="b b-trigo" data-cfg="registro" href="#">Anotarme en la lista</a></div>
     <button class="menu-b" id="menuB" type="button" aria-expanded="false" aria-controls="menuN" aria-label="Abrir el menú"><i></i></button>
   </div>
 </header>
@@ -70,7 +70,7 @@ window.LA_MIES = {
   <span>Hecha por la Iglesia Bautista Victoria. Posadas, Misiones, Argentina.</span>
   <nav aria-label="Enlaces"><a data-cfg="entrar" href="#">Entrar</a><a data-cfg="demo" href="#" target="_blank" rel="noopener">Demostración</a><a href="condiciones.html">Condiciones</a><a data-cfg="privacidad" href="#">Privacidad</a><a data-cfg="mailto-texto" href="#"></a></nav>
 </div></footer>
-<div class="fijo" id="fijo"><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar</a><a class="b b-trigo" data-cfg="registro" href="#">Sumar mi iglesia gratis</a></div>
+<div class="fijo" id="fijo"><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar</a><a class="b b-trigo" data-cfg="registro" href="#">Anotarme</a></div>
 
 <script>
 /*JS*/

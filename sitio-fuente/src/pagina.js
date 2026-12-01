@@ -37,7 +37,8 @@
     var y = window.scrollY, vh = window.innerHeight, h = doc.documentElement.scrollHeight - vh;
     av.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     cab.classList.toggle('s', y > 40 || cab.classList.contains('ab'));
-    fijo.classList.toggle('s', y > vh * .7 && y < h - 520);
+    var lst = $('lista'), lr = lst ? lst.getBoundingClientRect() : null;
+    fijo.classList.toggle('s', y > vh * .7 && y < h - 520 && !(lr && lr.top < vh && lr.bottom > 0));
     if (prob && !quieto){
       var r = prob.getBoundingClientRect(), tot = r.height - vh;
       if (r.bottom > -100 && r.top < vh + 100){
@@ -339,4 +340,44 @@
     if ('IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io2.disconnect(); ciudad(c2, false); } }, { rootMargin: '300px' }); io2.observe(c2); }
     else ciudad(c2, false);
   }
+})();
+
+/* Lista de espera: manda la hoja a la base (función lista_espera_unirse, 0097). La clave es la pública de la app. */
+(function(){
+  var f = document.getElementById('espera'); if (!f) return;
+  var URL = 'https://kntylzdronpglqqgroqv.supabase.co/rest/v1/rpc/lista_espera_unirse';
+  var KEY = 'sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c';
+  var msg = document.getElementById('espMsg'), btn = document.getElementById('espBtn'), ok = document.getElementById('espOk');
+  function origen(){
+    var p = new URLSearchParams(location.search), u = (p.get('utm_source') || p.get('origen') || '').toLowerCase();
+    if (u) return u.slice(0, 40);
+    var r = (document.referrer || '').toLowerCase();
+    if (/instagram/.test(r)) return 'instagram';
+    if (/facebook|fb\./.test(r)) return 'facebook';
+    if (/whatsapp|wa\.me/.test(r)) return 'whatsapp';
+    if (/google/.test(r)) return 'google';
+    return r ? 'otro sitio' : 'web';
+  }
+  function malo(el, t){ el.setAttribute('aria-invalid', 'true'); el.focus(); msg.textContent = t; return false; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = {}; Array.prototype.forEach.call(f.elements, function(el){ if (el.name){ el.removeAttribute('aria-invalid'); d[el.name] = (el.value || '').trim(); } });
+    msg.textContent = '';
+    if (d.iglesia.length < 3) return malo(f.iglesia, 'Escribe el nombre de la iglesia.');
+    if (d.ciudad.length < 2) return malo(f.ciudad, 'Escribe la ciudad.');
+    if (d.pastor.length < 2) return malo(f.pastor, 'Escribe tu nombre.');
+    if (d.whatsapp.replace(/\D/g, '').length < 8) return malo(f.whatsapp, 'Escribe tu WhatsApp completo, con el código de área.');
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)) return malo(f.email, 'Revisa tu correo.');
+    btn.disabled = true; btn.textContent = 'Anotando…';
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({ p_iglesia: d.iglesia, p_ciudad: d.ciudad, p_provincia: d.provincia, p_pais: d.pais === 'XX' ? 'AR' : d.pais,
+        p_pastor: d.pastor, p_whatsapp: d.whatsapp, p_email: d.email, p_tamano: d.tamano || null, p_origen: origen(), p_mensaje: null }) })
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(x){
+        if (!x.ok) throw new Error((x.j && x.j.message) || 'No se pudo anotar. Prueba de nuevo.');
+        f.hidden = true; ok.hidden = false; ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function(err){ msg.textContent = (err && err.message) || 'No se pudo anotar. Revisa tu conexión y prueba de nuevo.'; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Anotarme en la lista de espera'; });
+  });
 })();

@@ -2,7 +2,7 @@
 // y devuelven solo datos de la iglesia y cantidades. Acá no se lee ninguna tabla.
 import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
-import { cleanChurch, cleanWeek, type CentralChurch, type CentralRole, type CentralWeek, type HelpStatus, type IdeaStatus } from './central';
+import { cleanChurch, cleanWeek, type CentralChurch, type CentralRole, type CentralWeek, type EsperaStatus, type HelpStatus, type IdeaStatus } from './central';
 import { isDemoNow } from './demo';
 import { getLang } from './i18n';
 import { supabase } from './supabase';
@@ -150,3 +150,21 @@ export const ideasMine = async () => (ok(await supabase.rpc('central_ideas_mine'
 // ---------- Errores ----------
 export type ErrorGroup = { message: string; screen: string | null; platform: string; version: string; count: number; churches: number; people: number; first_at: string; last_at: string; last_7: number };
 export const centralErrors = async (days = 30) => (ok(await supabase.rpc('central_errors', { p_days: days })) ?? []) as ErrorGroup[];
+
+// Lista de espera (0097)
+export type EsperaRow = {
+  id: string; created_at: string; updated_at: string; iglesia: string; ciudad: string; provincia: string | null; pais: string;
+  pastor: string; whatsapp: string; email: string; tamano: string | null; origen: string | null; mensaje: string | null;
+  estado: EsperaStatus; nota: string | null; veces: number; church_id: string | null;
+};
+export const esperaList = async () => (ok(await supabase.rpc('central_espera_lista')) ?? { abierta: false, filas: [] }) as { abierta: boolean; filas: EsperaRow[] };
+export const esperaUpdate = async (id: string, o: { estado?: EsperaStatus; nota?: string }) => {
+  ok(await supabase.rpc('central_espera_cambiar', { p_id: id, p_estado: o.estado ?? null, p_nota: o.nota ?? null }));
+};
+export const esperaAbrir = async (abierta: boolean) => ok(await supabase.rpc('central_espera_abrir', { p_abierta: abierta })) as boolean;
+/** Anotarse en la lista de espera (sin cuenta). */
+export const esperaUnirse = async (d: { iglesia: string; ciudad: string; provincia: string; pais: string; pastor: string; whatsapp: string; email: string; tamano: string; origen: string }) =>
+  ok(await supabase.rpc('lista_espera_unirse', {
+    p_iglesia: d.iglesia, p_ciudad: d.ciudad, p_provincia: d.provincia, p_pais: d.pais, p_pastor: d.pastor,
+    p_whatsapp: d.whatsapp, p_email: d.email, p_tamano: d.tamano || null, p_origen: d.origen, p_mensaje: null,
+  })) as { ok: boolean; nuevo: boolean };

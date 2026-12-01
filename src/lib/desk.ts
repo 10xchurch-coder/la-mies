@@ -29,6 +29,7 @@ export const DESK_NAV: DeskGroup[] = [
     { key: 'central', get label() { return tx('Resumen de la red'); }, icon: 'globe', to: '/central', perms: [], when: 'central' },
     { key: 'central-iglesias', get label() { return tx('Iglesias'); }, icon: 'home', to: '/central/iglesias', perms: [], when: 'central' },
     { key: 'central-ayuda', get label() { return tx('Pedidos de ayuda'); }, icon: 'life-buoy', to: '/central/ayuda', perms: [], when: 'central' },
+    { key: 'central-espera', get label() { return tx('Lista de espera'); }, icon: 'clock', to: '/central/espera', perms: [], when: 'central' },
     { key: 'central-ideas', get label() { return tx('Ideas para La Mies'); }, icon: 'zap', to: '/central/ideas', perms: [], when: 'central' },
     { key: 'central-errores', get label() { return tx('Errores de la app'); }, icon: 'alert-triangle', to: '/central/errores', perms: [], when: 'central' },
     { key: 'central-informes', get label() { return tx('Informes de la red'); }, icon: 'bar-chart', to: '/central/informes', perms: [], when: 'central' },
