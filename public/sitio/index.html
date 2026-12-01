@@ -39,6 +39,9 @@ window.LA_MIES = {
   whatsapp: "",
   mensajeWhatsApp: "Buen día. Quisiera saber más sobre La Mies para mi iglesia.",
   privacidad: "https://lamies.app/privacidad",
+  // Redes sociales. Vacío = no se muestra.
+  instagram: "https://www.instagram.com/lamiesapp/",
+  facebook: "https://www.facebook.com/profile.php?id=61597036649641",
   // Cuando la app esté en las tiendas, pega aquí los enlaces: los botones aparecen solos.
   appStore: "",
   googlePlay: ""
@@ -583,6 +586,12 @@ footer .marca img{width:28px;height:28px}
 .espera-ok p{color:var(--gris);margin:10px 0 22px}
 @media(max-width:700px){.esp-g{grid-template-columns:1fr}.espera{padding:22px}}
 
+footer .redes{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap}
+footer .redes a,.redes-fin a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);color:#fff;font-weight:700}
+footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+.redes-fin a{text-decoration:none}
+.redes-fin{margin-top:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;color:rgba(255,255,255,.8)}
+
 </style>
 </head>
 <body>
@@ -1064,6 +1073,7 @@ footer .marca img{width:28px;height:28px}
     <p class="lead">Anota tu iglesia en la lista de espera. Los primeros 4 meses son gratis.</p>
     <div class="fila"><a class="b b-trigo" data-cfg="registro" href="#">Unirme a la lista de espera</a><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar la demostración</a><a class="b b-claro" data-cfg="whatsapp" href="#" hidden>Escribir por WhatsApp</a></div>
     <p class="correo">¿Una pregunta? Escríbenos a <a data-cfg="mailto-texto" href="#"></a></p>
+    <p class="redes-fin">Síguenos: <a data-cfg="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a> <a data-cfg="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a></p>
   </div>
 </section>
 
@@ -1073,6 +1083,7 @@ footer .marca img{width:28px;height:28px}
   <a class="marca" href="#inicio"><img src="img/logo.png?v=77b87123" alt="" width="28" height="28">La Mies</a>
   <span>Hecha por la Iglesia Bautista Victoria. Posadas, Misiones, Argentina.</span>
   <nav aria-label="Enlaces"><a data-cfg="entrar" href="#">Entrar</a><a data-cfg="demo" href="#" target="_blank" rel="noopener">Demostración</a><a href="condiciones.html">Condiciones</a><a data-cfg="privacidad" href="#">Privacidad</a><a data-cfg="mailto-texto" href="#"></a></nav>
+  <div class="redes" aria-label="Redes sociales"><a data-cfg="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram · @lamiesapp</a><a data-cfg="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook · La Mies</a></div>
 </div></footer>
 <div class="fijo" id="fijo"><a class="b b-claro" data-cfg="demo" href="#" target="_blank" rel="noopener">Probar</a><a class="b b-trigo" data-cfg="registro" href="#">Anotarme</a></div>
 
@@ -1094,6 +1105,7 @@ footer .marca img{width:28px;height:28px}
   q('[data-cfg="mailto-texto"]').forEach(function(e){ e.href = 'mailto:' + c.email; e.textContent = c.email; });
   var wa = (c.whatsapp || '').replace(/\D/g, '');
   q('[data-cfg="whatsapp"]').forEach(function(e){ if (wa){ e.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(c.mensajeWhatsApp || ''); e.hidden = false; } });
+  ['instagram', 'facebook'].forEach(function(k){ q('[data-cfg="' + k + '"]').forEach(function(e){ if (c[k]){ e.href = c[k]; e.hidden = false; } }); });
   ['appStore', 'googlePlay'].forEach(function(k){ q('[data-cfg="' + k + '"]').forEach(function(e){ if (c[k]){ e.href = c[k]; e.hidden = false; } }); });
   if (c.appStore || c.googlePlay){ q('[data-tiendas="no"]').forEach(function(e){ e.hidden = true; }); q('[data-tiendas="si"]').forEach(function(e){ e.hidden = false; }); }
 

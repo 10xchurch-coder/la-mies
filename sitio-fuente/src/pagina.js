@@ -15,6 +15,7 @@
   q('[data-cfg="mailto-texto"]').forEach(function(e){ e.href = 'mailto:' + c.email; e.textContent = c.email; });
   var wa = (c.whatsapp || '').replace(/\D/g, '');
   q('[data-cfg="whatsapp"]').forEach(function(e){ if (wa){ e.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(c.mensajeWhatsApp || ''); e.hidden = false; } });
+  ['instagram', 'facebook'].forEach(function(k){ q('[data-cfg="' + k + '"]').forEach(function(e){ if (c[k]){ e.href = c[k]; e.hidden = false; } }); });
   ['appStore', 'googlePlay'].forEach(function(k){ q('[data-cfg="' + k + '"]').forEach(function(e){ if (c[k]){ e.href = c[k]; e.hidden = false; } }); });
   if (c.appStore || c.googlePlay){ q('[data-tiendas="no"]').forEach(function(e){ e.hidden = true; }); q('[data-tiendas="si"]').forEach(function(e){ e.hidden = false; }); }
 
