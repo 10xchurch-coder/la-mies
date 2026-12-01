@@ -41,9 +41,9 @@ export const KIDS_PAGE = 'https://www.iglesiavictoria.com/libros';
 
 /** Adelanto de la película animada (próximamente). Se abre en el navegador del teléfono. */
 export const KIDS_TRAILER = {
-  video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/1366cf3b-0c06-47c2-a08c-2a832f9fe03e.mp4',
-  poster: 'e60e65_edf2a0a233db42dbba7a8d387206a31f~mv2.jpg',
-  seconds: 39,
+  video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/3a308c56-bc11-433d-9cf9-ca5366d731ee.mp4',
+  poster: 'e60e65_0df4368e866e4a61ad6b09c0ff7e4ec0~mv2.jpg',
+  seconds: 43,
 };
 
 export function kidsBooks(): KidsBook[] {
