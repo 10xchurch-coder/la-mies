@@ -149,7 +149,7 @@
         (picks.length ? ': ' + picks.join(', ') + '. Total: ' + pesos(total) + '.' : '.');
       var b = '';
       if (mp.link) b += '<a class="btn btn-sky" href="' + esc(mp.link) + '" target="_blank" rel="noopener">Donar con Mercado Pago' + (total ? ' ' + pesos(total) : '') + '</a>';
-      if (mp.alias) b += '<span class="ayt-alias">Alias: ' + esc(mp.alias) + ' <button type="button" class="btn btn-ghost" data-copy="' + esc(mp.alias) + '" style="min-height:34px;padding:.2em .8em">Copiar</button></span>';
+      if (mp.alias) b += '<span class="ayt-alias">Alias para transferir sin comisión: ' + esc(mp.alias) + ' <button type="button" class="btn btn-ghost" data-copy="' + esc(mp.alias) + '" style="min-height:34px;padding:.2em .8em">Copiar</button></span>';
       if (!mp.link && !mp.alias) b += '<span class="ayt-alias">El link de Mercado Pago está por llegar. Escribinos y te lo pasamos.</span>';
       b += '<a class="btn btn-ghost" href="https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Avisanos qué elegiste</a>';
       btns.innerHTML = b;
