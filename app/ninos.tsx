@@ -26,7 +26,7 @@ import { tx, txList } from '@/lib/i18n';
 const ROOMS = txList(['Guardería (0 a 2)', 'Niños (2 a 6)', 'Clase de niños (6 a 12)']);
 /** El chico que se está por retirar: su entrada de la lista, o la clave de su etiqueta si se leyó. */
 type Picking = { child: string; name: string | null; code: string | null };
-type Result = { tone: 'green' | 'red'; title: string; text?: string; siblings?: { checkin_id: string; name: string }[]; proof?: string } | null;
+type Result = { tone: 'green' | 'red'; title: string; text?: string; siblings?: { checkin_id: string; name: string }[]; elsewhere?: { name: string; room: string }[]; proof?: string } | null;
 
 export default function Ninos() {
   const [rows, setRows] = useState<CheckinRow[] | null>(null);
@@ -56,6 +56,8 @@ export default function Ninos() {
   const [calls, setCalls] = useState<Record<string, CallState>>({});
   const [called, setCalled] = useState<(CallAnswer & { checkin: string }) | null>(null);
   const [pager, setPagerText] = useState('');
+  // El último adulto que trajo chicos: para anotar a sus otros hijos (en otra sala) con un toque y el mismo código.
+  const [lastAdult, setLastAdult] = useState<string | null>(null);
   const load = useCallback(() => {
     callsToday().then((l) => setCalls(Object.fromEntries(l.map((x) => [x.id, x])))).catch(() => undefined);
     checkinsToday().then((list) => {
@@ -79,7 +81,8 @@ export default function Ninos() {
   /** Paso 1: se elige al chico (o se escribe su nombre si es nuevo). El teclado se cierra y se sugiere quién lo trae. */
   const pickKid = (p: { id: string | null; name: string }) => {
     Keyboard.dismiss();
-    setKid(p); setQ(''); setSugg([]); setBq(''); setBsugg([]); setBrought(''); setKidAdults([]);
+    setKid(p); setQ(''); setSugg([]); setBsugg([]); setKidAdults([]);
+    setBq(lastAdult ?? ''); setBrought(lastAdult ?? '');
     if (p.id) childPickupAdults([p.id]).then(setKidAdults).catch(() => undefined);
   };
   const onBq = (v: string) => {
@@ -100,6 +103,7 @@ export default function Ninos() {
       if (pager.trim()) await setPager(t.checkin_id, pager.trim()).catch(() => undefined);
       setPagerText('');
       setTags(t);
+      setLastAdult(who?.trim() || null);
       setWrote({});
       setKid(null); setBq(''); setBsugg([]); setBrought('');
       load();
@@ -149,7 +153,7 @@ export default function Ninos() {
     try {
       const r = await pickupChild(picking.child, proof);
       if (!r.matched) setResult({ tone: 'red', title: tx('NO coincide'), text: tx('Esa etiqueta no es la de {name}. No lo entregues. Llamá a un responsable.', { name: r.name }) });
-      else { setResult({ tone: 'green', title: tx('Coincide: podés entregar a {name}', { name: r.name }), siblings: r.siblings ?? [], proof }); setPicking(null); setScan(false); }
+      else { setResult({ tone: 'green', title: tx('Coincide: podés entregar a {name}', { name: r.name }), siblings: r.siblings ?? [], elsewhere: r.elsewhere ?? [], proof }); setPicking(null); setScan(false); }
       setOutCode('');
       load();
     } catch (e) { setResult({ tone: 'red', title: tx('No se pudo'), text: errorMessage(e) }); } finally { setBusy(false); }
@@ -283,7 +287,8 @@ export default function Ninos() {
                   <Button title={wrote.adult ? tx('Chip del adulto ✓') : tx('Grabar chip del adulto')} icon="radio" variant="outline" small style={{ flex: 1 }} onPress={() => write('adult')} />
                 </View>
               ) : null}
-              <Button title={tx('Listo')} variant="ghost" small onPress={() => setTags(null)} />
+              <Button title={lastAdult ? tx('Anotar otro hijo de {name} (mismo código)', { name: lastAdult }) : tx('Anotar un hermano (mismo código)')} icon="user-plus" variant="outline" small onPress={() => setTags(null)} />
+              <Button title={tx('Listo')} variant="ghost" small onPress={() => { setTags(null); setLastAdult(null); }} />
             </View>
           </>
         ) : null}
@@ -307,6 +312,9 @@ export default function Ninos() {
             <Card style={{ gap: 8, backgroundColor: result.tone === 'green' ? colors.greenSoft : '#FEE2E2', borderColor: result.tone === 'green' ? colors.green : colors.red }}>
               <Text style={{ fontSize: 20, fontWeight: '900', color: result.tone === 'green' ? colors.greenText : colors.red }}>{result.tone === 'green' ? '✓ ' : '✕ '}{result.title}</Text>
               {result.text ? <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>{result.text}</Text> : null}
+              {result.elsewhere?.length ? (
+                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.amber }}>{tx('Avisale que todavía tiene que buscar a: {list}', { list: result.elsewhere.map((x) => `${x.name} (${x.room})`).join(', ') })}</Text>
+              ) : null}
               {result.proof && result.siblings?.length ? (
                 <>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('Con la misma etiqueta también están adentro:')}</Text>

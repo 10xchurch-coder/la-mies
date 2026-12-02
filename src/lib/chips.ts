@@ -24,7 +24,7 @@ export type ChildTags = { checkin_id: string; code: string; child_tag: string; p
 export const checkInChildTags = async (child: string, room: string, broughtBy: string | null) =>
   ok(await supabase.rpc('child_checkin_tags', { p_child: child, p_room: room, p_brought_by: broughtBy })) as ChildTags;
 export const childTags = async (checkin: string) => ok(await supabase.rpc('child_tags', { p_checkin: checkin })) as ChildTags;
-export type PickupAnswer = { matched: boolean; name: string; child_id?: string; siblings?: { checkin_id: string; name: string }[] };
+export type PickupAnswer = { matched: boolean; name: string; child_id?: string; siblings?: { checkin_id: string; name: string }[]; elsewhere?: { name: string; room: string }[] };
 /** Retiro: `child` es la entrada del chico (de la lista) o la clave de su etiqueta; `adult`, el código o la clave de la etiqueta del adulto. */
 export const pickupChild = async (child: string, adult: string) => ok(await supabase.rpc('child_pickup', { p_child: child, p_adult: adult })) as PickupAnswer;
 
