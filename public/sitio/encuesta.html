@@ -662,7 +662,8 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
       <label><input type="checkbox" value="facebook"><span>Facebook</span></label>
       <label><input type="checkbox" value="app"><span>Una app para iglesias</span></label>
       <label><input type="checkbox" value="ninguna"><span>Nada en especial</span></label>
-    </div></div>
+    </div>
+    <div id="cualApp" hidden><input type="text" name="app_nombre" maxlength="200" placeholder="¿Qué app usan? Escribe el nombre"></div></div>
 
   <div class="pq"><h2><span class="n">9</span>¿Cuántas personas te ayudan con la administración?<small>Secretaría, tesorería, listas, avisos.</small></h2>
     <div class="ops" data-k="ayudantes">
@@ -719,11 +720,16 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
   });
   f.querySelectorAll('input[name=contacto]').forEach(function(r){ r.addEventListener('change', function(){
     document.getElementById('datos').hidden = f.contacto.value !== 'si'; }); });
+  function verApp(){
+    var usa = !!f.querySelector('[data-k=herramientas] input[value=app]:checked') || (f.seguimiento.value === 'app') || (f.asistencia.value === 'app');
+    document.getElementById('cualApp').hidden = !usa;
+  }
+  f.addEventListener('change', verApp);
   var q = new URLSearchParams(location.search);
   f.addEventListener('submit', function(e){
     e.preventDefault(); err.textContent = '';
     var p = {};
-    ['mayor_problema', 'un_deseo', 'nombre', 'iglesia', 'ciudad', 'pais', 'whatsapp', 'email'].forEach(function(k){ p[k] = (f[k].value || '').trim(); });
+    ['mayor_problema', 'un_deseo', 'nombre', 'iglesia', 'ciudad', 'pais', 'whatsapp', 'email', 'app_nombre'].forEach(function(k){ p[k] = (f[k].value || '').trim(); });
     f.querySelectorAll('.ops').forEach(function(o){
       var k = o.dataset.k, sel = o.querySelectorAll('input:checked');
       if (o.querySelector('input[type=checkbox]')) p[k] = [].map.call(sel, function(i){ return i.value; });
