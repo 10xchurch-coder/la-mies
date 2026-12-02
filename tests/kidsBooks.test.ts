@@ -6,7 +6,7 @@ import { featureOfPath } from '../src/lib/features';
 
 test('los libros listos van primero y traen sus cuatro descargas', () => {
   const books = readyFirst(kidsBooks());
-  assert.deepEqual(books.filter((b) => b.ready).map((b) => b.id), ['avion', 'verdad']);
+  assert.deepEqual(books.filter((b) => b.ready).map((b) => b.id), ['avion', 'verdad', 'tormenta']);
   for (const b of books.filter((x) => x.ready)) {
     assert.deepEqual(b.downloads.map((d) => d.kind), ['libro', 'colorear', 'clase', 'presentacion']);
     for (const d of b.downloads) assert.match(d.url, /^https:\/\/.+\.pdf$/);
