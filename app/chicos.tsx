@@ -1,7 +1,9 @@
 // Para los chicos: los libros de Abi y Tito, el libro para colorear, el material de la clase y la presentación.
+// Se muestran solo las tapas, chiquitas, de a tres por fila. Al tocar una tapa se abre el libro con sus descargas.
 // Todo gratis. Se abre el PDF en el navegador del teléfono, donde se puede guardar, imprimir o compartir.
-import React, { useMemo } from 'react';
-import { Linking, Pressable, Share, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Linking, Modal, Platform, Pressable, ScrollView, Share, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
@@ -12,6 +14,19 @@ import { tx } from '@/lib/i18n';
 
 function open(url: string) {
   Linking.openURL(url).catch(() => undefined);
+}
+
+/** Comparte el link de la web de la iglesia. En la web, si el navegador no sabe compartir, abre la página. */
+async function shareLink(url: string, message: string) {
+  if (Platform.OS === 'web') {
+    const nav = (globalThis as { navigator?: { share?: (d: { text: string; url: string }) => Promise<void> } }).navigator;
+    if (nav?.share) {
+      try { await nav.share({ text: message, url }); return; } catch { /* lo canceló o no se pudo: abrimos la página */ }
+    }
+    open(url);
+    return;
+  }
+  Share.share({ message: `${message} ${url}` }).catch(() => undefined);
 }
 
 function DownloadRow({ d }: { d: KidsDownload }) {
@@ -34,58 +49,103 @@ function DownloadRow({ d }: { d: KidsDownload }) {
   );
 }
 
-function ReadyBook({ b }: { b: KidsBook }) {
-  const family = b.downloads.filter((d) => d.forWho === 'familia');
-  const teacher = b.downloads.filter((d) => d.forWho === 'maestro');
+/** Una tapa chiquita. Las que todavía no salieron llevan el cartel «Próximamente». */
+function Cover({ b, onPress }: { b: KidsBook; onPress: () => void }) {
   return (
-    <View style={{ gap: 10 }}>
-      <Card style={{ padding: 0, overflow: 'hidden' }}>
-        <Image source={{ uri: wixImage(b.cover, 900, 900) }} style={{ width: '100%', aspectRatio: 1 }} contentFit="cover" accessibilityLabel={tx('Tapa del libro {title}', { title: b.title })} />
-        <View style={{ padding: 16, gap: 6 }}>
-          <Text style={{ fontSize: 12, fontWeight: '800', color: colors.blue, letterSpacing: 0.6 }}>{tx('ABI Y TITO · {lesson}', { lesson: b.lesson.toUpperCase() })}</Text>
-          <Text style={{ fontSize: 22, fontWeight: '900', color: colors.text }}>{b.title}</Text>
-          <Text style={{ fontSize: 15, color: colors.label, lineHeight: 21 }}>{b.blurb}</Text>
-          <Text style={{ fontSize: 13, color: colors.muted }}>{b.ages}</Text>
-        </View>
-      </Card>
-      {family.length ? (
-        <>
-          <SectionTitle>{tx('Para leer y pintar en casa')}</SectionTitle>
-          <Card style={{ padding: 0 }}>{family.map((d) => <DownloadRow key={d.kind} d={d} />)}</Card>
-        </>
-      ) : null}
-      {teacher.length ? (
-        <>
-          <SectionTitle>{tx('Para los maestros')}</SectionTitle>
-          <Card style={{ padding: 0 }}>{teacher.map((d) => <DownloadRow key={d.kind} d={d} />)}</Card>
-        </>
-      ) : null}
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={b.ready ? tx('Abrir el libro {title}', { title: b.title }) : tx('{title}, próximamente', { title: b.title })}
+      onPress={onPress}
+      style={({ pressed }) => ({ width: '31%', gap: 4, opacity: pressed ? 0.75 : 1 })}
+    >
+      <View style={{ borderRadius: 12, overflow: 'hidden', backgroundColor: colors.bgSoft }}>
+        <Image source={{ uri: wixImage(b.cover, 360, 360) }} style={{ width: '100%', aspectRatio: 1, opacity: b.ready ? 1 : 0.6 }} contentFit="cover" />
+        {!b.ready ? (
+          <View style={{ position: 'absolute', top: 6, left: 6, backgroundColor: 'rgba(14,29,40,0.75)', borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>
+            <Text style={{ color: '#FFF', fontSize: 10, fontWeight: '800' }}>{tx('Próximamente')}</Text>
+          </View>
+        ) : null}
+      </View>
+      <Text numberOfLines={2} style={{ fontSize: 12, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{b.title}</Text>
+    </Pressable>
   );
 }
 
-function SoonBook({ b }: { b: KidsBook }) {
+/** El libro abierto: tapa, de qué se trata y cada parte para descargar. */
+function BookSheet({ b, onClose }: { b: KidsBook | null; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  const family = b?.downloads.filter((d) => d.forWho === 'familia') ?? [];
+  const teacher = b?.downloads.filter((d) => d.forWho === 'maestro') ?? [];
   return (
-    <View style={{ width: '47%', gap: 6 }}>
-      <View style={{ borderRadius: 14, overflow: 'hidden' }}>
-        <Image source={{ uri: wixImage(b.cover, 500, 500) }} style={{ width: '100%', aspectRatio: 1 }} contentFit="cover" accessibilityLabel={b.title} />
-        <View style={{ position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(14,29,40,0.75)', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
-          <Text style={{ color: '#FFF', fontSize: 11, fontWeight: '800' }}>{tx('Próximamente')}</Text>
+    <Modal visible={!!b} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' }} accessibilityLabel={tx('Cerrar')} />
+      {b ? (
+        <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, maxHeight: '88%', paddingBottom: insets.bottom + 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 }}>
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: '800', color: colors.blue, letterSpacing: 0.6 }}>{tx('ABI Y TITO · {lesson}', { lesson: b.lesson.toUpperCase() })}</Text>
+            <Pressable onPress={onClose} hitSlop={10} accessibilityLabel={tx('Cerrar')}><Feather name="x" size={22} color={colors.text} /></Pressable>
+          </View>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12, gap: 10 }}>
+            <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+              <Image source={{ uri: wixImage(b.cover, 400, 400) }} style={{ width: 110, height: 110, borderRadius: 12 }} contentFit="cover" accessibilityLabel={tx('Tapa del libro {title}', { title: b.title })} />
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={{ fontSize: 20, fontWeight: '900', color: colors.text }}>{b.title}</Text>
+                <Text style={{ fontSize: 14, color: colors.label, lineHeight: 20 }}>{b.blurb}</Text>
+                <Text style={{ fontSize: 12, color: colors.muted }}>{b.ages}</Text>
+              </View>
+            </View>
+            {b.ready ? (
+              <>
+                {family.length ? (
+                  <>
+                    <SectionTitle>{tx('Para leer y pintar en casa')}</SectionTitle>
+                    <Card style={{ padding: 0 }}>{family.map((d) => <DownloadRow key={d.kind} d={d} />)}</Card>
+                  </>
+                ) : null}
+                {teacher.length ? (
+                  <>
+                    <SectionTitle>{tx('Para los maestros')}</SectionTitle>
+                    <Card style={{ padding: 0 }}>{teacher.map((d) => <DownloadRow key={d.kind} d={d} />)}</Card>
+                  </>
+                ) : null}
+                {b.page ? (
+                  <View style={{ flexDirection: 'row', gap: 10 }}>
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => shareLink(b.page!, tx('Libro gratis para chicos: {title}. Todo el material acá:', { title: b.title }))}
+                      style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 46, borderRadius: 12, backgroundColor: colors.green }}
+                    >
+                      <Feather name="share-2" size={18} color="#FFF" />
+                      <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFF' }}>{tx('Compartir')}</Text>
+                    </Pressable>
+                    <Pressable
+                      accessibilityRole="link"
+                      onPress={() => open(b.page!)}
+                      style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 46, borderRadius: 12, backgroundColor: colors.greenSoft }}
+                    >
+                      <Feather name="globe" size={18} color={colors.greenText} />
+                      <Text style={{ fontSize: 15, fontWeight: '800', color: colors.greenText }}>{tx('Ver en la web')}</Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+              </>
+            ) : (
+              <Text style={{ fontSize: 14, color: colors.muted }}>{tx('Este libro todavía no salió. ¡Muy pronto!')}</Text>
+            )}
+          </ScrollView>
         </View>
-      </View>
-      <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{b.title}</Text>
-      <Text style={{ fontSize: 13, color: colors.muted }}>{b.blurb}</Text>
-    </View>
+      ) : null}
+    </Modal>
   );
 }
 
 function Trailer() {
   return (
     <View style={{ gap: 10 }}>
-      <SectionTitle>{tx('Próximamente: la película')}</SectionTitle>
+      <SectionTitle>{tx('Próximamente: el video')}</SectionTitle>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={tx('Ver el adelanto de la película')}
+        accessibilityLabel={tx('Ver el adelanto del video')}
         onPress={() => open(KIDS_TRAILER.video)}
         style={{ borderRadius: 16, overflow: 'hidden', backgroundColor: '#0E1D28' }}
       >
@@ -99,8 +159,8 @@ function Trailer() {
           <Text style={{ color: '#0E1D28', fontSize: 11, fontWeight: '800' }}>{tx('Próximamente')}</Text>
         </View>
         <View style={{ padding: 14, gap: 4 }}>
-          <Text style={{ color: '#FFF', fontSize: 16, fontWeight: '800' }}>{tx('El avión de Tito: la película animada')}</Text>
-          <Text style={{ color: '#C9D6DF', fontSize: 13 }}>{tx('Mirá el adelanto ({s} segundos).', { s: KIDS_TRAILER.seconds })}</Text>
+          <Text style={{ color: '#FFF', fontSize: 16, fontWeight: '800' }}>{tx('El avión de Tito: el video animado')}</Text>
+          <Text style={{ color: '#C9D6DF', fontSize: 13 }}>{tx('Un video de unos 6 minutos. Mirá el adelanto ({s} segundos).', { s: KIDS_TRAILER.seconds })}</Text>
         </View>
       </Pressable>
     </View>
@@ -109,31 +169,26 @@ function Trailer() {
 
 export default function Chicos() {
   const books = useMemo(() => readyFirst(kidsBooks()), []);
-  const ready = books.filter((b) => b.ready);
-  const soon = books.filter((b) => !b.ready);
+  const [openBook, setOpenBook] = useState<KidsBook | null>(null);
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <Header title={tx('Para los chicos')} subtitle={tx('Libros y material gratis para la familia y la clase')} back />
       <Screen>
         <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>
-          {tx('Todo es gratis. Tocá un archivo para abrirlo: desde ahí lo podés guardar, imprimir o mandar por WhatsApp.')}
+          {tx('Todo es gratis. Tocá una tapa para ver el libro y bajar cada parte.')}
         </Text>
-        {ready.map((b) => <ReadyBook key={b.id} b={b} />)}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14 }}>
+          {books.map((b) => <Cover key={b.id} b={b} onPress={() => setOpenBook(b)} />)}
+          {/* Relleno para que la última fila no quede separada a los costados. */}
+          {Array.from({ length: (3 - (books.length % 3)) % 3 }).map((_, i) => <View key={`r${i}`} style={{ width: '31%' }} />)}
+        </View>
         <Trailer />
-        {soon.length ? (
-          <View style={{ gap: 10 }}>
-            <SectionTitle>{tx('Más aventuras de Abi y Tito')}</SectionTitle>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
-              {soon.map((b) => <SoonBook key={b.id} b={b} />)}
-            </View>
-          </View>
-        ) : null}
         <Card style={{ gap: 8 }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('¿Conocés a una familia o una iglesia que lo puede usar?')}</Text>
           <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Mandales la página con todo el material.')}</Text>
           <Pressable
             accessibilityRole="button"
-            onPress={() => Share.share({ message: tx('Libros y material gratis para chicos: {url}', { url: KIDS_PAGE }) }).catch(() => undefined)}
+            onPress={() => shareLink(KIDS_PAGE, tx('Libros y material gratis para chicos:'))}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 4 }}
           >
             <Feather name="share-2" size={18} color={colors.green} />
@@ -142,6 +197,7 @@ export default function Chicos() {
         </Card>
         <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Una producción de Iglesia Bautista Victoria')}</Text>
       </Screen>
+      <BookSheet b={openBook} onClose={() => setOpenBook(null)} />
     </View>
   );
 }

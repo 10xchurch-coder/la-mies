@@ -10,6 +10,7 @@ test('los libros listos van primero y traen sus cuatro descargas', () => {
   for (const b of books.filter((x) => x.ready)) {
     assert.deepEqual(b.downloads.map((d) => d.kind), ['libro', 'colorear', 'clase', 'presentacion']);
     for (const d of b.downloads) assert.match(d.url, /^https:\/\/.+\.pdf$/);
+    assert.match(b.page ?? '', /^https:\/\/www\.iglesiavictoria\.com\/.+\.html$/);
   }
   assert.ok(books.filter((b) => !b.ready).every((b) => b.downloads.length === 0));
 });

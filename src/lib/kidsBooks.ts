@@ -27,6 +27,8 @@ export type KidsBook = {
   blurb: string;
   ages: string;
   cover: string;
+  /** La página del libro en la web de la iglesia, con todo su material. */
+  page?: string;
   ready: boolean;
   downloads: KidsDownload[];
 };
@@ -38,8 +40,9 @@ export function wixImage(id: string, w: number, h: number): string {
 }
 
 export const KIDS_PAGE = 'https://www.iglesiavictoria.com/libros';
+const SITE = 'https://www.iglesiavictoria.com/';
 
-/** Adelanto de la película animada (próximamente). Se abre en el navegador del teléfono. */
+/** Adelanto del video animado de unos 6 minutos (próximamente). Se abre en el navegador del teléfono. */
 export const KIDS_TRAILER = {
   video: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/3a308c56-bc11-433d-9cf9-ca5366d731ee.mp4',
   poster: 'e60e65_0df4368e866e4a61ad6b09c0ff7e4ec0~mv2.jpg',
@@ -55,6 +58,7 @@ export function kidsBooks(): KidsBook[] {
       blurb: tx('Papá le regaló a Tito un avión nuevo. Pero cuando su hermana Abi quiere jugar, Tito dice: «¡Es mío!». Y entonces... ¡crac!'),
       ages: tx('De 3 a 7 años'),
       cover: 'e60e65_68551c4a240c461ea5165682cf305dd3~mv2.jpg',
+      page: `${SITE}el-avion-de-tito.html`,
       ready: true,
       downloads: [
         { kind: 'libro', title: tx('El libro completo'), detail: tx('32 páginas a todo color, para leer en el celular o imprimir'), forWho: 'familia',
@@ -74,6 +78,7 @@ export function kidsBooks(): KidsBook[] {
       blurb: tx('Un día de lluvia, Tito rompe la maceta favorita de Mamá y le echa la culpa a Chispa. ¿Va a decir la verdad?'),
       ages: tx('De 3 a 7 años'),
       cover: 'e60e65_9612f8928ffb4e16b1d82a4337dbc090~mv2.jpg',
+      page: `${SITE}la-verdad-de-tito.html`,
       ready: true,
       downloads: [
         { kind: 'libro', title: tx('El libro completo'), detail: tx('32 páginas a todo color, para leer en el celular o imprimir'), forWho: 'familia',
@@ -93,6 +98,7 @@ export function kidsBooks(): KidsBook[] {
       blurb: tx('Papá salió esta noche. Hay truenos, relámpagos... ¡y se corta la luz! Abi dice que no le tiene miedo a nada. ¿Será verdad?'),
       ages: tx('De 3 a 7 años'),
       cover: 'e60e65_0dac73eaa4dc49c6a8f45aceecb07afb~mv2.jpg',
+      page: `${SITE}la-noche-de-la-tormenta.html`,
       ready: true,
       downloads: [
         { kind: 'libro', title: tx('El libro completo'), detail: tx('32 páginas a todo color, para leer en el celular o imprimir'), forWho: 'familia',
@@ -112,6 +118,7 @@ export function kidsBooks(): KidsBook[] {
       blurb: tx('Un nene nuevo llega a la casa de al lado. Está solito y extraña a sus amigos. ¿Quién va a ser su amigo?'),
       ages: tx('De 3 a 7 años'),
       cover: 'e60e65_a278fe4e1f464f32a42db2de93f28964~mv2.jpg',
+      page: `${SITE}el-vecino-nuevo.html`,
       ready: true,
       downloads: [
         { kind: 'libro', title: tx('El libro completo'), detail: tx('32 páginas a todo color, para leer en el celular o imprimir'), forWho: 'familia',
