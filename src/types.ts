@@ -35,7 +35,7 @@ export type Church = {
   giving: Giving | null;
 };
 
-export type Giving = { titular?: string; banco?: string; alias?: string; cbu?: string; cuit?: string; nota?: string };
+export type Giving = { titular?: string; banco?: string; alias?: string; cbu?: string; cuit?: string; nota?: string; /** Link de pago de Mercado Pago ("Tu link"), si la iglesia tiene uno. */ mp_link?: string };
 
 export type Group = { id: string; church_id: string; name: string; captain_id: string | null };
 
