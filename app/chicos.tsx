@@ -9,6 +9,7 @@ import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Card, SectionTitle } from '@/components/ui';
 import { KIDS_PAGE, KIDS_TRAILER, KIND_ICON, kidsBooks, readyFirst, wixImage, type KidsBook, type KidsDownload } from '@/lib/kidsBooks';
+import { donatePage, kidsQuarters, kidsUpcoming, upcomingPage, type KidsQuarter, type KidsUpcoming } from '@/lib/kidsSeries';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -139,6 +140,72 @@ function BookSheet({ b, onClose }: { b: KidsBook | null; onClose: () => void }) 
   );
 }
 
+/** La tapa de un libro que todavía no salió: el color de su trimestre y el título. */
+function UpcomingCover({ b, q, onPress }: { b: KidsUpcoming; q: KidsQuarter; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={tx('{title}, próximamente', { title: b.title })}
+      onPress={onPress}
+      style={({ pressed }) => ({ width: '31%', gap: 4, opacity: pressed ? 0.75 : 1 })}
+    >
+      <View style={{ borderRadius: 12, overflow: 'hidden', backgroundColor: q.color, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
+        <View style={{ position: 'absolute', top: -14, right: -14, width: 56, height: 56, borderRadius: 28, backgroundColor: 'rgba(255,255,255,0.16)' }} />
+        <View style={{ position: 'absolute', bottom: -18, left: -10, width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.12)' }} />
+        <Text style={{ color: '#FFF', fontSize: 8, fontWeight: '800', letterSpacing: 1 }}>ABI Y TITO</Text>
+        <Text numberOfLines={3} style={{ color: '#FFF', fontSize: 13, fontWeight: '900', textAlign: 'center', marginVertical: 3 }}>{b.title}</Text>
+        <Text style={{ color: '#FFF', fontSize: 9, opacity: 0.9 }}>{tx('Libro {n}', { n: b.n })}</Text>
+        <View style={{ position: 'absolute', top: 5, left: 5, backgroundColor: '#FFD45C', borderRadius: 8, paddingHorizontal: 5, paddingVertical: 1 }}>
+          <Text style={{ color: '#0E1D28', fontSize: 8, fontWeight: '800' }}>{tx('Próximamente')}</Text>
+        </View>
+      </View>
+      <Text numberOfLines={2} style={{ fontSize: 11, color: colors.muted, textAlign: 'center' }}>{b.lesson}</Text>
+    </Pressable>
+  );
+}
+
+function ActionButton({ icon, label, onPress, solid }: { icon: 'book-open' | 'heart' | 'share-2'; label: string; onPress: () => void; solid?: boolean }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 46, borderRadius: 12, backgroundColor: solid ? colors.green : colors.greenSoft }}
+    >
+      <Feather name={icon} size={18} color={solid ? '#FFF' : colors.greenText} />
+      <Text style={{ fontSize: 15, fontWeight: '800', color: solid ? '#FFF' : colors.greenText }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** Un libro que viene: de qué se trata, la clase en la web y el botón para ayudar a producirlo. */
+function UpcomingSheet({ b, onClose }: { b: KidsUpcoming | null; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  const q = b ? kidsQuarters()[b.quarter - 1] : null;
+  return (
+    <Modal visible={!!b} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' }} accessibilityLabel={tx('Cerrar')} />
+      {b && q ? (
+        <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingBottom: insets.bottom + 12, paddingHorizontal: 16, gap: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 14 }}>
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: '800', color: colors.blue, letterSpacing: 0.6 }}>{tx('ABI Y TITO · {lesson}', { lesson: b.lesson.toUpperCase() })}</Text>
+            <Pressable onPress={onClose} hitSlop={10} accessibilityLabel={tx('Cerrar')}><Feather name="x" size={22} color={colors.text} /></Pressable>
+          </View>
+          <View>
+            <Text style={{ fontSize: 22, fontWeight: '900', color: colors.text }}>{b.title}</Text>
+            <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Libro {n}', { n: b.n })} · {q.name}</Text>
+          </View>
+          <Text style={{ fontSize: 14, color: colors.label, lineHeight: 20 }}>{tx('El libro, el libro para colorear y las diapositivas salen próximamente. La clase para los maestros ya está lista.')}</Text>
+          <ActionButton solid icon="book-open" label={tx('Ver la clase')} onPress={() => open(upcomingPage(b.n))} />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}><ActionButton icon="heart" label={tx('Ayudar a producirlo')} onPress={() => open(donatePage(b.n))} /></View>
+            <View style={{ flex: 1 }}><ActionButton icon="share-2" label={tx('Compartir')} onPress={() => shareLink(upcomingPage(b.n), tx('Clase gratis para chicos: {title} (Abi y Tito).', { title: b.title }))} /></View>
+          </View>
+        </View>
+      ) : null}
+    </Modal>
+  );
+}
+
 function Trailer() {
   return (
     <View style={{ gap: 10 }}>
@@ -170,6 +237,9 @@ function Trailer() {
 export default function Chicos() {
   const books = useMemo(() => readyFirst(kidsBooks()), []);
   const [openBook, setOpenBook] = useState<KidsBook | null>(null);
+  const [openUpcoming, setOpenUpcoming] = useState<KidsUpcoming | null>(null);
+  const quarters = useMemo(() => kidsQuarters(), []);
+  const upcoming = useMemo(() => kidsUpcoming(), []);
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <Header title={tx('Para los chicos')} subtitle={tx('Libros y material gratis para la familia y la clase')} back />
@@ -183,6 +253,33 @@ export default function Chicos() {
           {Array.from({ length: (3 - (books.length % 3)) % 3 }).map((_, i) => <View key={`r${i}`} style={{ width: '31%' }} />)}
         </View>
         <Trailer />
+        <SectionTitle>{tx('Los 52 libros')}</SectionTitle>
+        <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>
+          {tx('Un libro por semana: un año de escuela dominical. Los que dicen «Próximamente» ya tienen la clase lista en la web.')}
+        </Text>
+        {quarters.map((q) => {
+          const list = upcoming.filter((u) => u.quarter === q.id);
+          return (
+            <View key={q.id} style={{ gap: 10 }}>
+              <View style={{ borderLeftWidth: 5, borderLeftColor: q.color, paddingLeft: 10 }}>
+                <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text }}>{q.name}</Text>
+                <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Trimestre {n} · libros {a} al {b}', { n: q.id, a: q.from, b: q.to })}</Text>
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14 }}>
+                {list.map((u) => <UpcomingCover key={u.n} b={u} q={q} onPress={() => setOpenUpcoming(u)} />)}
+                {Array.from({ length: (3 - (list.length % 3)) % 3 }).map((_, i) => <View key={`u${i}`} style={{ width: '31%' }} />)}
+              </View>
+            </View>
+          );
+        })}
+        <Card style={{ gap: 8 }}>
+          <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('Ayudá a producir los libros y los videos')}</Text>
+          <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Cada libro y cada video se regalan gratis. Podés elegir cuál querés ayudar a producir.')}</Text>
+          <Pressable accessibilityRole="link" onPress={() => open(donatePage())} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 4 }}>
+            <Feather name="heart" size={18} color={colors.green} />
+            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.green }}>{tx('Quiero ayudar')}</Text>
+          </Pressable>
+        </Card>
         <Card style={{ gap: 8 }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('¿Conocés a una familia o una iglesia que lo puede usar?')}</Text>
           <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Mandales la página con todo el material.')}</Text>
@@ -198,6 +295,7 @@ export default function Chicos() {
         <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Una producción de Iglesia Bautista Victoria')}</Text>
       </Screen>
       <BookSheet b={openBook} onClose={() => setOpenBook(null)} />
+      <UpcomingSheet b={openUpcoming} onClose={() => setOpenUpcoming(null)} />
     </View>
   );
 }

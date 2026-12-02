@@ -28,3 +28,17 @@ test('las tapas se piden al tamaño justo', () => {
 test('la pantalla tiene su interruptor', () => {
   assert.equal(featureOfPath('/chicos'), 'chicos');
 });
+
+test('los 52 libros: del 5 al 52 por trimestre, con su página y su donación', async () => {
+  const { kidsQuarters, kidsUpcoming, upcomingPage, donatePage } = await import('../src/lib/kidsSeries');
+  const up = kidsUpcoming();
+  assert.deepEqual(up.map((u) => u.n), Array.from({ length: 48 }, (_, i) => i + 5));
+  const qs = kidsQuarters();
+  assert.equal(qs.length, 4);
+  for (const u of up) {
+    const q = qs[u.quarter - 1];
+    assert.ok(u.n >= q.from && u.n <= q.to, `libro ${u.n}`);
+  }
+  assert.equal(upcomingPage(27), 'https://www.iglesiavictoria.com/libro.html?n=27');
+  assert.equal(donatePage(5), 'https://www.iglesiavictoria.com/donar.html?libros=5');
+});
