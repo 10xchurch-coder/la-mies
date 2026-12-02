@@ -17,6 +17,7 @@ import * as Battery from 'expo-battery';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { backgroundAllowed, isPaused, shouldSend, thinTrack } from './famLoc';
+import { haversine } from './geo';
 import { locMe, locPushMany, type LocMe, type PushStatus } from './famLocApi';
 import { tx } from './i18n';
 
@@ -24,7 +25,19 @@ export const FAMILY_TASK = 'lamies-familia';
 const KEY = 'lamies.famloc.device'; // { userId }: este teléfono manda la ubicación de esta cuenta
 const LAST = 'lamies.famloc.last';  // { t, lat, lng }: lo último que se mandó
 const OPTS = 'lamies.famloc.opts';  // versión de la configuración del GPS (si cambia, se reinicia la tarea)
-const OPTS_VERSION = '2';
+const OPTS_VERSION = '3';
+const QUEUE = 'lamies.famloc.queue'; // puntos que no se pudieron subir (sin señal o sin sesión): se mandan después
+const WAKE = 'lamies.famloc.wake';   // { lat, lng }: el centro del círculo que despierta a la app al salir de él
+export const FAMILY_WAKE_TASK = 'lamies-familia-despertar';
+const MAX_QUEUE = 3000;
+
+type QPoint = { lat: number; lng: number; accuracy: number | null; speed: number | null; heading: number | null; at: number };
+async function readQueue(): Promise<QPoint[]> {
+  try { const raw = await AsyncStorage.getItem(QUEUE); return raw ? (JSON.parse(raw) as QPoint[]) : []; } catch { return []; }
+}
+async function writeQueue(q: QPoint[]): Promise<void> {
+  try { if (q.length) await AsyncStorage.setItem(QUEUE, JSON.stringify(q.slice(-MAX_QUEUE))); else await AsyncStorage.removeItem(QUEUE); } catch { /* sin lugar: se pierden los más viejos */ }
+}
 
 /** El número de compilación de la app instalada (no el de la actualización que bajó sola). 0 si no se puede saber. */
 export function nativeBuild(): number {
@@ -103,7 +116,8 @@ export async function sendFix(loc: Location.LocationObject, force = false): Prom
  * Saca los repetidos del mismo lugar; el último queda como "dónde está ahora".
  */
 export async function sendFixes(locs: Location.LocationObject[], force = false): Promise<PushStatus | null> {
-  if (!locs.length) return null;
+  const queued = await readQueue();
+  if (!locs.length && !queued.length) return null;
   let last: { t: number; lat: number; lng: number } | null = null;
   try {
     const raw = await AsyncStorage.getItem(LAST);
@@ -114,19 +128,52 @@ export async function sendFixes(locs: Location.LocationObject[], force = false):
   const sorted = [...locs].sort((a, b) => a.timestamp - b.timestamp)
     .filter((l) => (l.coords.accuracy ?? 0) <= 150) // los puntos muy imprecisos ensucian el recorrido
     .filter((l) => !last || l.timestamp > last.t - 1000);
-  if (!sorted.length) return null;
+  if (!sorted.length && !queued.length) return null;
   const newest = sorted[sorted.length - 1];
-  const pos = { lat: newest.coords.latitude, lng: newest.coords.longitude };
-  if (!force && sorted.length === 1 && !shouldSend(last, pos)) return null;
+  if (newest && !force && !queued.length && sorted.length === 1 && !shouldSend(last, { lat: newest.coords.latitude, lng: newest.coords.longitude })) return null;
+  const fresh: QPoint[] = thinTrack(sorted.map((l) => ({ t: l.timestamp, lat: l.coords.latitude, lng: l.coords.longitude, l })), 15, 60_000)
+    .map(({ l }) => ({ lat: l.coords.latitude, lng: l.coords.longitude, accuracy: l.coords.accuracy, speed: l.coords.speed, heading: l.coords.heading, at: l.timestamp }));
+  const all = [...queued, ...fresh].sort((a, b) => a.at - b.at);
+  // Sin sesión (el teléfono bloqueado, o renovando la entrada sin señal): se guardan y se suben después. Nunca se apaga por esto.
+  if (!(await currentUser())) { await writeQueue(all); return null; }
   const battery = await batteryPct();
-  const pts = thinTrack(sorted.map((l) => ({ t: l.timestamp, lat: l.coords.latitude, lng: l.coords.longitude, l })), 15, 60_000);
-  const status = await locPushMany(pts.map(({ l }) => ({
-    lat: l.coords.latitude, lng: l.coords.longitude, accuracy: l.coords.accuracy, speed: l.coords.speed, heading: l.coords.heading,
-    battery, at: l.timestamp,
-  })));
-  if (status === 'ok' || status === 'paused') await AsyncStorage.setItem(LAST, JSON.stringify({ t: newest.timestamp, ...pos }));
-  if (status === 'off') await stopDevice();
+  let status: PushStatus | null = null;
+  for (let i = 0; i < all.length; i += 500) {
+    status = await locPushMany(all.slice(i, i + 500).map((p) => ({ ...p, battery })));
+    if (status !== 'ok' && status !== 'paused') { await writeQueue(all.slice(i)); break; }
+  }
+  if (status === 'ok' || status === 'paused') {
+    await writeQueue([]);
+    const end = all[all.length - 1];
+    await AsyncStorage.setItem(LAST, JSON.stringify({ t: end.at, lat: end.lat, lng: end.lng }));
+    if (status === 'ok') await armWake(end.lat, end.lng);
+  }
+  if (status === 'off') { await writeQueue([]); await stopDevice(); }
   return status;
+}
+
+/**
+ * El "despertador": un círculo de unos 150 m alrededor de donde estoy. Al salir de él, el sistema despierta a la app
+ * aunque la haya cerrado (o el teléfono la haya sacado de memoria), y la ubicación sigue. Así no hay días sin recorrido.
+ */
+async function armWake(lat: number, lng: number): Promise<void> {
+  if (Platform.OS === 'web' || !canBackground) return;
+  try {
+    const raw = await AsyncStorage.getItem(WAKE);
+    const prev = raw ? (JSON.parse(raw) as { lat: number; lng: number }) : null;
+    const started = await Location.hasStartedGeofencingAsync(FAMILY_WAKE_TASK).catch(() => false);
+    if (started && prev && haversine(prev, { lat, lng }) < 100) return;
+    await Location.startGeofencingAsync(FAMILY_WAKE_TASK, [{ identifier: 'aca', latitude: lat, longitude: lng, radius: 150, notifyOnEnter: false, notifyOnExit: true }]);
+    await AsyncStorage.setItem(WAKE, JSON.stringify({ lat, lng }));
+  } catch {
+    // sin permiso de "siempre": queda solo la tarea normal
+  }
+}
+
+async function stopWake(): Promise<void> {
+  if (Platform.OS === 'web') return;
+  try { if (await Location.hasStartedGeofencingAsync(FAMILY_WAKE_TASK)) await Location.stopGeofencingAsync(FAMILY_WAKE_TASK); } catch { /* ya estaba */ }
+  await AsyncStorage.removeItem(WAKE).catch(() => undefined);
 }
 
 // La tarea de fondo. Si cambió la cuenta o se cerró la sesión, se apaga sola: nunca manda la ubicación de otro.
@@ -136,11 +183,25 @@ if (Platform.OS !== 'web' && !TaskManager.isTaskDefined(FAMILY_TASK)) {
     const locations = (data as { locations?: Location.LocationObject[] } | undefined)?.locations ?? [];
     if (!locations.length) return;
     const [owner, user] = await Promise.all([deviceUser(), currentUser()]);
-    if (!owner || !user || owner !== user || !canBackground) {
+    // Solo se apaga si este teléfono no comparte, o si entró OTRA cuenta. Sin sesión por un rato: sigue y guarda los puntos.
+    if (!owner || !canBackground || (user && owner !== user)) {
       await stopDevice();
       return;
     }
     await sendFixes(locations);
+  });
+}
+
+// El despertador: al salir del círculo, vuelve a prender la ubicación y manda dónde estoy.
+if (Platform.OS !== 'web' && !TaskManager.isTaskDefined(FAMILY_WAKE_TASK)) {
+  TaskManager.defineTask(FAMILY_WAKE_TASK, async ({ error }) => {
+    if (error) return;
+    const owner = await deviceUser();
+    if (!owner || !canBackground) { await stopWake(); return; }
+    await startTask();
+    const here = await Location.getLastKnownPositionAsync({ maxAge: 5 * 60_000 }).catch(() => null)
+      ?? await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null);
+    if (here) await sendFixes([here], true);
   });
 }
 
@@ -156,12 +217,10 @@ async function startTask(): Promise<boolean> {
     await Location.startLocationUpdatesAsync(FAMILY_TASK, {
       // Como Life360: GPS de verdad y un punto cada ~25 m, para que el historial muestre las calles por donde anduvo.
       accuracy: Location.Accuracy.High,
-      distanceInterval: 25,
-      timeInterval: 60 * 1000,          // Android: como mucho un punto por minuto si está quieto
-      deferredUpdatesInterval: 2 * 60 * 1000, // los puntos se juntan y suben en tandas (cuida la batería)
-      deferredUpdatesDistance: 200,
-      pausesUpdatesAutomatically: false,
-      activityType: Location.ActivityType.Other,
+      distanceInterval: 20,
+      timeInterval: 30 * 1000,          // Android: un punto cada 30 segundos como mucho
+      pausesUpdatesAutomatically: false, // iPhone: que no se pause solo cuando cree que no te movés
+      activityType: Location.ActivityType.AutomotiveNavigation, // anda en auto o caminando; con "Other" el iPhone espacia mucho los puntos
       showsBackgroundLocationIndicator: false,
       foregroundService: {
         notificationTitle: tx('La Mies · compartís tu ubicación'),
@@ -195,7 +254,8 @@ export async function startDevice(): Promise<DeviceMode> {
 /** Este teléfono deja de mandar. */
 export async function stopDevice(): Promise<void> {
   await stopTask();
-  await AsyncStorage.multiRemove([KEY, LAST]).catch(() => undefined);
+  await stopWake();
+  await AsyncStorage.multiRemove([KEY, LAST, QUEUE]).catch(() => undefined);
   setState({ mode: 'no' });
 }
 
@@ -208,12 +268,24 @@ export async function refreshFamLoc(): Promise<LocMe | null> {
     setState({ loaded: true });
     return state.me; // sin señal: se queda como estaba
   }
-  const [owner, user] = await Promise.all([deviceUser(), currentUser()]);
+  const [savedOwner, user] = await Promise.all([deviceUser(), currentUser()]);
+  let owner = savedOwner;
+  // Compartir está prendido para esta cuenta pero este teléfono había dejado de mandar (una versión vieja se apagaba sola
+  // cuando el teléfono estaba bloqueado): se retoma solo, sin volver a preguntar, si el permiso sigue dado.
+  if (!owner && user && me?.enabled && me.available && Platform.OS !== 'web') {
+    const perm = await Location.getForegroundPermissionsAsync().catch(() => null);
+    if (perm?.status === 'granted') {
+      await AsyncStorage.setItem(KEY, JSON.stringify({ userId: user })).catch(() => undefined);
+      owner = user;
+    }
+  }
   let mode: DeviceMode = 'no';
   if (owner && (!user || owner !== user || !me?.enabled || !me.available)) {
-    await stopDevice();
+    if (user) await stopDevice(); // sin sesión no se decide nada
   } else if (owner) {
     mode = (await startTask()) ? 'fondo' : 'abierta';
+    const here = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60_000 }).catch(() => null);
+    if (here) sendFixes([here]).catch(() => undefined); // también sube lo que haya quedado guardado sin señal
   }
   setState({ me, mode, loaded: true });
   return me;

@@ -88,3 +88,20 @@ Google also asks for (as far as I know — check the form when you fill it in):
 Built and checked with type-check, unit tests, web and Android bundling, and a rolled-back database test of the privacy rules.
 **Not** tested on real phones: background delivery, running together with an outing or the bus at the same moment, battery use,
 what happens after the phone restarts, and how the map markers look. Treat the first week as a trial with a few families.
+
+## Arreglo del 2 de diciembre de 2026 (días sin recorrido)
+
+Qué pasaba: con el teléfono bloqueado en el bolsillo, si la app no podía leer la sesión por un momento (sin señal o renovando
+la entrada), la tarea de fondo creía que "no había nadie" y **apagaba el compartir en ese teléfono** para siempre (el servidor
+seguía diciendo "prendido"). Por eso el iPhone de Benjamin no mandó nada desde el domingo 29 a la noche.
+
+Ahora (`src/lib/famLocTask.ts`):
+* La tarea solo se apaga si este teléfono no comparte o si entró **otra** cuenta. Sin sesión, guarda los puntos en una cola
+  (`lamies.famloc.queue`, hasta 3000) y los sube después. Sin señal, igual.
+* Al abrir la app, si el servidor dice "prendido" y el teléfono había dejado de mandar, se retoma solo (si el permiso sigue).
+* "Despertador": un círculo de 150 m alrededor del último punto (geofencing). Al salir de él, el sistema despierta a la app
+  aunque esté cerrada o el iPhone la haya sacado de memoria, y la ubicación vuelve a prenderse.
+* GPS más seguido: un punto cada 20 m (Android: cada 30 s como mucho), sin juntar puntos en tandas, y `AutomotiveNavigation`
+  en el iPhone (con `Other` el iPhone espaciaba mucho los puntos y el recorrido daba saltos).
+* Límite que queda: si la persona cierra la app a mano (deslizarla para arriba), el iPhone no manda nada hasta que salga del
+  círculo de 150 m (el despertador) o abra la app de nuevo.
