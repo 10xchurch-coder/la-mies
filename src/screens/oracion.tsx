@@ -16,11 +16,12 @@ import type { PrayerRow, Profile } from '@/types';
 import { moderate, useHidden } from '@/lib/moderation';
 import { tx } from '@/lib/i18n';
 import { IfOn } from '@/components/IfOn';
+import { CAT_LABEL, PRAYER_CATS, type PrayerCat } from '@/lib/prayerSheet';
 
 const VIS_LABEL = { church: 'Toda la iglesia', pastor: 'Solo el pastor', people: 'Personas elegidas' } as const;
 
 export default function Oracion() {
-  const { profile, can } = useAuth();
+  const { profile, can, isStaff } = useAuth();
   const router = useRouter();
   // Marcar "Dios respondió": quien hizo el pedido o quien modera, con un testimonio corto si quiere.
   const [answerFor, setAnswerFor] = useState<string | null>(null);
@@ -31,6 +32,7 @@ export default function Oracion() {
   const [writing, setWriting] = useState(false);
   const [body, setBody] = useState('');
   const [vis, setVis] = useState<PrayerRow['visibility']>('church');
+  const [cat, setCat] = useState<PrayerCat>('otro');
   const [chosen, setChosen] = useState<string[]>([]);
   const anon = false; // los pedidos van siempre con el nombre (Apple no permite publicar sin nombre)
   const isHidden = useHidden();
@@ -52,8 +54,8 @@ export default function Oracion() {
     }
     setBusy(true);
     try {
-      await addPrayer(body.trim(), vis, vis === 'people' ? chosen : [], anon);
-      setBody(''); setChosen([]); setVis('church'); setWriting(false);
+      await addPrayer(body.trim(), vis, vis === 'people' ? chosen : [], anon, cat);
+      setBody(''); setChosen([]); setVis('church'); setCat('otro'); setWriting(false);
       load();
     } catch (e) {
       Alert.alert(tx('No se pudo enviar'), errorMessage(e));
@@ -91,6 +93,8 @@ export default function Oracion() {
         {writing ? (
           <Card style={{ gap: 10 }}>
             <Field label={tx('Tu pedido')} value={body} onChangeText={setBody} multiline autoFocus placeholder={tx('Por la salud de mi mamá…')} />
+            <Text style={{ fontSize: 13, fontWeight: '600', color: colors.label }}>{tx('¿Por qué es?')}</Text>
+            <Choice options={PRAYER_CATS.map((c) => ({ value: c, label: c === 'otro' ? tx('Otro') : CAT_LABEL[c] }))} value={cat} onChange={setCat} />
             <Text style={{ fontSize: 13, fontWeight: '600', color: colors.label }}>{tx('¿Quién lo ve?')}</Text>
             <Choice options={(Object.keys(VIS_LABEL) as PrayerRow['visibility'][]).map((v) => ({ value: v, label: tx(VIS_LABEL[v]) }))} value={vis} onChange={setVis} />
             {vis === 'people' ? (
@@ -114,6 +118,7 @@ export default function Oracion() {
         ) : (
           <Button title={tx('Pedir oración')} icon="plus" onPress={() => setWriting(true)} />
         )}
+        {can('com.moderar') || isStaff ? <IfOn feature="oracion_hoja"><Button title={tx('Hoja de oración para imprimir')} icon="printer" variant="outline" small onPress={() => router.push('/oracion-hoja' as Href)} /></IfOn> : null}
         <IfOn feature="oracion_respondidas"><Button title={tx('Oraciones respondidas')} icon="sun" variant="outline" small onPress={() => router.push('/oraciones-respondidas' as Href)} /></IfOn>
         {rows === null ? <Loading /> : !rows.length ? <Empty icon="heart" title={tx('No hay pedidos')} text={tx('Cuando alguien pida oración, aparece acá.')} /> : null}
         {(rows ?? []).filter((r) => !isHidden(r.id)).map((r) => (

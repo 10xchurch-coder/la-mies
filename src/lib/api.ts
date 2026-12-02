@@ -600,9 +600,9 @@ export async function setRsvp(eventId: string, on: string, going: boolean): Prom
 export async function prayerList(): Promise<PrayerRow[]> {
   return ok(await supabase.rpc('prayer_list')) ?? [];
 }
-export async function addPrayer(body: string, visibility: PrayerRow['visibility'], people: string[], anonymous: boolean): Promise<void> {
+export async function addPrayer(body: string, visibility: PrayerRow['visibility'], people: string[], anonymous: boolean, category: 'salud' | 'salvacion' | 'otro' = 'otro'): Promise<void> {
   const { data: u } = await supabase.auth.getUser();
-  ok(await supabase.from('prayer_requests').insert({ body, visibility, people, anonymous, user_id: u.user?.id }));
+  ok(await supabase.from('prayer_requests').insert({ body, visibility, people, anonymous, user_id: u.user?.id, category }));
 }
 export async function setPrayed(id: string, prayed: boolean): Promise<void> {
   const { data: u } = await supabase.auth.getUser();

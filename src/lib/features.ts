@@ -12,7 +12,7 @@ export type FeatureKey =
   | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
   | 'devocional' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas'
   | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
-  | 'chat' | 'oracion' | 'oracion_respondidas' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
+  | 'chat' | 'oracion' | 'oracion_respondidas' | 'oracion_hoja' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
   | 'directorio' | 'hogares' | 'cumples' | 'anuncios' | 'sugerencias' | 'misioneros' | 'mensajes_pastor' | 'bautismos'
   | 'musica' | 'cancionero' | 'radio' | 'rifas' | 'mensajes' | 'ubicacion_familia'
   | 'finanzas' | 'ofrendas_persona' | 'ofrendar' | 'informes';
@@ -232,6 +232,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('Contar lo que Dios hizo, para que toda la iglesia dé gracias.'); },
     get hides() { return tx('El botón "Oraciones respondidas".'); },
     routes: ['/oraciones-respondidas'] },
+  { key: 'oracion_hoja', parent: 'oracion', get label() { return tx('Hoja de oración para imprimir'); }, group: 'Comunidad',
+    get hint() { return tx('Los pedidos de la semana por tema, con los ministerios, las provincias y los países, para imprimir o guardar en PDF.'); },
+    get hides() { return tx('El botón "Hoja de oración para imprimir".'); },
+    routes: ['/oracion-hoja', '/hoja-oracion'] },
   { key: 'chat', get label() { return tx('Chat de la iglesia'); }, group: 'Comunidad',
     get hint() { return tx('El chat de toda la iglesia.'); },
     get hides() { return tx('El chat de toda la iglesia (los chats de cada ministerio siguen).'); },

@@ -171,8 +171,7 @@ export default function Iglesia() {
         { icon: 'smile', label: tx('Entrada de los chicos'), to: '/ninos' as Href, show: takes || can('personas.asistencia') },
         { icon: 'calendar', label: tx('Calendario'), to: '/eventos', show: !tabs.includes('eventos') },
         { icon: 'video', label: tx('En vivo'), to: '/vivo' as Href, show: true },
-        { icon: 'truck', label: tx('Colectivo'), to: '/colectivo' as Href, show: hasRole(profile, 'captain') || can('personas.asistencia') },
-        { icon: 'navigation-2', label: tx('Colectivo en vivo'), to: '/colectivo-vivo' as Href, show: bus.routes > 0 },
+        { icon: 'truck', label: tx('Colectivo'), to: '/colectivo' as Href, show: hasRole(profile, 'captain') || can('personas.asistencia') || bus.routes > 0 },
         { icon: 'monitor', label: tx('Modo presentación'), to: '/presentar' as Href, show: canPresent(perms, profile) },
         { icon: 'list', label: tx('Orden del culto'), to: '/culto' as Href, show: true },
       ],
@@ -424,7 +423,7 @@ export default function Iglesia() {
           </Pressable>
         ) : null}
         {on('colectivo') && bus.live ? (
-          <Pressable onPress={() => router.push('/colectivo-vivo' as Href)} accessibilityRole="button"
+          <Pressable onPress={() => router.push('/colectivo?vista=vivo' as Href)} accessibilityRole="button"
             style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, backgroundColor: colors.amber }}>
             <Feather name="truck" size={22} color="#FFF" />
             <View style={{ flex: 1 }}>
