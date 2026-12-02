@@ -14,6 +14,15 @@ export async function registerForPush(userId: string): Promise<void> {
         name: tx('Avisos de la iglesia'),
         importance: Notifications.AndroidImportance.HIGH,
       });
+      // El "buzzer" de la guardería: vibra largo y suena aunque el teléfono esté en el bolsillo.
+      await Notifications.setNotificationChannelAsync('llamado', {
+        name: tx('Te llaman de la guardería'),
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 900, 400, 900, 400, 900, 400, 900],
+        enableVibrate: true,
+        bypassDnd: true,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      });
     }
     let perm = await Notifications.getPermissionsAsync();
     if (!perm.granted) perm = await Notifications.requestPermissionsAsync();

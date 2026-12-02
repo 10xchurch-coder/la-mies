@@ -132,7 +132,7 @@ test('lo que se pidió poder apagar por separado tiene su propio interruptor', (
     '/familia-ubicacion': 'ubicacion_familia', '/presentar': 'presentar', '/culto': 'culto', '/preguntas': 'preguntas', '/oraciones-respondidas': 'oracion_respondidas',
     '/predica/mis-notas': 'predica_notas', '/discipulado': 'discipulado', '/decisiones': 'decisiones', '/tarjeta-visita': 'tarjeta_visita', '/visita/x': 'tarjeta_visita',
     '/bienvenida': 'bienvenida', '/clase-miembros': 'clase_miembros', '/certificado/x': 'bautismos', '/clase/versiculos': 'clase_versiculos', '/clase/lecciones': 'clase_lecciones',
-    '/colectivo': 'colectivo', '/colectivo-paradas': 'colectivo_paradas', '/colectivo-vivo': 'colectivo_vivo', '/ninos': 'ninos', '/chips': 'asistencia_chips', '/asistencia-chip': 'asistencia_chips',
+    '/colectivo': 'colectivo', '/colectivo-paradas': 'colectivo_paradas', '/colectivo-vivo': 'colectivo_vivo', '/ninos': 'ninos', '/llamado': 'ninos', '/chips': 'asistencia_chips', '/asistencia-chip': 'asistencia_chips',
     '/eventos': 'eventos', '/evento/puerta': 'evento_puerta', '/evento/credenciales': 'evento_credenciales', '/evento/contador': 'evento_contador', '/evento/plan': 'evento_plan',
     '/chat': 'chat', '/directorio': 'directorio', '/misioneros': 'misioneros', '/radio': 'radio', '/musica': 'musica', '/vivo': 'vivo', '/devocional': 'devocional',
     '/plan-lectura': 'plan_lectura', '/biblia': 'biblia', '/biblia/buscar': 'biblia_buscar', '/biblia/imagen': 'biblia_imagen', '/biblia/marcas': 'biblia_marcas',

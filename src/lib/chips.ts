@@ -27,3 +27,13 @@ export const childTags = async (checkin: string) => ok(await supabase.rpc('child
 export type PickupAnswer = { matched: boolean; name: string; child_id?: string; siblings?: { checkin_id: string; name: string }[] };
 /** Retiro: `child` es la entrada del chico (de la lista) o la clave de su etiqueta; `adult`, el código o la clave de la etiqueta del adulto. */
 export const pickupChild = async (child: string, adult: string) => ok(await supabase.rpc('child_pickup', { p_child: child, p_adult: adult })) as PickupAnswer;
+
+// ---------- Llamar a los papás (el buzzer de la app) ----------
+export type CallAnswer = { sent: number; names: string[]; phones: { name: string; phone: string; app: boolean }[]; child: string; room: string };
+export const callParents = async (checkin: string) => ok(await supabase.rpc('child_call', { p_checkin: checkin })) as CallAnswer;
+export type CallState = { id: string; called_at: string | null; call_ack_at: string | null; call_ack_by: string | null; pager: string | null };
+export const callsToday = async () => (ok(await supabase.rpc('child_calls_today')) ?? []) as CallState[];
+export const setPager = async (checkin: string, pager: string) => { ok(await supabase.rpc('child_set_pager', { p_checkin: checkin, p_pager: pager })); };
+export type CallInfo = { child: string; room: string; called_at: string | null; ack_at: string | null; out_at: string | null };
+export const callInfo = async (checkin: string) => ok(await supabase.rpc('child_call_info', { p_checkin: checkin })) as CallInfo | null;
+export const callAck = async (checkin: string) => { ok(await supabase.rpc('child_call_ack', { p_checkin: checkin })); };

@@ -81,7 +81,12 @@ function useNotificationLinks() {
     };
     Notifications.getLastNotificationResponseAsync().then(open).catch(() => undefined);
     const sub = Notifications.addNotificationResponseReceivedListener(open);
-    return () => sub.remove();
+    // El llamado de la guardería se abre solo si la app está abierta (y el teléfono vibra hasta que contestan).
+    const got = Notifications.addNotificationReceivedListener((n) => {
+      const d = n.request.content.data as { kind?: string; link?: string } | undefined;
+      if (d?.kind === 'nursery_call' && typeof d.link === 'string' && d.link.startsWith('/')) router.push(d.link as Href);
+    });
+    return () => { sub.remove(); got.remove(); };
   }, [router]);
 }
 

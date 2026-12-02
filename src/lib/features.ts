@@ -111,7 +111,7 @@ export const FEATURES: Feature[] = [
   { key: 'ninos', get label() { return tx('Entrada y retiro de los chicos'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('La guardería y las clases de los chicos, con una etiqueta para el chico y otra para el adulto que lo retira.'); },
     get hides() { return tx('El botón "Entrada de los chicos" y sus etiquetas.'); },
-    routes: ['/ninos'] },
+    routes: ['/ninos', '/llamado'] },
   { key: 'clases', get label() { return tx('Escuela dominical'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('Las clases, sus maestros, los turnos y la asistencia de cada clase.'); },
     get hides() { return tx('"Clases" y los avisos a los maestros.'); },

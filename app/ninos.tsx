@@ -4,7 +4,7 @@
 // (QR o chip) o se escribe su código. Si no coinciden, el chico no queda marcado como retirado.
 // Al registrar la entrada también se le toma la asistencia.
 import React, { useCallback, useRef, useState } from 'react';
-import { Alert, Keyboard, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Keyboard, Linking, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import QRCode from 'react-native-qrcode-svg';
@@ -14,7 +14,8 @@ import { Button, Card, Choice, Field, Loading, SectionTitle } from '@/components
 import { TicketScanner, scannerAvailable } from '@/components/TicketScanner';
 import { addPerson, checkinsToday, childPickupAdults, searchPeople, type CheckinRow, type PickupAdult } from '@/lib/api';
 import { roleLabel } from '@/lib/families';
-import { checkInChildTags, childTags, pickupChild, type ChildTags } from '@/lib/chips';
+import { callParents, callsToday, checkInChildTags, childTags, pickupChild, setPager, type CallAnswer, type CallState, type ChildTags } from '@/lib/chips';
+import { whatsappNumber } from '@/lib/format';
 import { nfcBuilt, nfcState, readChip, writeChip } from '@/lib/nfc';
 import { adultProof, childPayload, parseTag, pickupCheck, pickupPayload } from '@/lib/tags';
 import { fmtTime } from '@/lib/format';
@@ -52,7 +53,11 @@ export default function Ninos() {
 
   // Los grandes de la familia de cada chico que pueden retirarlo (se cargan en la ficha, en "Familia").
   const [pickup, setPickup] = useState<Record<string, PickupAdult[]>>({});
+  const [calls, setCalls] = useState<Record<string, CallState>>({});
+  const [called, setCalled] = useState<(CallAnswer & { checkin: string }) | null>(null);
+  const [pager, setPagerText] = useState('');
   const load = useCallback(() => {
+    callsToday().then((l) => setCalls(Object.fromEntries(l.map((x) => [x.id, x])))).catch(() => undefined);
     checkinsToday().then((list) => {
       setRows(list);
       childPickupAdults(list.filter((r) => !r.out_at).map((r) => r.child_id)).then((adults) => {
@@ -91,7 +96,10 @@ export default function Ninos() {
     try {
       let id = kid.id;
       if (!id) id = (await addPerson({ name: kid.name.trim(), status: 'visitor' } as Parameters<typeof addPerson>[0])).id;
-      setTags(await checkInChildTags(id, room, who?.trim() || null));
+      const t = await checkInChildTags(id, room, who?.trim() || null);
+      if (pager.trim()) await setPager(t.checkin_id, pager.trim()).catch(() => undefined);
+      setPagerText('');
+      setTags(t);
       setWrote({});
       setKid(null); setBq(''); setBsugg([]); setBrought('');
       load();
@@ -100,6 +108,18 @@ export default function Ninos() {
     } finally {
       setBusy(false);
     }
+  };
+  /** El buzzer de la app: les vibra el teléfono a los de su familia que pueden retirarlo. */
+  const call = async (r: CheckinRow) => {
+    try {
+      const a = await callParents(r.id);
+      setCalled({ ...a, checkin: r.id });
+      load();
+    } catch (e) { Alert.alert(tx('No se pudo llamar'), errorMessage(e)); }
+  };
+  const callWhatsapp = (phone: string, child: string, room: string) => {
+    const msg = tx('Hola, te escribimos de {room}: {child} te necesita. ¿Te podés acercar, por favor? Muchísimas gracias.', { room, child });
+    Linking.openURL(`https://wa.me/${whatsappNumber(phone)}?text=${encodeURIComponent(msg)}`).catch(() => undefined);
   };
   const again = (r: CheckinRow) => childTags(r.id).then((x) => { setTags(x); setWrote({}); }).catch((e) => Alert.alert(tx('No se pudo'), errorMessage(e)));
   const write = async (which: 'child' | 'adult') => {
@@ -234,6 +254,7 @@ export default function Ninos() {
                   ))}
                 </View>
               ) : null}
+              <Field label={tx('N° de buzzer')} hint={tx('(si le dan uno)')} value={pager} onChangeText={(v) => setPagerText(v.replace(/[^0-9A-Za-z]/g, '').slice(0, 6))} keyboardType="number-pad" returnKeyType="done" onSubmitEditing={() => Keyboard.dismiss()} />
               <Button title={brought.trim() ? tx('Entra · lo trae {name}', { name: brought.trim() }) : tx('Entra')} icon="check" variant={kidAdults.length && !brought.trim() ? 'outline' : undefined} onPress={() => checkIn(brought)} loading={busy} />
             </Card>
           )}
@@ -268,6 +289,19 @@ export default function Ninos() {
         ) : null}
 
         <View {...hide} style={{ gap: 16 }}>
+          {called ? (
+            <Card style={{ gap: 8, borderColor: colors.amber, borderWidth: 2 }}>
+              <Text style={{ fontSize: 17, fontWeight: '900', color: colors.text }}>
+                {called.sent ? tx('🔔 Le vibró el teléfono a {names}', { names: called.names.join(', ') }) : tx('Nadie de su familia tiene la app')}
+              </Text>
+              {calls[called.checkin]?.pager ? <Text style={{ fontSize: 14, color: colors.text }}>{tx('También podés llamar al buzzer N° {n}.', { n: calls[called.checkin]?.pager ?? '' })}</Text> : null}
+              {called.phones.map((p) => (
+                <Button key={p.phone} title={tx('WhatsApp a {name}', { name: p.name })} icon="message-circle" variant="outline" small onPress={() => callWhatsapp(p.phone, called.child, called.room)} />
+              ))}
+              {!called.sent && !called.phones.length ? <Text style={{ fontSize: 13, color: colors.muted }}>{tx('En su ficha no hay un adulto marcado "puede retirar" con celular. Cargalo en Familia.')}</Text> : null}
+              <Button title={tx('Listo')} variant="ghost" small onPress={() => setCalled(null)} />
+            </Card>
+          ) : null}
           <SectionTitle>{tx('Retiro')}</SectionTitle>
           {result ? (
             <Card style={{ gap: 8, backgroundColor: result.tone === 'green' ? colors.greenSoft : '#FEE2E2', borderColor: result.tone === 'green' ? colors.green : colors.red }}>
@@ -318,7 +352,18 @@ export default function Ninos() {
                     {!r.out_at && pickup[r.child_id]?.length ? (
                       <Text style={{ fontSize: 12, color: colors.greenText, fontWeight: '700' }}>{tx('Puede retirar: {map}', { map: pickup[r.child_id].map((x) => `${x.name} (${roleLabel(x.role).toLowerCase()})`).join(', ') })}</Text>
                     ) : null}
-                    {!r.out_at ? <Text onPress={() => again(r)} accessibilityRole="button" style={{ fontSize: 12, fontWeight: '700', color: colors.blueText, paddingTop: 2 }}>{tx('Ver sus etiquetas')}</Text> : null}
+                    {!r.out_at && calls[r.id]?.pager ? <Text style={{ fontSize: 12, color: colors.text, fontWeight: '700' }}>{tx('Buzzer N° {n}', { n: calls[r.id].pager ?? '' })}</Text> : null}
+                    {!r.out_at && calls[r.id]?.called_at ? (
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: calls[r.id].call_ack_at ? colors.greenText : colors.amber }}>
+                        {calls[r.id].call_ack_at ? tx('✓ {name} viene en camino', { name: calls[r.id].call_ack_by ?? '' }) : tx('🔔 Llamado a las {t}, sin respuesta todavía', { t: fmtTime(calls[r.id].called_at as string) })}
+                      </Text>
+                    ) : null}
+                    {!r.out_at ? (
+                      <View style={{ flexDirection: 'row', gap: 14, paddingTop: 2 }}>
+                        <Text onPress={() => again(r)} accessibilityRole="button" style={{ fontSize: 12, fontWeight: '700', color: colors.blueText }}>{tx('Ver sus etiquetas')}</Text>
+                        <Text onPress={() => call(r)} accessibilityRole="button" style={{ fontSize: 12, fontWeight: '800', color: colors.amber }}>{tx('🔔 Llamar a los papás')}</Text>
+                      </View>
+                    ) : null}
                   </View>
                   {r.out_at ? <Feather name="check" size={18} color={colors.green} /> : (
                     // El código no se muestra en la lista: lo tiene que traer el adulto.
