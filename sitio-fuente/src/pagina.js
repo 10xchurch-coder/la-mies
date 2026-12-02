@@ -381,4 +381,14 @@
       .catch(function(err){ msg.textContent = (err && err.message) || 'No se pudo anotar. Revisa tu conexión y prueba de nuevo.'; })
       .then(function(){ btn.disabled = false; btn.textContent = 'Anotarme en la lista de espera'; });
   });
+
+  /* ---------- video de presentación (se baja solo al tocar reproducir) ---------- */
+  (function(){
+    var v = document.getElementById('vPres'), b = document.getElementById('vPresB'); if (!v || !b) return;
+    var caja = v.parentNode;
+    var listo = function(){ if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); v.controls = true; };
+    b.addEventListener('click', function(){ listo(); caja.classList.add('on'); var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); });
+    v.addEventListener('play', function(){ caja.classList.add('on'); });
+    [].slice.call(document.querySelectorAll('a[href="#video"]')).forEach(function(a){ a.addEventListener('click', function(){ listo(); }); });
+  })();
 })();
