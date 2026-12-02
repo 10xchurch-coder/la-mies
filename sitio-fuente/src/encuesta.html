@@ -50,8 +50,8 @@
   <div class="pq"><h2><span class="n">1</span>Si pudieras quitarte un solo problema de encima en la iglesia, ¿cuál sería?<small>Con tus palabras. Un par de frases alcanzan.</small></h2>
     <textarea name="mayor_problema" maxlength="1000" placeholder="Por ejemplo: las visitas vienen una vez y no vuelven…"></textarea></div>
 
-  <div class="pq"><h2><span class="n">2</span>¿Qué te preocupa más hoy?<small>Elige hasta 3.</small></h2>
-    <div class="ops" data-max="3" data-k="problemas">
+  <div class="pq"><h2><span class="n">2</span>¿Qué te preocupa más hoy?<small>Elige hasta 5.</small></h2>
+    <div class="ops" data-max="5" data-k="problemas">
       <label><input type="checkbox" value="visitas"><span>Visitas que vienen una vez y no vuelven</span></label>
       <label><input type="checkbox" value="faltan"><span>Hermanos que dejan de venir sin que nadie lo note</span></label>
       <label><input type="checkbox" value="evangelismo"><span>Organizar el evangelismo</span></label>
@@ -173,8 +173,8 @@
   var lim = f.querySelector('[data-max]'), cuenta = document.getElementById('cuenta');
   lim.addEventListener('change', function(e){
     var on = lim.querySelectorAll('input:checked');
-    if (on.length > 3) { e.target.checked = false; on = lim.querySelectorAll('input:checked'); }
-    cuenta.textContent = on.length ? on.length + ' de 3 elegidas' : '';
+    if (on.length > 5) { e.target.checked = false; on = lim.querySelectorAll('input:checked'); }
+    cuenta.textContent = on.length ? on.length + ' de 5 elegidas' : '';
   });
   f.querySelectorAll('input[name=contacto]').forEach(function(r){ r.addEventListener('change', function(){
     document.getElementById('datos').hidden = f.contacto.value !== 'si'; }); });
