@@ -1,10 +1,11 @@
-// Mensajes: mis conversaciones privadas con otros hermanos, y el botón para empezar una nueva.
+// Mensajes, como WhatsApp: arriba "Chats" (conversaciones privadas) y "Grupos" (los grupos donde estoy, y armar uno nuevo).
 import React, { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
-import { Button, Card, Empty, Loading, RowLink, Tag } from '@/components/ui';
+import { Button, Card, Empty, Loading, RowLink, Segmented, Tag } from '@/components/ui';
+import { groupPreview, myGroups, type GroupRow } from '@/lib/groups';
 import { Face } from '@/components/Face';
 import { pastorUnread } from '@/lib/api';
 import { norm } from '@/lib/desk';
@@ -23,8 +24,12 @@ export default function Mensajes() {
   const [picking, setPicking] = useState(false);
   const [q, setQ] = useState('');
   const [pm, setPm] = useState(0);
+  const { ver } = useLocalSearchParams<{ ver?: string }>();
+  const [tab, setTab] = useState<'chats' | 'grupos'>(ver === 'grupos' ? 'grupos' : 'chats');
+  const [groups, setGroups] = useState<GroupRow[] | null>(null);
 
   useFocusEffect(useCallback(() => {
+    myGroups().then(setGroups).catch(() => setGroups((old) => old ?? []));
     dmInbox().then(setRows).catch(() => setRows((old) => old ?? []));
     pastorUnread().then(setPm).catch(() => undefined);
   }, []));
@@ -41,9 +46,42 @@ export default function Mensajes() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <Header title={tx('Mensajes')} subtitle={tx('Conversaciones privadas con otros hermanos')} back />
+      <Header title={tx('Mensajes')} subtitle={tab === 'grupos' ? tx('Tus grupos de chat') : tx('Conversaciones privadas con otros hermanos')} back />
       <Screen>
-        {picking ? (
+        {!picking ? (
+          <Segmented options={[
+            { value: 'chats', label: (rows ?? []).some((r) => r.unread) ? tx('Chats ({n})', { n: (rows ?? []).reduce((a, r) => a + (r.unread ? 1 : 0), 0) }) : tx('Chats') },
+            { value: 'grupos', label: (groups ?? []).some((g) => g.unread) ? tx('Grupos ({n})', { n: (groups ?? []).reduce((a, g) => a + (g.unread ? 1 : 0), 0) }) : tx('Grupos') },
+          ]} value={tab} onChange={(v) => setTab(v as 'chats' | 'grupos')} />
+        ) : null}
+        {!picking && tab === 'grupos' ? (
+          <>
+            <Button title={tx('Nuevo grupo')} icon="users" onPress={() => router.push('/mensajes/grupo-nuevo' as Href)} />
+            {groups === null ? <Loading /> : !groups.length ? (
+              <Empty icon="users" title={tx('Todavía no estás en ningún grupo')} text={tx('Tocá “Nuevo grupo” para armar uno con las personas que quieras. Lo que se escribe lo ven solo los del grupo.')} />
+            ) : groups.map((g) => (
+              <Pressable key={g.id} accessibilityRole="button" accessibilityLabel={tx('Grupo {name}', { name: g.name })} onPress={() => router.push({ pathname: '/mensajes/grupo/[id]', params: { id: g.id, name: g.name } } as unknown as Href)}>
+                <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }}>
+                  <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' }}>
+                    <Feather name="users" size={22} color={colors.green} />
+                  </View>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={{ fontSize: 15, fontWeight: g.unread ? '800' : '700', color: colors.text }} numberOfLines={1}>{g.name}{g.muted ? ' 🔕' : ''}</Text>
+                    <Text numberOfLines={1} style={{ fontSize: 13, color: g.unread ? colors.text : colors.muted }}>{groupPreview(g)}</Text>
+                  </View>
+                  <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                    <Text style={{ fontSize: 11, color: colors.muted }}>{fmtRelativeDay(g.last_at)}</Text>
+                    {g.unread ? (
+                      <View style={{ minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.green }}>
+                        <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFF' }}>{g.unread}</Text>
+                      </View>
+                    ) : null}
+                  </View>
+                </Card>
+              </Pressable>
+            ))}
+          </>
+        ) : picking ? (
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 46, borderRadius: 12, backgroundColor: colors.bgSoft, paddingHorizontal: 12 }}>
               <Feather name="search" size={18} color={colors.muted} />

@@ -1,8 +1,9 @@
-// Chats en vivo: el de toda la iglesia, el de los que están en salida de evangelismo y el de cada ministerio.
+// Chats en vivo: el de toda la iglesia, el de los que están en salida de evangelismo, el de cada ministerio y los grupos.
+// En los grupos, `ministryId` lleva el id del grupo (las funciones de la base usan el mismo dato).
 import { supabase } from './supabase';
 import type { ChatAttachment } from './files';
 
-export type ChatRoomKind = 'church' | 'outing' | 'ministry';
+export type ChatRoomKind = 'church' | 'outing' | 'ministry' | 'group';
 export type ChatKind = 'text' | 'image' | 'file' | 'poll' | 'location' | 'live' | 'announcement';
 export type ChatMessage = {
   id: string; user_id: string; name: string; photo_path: string | null; body: string; created_at: string; mine: boolean;
@@ -15,23 +16,25 @@ export type { Receipt } from './chatTicks';
 export type ChatPrivacy = { show_online: boolean; read_receipts: boolean };
 export type RoomRef = { room: ChatRoomKind; ministryId?: string | null };
 
-const TABLE: Record<ChatRoomKind, string> = { church: 'church_chat_messages', outing: 'outing_chat_messages', ministry: 'ministry_messages' };
+const TABLE: Record<ChatRoomKind, string> = { church: 'church_chat_messages', outing: 'outing_chat_messages', ministry: 'ministry_messages', group: 'group_messages' };
 export const chatTable = (room: ChatRoomKind) => TABLE[room];
-export const roomKey = (r: RoomRef) => (r.room === 'ministry' ? `ministry:${r.ministryId}` : r.room);
+export const roomKey = (r: RoomRef) => (r.room === 'ministry' || r.room === 'group' ? `${r.room}:${r.ministryId}` : r.room);
 
 /** Mensajes del más nuevo al más viejo. */
 export async function chatList(r: RoomRef, before?: string | null): Promise<ChatMessage[]> {
-  const { data, error } = r.room === 'ministry'
+  const { data, error } = r.room === 'group'
+    ? await supabase.rpc('group_chat_list', { p_group: r.ministryId, p_before: before ?? null, p_limit: 60 })
+    : r.room === 'ministry'
     ? await supabase.rpc('ministry_chat_list', { p_ministry: r.ministryId, p_before: before ?? null, p_limit: 60 })
     : await supabase.rpc(r.room === 'church' ? 'church_chat_list' : 'outing_chat_list', { p_before: before ?? null, p_limit: 60 });
   if (error) throw error;
   return (data ?? []) as ChatMessage[];
 }
 
-const base = (r: RoomRef) => (r.room === 'ministry' ? { ministry_id: r.ministryId } : {});
+const base = (r: RoomRef) => (r.room === 'ministry' ? { ministry_id: r.ministryId } : r.room === 'group' ? { group_id: r.ministryId } : {});
 
 export async function chatSend(r: RoomRef, body: string, announce = false): Promise<void> {
-  const row: Record<string, unknown> = { ...base(r), body: body.trim().slice(0, r.room === 'ministry' ? 4000 : 1000) };
+  const row: Record<string, unknown> = { ...base(r), body: body.trim().slice(0, r.room === 'ministry' || r.room === 'group' ? 4000 : 1000) };
   if (r.room === 'ministry') row.kind = announce ? 'announcement' : 'message';
   const { error } = await supabase.from(TABLE[r.room]).insert(row);
   if (error) throw error;

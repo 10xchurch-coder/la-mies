@@ -128,7 +128,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   useEffect(() => {
     load();
     loadReceipts();
-    const filter = room === 'ministry' ? { filter: `ministry_id=eq.${ministryId}` } : {};
+    const filter = room === 'ministry' ? { filter: `ministry_id=eq.${ministryId}` } : room === 'group' ? { filter: `group_id=eq.${ministryId}` } : {};
     const ch = supabase
       .channel(`chat-${key}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: chatTable(room), ...filter }, () => load())
@@ -366,7 +366,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
                   {sending ? <ActivityIndicator color={colors.green} /> : <Feather name="plus" size={24} color={colors.muted} />}
                 </Pressable>
               ) : <View style={{ width: 8 }} />}
-              <TextInput value={text} onChangeText={onType} placeholder={placeholder} placeholderTextColor="#8B918C" multiline maxLength={room === 'ministry' ? 4000 : 1000} style={styles.input} />
+              <TextInput value={text} onChangeText={onType} placeholder={placeholder} placeholderTextColor="#8B918C" multiline maxLength={room === 'ministry' || room === 'group' ? 4000 : 1000} style={styles.input} />
             </View>
             {voiceAvailable && !text.trim() && !busy && room !== 'outing' ? (
               <Pressable onPress={() => setRecording(true)} style={[styles.sendBtn, { backgroundColor: colors.violet }]} accessibilityRole="button" accessibilityLabel={tx('Grabar un mensaje de voz')}>

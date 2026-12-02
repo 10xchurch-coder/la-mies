@@ -1,5 +1,5 @@
 // La parte de las reacciones que no toca la red: se puede probar sola.
-export type ReactionSource = 'church' | 'outing' | 'ministry' | 'dm' | 'pastor';
+export type ReactionSource = 'church' | 'outing' | 'ministry' | 'group' | 'dm' | 'pastor';
 export type Reaction = { emoji: string; total: number; mine: boolean; names: string[] };
 export type ReactionMap = Record<string, Reaction[]>;
 
