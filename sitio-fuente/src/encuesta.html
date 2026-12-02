@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Mies · Encuesta para pastores</title>
+<meta name="theme-color" content="#0D2A1C">
+<link rel="icon" href="img/icono.png">
+<meta name="description" content="Una encuesta corta para pastores: ¿qué es lo que más te cuesta hoy en tu iglesia? 4 minutos.">
+<meta property="og:title" content="Pastor: ¿qué es lo que más te cuesta hoy en tu iglesia?">
+<meta property="og:description" content="Una encuesta corta, de 4 minutos. Tus respuestas nos ayudan a servir mejor a las iglesias.">
+<meta property="og:image" content="https://lamies.app/img/og.jpg">
+<link rel="canonical" href="https://lamies.app/encuesta">
+<style>
+/*CSS*/
+.cab{position:absolute}
+.enc{max-width:680px;margin:0 auto;padding:120px 20px 80px}
+.enc h1{font:600 clamp(2rem,6vw,2.8rem)/1.1 var(--serif);letter-spacing:-.02em}
+.enc .lead{color:var(--gris);font-size:1.08rem;margin-top:12px;line-height:1.55}
+.pq{background:#fff;border:1px solid rgba(20,56,38,.12);border-radius:18px;padding:20px 20px 18px;margin-top:16px}
+.pq h2{font:600 1.15rem/1.3 var(--sans)}
+.pq h2 small{display:block;font-weight:500;color:var(--gris);font-size:.88rem;margin-top:3px}
+.pq .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--mies);color:#fff;font-size:.85rem;font-weight:800;align-items:center;justify-content:center;margin-right:8px;vertical-align:2px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ops label{cursor:pointer}
+.ops input{position:absolute;opacity:0;pointer-events:none}
+.ops span{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:999px;border:1.5px solid rgba(20,56,38,.22);font-weight:600;font-size:.97rem;line-height:1.25;background:#fff}
+.ops input:checked+span{background:var(--mies);border-color:var(--mies);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--trigo);outline-offset:2px}
+.pq textarea,.pq input[type=text],.pq input[type=tel],.pq input[type=email]{width:100%;margin-top:10px;border:1.5px solid rgba(20,56,38,.22);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;background:#fff}
+.pq textarea{min-height:96px;resize:vertical}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.fila{grid-template-columns:1fr}}
+.enviar{margin-top:22px;width:100%}
+.err{color:#C73D2C;font-weight:700;margin-top:12px;min-height:1.3em}
+.ok{display:none;text-align:center;padding:40px 10px}
+.ok h2{font:600 2rem/1.15 var(--serif);margin-top:10px}
+.ok p{color:var(--gris);margin-top:10px;font-size:1.05rem;line-height:1.5}
+.cuenta{font-size:.88rem;color:var(--gris);font-weight:600;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="cab s"><div class="c"><a class="marca" href="./"><img src="img/logo.png" alt="" width="34" height="34">La Mies</a></div></header>
+<main class="enc">
+<form id="enc" novalidate>
+  <p class="rot">Encuesta para pastores · 4 minutos</p>
+  <h1>Pastor, ¿qué es lo que más te cuesta hoy en tu iglesia?</h1>
+  <p class="lead">Somos la Iglesia Bautista Victoria, de Posadas, Misiones. Queremos escuchar a otros pastores antes de seguir construyendo herramientas para las iglesias. No hay respuestas correctas: cuéntanos cómo es de verdad.</p>
+
+  <div class="pq"><h2><span class="n">1</span>Si pudieras quitarte un solo problema de encima en la iglesia, ¿cuál sería?<small>Con tus palabras. Un par de frases alcanzan.</small></h2>
+    <textarea name="mayor_problema" maxlength="1000" placeholder="Por ejemplo: las visitas vienen una vez y no vuelven…"></textarea></div>
+
+  <div class="pq"><h2><span class="n">2</span>¿Qué te preocupa más hoy?<small>Elige hasta 3.</small></h2>
+    <div class="ops" data-max="3" data-k="problemas">
+      <label><input type="checkbox" value="visitas"><span>Visitas que vienen una vez y no vuelven</span></label>
+      <label><input type="checkbox" value="faltan"><span>Hermanos que dejan de venir sin que nadie lo note</span></label>
+      <label><input type="checkbox" value="evangelismo"><span>Organizar el evangelismo</span></label>
+      <label><input type="checkbox" value="discipulado"><span>Discipular a los nuevos creyentes</span></label>
+      <label><input type="checkbox" value="lideres"><span>Formar líderes</span></label>
+      <label><input type="checkbox" value="comunicacion"><span>Comunicación: demasiados grupos de WhatsApp</span></label>
+      <label><input type="checkbox" value="voluntarios"><span>Voluntarios y turnos</span></label>
+      <label><input type="checkbox" value="ninos"><span>El ministerio de niños</span></label>
+      <label><input type="checkbox" value="finanzas"><span>Llevar las finanzas en orden</span></label>
+      <label><input type="checkbox" value="informes"><span>Saber cómo va la iglesia (números claros)</span></label>
+      <label><input type="checkbox" value="biblia"><span>Que los hermanos lean la Biblia en la semana</span></label>
+      <label><input type="checkbox" value="eventos"><span>Organizar eventos y campamentos</span></label>
+      <label><input type="checkbox" value="oracion"><span>Que la iglesia ore unida</span></label>
+      <label><input type="checkbox" value="tiempo"><span>No me alcanza el tiempo para todo</span></label>
+    </div><p class="cuenta" id="cuenta"></p></div>
+
+  <div class="pq"><h2><span class="n">3</span>Un domingo normal, ¿cuántas personas vienen?</h2>
+    <div class="ops" data-k="tamano">
+      <label><input type="radio" name="tamano" value="1-30"><span>Hasta 30</span></label>
+      <label><input type="radio" name="tamano" value="31-80"><span>31 a 80</span></label>
+      <label><input type="radio" name="tamano" value="81-200"><span>81 a 200</span></label>
+      <label><input type="radio" name="tamano" value="201-500"><span>201 a 500</span></label>
+      <label><input type="radio" name="tamano" value="500+"><span>Más de 500</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">4</span>¿Cuántas visitas nuevas tienen en un mes?</h2>
+    <div class="ops" data-k="visitas_mes">
+      <label><input type="radio" name="visitas_mes" value="0"><span>Casi ninguna</span></label>
+      <label><input type="radio" name="visitas_mes" value="1-3"><span>1 a 3</span></label>
+      <label><input type="radio" name="visitas_mes" value="4-10"><span>4 a 10</span></label>
+      <label><input type="radio" name="visitas_mes" value="11-25"><span>11 a 25</span></label>
+      <label><input type="radio" name="visitas_mes" value="25+"><span>Más de 25</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">5</span>Cuando viene una visita, ¿quién le hace el seguimiento?</h2>
+    <div class="ops" data-k="seguimiento">
+      <label><input type="radio" name="seguimiento" value="nadie"><span>Casi nadie, se nos escapa</span></label>
+      <label><input type="radio" name="seguimiento" value="pastor"><span>Yo, el pastor, como puedo</span></label>
+      <label><input type="radio" name="seguimiento" value="papel"><span>Anotamos en papel o cuaderno</span></label>
+      <label><input type="radio" name="seguimiento" value="planilla"><span>Una planilla (Excel o Google)</span></label>
+      <label><input type="radio" name="seguimiento" value="whatsapp"><span>Por WhatsApp, sin registro</span></label>
+      <label><input type="radio" name="seguimiento" value="app"><span>Usamos una app</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">6</span>¿Cómo toman la asistencia?</h2>
+    <div class="ops" data-k="asistencia">
+      <label><input type="radio" name="asistencia" value="no"><span>No la tomamos</span></label>
+      <label><input type="radio" name="asistencia" value="contamos"><span>Solo contamos cuántos vinieron</span></label>
+      <label><input type="radio" name="asistencia" value="papel"><span>Lista en papel</span></label>
+      <label><input type="radio" name="asistencia" value="planilla"><span>Planilla</span></label>
+      <label><input type="radio" name="asistencia" value="app"><span>Con una app</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">7</span>¿Salen a evangelizar casa por casa o en la calle?</h2>
+    <div class="ops" data-k="evangelismo">
+      <label><input type="radio" name="evangelismo" value="semanal"><span>Cada semana</span></label>
+      <label><input type="radio" name="evangelismo" value="mensual"><span>Una o dos veces por mes</span></label>
+      <label><input type="radio" name="evangelismo" value="aveces"><span>De vez en cuando</span></label>
+      <label><input type="radio" name="evangelismo" value="no"><span>Casi nunca</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">8</span>¿Qué usan hoy para organizar la iglesia?<small>Elige todas las que usen.</small></h2>
+    <div class="ops" data-k="herramientas">
+      <label><input type="checkbox" value="whatsapp"><span>Grupos de WhatsApp</span></label>
+      <label><input type="checkbox" value="planilla"><span>Planillas</span></label>
+      <label><input type="checkbox" value="papel"><span>Papel y cuadernos</span></label>
+      <label><input type="checkbox" value="facebook"><span>Facebook</span></label>
+      <label><input type="checkbox" value="app"><span>Una app para iglesias</span></label>
+      <label><input type="checkbox" value="ninguna"><span>Nada en especial</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">9</span>¿Cuántas personas te ayudan con la administración?<small>Secretaría, tesorería, listas, avisos.</small></h2>
+    <div class="ops" data-k="ayudantes">
+      <label><input type="radio" name="ayudantes" value="solo"><span>Lo hago solo</span></label>
+      <label><input type="radio" name="ayudantes" value="1"><span>1 persona</span></label>
+      <label><input type="radio" name="ayudantes" value="2-3"><span>2 o 3</span></label>
+      <label><input type="radio" name="ayudantes" value="4+"><span>4 o más</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">10</span>Si una herramienta resolviera tu mayor problema, ¿cuánto podría invertir la iglesia por mes?<small>En dólares, aproximado. Nos ayuda a pensar en precios justos.</small></h2>
+    <div class="ops" data-k="inversion">
+      <label><input type="radio" name="inversion" value="nada"><span>Nada por ahora</span></label>
+      <label><input type="radio" name="inversion" value="hasta10"><span>Hasta US$ 10</span></label>
+      <label><input type="radio" name="inversion" value="10-30"><span>US$ 10 a 30</span></label>
+      <label><input type="radio" name="inversion" value="30-60"><span>US$ 30 a 60</span></label>
+      <label><input type="radio" name="inversion" value="60-100"><span>US$ 60 a 100</span></label>
+      <label><input type="radio" name="inversion" value="100+"><span>Más de US$ 100</span></label>
+    </div></div>
+
+  <div class="pq"><h2><span class="n">11</span>Si pudieras pedir una sola herramienta que te ayude, ¿qué haría?</h2>
+    <textarea name="un_deseo" maxlength="1000" placeholder="Por ejemplo: que me avise quién faltó…"></textarea></div>
+
+  <div class="pq"><h2><span class="n">12</span>Sobre ti y tu iglesia<small>Opcional.</small></h2>
+    <div class="ops" data-k="rol">
+      <label><input type="radio" name="rol" value="pastor"><span>Pastor principal</span></label>
+      <label><input type="radio" name="rol" value="asociado"><span>Pastor asociado</span></label>
+      <label><input type="radio" name="rol" value="secretaria"><span>Secretaría</span></label>
+      <label><input type="radio" name="rol" value="lider"><span>Líder</span></label>
+      <label><input type="radio" name="rol" value="otro"><span>Otro</span></label>
+    </div>
+    <div class="fila"><input type="text" name="nombre" maxlength="80" placeholder="Tu nombre" autocomplete="name"><input type="text" name="iglesia" maxlength="120" placeholder="Nombre de la iglesia"></div>
+    <div class="fila"><input type="text" name="ciudad" maxlength="80" placeholder="Ciudad" autocomplete="address-level2"><input type="text" name="pais" maxlength="60" placeholder="País" autocomplete="country-name"></div></div>
+
+  <div class="pq"><h2><span class="n">13</span>¿Podemos escribirte para conversar 15 minutos?</h2>
+    <div class="ops" data-k="contacto">
+      <label><input type="radio" name="contacto" value="si"><span>Sí, con gusto</span></label>
+      <label><input type="radio" name="contacto" value="no"><span>No, gracias</span></label>
+    </div>
+    <div id="datos" hidden><input type="tel" name="whatsapp" maxlength="40" placeholder="WhatsApp con código de área" autocomplete="tel"><input type="email" name="email" maxlength="120" placeholder="Correo (opcional)" autocomplete="email"></div></div>
+
+  <button class="b b-trigo enviar" type="submit">Enviar mis respuestas</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<div class="ok" id="ok"><img src="img/logo.png" alt="" width="64" height="64"><h2>¡Muchísimas gracias!</h2><p>Tus respuestas ya llegaron. Las vamos a leer una por una.</p><p>Si quieres ver lo que estamos construyendo, entra a <a href="./">lamies.app</a>.</p></div>
+</main>
+<script>
+(function(){
+  var f = document.getElementById('enc'), err = document.getElementById('err');
+  var lim = f.querySelector('[data-max]'), cuenta = document.getElementById('cuenta');
+  lim.addEventListener('change', function(e){
+    var on = lim.querySelectorAll('input:checked');
+    if (on.length > 3) { e.target.checked = false; on = lim.querySelectorAll('input:checked'); }
+    cuenta.textContent = on.length ? on.length + ' de 3 elegidas' : '';
+  });
+  f.querySelectorAll('input[name=contacto]').forEach(function(r){ r.addEventListener('change', function(){
+    document.getElementById('datos').hidden = f.contacto.value !== 'si'; }); });
+  var q = new URLSearchParams(location.search);
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent = '';
+    var p = {};
+    ['mayor_problema', 'un_deseo', 'nombre', 'iglesia', 'ciudad', 'pais', 'whatsapp', 'email'].forEach(function(k){ p[k] = (f[k].value || '').trim(); });
+    f.querySelectorAll('.ops').forEach(function(o){
+      var k = o.dataset.k, sel = o.querySelectorAll('input:checked');
+      if (o.querySelector('input[type=checkbox]')) p[k] = [].map.call(sel, function(i){ return i.value; });
+      else if (sel[0]) p[k] = sel[0].value;
+    });
+    p.contacto = p.contacto === 'si';
+    p.origen = q.get('utm_source') || q.get('o') || (document.referrer ? new URL(document.referrer).hostname : 'directo');
+    if (!p.mayor_problema && !(p.problemas || []).length) { err.textContent = 'Cuéntanos al menos qué es lo que más te cuesta (pregunta 1 o 2).'; return; }
+    if (p.contacto && p.whatsapp.replace(/\D/g, '').length < 8) { err.textContent = 'Escribe tu WhatsApp completo para que podamos escribirte.'; return; }
+    var b = f.querySelector('.enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    fetch('https://kntylzdronpglqqgroqv.supabase.co/rest/v1/rpc/encuesta_responder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c', Authorization: 'Bearer sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c' },
+      body: JSON.stringify({ p: p })
+    }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || 'Error'); }); })
+      .then(function(){ f.style.display = 'none'; document.getElementById('ok').style.display = 'block'; scrollTo(0, 0); })
+      .catch(function(x){ err.textContent = x.message || 'No se pudo enviar. Prueba de nuevo.'; b.disabled = false; b.textContent = 'Enviar mis respuestas'; });
+  });
+})();
+</script>
+</body>
+</html>

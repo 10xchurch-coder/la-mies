@@ -12,7 +12,7 @@ css = open(f'{S}/src/estilo.css').read()
 js = open(f'{S}/src/pagina.js').read()
 partes = ''.join(open(p).read() for p in sorted(glob.glob(f'{S}/src/[0-9][0-9]-*.html')))
 paginas = {'index.html': open(f'{S}/src/base.html').read().replace('/*CSS*/', css).replace('/*JS*/', js).replace('<!--PARTES-->', partes)}
-for extra in ('condiciones.html', '404.html'):
+for extra in ('condiciones.html', '404.html', 'encuesta.html'):
     paginas[extra] = open(f'{S}/src/{extra}').read().replace('/*CSS*/', css)
 
 # qué archivos se usan
