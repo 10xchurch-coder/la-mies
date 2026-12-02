@@ -4,13 +4,15 @@ import assert from 'node:assert/strict';
 import { downloadsFor, kidsBooks, readyFirst, wixImage } from '../src/lib/kidsBooks';
 import { featureOfPath } from '../src/lib/features';
 
-test('el primer libro está listo y trae sus cuatro descargas', () => {
+test('los libros listos van primero y traen sus cuatro descargas', () => {
   const books = readyFirst(kidsBooks());
-  assert.equal(books[0].id, 'avion');
-  assert.ok(books[0].ready);
-  assert.deepEqual(books[0].downloads.map((d) => d.kind), ['libro', 'colorear', 'clase', 'presentacion']);
-  for (const d of books[0].downloads) assert.match(d.url, /^https:\/\/.+\.pdf$/);
-  assert.ok(books.slice(1).every((b) => !b.ready && b.downloads.length === 0));
+  assert.deepEqual(books.filter((b) => b.ready).map((b) => b.id), ['avion', 'verdad']);
+  for (const b of books.filter((x) => x.ready)) {
+    assert.deepEqual(b.downloads.map((d) => d.kind), ['libro', 'colorear', 'clase', 'presentacion']);
+    for (const d of b.downloads) assert.match(d.url, /^https:\/\/.+\.pdf$/);
+  }
+  const firstSoon = books.findIndex((b) => !b.ready);
+  assert.ok(books.slice(firstSoon).every((b) => !b.ready && b.downloads.length === 0));
 });
 
 test('la familia ve lo de la casa; el maestro ve todo', () => {
