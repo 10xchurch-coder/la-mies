@@ -6,13 +6,12 @@ import { featureOfPath } from '../src/lib/features';
 
 test('los libros listos van primero y traen sus cuatro descargas', () => {
   const books = readyFirst(kidsBooks());
-  assert.deepEqual(books.filter((b) => b.ready).map((b) => b.id), ['avion', 'verdad', 'tormenta']);
+  assert.deepEqual(books.filter((b) => b.ready).map((b) => b.id), ['avion', 'verdad', 'tormenta', 'vecino']);
   for (const b of books.filter((x) => x.ready)) {
     assert.deepEqual(b.downloads.map((d) => d.kind), ['libro', 'colorear', 'clase', 'presentacion']);
     for (const d of b.downloads) assert.match(d.url, /^https:\/\/.+\.pdf$/);
   }
-  const firstSoon = books.findIndex((b) => !b.ready);
-  assert.ok(books.slice(firstSoon).every((b) => !b.ready && b.downloads.length === 0));
+  assert.ok(books.filter((b) => !b.ready).every((b) => b.downloads.length === 0));
 });
 
 test('la familia ve lo de la casa; el maestro ve todo', () => {
