@@ -1,0 +1,86 @@
+/* Abi y Tito: estantería de 52 libros, página de cada libro y página de donación (iglesiavictoria.com). */
+.ayt{--ayt-ink:#16232D;--ayt-muted:#55687A;--ayt-line:#DCE4EA;--ayt-paper:#fff;--ayt-gold:#FFD45C}
+.ayt-sec{padding:56px 0}
+.ayt-sec h2{margin:.15em 0 .3em}
+.ayt-cat{margin-top:44px}
+.ayt-cat:first-child{margin-top:8px}
+.ayt-cat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-left:6px solid var(--c);padding-left:14px}
+.ayt-cat-head h3{margin:0;font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.ayt-cat-head span{color:var(--ayt-muted);font-size:.98rem}
+.ayt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:20px}
+@media (max-width:520px){.ayt-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.ayt-item{display:block;color:inherit;text-decoration:none}
+.ayt-item:hover .ayt-cover{transform:translateY(-3px);box-shadow:0 26px 44px -24px rgba(14,29,40,.7)}
+.ayt-item b{display:block;margin-top:8px;font-family:var(--cond,inherit);font-size:1.12rem;line-height:1.1;color:var(--ayt-ink)}
+.ayt-item small{display:block;color:var(--ayt-muted);font-size:.88rem;margin-top:2px}
+.ayt-cover{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px -24px rgba(14,29,40,.6);transition:transform .2s,box-shadow .2s;background:var(--c)}
+.ayt-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ayt-cover.soon{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.28) 0 14%,transparent 15%),radial-gradient(circle at 86% 80%,rgba(255,255,255,.18) 0 22%,transparent 23%),radial-gradient(circle at 78% 14%,rgba(255,255,255,.14) 0 8%,transparent 9%),linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14% 9%}
+.ayt-cover.soon .k{font-family:var(--cond,inherit);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;opacity:.92}
+.ayt-cover.soon .t{font-family:var(--cond,inherit);font-weight:700;font-size:clamp(1.15rem,3.6vw,1.6rem);line-height:1.02;margin:.35em 0;text-shadow:0 2px 6px rgba(0,0,0,.25);text-wrap:balance}
+.ayt-cover.soon .n{font-size:.78rem;opacity:.9}
+.ayt-cover .badge{position:absolute;top:8px;left:8px;background:var(--ayt-gold);color:#0E1D28;font-weight:700;font-size:.7rem;padding:.2em .6em;border-radius:999px;letter-spacing:.02em}
+.ayt-cover.big{max-width:360px;width:100%;border-radius:20px}
+.ayt-cover.big .t{font-size:clamp(1.9rem,7vw,2.7rem)}
+.ayt-cover.big .k{font-size:.9rem}.ayt-cover.big .n{font-size:.95rem}
+.ayt-note{background:#FFF7DC;border:1px solid #F3DF9A;border-radius:16px;padding:16px 18px;margin:22px 0}
+.ayt-note b{display:block;margin-bottom:4px}
+.ayt-book{display:grid;gap:28px;align-items:start}
+@media (min-width:900px){.ayt-book{grid-template-columns:360px 1fr;gap:48px}}
+.ayt-book h1{font-size:clamp(2.4rem,8vw,4rem);line-height:.95;margin:.15em 0 .3em}
+.ayt-chips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.ayt-chips li{background:#fff;border:1px solid var(--ayt-line);border-radius:999px;padding:.3em .85em;font-size:.93rem}
+.ayt-chips li.off{color:var(--ayt-muted);background:#F3F6F8}
+.ayt-lesson{background:#fff;border:1px solid var(--ayt-line);border-radius:20px;padding:26px 22px;margin-top:28px}
+.ayt-lesson h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 .2em}
+.ayt-lesson h3{font-size:1.3rem;margin:26px 0 8px;color:var(--c)}
+.ayt-lesson p,.ayt-lesson li{font-size:1.05rem;line-height:1.55}
+.ayt-lesson ol,.ayt-lesson ul{padding-left:1.2em}
+.ayt-lesson li{margin:.35em 0}
+.ayt-verse{border-left:5px solid var(--c);background:#F6F8FA;border-radius:0 12px 12px 0;padding:12px 16px;font-style:italic}
+.ayt-verse cite{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.ayt-plan{display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.ayt-plan li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;border-bottom:1px dashed var(--ayt-line);padding-bottom:10px}
+.ayt-plan li em{font-style:normal;font-weight:700;color:var(--c)}
+.ayt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ayt-help{background:#0E1D28;color:#fff;border-radius:20px;padding:26px 22px;margin-top:28px}
+.ayt-help h2,.ayt-help h3{color:#fff;margin-top:0}
+.ayt-help p{color:#C9D6DF}
+.ayt-film{background:#0E1D28;color:#fff;padding:64px 0}
+.ayt-film .tag{color:var(--ayt-gold)}
+.ayt-film h2{color:#fff;font-size:clamp(2rem,6vw,3.25rem);margin:.2em 0 .35em}
+.ayt-film p{color:#C9D6DF;max-width:40em}
+.ayt-film video{display:block;width:100%;max-width:960px;margin:24px auto 0;border-radius:16px;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.ayt-film .btns{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+/* Donación */
+.ayt-costs{display:grid;gap:16px;margin-top:22px}
+@media (min-width:760px){.ayt-costs{grid-template-columns:1fr 1fr 1fr}}
+.ayt-cost{background:#fff;border:1px solid var(--ayt-line);border-radius:18px;padding:20px}
+.ayt-cost strong{display:block;font-family:var(--cond,inherit);font-size:2rem;line-height:1;margin:.2em 0}
+.ayt-cost span{color:var(--ayt-muted);font-size:.95rem}
+.ayt-pick{margin-top:14px}
+.ayt-pick details{background:#fff;border:1px solid var(--ayt-line);border-radius:16px;margin-top:12px;overflow:hidden}
+.ayt-pick summary{cursor:pointer;padding:14px 16px;font-weight:700;border-left:6px solid var(--c);list-style:none}
+.ayt-pick summary::-webkit-details-marker{display:none}
+.ayt-pick summary small{font-weight:400;color:var(--ayt-muted);margin-left:6px}
+.ayt-row{display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;align-items:center;padding:10px 16px;border-top:1px solid #EEF2F5}
+.ayt-row .nm{font-weight:600}
+.ayt-row .nm small{display:block;font-weight:400;color:var(--ayt-muted)}
+.ayt-row label{display:flex;align-items:center;gap:6px;font-size:.92rem;white-space:nowrap;cursor:pointer}
+.ayt-row input{width:20px;height:20px;accent-color:#1F78B4}
+.ayt-row.done{opacity:.55}
+@media (max-width:520px){.ayt-row{grid-template-columns:1fr 1fr}.ayt-row .nm{grid-column:1/-1}}
+.ayt-total{position:sticky;bottom:0;z-index:5;background:#0E1D28;color:#fff;border-radius:18px 18px 0 0;padding:16px 18px;margin-top:22px;box-shadow:0 -14px 30px -18px rgba(0,0,0,.5)}
+.ayt-total .sum{font-family:var(--cond,inherit);font-size:1.9rem;line-height:1}
+.ayt-total .lst{color:#C9D6DF;font-size:.92rem;margin:4px 0 10px}
+.ayt-total .btns{display:flex;flex-wrap:wrap;gap:10px}
+.ayt-alias{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:12px;padding:.5em .8em;font-weight:700}
+.ayt-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ayt-quick button{border:1px solid var(--ayt-line);background:#fff;border-radius:999px;padding:.5em 1em;font:inherit;cursor:pointer}
+.ayt-quick button:hover{border-color:#1F78B4}
+@media print{
+  header.top,.sheet,footer.foot,.ayt-actions,.ayt-help,.ayt-note,.skip,.back,.invite{display:none!important}
+  .ayt-lesson{border:0;padding:0}
+  .ayt-book{grid-template-columns:160px 1fr}
+  body{background:#fff}
+}
