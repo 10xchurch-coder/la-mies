@@ -1,13 +1,13 @@
 // Cargar el versículo y el devocional de cada día (pastor o secretaría).
 // Si un día no tiene nada cargado, la app muestra un versículo general.
 import React, { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { BACKGROUNDS, BACKGROUND_NAMES, VerseCard } from '@/components/VerseCard';
-import { Button, Card, Choice, Field, Loading, SectionTitle } from '@/components/ui';
-import { deleteDailyContent, listDailyContent, saveDailyContent } from '@/lib/api';
+import { Button, Card, Choice, Field, Loading, SectionTitle, Segmented } from '@/components/ui';
+import { deleteDailyContent, deleteDailyMany, listDailyContent, saveDailyContent } from '@/lib/api';
 import { pickAndUploadPhoto } from '@/lib/files';
 import { addDays, fmtDateShort, isoDate } from '@/lib/format';
 import { useAuth } from '@/store/auth';
@@ -23,13 +23,26 @@ export default function Devocionales() {
   const [rows, setRows] = useState<DailyContent[] | null>(null);
   const [editing, setEditing] = useState<Partial<DailyContent> | null>(null);
   const [busy, setBusy] = useState(false);
+  // "Todo lo cargado": todos los días que tienen algo, para elegir varios (o todos) y borrarlos juntos.
+  const [all, setAll] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
   const today = new Date();
-  const from = isoDate(addDays(today, -3));
-  const to = isoDate(addDays(today, 30));
+  const from = all ? '2000-01-01' : isoDate(addDays(today, -3));
+  const to = all ? '2100-12-31' : isoDate(addDays(today, 30));
 
   const load = useCallback(() => {
     listDailyContent(from, to).then((r) => setRows(r.filter((x) => x.church_id))).catch(() => setRows([]));
   }, [from, to]);
+  const togglePick = (id: string) => setPicked((old) => { const n = new Set(old); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const removePicked = () => {
+    const ids = [...picked];
+    if (!ids.length) return;
+    const go = () => { setBusy(true); deleteDailyMany(ids).then(() => { setPicked(new Set()); setPicking(false); load(); }).catch((e) => Alert.alert(tx('No se pudo'), e instanceof Error ? e.message : '')).finally(() => setBusy(false)); };
+    const text = tx('Se borran {n} días cargados. Esos días se va a mostrar un versículo general. No se puede deshacer.', { n: ids.length });
+    if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(text)) go(); return; }
+    Alert.alert(tx('¿Borrar {n} días?', { n: ids.length }), text, [{ text: tx('Cancelar'), style: 'cancel' }, { text: tx('Borrar'), style: 'destructive', onPress: go }]);
+  };
   useFocusEffect(load);
 
   const save = async () => {
@@ -118,7 +131,7 @@ export default function Devocionales() {
     );
   }
 
-  const days = Array.from({ length: 34 }, (_, i) => isoDate(addDays(today, i - 3)));
+  const days = all ? rows.map((r) => r.on_date) : Array.from({ length: 34 }, (_, i) => isoDate(addDays(today, i - 3)));
   const byDate = new Map(rows.map((r) => [r.on_date, r]));
 
   return (
@@ -131,13 +144,37 @@ export default function Devocionales() {
             {tx('Los días sin nada cargado muestran un versículo general. Lo que cargás acá lo ve solo tu iglesia. Podés escribir el devocional de a varios días por adelantado.')}
           </Text>
         </Card>
-        <SectionTitle>{tx('Próximos días')}</SectionTitle>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Button title={tx('Subir un archivo')} icon="upload" variant="outline" small style={{ flex: 1 }} onPress={() => router.push('/admin/devocionales/subir' as Href)} />
+          <Button title={tx('Programas')} icon="layers" variant="outline" small style={{ flex: 1 }} onPress={() => router.push('/admin/devocionales/programas' as Href)} />
+        </View>
+        <Segmented options={[{ value: 'next', label: tx('Próximos días') }, { value: 'all', label: tx('Todo lo cargado') }]} value={all ? 'all' : 'next'}
+          onChange={(v) => { setAll(v === 'all'); setRows(null); setPicked(new Set()); }} />
+        {rows.length ? (
+          picking ? (
+            <Card style={{ gap: 8 }}>
+              <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Elegidos: {n} de {total}', { n: picked.size, total: rows.length })}</Text>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <Button title={picked.size === rows.length ? tx('Ninguno') : tx('Elegir todos')} small variant="outline" style={{ flex: 1 }}
+                  onPress={() => setPicked(picked.size === rows.length ? new Set() : new Set(rows.map((r) => r.id)))} />
+                <Button title={tx('Listo')} small variant="ghost" style={{ flex: 1 }} onPress={() => { setPicking(false); setPicked(new Set()); }} />
+              </View>
+              <Button title={tx('Borrar los elegidos ({n})', { n: picked.size })} icon="trash-2" variant="danger" onPress={removePicked} disabled={!picked.size} loading={busy} />
+            </Card>
+          ) : (
+            <Button title={tx('Elegir varios para borrar')} icon="check-square" variant="ghost" small onPress={() => setPicking(true)} />
+          )
+        ) : null}
         <Card style={{ padding: 0 }}>
+          {!days.length ? <Text style={{ padding: 14, fontSize: 13, color: colors.muted }}>{tx('Todavía no cargaste ningún día.')}</Text> : null}
           {days.map((d, i) => {
             const r = byDate.get(d);
             const isToday = d === isoDate(today);
+            const sel = !!r && picked.has(r.id);
             return (
-              <Pressable key={d} onPress={() => setEditing(r ? { ...r } : EMPTY(d))} onLongPress={() => r && remove(r)} style={[styles.row, i ? { borderTopWidth: 1, borderTopColor: colors.border } : null, isToday && { backgroundColor: colors.greenSoft }]}>
+              <Pressable key={d} onPress={() => (picking ? r && togglePick(r.id) : setEditing(r ? { ...r } : EMPTY(d)))} onLongPress={() => r && (picking ? togglePick(r.id) : remove(r))}
+                style={[styles.row, i ? { borderTopWidth: 1, borderTopColor: colors.border } : null, isToday && { backgroundColor: colors.greenSoft }, sel && { backgroundColor: colors.redSoft }]}>
+                {picking ? <Feather name={sel ? 'check-square' : 'square'} size={20} color={r ? (sel ? colors.red : colors.muted) : colors.border} /> : null}
                 <Text style={{ width: 72, fontSize: 13, fontWeight: '800', color: isToday ? colors.greenText : colors.text }}>{isToday ? tx('Hoy') : fmtDateShort(d)}</Text>
                 <View style={{ flex: 1 }}>
                   {r ? (
@@ -149,7 +186,7 @@ export default function Devocionales() {
                     <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Versículo general · tocá para cargar')}</Text>
                   )}
                 </View>
-                {r ? (
+                {picking ? null : r ? (
                   <Pressable onPress={() => remove(r)} accessibilityLabel={tx('Borrar')} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
                     <Feather name="trash-2" size={18} color={colors.red} />
                   </Pressable>

@@ -468,6 +468,41 @@ export async function deleteDailyContent(id: string): Promise<void> {
   ok(await supabase.from('daily_content').delete().eq('id', id));
 }
 
+/** Borra varios días juntos (de a 200 por vez). */
+export async function deleteDailyMany(ids: string[]): Promise<void> {
+  for (let i = 0; i < ids.length; i += 200) ok(await supabase.from('daily_content').delete().in('id', ids.slice(i, i + 200)));
+}
+
+export type DevPutResult = { new: number; replaced: number; kept: number };
+export type DevProgram = { id: string; church_id: string | null; name: string; description: string | null; days: number; created_at: string };
+export type DevProgramDay = { program_id: string; idx: number; reference: string; verse: string; message: string | null; devotional: string | null; study: string | null; prayer: string | null };
+type DevDayIn = { on_date?: string; reference: string; verse: string; message?: string; devotional?: string; study?: string; prayer?: string };
+
+/** Pone muchos días en el calendario de devocionales (de a 300 por vez). */
+export async function devPutDays(days: DevDayIn[], replace: boolean): Promise<DevPutResult> {
+  const total: DevPutResult = { new: 0, replaced: 0, kept: 0 };
+  for (let i = 0; i < days.length; i += 300) {
+    const r = ok(await supabase.rpc('devotional_put_days', { p_days: days.slice(i, i + 300), p_replace: replace })) as DevPutResult;
+    total.new += r.new; total.replaced += r.replaced; total.kept += r.kept;
+  }
+  return total;
+}
+export async function devProgramSave(name: string, description: string, days: DevDayIn[]): Promise<string> {
+  return ok(await supabase.rpc('devotional_program_save', { p_name: name, p_description: description, p_days: days })) as string;
+}
+export async function devPrograms(): Promise<DevProgram[]> {
+  return ok(await supabase.from('devotional_programs').select('*').order('church_id', { nullsFirst: true }).order('created_at', { ascending: false })) ?? [];
+}
+export async function devProgramDays(id: string): Promise<DevProgramDay[]> {
+  return ok(await supabase.from('devotional_program_days').select('*').eq('program_id', id).order('idx')) ?? [];
+}
+export async function devProgramApply(id: string, start: string, replace: boolean, idx?: number[]): Promise<DevPutResult> {
+  return ok(await supabase.rpc('devotional_program_apply', { p_program: id, p_start: start, p_replace: replace, p_idx: idx ?? null })) as DevPutResult;
+}
+export async function devProgramDelete(id: string): Promise<void> {
+  ok(await supabase.from('devotional_programs').delete().eq('id', id));
+}
+
 export async function markReading(): Promise<ReadingStreak> {
   return ok(await supabase.rpc('mark_reading'));
 }
