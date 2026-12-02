@@ -104,3 +104,10 @@ Las fechas se calculan el día que se carga, así que sirve cualquier día.
 - Quedaron guardadas 18 calles inventadas del primer mapa (lejos, en La Pampa). No se usan ni se ven; no se borraron porque acá no se borra nada.
 - Las fotos están vacías (nadie tiene foto) y las prédicas no tienen video.
 - "Entrada de los chicos", "Inactivos", "Sorteos" y "Colectivo en vivo" se ven vacías: son cosas que pasan en el momento.
+
+## Fotos de las personas (dic 2026)
+
+54 personas de la iglesia de ejemplo tienen foto (caras inventadas con IA, no son personas reales), para que la
+asistencia y los que faltaron se vean como en una iglesia de verdad. Los archivos están en el bucket `photos`,
+carpeta de la iglesia de ejemplo, con el nombre `<id de la persona>-foto.jpg`, y una copia en `public/promo/caras/`.
+Si se vuelve a cargar la demostración desde cero (scripts/demo-seed.mjs) y cambian los id, hay que volver a subirlas.
