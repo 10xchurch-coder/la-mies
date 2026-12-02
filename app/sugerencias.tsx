@@ -1,10 +1,11 @@
 // Sugerencias para la iglesia: cualquiera escribe una idea; el pastor y la secretaría las leen y responden.
 import React, { useCallback, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Platform, Text, View } from 'react-native';
+import { SwipeDelete } from '@/components/SwipeDelete';
 import { useFocusEffect } from 'expo-router';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Empty, Field, Loading, Segmented, Tag, Toggle } from '@/components/ui';
-import { addSuggestion, answerSuggestion, suggestionsList } from '@/lib/api';
+import { addSuggestion, answerSuggestion, deleteSuggestion, suggestionsList } from '@/lib/api';
 import { fmtRelativeDay } from '@/lib/format';
 import { errorMessage } from '@/lib/supabase';
 import { useAuth } from '@/store/auth';
@@ -45,6 +46,13 @@ export default function Sugerencias() {
     }
   };
 
+  const remove = (r: SuggestionRow) => {
+    const go = () => { setRows((l) => (l ?? []).filter((x) => x.id !== r.id)); deleteSuggestion(r.id).catch((e) => { Alert.alert(tx('No se pudo borrar'), errorMessage(e)); load(); }); };
+    const text = tx('Se borra para siempre: “{body}”', { body: r.body.length > 80 ? `${r.body.slice(0, 80)}…` : r.body });
+    if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(text)) go(); return; }
+    Alert.alert(tx('¿Borrar esta sugerencia?'), text, [{ text: tx('Cancelar'), style: 'cancel' }, { text: tx('Borrar'), style: 'destructive', onPress: go }]);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <Header title={tx('Sugerencias')} subtitle={tx('Ideas y opiniones para la iglesia')} back />
@@ -55,8 +63,10 @@ export default function Sugerencias() {
           <Button title={tx('Enviar al pastor')} icon="send" onPress={send} loading={busy} disabled={body.trim().length < 2} />
         </Card>
         {rows === null ? <Loading /> : !rows.length ? <Empty icon="message-square" title={isStaff ? tx('No hay sugerencias todavía') : tx('Todavía no mandaste sugerencias')} /> : null}
+        {(rows ?? []).length > 0 && (isStaff || (rows ?? []).some((r) => r.mine)) ? <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Para borrar una: deslizala a la izquierda o mantenela apretada.')}</Text> : null}
         {(rows ?? []).map((r) => (
-          <Card key={r.id} style={{ gap: 8, padding: 12 }}>
+          <SwipeDelete key={r.id} enabled={isStaff || r.mine} onDelete={() => remove(r)}>
+          <Card style={{ gap: 8, padding: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Text style={{ flex: 1, fontSize: 13, fontWeight: '800', color: colors.text }}>
                 {r.mine ? tx('Vos') : r.author ?? tx('Anónimo')} · <Text style={{ fontWeight: '500', color: colors.muted }}>{fmtRelativeDay(r.created_at)}</Text>
@@ -79,6 +89,7 @@ export default function Sugerencias() {
               )
             ) : null}
           </Card>
+          </SwipeDelete>
         ))}
       </Screen>
     </View>

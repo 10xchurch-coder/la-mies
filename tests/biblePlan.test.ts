@@ -78,6 +78,11 @@ test('planes para nuevos creyentes: libros enteros, sin días libres, y empiezan
   assert.equal(chaptersOf('new90').length, 90);
   assert.equal(planReadings('new90')[89], '1 Pedro 5');
   assert.equal(PLANS.filter((p) => p.group === 'new').length, 3);
+  // Solo se ofrece el de 6 meses; los de 1 y 3 meses siguen andando para quien ya los tenía.
+  assert.deepEqual(PLANS.filter((p) => p.group === 'new' && !p.hidden).map((p) => p.id), ['new180']);
+  // Nuevos creyentes: un capítulo por día y además un proverbio por día.
+  assert.equal(chaptersOf('new180').length, 180);
+  assert.ok(planReadings('new180').every((x, d) => x.endsWith(` · Proverbios ${(d % 31) + 1}`) && !x.split(' · ')[0].includes('Proverbios')));
 });
 test('un plan corto termina en su último día', () => {
   const s = planStatus('new30', '2026-11-15', [], '2027-03-01');

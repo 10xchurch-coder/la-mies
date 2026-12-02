@@ -100,7 +100,7 @@ export default function PlanLectura() {
             {([['new', tx('Para nuevos creyentes')], ['year', tx('La Biblia en un año')]] as const).map(([g, title]) => (
               <React.Fragment key={g}>
                 <SectionTitle>{tx(title)}</SectionTitle>
-                {PLANS.filter((p) => p.group === g).map((p) => (
+                {PLANS.filter((p) => p.group === g && !p.hidden).map((p) => (
                   <Pressable key={p.id} onPress={() => start(p.id)} accessibilityRole="button" accessibilityLabel={tx('Empezar: {title}', { title: p.title })}>
                     <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                       <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' }}>

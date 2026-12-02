@@ -18,11 +18,12 @@ export const BOOKS: [string, number][] = [
 ];
 const OT = 39;
 
-export type PlanInfo = { id: PlanId; group: 'new' | 'year'; title: string; hint: string; days: number };
+/** hidden: ya no se ofrece para empezar, pero sigue andando para quien ya lo había elegido. */
+export type PlanInfo = { id: PlanId; group: 'new' | 'year'; title: string; hint: string; days: number; hidden?: boolean };
 export const PLANS: PlanInfo[] = [
-  { id: 'new30', group: 'new', title: 'Primeros pasos: 1 mes', hint: 'Juan, 1 Juan y Filipenses · un capítulo por día', days: 30 },
-  { id: 'new90', group: 'new', title: 'Primeros pasos: 3 meses', hint: 'Juan, Hechos, Romanos y 5 cartas · un capítulo por día', days: 90 },
-  { id: 'new180', group: 'new', title: 'Primeros pasos: 6 meses', hint: 'Lo principal del Nuevo Testamento, Génesis y Proverbios · 1 o 2 capítulos por día', days: 180 },
+  { id: 'new30', group: 'new', title: 'Primeros pasos: 1 mes', hint: 'Juan, 1 Juan y Filipenses · un capítulo por día', days: 30, hidden: true },
+  { id: 'new90', group: 'new', title: 'Primeros pasos: 3 meses', hint: 'Juan, Hechos, Romanos y 5 cartas · un capítulo por día', days: 90, hidden: true },
+  { id: 'new180', group: 'new', title: 'Nuevos creyentes: 6 meses', hint: 'Cada día: un capítulo de Proverbios y un capítulo de lo principal (Juan, Hechos, Romanos, Génesis y las cartas)', days: 180 },
   { id: 'bible', group: 'year', title: 'Toda la Biblia en un año', hint: 'De Génesis a Apocalipsis · unos 3 capítulos por día', days: 365 },
   { id: 'psalms', group: 'year', title: 'La Biblia en un año, con un salmo y un proverbio', hint: 'Cada día: tu lectura, un salmo y un capítulo de Proverbios', days: 365 },
   { id: 'chrono', group: 'year', title: 'La Biblia en orden cronológico', hint: 'Los libros en el orden en que pasaron las cosas · un año', days: 365 },
@@ -49,7 +50,10 @@ function expand(segs: Seg[]): Chapter[] {
 const NEW30: Seg[] = ['Juan', '1 Juan', 'Filipenses'];
 // 90 capítulos justos: uno por día.
 const NEW90: Seg[] = ['Juan', '1 Juan', 'Hechos', 'Romanos', 'Efesios', 'Filipenses', 'Santiago', '1 Pedro'];
-const NEW180: Seg[] = ['Juan', '1 Juan', 'Marcos', 'Hechos', 'Romanos', 'Génesis', 'Gálatas', 'Efesios', 'Filipenses', 'Colosenses', '1 Tesalonicenses', 'Santiago', '1 Pedro', 'Proverbios'];
+// 180 capítulos justos (uno por día). Además, cada día un capítulo de Proverbios (se repite el libro cada 31 días).
+const NEW180: Seg[] = ['Juan', '1 Juan', 'Marcos', 'Hechos', 'Romanos', 'Génesis', 'Gálatas', 'Efesios', 'Filipenses', 'Colosenses', '1 Tesalonicenses', 'Santiago', '1 Pedro', '2 Timoteo', 'Tito', 'Filemón', 'Judas'];
+/** Planes que suman un capítulo de Proverbios por día. */
+const DAILY_PROVERB = new Set<PlanId>(['psalms', 'new180']);
 
 /**
  * Orden cronológico por libros y tramos (no versículo por versículo): Job con los patriarcas, los Salmos con David,
@@ -107,7 +111,8 @@ export function planDayChapters(plan: PlanId, d: number): { book: string; ch: nu
   const from = Math.ceil((d * chs.length) / days);
   const to = Math.ceil(((d + 1) * chs.length) / days);
   const out = chs.slice(from, to).map((c) => ({ book: c.book, ch: c.ch }));
-  if (plan === 'psalms' && out.length) out.push({ book: 'Salmos', ch: (d % 150) + 1 }, { book: 'Proverbios', ch: (d % 31) + 1 });
+  if (plan === 'psalms' && out.length) out.push({ book: 'Salmos', ch: (d % 150) + 1 });
+  if (DAILY_PROVERB.has(plan) && out.length) out.push({ book: 'Proverbios', ch: (d % 31) + 1 });
   return out;
 }
 
@@ -128,7 +133,8 @@ export function planReadings(plan: PlanId): string[] {
     const from = Math.ceil((d * chs.length) / days);
     const to = Math.ceil(((d + 1) * chs.length) / days);
     let text = label(chs.slice(from, to));
-    if (plan === 'psalms') text = `${text} · Salmo ${(d % 150) + 1} · Proverbios ${(d % 31) + 1}`;
+    if (plan === 'psalms') text = `${text} · Salmo ${(d % 150) + 1}`;
+    if (DAILY_PROVERB.has(plan)) text = `${text} · Proverbios ${(d % 31) + 1}`;
     out.push(text);
   }
   cache[plan] = out;

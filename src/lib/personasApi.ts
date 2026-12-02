@@ -53,15 +53,16 @@ export type PersonInfo = {
   track: { teacher_id: string | null; teacher_name: string | null; started_on: string; finished_on: string | null; active: boolean; last_met: string | null } | null;
   mclass: { started_on: string; done: Done; final_on: string | null } | null;
   care: { gift_on: string | null; gift_by: string | null; visit_on: string | null; visit_by: string | null } | null;
-  decisions: { id: string; kind: DecisionKind; on_date: string; note: string | null }[];
+  decisions: { id: string; kind: DecisionKind; label?: string | null; on_date: string; note: string | null }[];
 };
 export const personInfo = async (contact: string) => ok(await supabase.rpc('personas_person', { p_contact: contact })) as PersonInfo | null;
 
 // ---------- Decisiones ----------
 
-export type DecisionRow = { id: string; contact_id: string; name: string; kind: DecisionKind; on_date: string; note: string | null; mine: boolean };
-export const recordDecision = async (contact: string, kind: DecisionKind, on: string | null, note: string) =>
-  ok(await supabase.rpc('personas_decision', { p_contact: contact, p_kind: kind, p_on: on, p_note: note.trim() || null })) as DecisionState & { id: string };
+export type DecisionRow = { id: string; contact_id: string; name: string; kind: DecisionKind; label?: string | null; on_date: string; note: string | null; mine: boolean };
+export const recordDecision = async (contact: string, kind: DecisionKind, on: string | null, note: string, label = '') =>
+  ok(await supabase.rpc('personas_decision', { p_contact: contact, p_kind: kind, p_on: on, p_note: note.trim() || null,
+    ...(label.trim() ? { p_label: label.trim() } : {}) })) as DecisionState & { id: string };
 export const recentDecisions = async () => ok(await supabase.rpc('personas_decisions_recent')) as DecisionRow[];
 /** Borra el renglón de la lista. La ficha de la persona no cambia (sus fechas se corrigen desde la ficha). */
 export async function removeDecision(id: string): Promise<void> {

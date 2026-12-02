@@ -7,7 +7,7 @@ import { PickerModal } from '@/components/Picker';
 import { Button, Card, SectionTitle, Tag } from '@/components/ui';
 import { CareButtons } from '@/components/CareMarks';
 import {
-  DECISION_LABEL, DEFAULT_COURSE, agoText, daysSinceDay, isStale, lessonNames, lessonProgress, memberLessons, showDay,
+  decisionName, DEFAULT_COURSE, agoText, daysSinceDay, isStale, lessonNames, lessonProgress, memberLessons, showDay,
 } from '@/lib/personas';
 import {
   discActive, discLesson, discStart, discTeacher, memberClassSet, peopleSettings, personInfo, teacherChoices, type PeopleSettings, type PersonInfo,
@@ -121,7 +121,7 @@ export function PersonasPanel({ c, onChanged }: { c: Person; onChanged?: () => v
           <SectionTitle>{tx('Decisiones')}</SectionTitle>
           {info.decisions.map((d) => (
             <Text key={d.id} style={line}>
-              <Text style={{ fontWeight: '700' }}>{DECISION_LABEL[d.kind]}</Text> · {showDay(d.on_date)}{d.note ? ` · ${d.note}` : ''}
+              <Text style={{ fontWeight: '700' }}>{decisionName(d)}</Text> · {showDay(d.on_date)}{d.note ? ` · ${d.note}` : ''}
             </Text>
           ))}
           <Button title={tx('Anotar una decisión')} icon="heart" variant="outline" small onPress={() => router.push({ pathname: '/decisiones', params: { persona: c.id } } as unknown as Href)} />

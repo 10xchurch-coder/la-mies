@@ -97,11 +97,15 @@ export function sortDisciples<T extends Pick<DiscRow, 'name' | 'last_met' | 'sta
 
 // ---------- Decisiones ----------
 
-export type DecisionKind = 'saved' | 'baptized' | 'member' | 'rededicated';
-export const DECISION_KINDS: DecisionKind[] = ['saved', 'baptized', 'member', 'rededicated'];
+export type DecisionKind = 'saved' | 'baptized' | 'member' | 'rededicated' | 'service' | 'missions' | 'assurance' | 'other';
+export const DECISION_KINDS: DecisionKind[] = ['saved', 'baptized', 'member', 'rededicated', 'service', 'missions', 'assurance', 'other'];
 export const DECISION_LABEL: Record<DecisionKind, string> = {
   get saved() { return tx('Fue salvo'); }, get baptized() { return tx('Se bautizó'); }, get member() { return tx('Se hizo miembro'); }, get rededicated() { return tx('Se reconcilió con Dios'); },
+  get service() { return tx('Se entregó al servicio a tiempo completo'); }, get missions() { return tx('Se entregó a las misiones'); },
+  get assurance() { return tx('Recibió seguridad de salvación'); }, get other() { return tx('Otra'); },
 };
+/** El nombre que se muestra: el texto propio si es "Otra". */
+export const decisionName = (d: { kind: DecisionKind; label?: string | null }) => (d.kind === 'other' && d.label) ? d.label : DECISION_LABEL[d.kind];
 
 /** Lo que devuelve la base al anotar una decisión: cómo quedó la persona. */
 export type DecisionState = { in_discipleship: boolean; has_followup: boolean; in_member_class: boolean; is_member: boolean; baptized: boolean };

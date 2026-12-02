@@ -8,7 +8,7 @@ import { Header, Screen } from '@/components/Screen';
 import { PickerModal } from '@/components/Picker';
 import { Button, Card, Choice, Field, SectionTitle } from '@/components/ui';
 import { listProfiles, updateContact } from '@/lib/api';
-import { DECISION_KINDS, DECISION_LABEL, nextSteps, parseDay, showDay, type DecisionKind, type NextStep } from '@/lib/personas';
+import { DECISION_KINDS, decisionName, nextSteps, parseDay, showDay, type DecisionKind, type NextStep } from '@/lib/personas';
 import { discStart, memberClassSet, personChoices, recentDecisions, recordDecision, removeDecision, teacherChoices, type DecisionRow } from '@/lib/personasApi';
 import { errorMessage } from '@/lib/supabase';
 import { useAuth } from '@/store/auth';
@@ -25,14 +25,16 @@ export default function Decisiones() {
   const [people, setPeople] = useState<Choice_[]>([]);
   const [who, setWho] = useState<Choice_ | null>(null);
   const [kind, setKind] = useState<DecisionKind | null>(null);
-  const [day, setDay] = useState('');
+  const today = () => showDay(new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+  const [day, setDay] = useState(today);
+  const [label, setLabel] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [picker, setPicker] = useState<null | 'person' | 'teacher' | 'followup'>(null);
   const [teachers, setTeachers] = useState<Choice_[]>([]);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   // Después de guardar: la persona, lo que se anotó y los pasos que faltan.
-  const [after, setAfter] = useState<{ who: Choice_; kind: DecisionKind; steps: NextStep[] } | null>(null);
+  const [after, setAfter] = useState<{ who: Choice_; kind: DecisionKind; label: string; steps: NextStep[] } | null>(null);
   const [recent, setRecent] = useState<DecisionRow[]>([]);
 
   const loadRecent = useCallback(() => { recentDecisions().then(setRecent).catch(() => undefined); }, []);
@@ -50,13 +52,14 @@ export default function Decisiones() {
   const save = async () => {
     if (!who) return Alert.alert(tx('Falta la persona'), tx('Tocá “Elegir persona”.'));
     if (!kind) return Alert.alert(tx('Falta la decisión'), tx('Elegí qué decisión tomó.'));
+    if (kind === 'other' && label.trim().length < 2) return Alert.alert(tx('Falta la decisión'), tx('Escribí qué decisión tomó.'));
     const on = parseDay(day);
     if (on === undefined) return Alert.alert(tx('Revisá la fecha'), tx('Escribila así: 15/03/2026. Si fue hoy, dejala vacía.'));
     setBusy(true);
     try {
-      const state = await recordDecision(who.id, kind, on, note);
-      setAfter({ who, kind, steps: nextSteps(kind, state) });
-      setKind(null); setDay(''); setNote('');
+      const state = await recordDecision(who.id, kind, on, note, kind === 'other' ? label : '');
+      setAfter({ who, kind, label: label.trim(), steps: nextSteps(kind, state) });
+      setKind(null); setDay(today()); setNote(''); setLabel('');
       if (!persona) setWho(null);
       loadRecent();
     } catch (e) {
@@ -95,7 +98,7 @@ export default function Decisiones() {
           <Card style={{ gap: 10, borderColor: colors.green, borderWidth: 2, backgroundColor: colors.greenSoft }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Feather name="check-circle" size={20} color={colors.greenText} />
-              <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: colors.greenText }}>{tx('Anotado: {name} · {DECISION_LABEL}', { name: after.who.name, DECISION_LABEL: DECISION_LABEL[after.kind].toLowerCase() })}</Text>
+              <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: colors.greenText }}>{tx('Anotado: {name} · {DECISION_LABEL}', { name: after.who.name, DECISION_LABEL: decisionName(after).toLowerCase() })}</Text>
             </View>
             {after.steps.length ? <Text style={{ fontSize: 14, color: colors.text }}>{tx('¿Qué sigue?')}</Text> : <Text style={{ fontSize: 14, color: colors.text }}>{tx('Su ficha ya quedó al día.')}</Text>}
             {after.steps.map(stepButton)}
@@ -107,8 +110,9 @@ export default function Decisiones() {
           <SectionTitle>{tx('1. ¿Quién?')}</SectionTitle>
           <Button title={who ? who.name : tx('Elegir persona')} icon={who ? 'user' : 'search'} variant="outline" onPress={() => setPicker('person')} />
           <SectionTitle>{tx('2. ¿Qué decisión tomó?')}</SectionTitle>
-          <Choice columns={2} options={kinds.map((k) => ({ value: k, label: DECISION_LABEL[k] }))} value={kind} onChange={setKind} />
-          <Field label={tx('3. ¿Qué día?')} hint={tx('(vacío = hoy)')} value={day} onChangeText={setDay} placeholder="dd/mm/aaaa" keyboardType="numbers-and-punctuation" maxLength={10} />
+          <Choice columns={2} options={kinds.map((k) => ({ value: k, label: decisionName({ kind: k }) }))} value={kind} onChange={setKind} />
+          {kind === 'other' ? <Field label={tx('¿Cuál?')} value={label} onChangeText={setLabel} maxLength={80} placeholder={tx('Ej: se entregó al ministerio de música')} /> : null}
+          <Field label={tx('3. ¿Qué día?')} hint={tx('(ya dice hoy; cambiala si fue otro día)')} value={day} onChangeText={setDay} placeholder="dd/mm/aaaa" keyboardType="numbers-and-punctuation" maxLength={10} />
           <Field label={tx('Nota')} hint={tx('(si querés)')} value={note} onChangeText={setNote} multiline maxLength={500} placeholder={tx('Ej: después del culto, con su mamá')} />
           <Button title={tx('Guardar')} icon="check" onPress={save} loading={busy} />
         </Card>
@@ -118,7 +122,7 @@ export default function Decisiones() {
           <Card key={d.id} style={{ padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Pressable style={{ flex: 1, gap: 2 }} accessibilityRole="button" onPress={() => router.push({ pathname: '/contacto/[id]', params: { id: d.contact_id } })}>
               <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{d.name}</Text>
-              <Text style={{ fontSize: 13, color: colors.text }}>{DECISION_LABEL[d.kind]} · {showDay(d.on_date)}</Text>
+              <Text style={{ fontSize: 13, color: colors.text }}>{decisionName(d)} · {showDay(d.on_date)}</Text>
               {d.note ? <Text style={{ fontSize: 12, color: colors.muted }}>{d.note}</Text> : null}
             </Pressable>
             {isStaff || d.mine ? (

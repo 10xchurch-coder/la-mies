@@ -646,6 +646,12 @@ export async function addSuggestion(body: string, anonymous: boolean): Promise<v
   const { data: u } = await supabase.auth.getUser();
   ok(await supabase.from('suggestions').insert({ body, anonymous, user_id: u.user?.id }));
 }
+/** Borra una sugerencia (el pastor o la secretaría, o quien la escribió). */
+export async function deleteSuggestion(id: string): Promise<void> {
+  const r = await supabase.from('suggestions').delete().eq('id', id).select('id');
+  if (r.error) throw r.error;
+  if (!r.data?.length) throw new Error(tx('No tenés permiso para borrar esto.'));
+}
 export async function answerSuggestion(id: string, status: SuggestionRow['status'], reply: string | null): Promise<void> {
   ok(await supabase.from('suggestions').update({ status, reply }).eq('id', id));
 }
