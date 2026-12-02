@@ -31,8 +31,8 @@ create policy prayer_sheets_rw on public.prayer_sheets for all to authenticated
   with check (church_id = public.current_church_id() and public.prayer_sheet_can());
 grant select, insert, update on public.prayer_sheets to authenticated;
 
--- La dirección de la bandera (miniatura de 80 px de Wikimedia Commons).
-create or replace function public.commons_thumb(p_file text, p_width int default 80) returns text
+-- La dirección de la bandera (miniatura de 120 px de Wikimedia Commons: solo sirven los tamaños estándar).
+create or replace function public.commons_thumb(p_file text, p_width int default 120) returns text
 language sql immutable as $$
   select case when p_file is null then null else
     'https://upload.wikimedia.org/wikipedia/commons/thumb/' || substr(md5(replace(p_file, ' ', '_')), 1, 1) || '/' ||

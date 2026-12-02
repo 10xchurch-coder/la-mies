@@ -38,11 +38,8 @@ export const SPANISH_COUNTRIES: { code: string; name: string }[] = [
 export const countryFlag = (code: string) => `https://flagcdn.com/w80/${code.toLowerCase()}.png`;
 export const countryName = (code: string) => SPANISH_COUNTRIES.find((c) => c.code === code.toLowerCase())?.name ?? (code.toUpperCase() === 'US' ? 'Estados Unidos' : code.toUpperCase());
 
-/** "Provincia de Misiones" → "Misiones"; "Departamento de Itapúa" → "Itapúa". */
-export function regionShort(name: string): string {
-  return name.replace(/^(Provincia|Departamento|Región|Estado|Comunidad|Distrito|Municipio|Gobernación) (de la |de los |de las |del |de )?/i, '')
-    .replace(/^Región Metropolitana de /i, '') || name;
-}
+export { regionShort } from './regionName';
+import { regionShort } from './regionName';
 
 /** Qué palabra usar para las divisiones del país. */
 export function regionWord(country: string): string {

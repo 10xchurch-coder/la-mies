@@ -75,3 +75,12 @@ test('la planilla modelo se vuelve a leer sin perder nada', () => {
   assert.equal(r.days[0].reference, 'Juan 3:16');
   assert.equal(r.days[0].on_date, '2027-01-01');
 });
+
+import { regionShort } from '../src/lib/regionName';
+test('los nombres de las provincias quedan cortos pero completos', () => {
+  assert.equal(regionShort('Provincia de La Pampa'), 'La Pampa');
+  assert.equal(regionShort('Provincia de Misiones'), 'Misiones');
+  assert.equal(regionShort('Departamento de Itapúa'), 'Itapúa');
+  assert.equal(regionShort('Región Metropolitana de Santiago'), 'Santiago');
+  assert.equal(regionShort('Ciudad Autónoma de Buenos Aires'), 'Ciudad Autónoma de Buenos Aires');
+});
