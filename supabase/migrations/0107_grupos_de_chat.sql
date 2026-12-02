@@ -42,34 +42,34 @@ alter table public.chat_groups enable row level security;
 alter table public.chat_group_members enable row level security;
 alter table public.group_messages enable row level security;
 
-create or replace function public.is_group_member(p_group uuid) returns boolean
+create or replace function public.is_chat_group_member(p_group uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.chat_group_members m join public.chat_groups g on g.id = m.group_id
                  where m.group_id = p_group and m.profile_id = auth.uid() and g.church_id = public.current_church_id())
 $$;
-create or replace function public.is_group_admin(p_group uuid) returns boolean
+create or replace function public.is_chat_group_admin(p_group uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.chat_group_members m join public.chat_groups g on g.id = m.group_id
                  where m.group_id = p_group and m.profile_id = auth.uid() and m.admin and g.church_id = public.current_church_id())
 $$;
 
 drop policy if exists chat_groups_read on public.chat_groups;
-create policy chat_groups_read on public.chat_groups for select to authenticated using (public.is_group_member(id));
+create policy chat_groups_read on public.chat_groups for select to authenticated using (public.is_chat_group_member(id));
 drop policy if exists chat_group_members_read on public.chat_group_members;
-create policy chat_group_members_read on public.chat_group_members for select to authenticated using (public.is_group_member(group_id));
+create policy chat_group_members_read on public.chat_group_members for select to authenticated using (public.is_chat_group_member(group_id));
 grant select on public.chat_groups, public.chat_group_members to authenticated;
 
 drop policy if exists group_messages_read on public.group_messages;
 create policy group_messages_read on public.group_messages for select to authenticated
-  using (church_id = public.current_church_id() and public.is_group_member(group_id));
+  using (church_id = public.current_church_id() and public.is_chat_group_member(group_id));
 drop policy if exists group_messages_insert on public.group_messages;
 create policy group_messages_insert on public.group_messages for insert to authenticated
-  with check (church_id = public.current_church_id() and user_id = auth.uid() and public.is_group_member(group_id)
-              and (public.is_group_admin(group_id) or not (select g.only_admins from public.chat_groups g where g.id = group_id))
+  with check (church_id = public.current_church_id() and user_id = auth.uid() and public.is_chat_group_member(group_id)
+              and (public.is_chat_group_admin(group_id) or not (select g.only_admins from public.chat_groups g where g.id = group_id))
               and exists (select 1 from public.profiles p where p.id = auth.uid() and p.disabled_at is null));
 drop policy if exists group_messages_delete on public.group_messages;
 create policy group_messages_delete on public.group_messages for delete to authenticated
-  using (church_id = public.current_church_id() and (user_id = auth.uid() or public.is_group_admin(group_id)));
+  using (church_id = public.current_church_id() and (user_id = auth.uid() or public.is_chat_group_admin(group_id)));
 grant select, insert, delete on public.group_messages to authenticated;
 alter publication supabase_realtime add table public.group_messages;
 
@@ -118,7 +118,7 @@ create or replace function public.group_add(p_group uuid, p_people uuid[]) retur
 language plpgsql security definer set search_path = public as $$
 declare n int;
 begin
-  if not public.is_group_admin(p_group) then raise exception 'Solo los administradores del grupo suman personas'; end if;
+  if not public.is_chat_group_admin(p_group) then raise exception 'Solo los administradores del grupo suman personas'; end if;
   insert into public.chat_group_members (group_id, profile_id)
   select p_group, p.id from public.profiles p where p.id = any (coalesce(p_people, '{}')) and p.church_id = public.current_church_id() and p.disabled_at is null
   on conflict do nothing;
@@ -130,8 +130,8 @@ end $$;
 create or replace function public.group_remove(p_group uuid, p_person uuid) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if p_person <> auth.uid() and not public.is_group_admin(p_group) then raise exception 'Solo los administradores sacan personas del grupo'; end if;
-  if not public.is_group_member(p_group) then raise exception 'No estás en este grupo'; end if;
+  if p_person <> auth.uid() and not public.is_chat_group_admin(p_group) then raise exception 'Solo los administradores sacan personas del grupo'; end if;
+  if not public.is_chat_group_member(p_group) then raise exception 'No estás en este grupo'; end if;
   delete from public.chat_group_members where group_id = p_group and profile_id = p_person;
   if not exists (select 1 from public.chat_group_members where group_id = p_group and admin) then
     update public.chat_group_members set admin = true
@@ -143,7 +143,7 @@ end $$;
 create or replace function public.group_update(p_group uuid, p_name text, p_description text, p_only_admins boolean) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_group_admin(p_group) then raise exception 'Solo los administradores cambian el grupo'; end if;
+  if not public.is_chat_group_admin(p_group) then raise exception 'Solo los administradores cambian el grupo'; end if;
   if length(btrim(coalesce(p_name, ''))) < 2 then raise exception 'Poné un nombre al grupo'; end if;
   update public.chat_groups set name = btrim(p_name), description = nullif(btrim(coalesce(p_description, '')), ''), only_admins = coalesce(p_only_admins, false) where id = p_group;
 end $$;
@@ -151,9 +151,12 @@ end $$;
 create or replace function public.group_set_admin(p_group uuid, p_person uuid, p_admin boolean) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_group_admin(p_group) then raise exception 'Solo los administradores nombran administradores'; end if;
+  if not public.is_chat_group_admin(p_group) then raise exception 'Solo los administradores nombran administradores'; end if;
   update public.chat_group_members set admin = p_admin where group_id = p_group and profile_id = p_person;
-  if not exists (select 1 from public.chat_group_members where group_id = p_group and admin) then raise exception 'El grupo tiene que tener al menos un administrador'; end if;
+  if not exists (select 1 from public.chat_group_members where group_id = p_group and admin)
+     and not exists (select 1 from public.chat_groups where id = p_group and auto_kind is not null) then
+    raise exception 'El grupo tiene que tener al menos un administrador';
+  end if;
 end $$;
 
 create or replace function public.group_mute(p_group uuid, p_muted boolean) returns void
@@ -180,7 +183,7 @@ create or replace function public.group_members(p_group uuid) returns table (pro
 language sql stable security definer set search_path = public as $$
   select p.id, coalesce(p.display_name, 'Alguien'), (select k.photo_path from public.contacts k where k.profile_id = p.id limit 1), m.admin, p.id = auth.uid()
   from public.chat_group_members m join public.profiles p on p.id = m.profile_id
-  where m.group_id = p_group and public.is_group_member(p_group)
+  where m.group_id = p_group and (public.is_chat_group_member(p_group) or public.is_chat_group_admin(p_group))
   order by m.admin desc, p.display_name
 $$;
 
@@ -191,7 +194,7 @@ language sql stable security definer set search_path = public as $$
   select m.id, m.user_id, coalesce(p.display_name, 'Alguien'), (select k.photo_path from public.contacts k where k.profile_id = m.user_id limit 1),
          m.body, m.created_at, m.user_id = auth.uid(), m.kind, m.attachment_path, m.attachment_name, m.attachment_size, m.lat, m.lng, m.live_until, m.live_updated_at
   from public.group_messages m left join public.profiles p on p.id = m.user_id
-  where m.group_id = p_group and m.church_id = public.current_church_id() and public.is_group_member(p_group)
+  where m.group_id = p_group and m.church_id = public.current_church_id() and public.is_chat_group_member(p_group)
     and not public.is_blocked_by_me(m.user_id) and (p_before is null or m.created_at < p_before)
   order by m.created_at desc
   limit least(greatest(coalesce(p_limit, 60), 1), 200)
@@ -237,7 +240,7 @@ language sql stable security definer set search_path to 'public' as $$
     when 'ministry' then p_ministry is not null
       and exists (select 1 from public.ministries m where m.id = p_ministry and m.church_id = public.current_church_id())
       and (public.is_ministry_member(p_ministry) or public.is_ministry_leader(p_ministry))
-    when 'group' then p_ministry is not null and public.is_group_member(p_ministry)
+    when 'group' then p_ministry is not null and public.is_chat_group_member(p_ministry)
     else false end
 $$;
 
@@ -318,7 +321,7 @@ begin
     insert into public.outing_chat_messages (church_id, user_id, kind, body, lat, lng, live_until, live_updated_at)
     values (v_church, auth.uid(), v_kind, v_body, p_lat, p_lng, v_until, now()) returning id into v_id;
   elsif p_room = 'group' then
-    if (select g.only_admins from public.chat_groups g where g.id = p_ministry) and not public.is_group_admin(p_ministry) then
+    if (select g.only_admins from public.chat_groups g where g.id = p_ministry) and not public.is_chat_group_admin(p_ministry) then
       raise exception 'En este grupo solo escriben los administradores.';
     end if;
     insert into public.group_messages (church_id, group_id, user_id, kind, body, lat, lng, live_until, live_updated_at)
@@ -373,7 +376,7 @@ language sql stable security definer set search_path to 'public' as $$
     when 'ministry' then exists (select 1 from public.ministry_messages m where m.id = p_message and m.church_id = public.current_church_id()
       and public.chat_can_access('ministry', m.ministry_id))
     when 'group' then exists (select 1 from public.group_messages m where m.id = p_message and m.church_id = public.current_church_id()
-      and public.is_group_member(m.group_id))
+      and public.is_chat_group_member(m.group_id))
     when 'dm' then exists (select 1 from public.dm_messages m where m.id = p_message and m.church_id = public.current_church_id()
       and auth.uid() in (m.sender_id, m.recipient_id))
     when 'pastor' then exists (select 1 from public.pastor_messages m where m.id = p_message and m.church_id = public.current_church_id()

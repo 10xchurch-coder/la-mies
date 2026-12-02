@@ -5,7 +5,10 @@ import { tx } from './i18n';
 export type GroupRow = {
   id: string; name: string; members: number; admin: boolean; muted: boolean; only_admins: boolean; description: string | null;
   last_body: string | null; last_kind: string | null; last_name: string | null; last_mine: boolean | null; last_at: string; unread: number;
+  auto: boolean; listed: boolean;
 };
+export type JoinableGroup = { id: string; name: string; description: string | null; members: number; auto: boolean; requested: boolean };
+export type GroupRequest = { profile_id: string; name: string; photo_path: string | null; created_at: string };
 export type GroupMember = { profile_id: string; name: string; photo_path: string | null; admin: boolean; me: boolean };
 export type GroupTemplate = 'mujeres' | 'varones' | 'jovenes' | 'equipo' | 'maestros';
 
@@ -33,6 +36,17 @@ export const groupUpdate = async (id: string, name: string, description: string,
 };
 export const groupSetAdmin = async (id: string, person: string, admin: boolean) => { ok(await supabase.rpc('group_set_admin', { p_group: id, p_person: person, p_admin: admin })); };
 export const groupMute = async (id: string, muted: boolean) => { ok(await supabase.rpc('group_mute', { p_group: id, p_muted: muted })); };
+
+/** Suma o saca a cada uno de los grupos automáticos (Mujeres, Varones, Adolescentes) según su ficha. */
+export const chatAutoSync = async () => { await supabase.rpc('chat_auto_sync_mine'); };
+export const groupsToJoin = async () => (ok(await supabase.rpc('groups_to_join')) ?? []) as JoinableGroup[];
+/** 'entro' = ya está adentro, 'pedido' = espera que un administrador lo acepte, 'ya' = ya era del grupo. */
+export const groupRequestJoin = async (id: string) => ok(await supabase.rpc('group_request_join', { p_group: id })) as 'entro' | 'pedido' | 'ya';
+export const groupRequests = async (id: string) => (ok(await supabase.rpc('group_requests', { p_group: id })) ?? []) as GroupRequest[];
+export const groupRequestAnswer = async (id: string, person: string, yes: boolean) => {
+  ok(await supabase.rpc('group_request_answer', { p_group: id, p_person: person, p_yes: yes }));
+};
+export const groupSetListed = async (id: string, listed: boolean) => { ok(await supabase.rpc('group_set_listed', { p_group: id, p_listed: listed })); };
 
 /** La última línea del grupo, como en la lista de WhatsApp. */
 export function groupPreview(g: GroupRow): string {

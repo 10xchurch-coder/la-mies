@@ -1,11 +1,11 @@
 // Mensajes, como WhatsApp: arriba "Chats" (conversaciones privadas) y "Grupos" (los grupos donde estoy, y armar uno nuevo).
 import React, { useCallback, useMemo, useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Empty, Loading, RowLink, Segmented, Tag } from '@/components/ui';
-import { groupPreview, myGroups, type GroupRow } from '@/lib/groups';
+import { chatAutoSync, groupPreview, groupRequestJoin, groupsToJoin, myGroups, type GroupRow, type JoinableGroup } from '@/lib/groups';
 import { Face } from '@/components/Face';
 import { pastorUnread } from '@/lib/api';
 import { norm } from '@/lib/desk';
@@ -27,12 +27,34 @@ export default function Mensajes() {
   const { ver } = useLocalSearchParams<{ ver?: string }>();
   const [tab, setTab] = useState<'chats' | 'grupos'>(ver === 'grupos' ? 'grupos' : 'chats');
   const [groups, setGroups] = useState<GroupRow[] | null>(null);
+  const [joinable, setJoinable] = useState<JoinableGroup[]>([]);
+  const [joining, setJoining] = useState<string | null>(null);
+
+  const loadGroups = useCallback(() => {
+    myGroups().then(setGroups).catch(() => setGroups((old) => old ?? []));
+    groupsToJoin().then(setJoinable).catch(() => undefined);
+  }, []);
 
   useFocusEffect(useCallback(() => {
-    myGroups().then(setGroups).catch(() => setGroups((old) => old ?? []));
+    loadGroups();
+    // Pone a cada uno en Mujeres, Varones o Adolescentes según su ficha, y vuelve a cargar.
+    chatAutoSync().then(loadGroups).catch(() => undefined);
     dmInbox().then(setRows).catch(() => setRows((old) => old ?? []));
     pastorUnread().then(setPm).catch(() => undefined);
-  }, []));
+  }, [loadGroups]));
+
+  const join = async (g: JoinableGroup) => {
+    setJoining(g.id);
+    try {
+      const r = await groupRequestJoin(g.id);
+      if (r === 'pedido') Alert.alert(tx('Pedido enviado'), tx('Los administradores de “{name}” van a ver tu pedido.', { name: g.name }));
+      loadGroups();
+    } catch (e) {
+      Alert.alert(tx('No se pudo'), (e as Error).message);
+    } finally {
+      setJoining(null);
+    }
+  };
 
   const open = (id: string, name: string) => router.push({ pathname: '/mensajes/[id]', params: { id, name } } as unknown as Href);
   const startNew = () => {
@@ -80,6 +102,25 @@ export default function Mensajes() {
                 </Card>
               </Pressable>
             ))}
+            {joinable.length ? (
+              <>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted, marginTop: 8 }}>{tx('Grupos a los que podés entrar')}</Text>
+                {joinable.map((g) => (
+                  <Card key={g.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }}>
+                    <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: colors.bgSoft, alignItems: 'center', justifyContent: 'center' }}>
+                      <Feather name="users" size={22} color={colors.muted} />
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }} numberOfLines={1}>{g.name}</Text>
+                      <Text numberOfLines={2} style={{ fontSize: 12, color: colors.muted }}>{g.description || tx('{n} personas', { n: g.members })}</Text>
+                    </View>
+                    {g.requested ? <Tag text={tx('Pedido enviado')} tone="gray" /> : (
+                      <Button title={g.auto ? tx('Volver') : tx('Pedir entrar')} small loading={joining === g.id} onPress={() => join(g)} />
+                    )}
+                  </Card>
+                ))}
+              </>
+            ) : null}
           </>
         ) : picking ? (
           <>

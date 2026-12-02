@@ -10,7 +10,7 @@ import { Button, Card, Field, Loading, SectionTitle, Tag, Toggle } from '@/compo
 import { Face } from '@/components/Face';
 import { norm } from '@/lib/desk';
 import { dmPeople, type DmPerson } from '@/lib/dm';
-import { groupAdd, groupMembers, groupMute, groupRemove, groupSetAdmin, groupUpdate, myGroups, type GroupMember, type GroupRow } from '@/lib/groups';
+import { groupAdd, groupMembers, groupMute, groupRemove, groupRequestAnswer, groupRequests, groupSetAdmin, groupSetListed, groupUpdate, myGroups, type GroupMember, type GroupRequest, type GroupRow } from '@/lib/groups';
 import { errorMessage } from '@/lib/supabase';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
@@ -31,10 +31,12 @@ export default function GrupoInfo() {
   const [people, setPeople] = useState<DmPerson[] | null>(null);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
+  const [requests, setRequests] = useState<GroupRequest[]>([]);
 
   const load = useCallback(() => {
     myGroups().then((l) => { const x = l.find((r) => r.id === id) ?? null; setG(x); if (x) { setName(x.name); setDesc(x.description ?? ''); } }).catch(() => setG(null));
     groupMembers(id).then(setMembers).catch(() => undefined);
+    groupRequests(id).then(setRequests).catch(() => setRequests([]));
   }, [id]);
   useFocusEffect(load);
   const fail = (e: unknown) => Alert.alert(tx('No se pudo'), errorMessage(e));
@@ -61,6 +63,34 @@ export default function GrupoInfo() {
             <Toggle label={tx('Solo los administradores escriben (grupo de avisos)')} value={g.only_admins} onChange={(v) => groupUpdate(id, g.name, g.description ?? '', v).then(load).catch(fail)} />
           </Card>
         ) : g.description ? <Card><Text style={{ fontSize: 14, color: colors.text }}>{g.description}</Text></Card> : null}
+
+        {g.auto ? (
+          <Card style={{ backgroundColor: colors.greenSoft }}>
+            <Text style={{ fontSize: 13, color: colors.greenText }}>{tx('Grupo automático: la app suma sola a cada persona según su ficha (sexo, edad y teléfono). El que sale puede volver cuando quiera desde Mensajes → Grupos.')}</Text>
+          </Card>
+        ) : g.admin ? (
+          <Card style={{ gap: 6 }}>
+            <Toggle label={tx('Que otros lo vean y pidan entrar')} value={g.listed} onChange={(v) => groupSetListed(id, v).then(load).catch(fail)} />
+          </Card>
+        ) : null}
+
+        {g.admin && requests.length ? (
+          <>
+            <SectionTitle>{tx('Piden entrar ({n})', { n: requests.length })}</SectionTitle>
+            <Card style={{ padding: 0 }}>
+              {requests.map((r, i) => (
+                <View key={r.profile_id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
+                  <Face name={r.name} path={r.photo_path} size={38} />
+                  <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.text }}>{r.name}</Text>
+                  <Button title={tx('Aceptar')} small onPress={() => groupRequestAnswer(id, r.profile_id, true).then(load).catch(fail)} />
+                  <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel={tx('Rechazar a {name}', { name: r.name })} onPress={() => groupRequestAnswer(id, r.profile_id, false).then(load).catch(fail)}>
+                    <Feather name="x" size={22} color={colors.muted} />
+                  </Pressable>
+                </View>
+              ))}
+            </Card>
+          </>
+        ) : null}
 
         <Card style={{ gap: 6 }}>
           <Toggle label={tx('Silenciar (no me avisa al teléfono)')} value={g.muted} onChange={(v) => groupMute(id, v).then(load).catch(fail)} />
@@ -104,7 +134,7 @@ export default function GrupoInfo() {
             </View>
           ))}
         </Card>
-        <Button title={tx('Salir del grupo')} icon="log-out" variant="danger" onPress={() => ask(tx('¿Salir del grupo?'), tx('Dejás de ver los mensajes de “{name}”.', { name: g.name }), tx('Salir'),
+        <Button title={tx('Salir del grupo')} icon="log-out" variant="danger" onPress={() => ask(tx('¿Salir del grupo?'), g.auto ? tx('Dejás de ver los mensajes de “{name}”. Podés volver cuando quieras desde Mensajes → Grupos.', { name: g.name }) : tx('Dejás de ver los mensajes de “{name}”.', { name: g.name }), tx('Salir'),
           () => groupRemove(id, members.find((m) => m.me)?.profile_id ?? '').then(() => router.replace('/mensajes?ver=grupos' as Href)).catch(fail))} />
       </Screen>
     </View>
