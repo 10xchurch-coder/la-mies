@@ -4,7 +4,7 @@
 // (QR o chip) o se escribe su código. Si no coinciden, el chico no queda marcado como retirado.
 // Al registrar la entrada también se le toma la asistencia.
 import React, { useCallback, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Keyboard, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import QRCode from 'react-native-qrcode-svg';
@@ -12,7 +12,7 @@ import { Header, Screen } from '@/components/Screen';
 import { Face } from '@/components/Face';
 import { Button, Card, Choice, Field, Loading, SectionTitle } from '@/components/ui';
 import { TicketScanner, scannerAvailable } from '@/components/TicketScanner';
-import { checkinsToday, childPickupAdults, searchPeople, type CheckinRow, type PickupAdult } from '@/lib/api';
+import { addPerson, checkinsToday, childPickupAdults, searchPeople, type CheckinRow, type PickupAdult } from '@/lib/api';
 import { roleLabel } from '@/lib/families';
 import { checkInChildTags, childTags, pickupChild, type ChildTags } from '@/lib/chips';
 import { nfcBuilt, nfcState, readChip, writeChip } from '@/lib/nfc';
@@ -33,6 +33,12 @@ export default function Ninos() {
   const [q, setQ] = useState('');
   const [sugg, setSugg] = useState<{ id: string; name: string; photo_path: string | null }[]>([]);
   const [brought, setBrought] = useState('');
+  // Paso 2 de la entrada: el chico ya elegido, y quiénes de su familia lo suelen traer.
+  const [kid, setKid] = useState<{ id: string | null; name: string } | null>(null);
+  const [kidAdults, setKidAdults] = useState<PickupAdult[]>([]);
+  const [bq, setBq] = useState('');
+  const [bsugg, setBsugg] = useState<{ id: string; name: string; photo_path: string | null }[]>([]);
+  const bt = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [tags, setTags] = useState<ChildTags | null>(null);          // las etiquetas del último chico que entró (o las que se pidieron de nuevo)
   const [nfc, setNfc] = useState<'ok' | 'off' | 'none'>('none');
   const [wrote, setWrote] = useState<{ child?: boolean; adult?: boolean }>({});
@@ -65,14 +71,34 @@ export default function Ninos() {
     t.current = setTimeout(() => searchPeople(v.trim()).then((r) => setSugg(r.slice(0, 6))).catch(() => setSugg([])), 250);
   };
 
-  const checkIn = async (p: { id: string; name: string }) => {
+  /** Paso 1: se elige al chico (o se escribe su nombre si es nuevo). El teclado se cierra y se sugiere quién lo trae. */
+  const pickKid = (p: { id: string | null; name: string }) => {
+    Keyboard.dismiss();
+    setKid(p); setQ(''); setSugg([]); setBq(''); setBsugg([]); setBrought(''); setKidAdults([]);
+    if (p.id) childPickupAdults([p.id]).then(setKidAdults).catch(() => undefined);
+  };
+  const onBq = (v: string) => {
+    setBq(v); setBrought(v);
+    if (bt.current) clearTimeout(bt.current);
+    if (v.trim().length < 2) { setBsugg([]); return; }
+    bt.current = setTimeout(() => searchPeople(v.trim()).then((r) => setBsugg(r.slice(0, 5))).catch(() => setBsugg([])), 250);
+  };
+  /** Paso 2: entra. `who` es quien lo trae (o nadie). Un chico nuevo se anota como visita. */
+  const checkIn = async (who: string | null) => {
+    if (!kid) return;
+    Keyboard.dismiss();
+    setBusy(true);
     try {
-      setTags(await checkInChildTags(p.id, room, brought.trim() || null));
+      let id = kid.id;
+      if (!id) id = (await addPerson({ name: kid.name.trim(), status: 'visitor' } as Parameters<typeof addPerson>[0])).id;
+      setTags(await checkInChildTags(id, room, who?.trim() || null));
       setWrote({});
-      setQ(''); setSugg([]);
+      setKid(null); setBq(''); setBsugg([]); setBrought('');
       load();
     } catch (e) {
       Alert.alert(tx('No se pudo'), errorMessage(e));
+    } finally {
+      setBusy(false);
     }
   };
   const again = (r: CheckinRow) => childTags(r.id).then((x) => { setTags(x); setWrote({}); }).catch((e) => Alert.alert(tx('No se pudo'), errorMessage(e)));
@@ -161,20 +187,56 @@ export default function Ninos() {
         {web ? React.createElement('style', null, '@media print { [data-noprint] { display: none !important; } [data-badge] { break-inside: avoid; margin-bottom: 8px; } body { background: #fff !important; } }') : null}
         <View {...hide} style={{ gap: 16 }}>
           <SectionTitle>{tx('Entrada##chicos')}</SectionTitle>
-          <Choice columns={1} options={ROOMS.map((r) => ({ value: r, label: tx(r) }))} value={room} onChange={setRoom} />
-          <Field label={tx('Quién lo trae')} hint={tx('(opcional)')} value={brought} onChangeText={setBrought} placeholder={tx('Su mamá, su abuela…')} />
-          <Field label={tx('Nombre del chico')} value={q} onChangeText={onQ} placeholder={tx('Buscar')} autoCapitalize="words" />
-          {sugg.length ? (
-            <Card style={{ padding: 0 }}>
-              {sugg.map((p, i) => (
-                <Pressable key={p.id} onPress={() => checkIn(p)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
-                  <Face name={p.name} path={p.photo_path} size={32} />
-                  <Text style={{ flex: 1, fontSize: 15, fontWeight: '600', color: colors.text }}>{p.name}</Text>
-                  <Text style={{ fontSize: 13, fontWeight: '800', color: colors.green }}>{tx('Entra')}</Text>
-                </Pressable>
+          <Choice columns={3} options={ROOMS.map((r) => ({ value: r, label: tx(r) }))} value={room} onChange={setRoom} />
+          {!kid ? (
+            <>
+              <Field label={tx('1. ¿Quién entra?')} value={q} onChangeText={onQ} placeholder={tx('Escribí el nombre del chico')} autoCapitalize="words" returnKeyType="done"
+                onSubmitEditing={() => { if (q.trim().length >= 2) pickKid(sugg[0] && sugg[0].name.toLowerCase() === q.trim().toLowerCase() ? sugg[0] : { id: null, name: q.trim() }); }} />
+              {q.trim().length >= 2 ? (
+                <Card style={{ padding: 0 }}>
+                  {sugg.map((p, i) => (
+                    <Pressable key={p.id} onPress={() => pickKid(p)} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
+                      <Face name={p.name} path={p.photo_path} size={32} />
+                      <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: colors.text }}>{p.name}</Text>
+                      <Feather name="chevron-right" size={18} color={colors.green} />
+                    </Pressable>
+                  ))}
+                  <Pressable onPress={() => pickKid({ id: null, name: q.trim() })} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: sugg.length ? 1 : 0, borderTopColor: colors.border, backgroundColor: colors.greenSoft }}>
+                    <Feather name="user-plus" size={20} color={colors.green} />
+                    <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.greenText }}>{tx('Es nuevo: anotar a “{name}”', { name: q.trim() })}</Text>
+                  </Pressable>
+                </Card>
+              ) : null}
+            </>
+          ) : (
+            <Card style={{ gap: 10, borderColor: colors.green, borderWidth: 2 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Feather name="smile" size={22} color={colors.green} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 18, fontWeight: '900', color: colors.text }}>{kid.name}</Text>
+                  <Text style={{ fontSize: 12, color: colors.muted }}>{kid.id ? tx(room) : tx('Nuevo · se anota como visita · {room}', { room: tx(room) })}</Text>
+                </View>
+                <Text onPress={() => setKid(null)} accessibilityRole="button" style={{ fontSize: 13, fontWeight: '700', color: colors.blueText, padding: 6 }}>{tx('Cambiar')}</Text>
+              </View>
+              <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('2. ¿Quién lo trae?')}</Text>
+              {kidAdults.map((a) => (
+                <Button key={a.contact_id} title={tx('Lo trae {name} ({role})', { name: a.name, role: roleLabel(a.role).toLowerCase() })} icon="log-in" onPress={() => checkIn(a.name)} loading={busy} />
               ))}
+              <Field label={kidAdults.length ? tx('Otra persona') : tx('Nombre de quien lo trae')} hint={tx('(si querés)')} value={bq} onChangeText={onBq} placeholder={tx('Buscar o escribir el nombre')} autoCapitalize="words" returnKeyType="done" onSubmitEditing={() => Keyboard.dismiss()} />
+              {bsugg.length ? (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                  {bsugg.map((p) => (
+                    <Pressable key={p.id} onPress={() => { Keyboard.dismiss(); setBq(p.name); setBrought(p.name); setBsugg([]); }} accessibilityRole="button"
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1.5, borderColor: colors.input }}>
+                      <Face name={p.name} path={p.photo_path} size={24} />
+                      <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text }}>{p.name}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
+              <Button title={brought.trim() ? tx('Entra · lo trae {name}', { name: brought.trim() }) : tx('Entra')} icon="check" variant={kidAdults.length && !brought.trim() ? 'outline' : undefined} onPress={() => checkIn(brought)} loading={busy} />
             </Card>
-          ) : q.trim().length >= 2 ? <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Si no aparece, cargalo como hijo en la ficha de su papá o mamá (se le crea la ficha sola).')}</Text> : null}
+          )}
         </View>
 
         {tags ? (
