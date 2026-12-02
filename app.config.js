@@ -10,5 +10,9 @@ module.exports = ({ config }) => {
     config.android = { ...config.android, config: { ...(config.android?.config ?? {}), googleMaps: { apiKey: mapsKey } } };
   }
   config.extra = { ...(config.extra ?? {}), googleMapsAndroid: !!mapsKey };
+  // iPhone sin NFC por ahora (ver react-native.config.js): sin el permiso ni el "entitlement" del lector de chips.
+  if (process.env.EAS_BUILD_PLATFORM === 'ios') {
+    config.plugins = (config.plugins ?? []).filter((p) => (Array.isArray(p) ? p[0] : p) !== 'react-native-nfc-manager');
+  }
   return config;
 };
