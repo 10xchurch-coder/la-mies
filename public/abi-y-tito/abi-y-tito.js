@@ -171,8 +171,29 @@
     update();
   }
 
+
+  /* ---------- Cuánto falta ---------- */
+  function progress(el, data) {
+    var total = data.libros.length, ready = data.libros.filter(function (b) { return b.listo; }).length;
+    var videos = data.config.videos_listos || 0, classes = total;
+    function bar(label, n, of, note) {
+      var pct = Math.max(2, Math.round(n / of * 100));
+      return '<div class="ayt-bar"><div class="top">' + label + '<span>' + n + ' de ' + of + (note ? ' · ' + note : '') +
+        '</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+    }
+    el.innerHTML = '<div class="ayt-bars">' + bar('Clases para maestros escritas', classes, total, '¡listas!') +
+      bar('Libros publicados', ready, total) + bar('Videos animados', videos, total, 'el primero está en camino') + '</div>';
+  }
+  function stats(el, data) {
+    var total = data.libros.length, ready = data.libros.filter(function (b) { return b.listo; }).length;
+    el.innerHTML = '<div class="ayt-stats"><div class="ayt-stat"><b>' + total + '</b><span>historias, una por semana</span></div>' +
+      '<div class="ayt-stat"><b>' + ready + '</b><span>libros ya publicados</span></div>' +
+      '<div class="ayt-stat"><b>' + total + '</b><span>clases ya escritas</span></div>' +
+      '<div class="ayt-stat"><b>$0</b><span>para las familias: todo es gratis</span></div></div>';
+  }
+
   load(function (data) {
-    var map = { shelf: shelf, book: book, donate: donate };
+    var map = { shelf: shelf, book: book, donate: donate, progress: progress, stats: stats };
     var els = document.querySelectorAll('[data-ayt]');
     for (var i = 0; i < els.length; i++) {
       var f = map[els[i].getAttribute('data-ayt')];
