@@ -9,6 +9,7 @@ import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Choice, Field, Loading, SectionTitle } from '@/components/ui';
+import { aiPhotoConsent } from '@/lib/aiConsent';
 import { addFinAttachment, addFinCategory, finAccounts, finCategories, finEntry, finFunds, finVendorHistory, finCategoryUsage, readReceipt, saveFinEntry, readBankBalance, bankIncomeGuess, saveBankSnapshot } from '@/lib/api';
 import { pickAndUploadReceipt, signedUrl, type FinPhoto } from '@/lib/files';
 import { fmtDateShort, fmtMoney, isoDate, parseDateAR, parseMoney } from '@/lib/format';
@@ -113,6 +114,7 @@ export default function Movimiento() {
       if (!p) return;
       setPhotos((x) => [...x, { ...p, kind: 'receipt' }]);
       if (/\.pdf$/i.test(p.path)) return;
+      if (!(await aiPhotoConsent())) return;
       setReading(true); setReadNote(null);
       const r = await readReceipt(p.path, outCats.map((c) => c.name)).catch(() => null);
       setReading(false);
@@ -144,6 +146,7 @@ export default function Movimiento() {
       const bank = accounts.find((a) => a.kind === 'bank');
       if (!bank || /\.pdf$/i.test(p.path)) return;
       setAccount(bank.id);
+      if (!(await aiPhotoConsent())) { setReadNote(tx('Escribí el monto que entró.')); return; }
       setReading(true); setReadNote(null);
       const bal = await readBankBalance(p.path).catch(() => null);
       if (bal === null) { setReading(false); setReadNote(tx('No pude leer el saldo en la captura. Escribí el monto que entró.')); return; }
