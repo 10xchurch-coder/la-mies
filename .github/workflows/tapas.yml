@@ -1,0 +1,28 @@
+# Trae un .zip de imágenes (por ejemplo las tapas de Abi y Tito) y las guarda en el repositorio.
+name: Guardar imágenes desde un zip
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Dirección del .zip
+        required: true
+      carpeta:
+        description: Carpeta donde guardarlas
+        required: true
+        default: public/abi-y-tito/tapas
+permissions:
+  contents: write
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sfL "${{ inputs.url }}" -o /tmp/img.zip
+          mkdir -p "${{ inputs.carpeta }}"
+          unzip -o -j /tmp/img.zip -d "${{ inputs.carpeta }}"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "${{ inputs.carpeta }}"
+          git commit -m "Imágenes guardadas en ${{ inputs.carpeta }}" || echo "sin cambios"
+          git push
