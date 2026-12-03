@@ -730,7 +730,7 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
   <button class="b b-trigo enviar" type="submit">Enviar mis respuestas</button>
   <p class="err" id="err" role="alert"></p>
 </form>
-<div class="ok" id="ok"><img src="logo.png" alt="" width="56" height="64" style="object-fit:contain"><h2>¡Muchísimas gracias!</h2><p>Tus respuestas ya llegaron. Las vamos a leer una por una.</p><p>Si quieres ver lo que estamos construyendo, entra a <a href="https://lamies.app">lamies.app</a>.</p></div>
+<div class="ok" id="ok"><img src="logo.png" alt="" width="56" height="64" style="object-fit:contain"><h2>¡Muchísimas gracias!</h2><p>Tus respuestas ya llegaron. Las vamos a leer una por una.</p><p>En unos segundos te llevamos a <a href="https://lamies.app">lamies.app</a> para que veas lo que estamos construyendo.</p></div>
 </main>
 <script>
 (function(){
@@ -768,7 +768,7 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
       headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c', Authorization: 'Bearer sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c' },
       body: JSON.stringify({ p: p })
     }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || 'Error'); }); })
-      .then(function(){ f.style.display = 'none'; document.getElementById('ok').style.display = 'block'; scrollTo(0, 0); })
+      .then(function(){ f.style.display = 'none'; document.getElementById('ok').style.display = 'block'; scrollTo(0, 0); setTimeout(function(){ location.href = 'https://lamies.app'; }, 4000); })
       .catch(function(x){ err.textContent = x.message || 'No se pudo enviar. Prueba de nuevo.'; b.disabled = false; b.textContent = 'Enviar mis respuestas'; });
   });
 })();
