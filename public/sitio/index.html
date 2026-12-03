@@ -1000,13 +1000,13 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
       <div class="plan" aria-live="polite">
         <div id="cPlan">
           <p class="plan-k" id="cK">Plan hasta 300 personas activas</p>
-          <p class="plan-m"><b id="cM">$59</b><span>por mes</span></p>
-          <p class="plan-x" id="cX">Unos $0,49 por persona</p>
+          <p class="plan-m"><b id="cM">US$59</b><span>dólares por mes</span></p>
+          <p class="plan-x" id="cX">Unos US$0,49 por persona</p>
           <div class="anual">
             <span class="anual-t">−20%<small>pagando el año</small></span>
             <p class="anual-k">Si pagas el año junto</p>
-            <p class="anual-p"><s id="cS">$708</s><b id="cA">$566</b><span>por año</span></p>
-            <p class="anual-a" id="cAh">Ahorras $142. Son más de dos meses de regalo.</p>
+            <p class="anual-p"><s id="cS">US$708</s><b id="cA">US$566</b><span>dólares por año</span></p>
+            <p class="anual-a" id="cAh">Ahorras US$142. Son más de dos meses de regalo.</p>
           </div>
         </div>
         <div class="plan-esp" id="cEsp" hidden><b>Armamos un plan a tu medida.</b><p>Para iglesias de más de 3.000 personas, redes de iglesias y convenciones.</p><a class="b b-tinta" data-cfg="mailto" href="#">Escribirnos</a></div>
@@ -1018,7 +1018,7 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
       <div><b>Tu gente no paga nada</b>Paga la iglesia. Para cada hermano, la app es gratis.</div>
       <div><b>¿Iglesia recién plantada?</b>Tenemos un plan especial. <a data-cfg="mailto" href="#">Escríbenos</a>.</div>
     </div>
-    <p class="fino">Precios en dólares por mes. Se pueden pagar en pesos al valor del dólar del día. <a href="condiciones.html">Ver las condiciones</a>.</p>
+    <p class="fino"><b>Todos los precios están en dólares estadounidenses (US$).</b> Se pueden pagar en pesos al valor del dólar del día. <a href="condiciones.html">Ver las condiciones</a>.</p>
   </div>
 </section>
 <section class="sec emp" id="lista">
@@ -1078,7 +1078,7 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
     <div>
       <details open><summary>¿Cómo empiezo?</summary><p>Tocas “Sumar mi iglesia”, llenas una hoja de 5 minutos y tu iglesia queda creada. <span data-tiendas="no">Se usa desde el navegador de cualquier teléfono o computadora, y la app para iPhone y Android está por salir en las tiendas.</span><span data-tiendas="si" hidden>Se usa con la app de App Store o Google Play, y también desde el navegador de una computadora.</span></p></details>
       <details><summary>¿Puedo probarla antes de anotar mi iglesia?</summary><p>Sí. <a data-cfg="demo" href="#" target="_blank" rel="noopener">Entra a la iglesia de ejemplo</a> y toca todo. No pide registrarte y no se guarda nada.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 4 meses son gratis. Después, desde $29 por mes para iglesias de hasta 100 personas activas, con 20% de descuento si pagas el año junto. <a href="#precios">Ver los planes</a>.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 4 meses son gratis. Después, desde US$29 por mes para iglesias de hasta 100 personas activas, con 20% de descuento si pagas el año junto. <a href="#precios">Ver los planes</a>.</p></details>
       <details><summary>¿Qué pasa cuando terminan los 4 meses?</summary><p>Te avisamos antes, con el plan que le toca a tu iglesia y su precio. Como no pedimos tarjeta, no hay cobros sorpresa. Si decides no seguir, puedes ver y bajar tus datos, y no se borra nada durante 12 meses.</p></details>
       <details><summary>¿Mi gente tiene que pagar algo?</summary><p>No. Paga la iglesia, según cuántas personas activas tiene. Para cada hermano, la app es gratis.</p></details>
       <details><summary>¿Los niños y las visitas cuentan en el precio?</summary><p>No. Solo cuentan los miembros y asistentes regulares de 13 años o más que estuvieron activos en los últimos 90 días.</p></details>
@@ -1320,11 +1320,11 @@ footer .redes a:hover,.redes-fin a:hover{background:rgba(255,255,255,.1);text-de
       if (mas) return;
       var p = PLANES.filter(function(x){ return n <= x[0]; })[0];
       $('cK').textContent = 'Plan hasta ' + miles(p[0]) + ' personas activas';
-      $('cM').textContent = '$' + miles(p[1]);
-      $('cX').textContent = 'Unos $' + (p[1] / n).toFixed(2).replace('.', ',') + ' por persona';
-      $('cS').textContent = '$' + miles(p[3]);
-      $('cA').textContent = '$' + miles(p[2]);
-      $('cAh').textContent = 'Ahorras $' + miles(p[3] - p[2]) + '. Son más de dos meses de regalo.';
+      $('cM').textContent = 'US$' + miles(p[1]);
+      $('cX').textContent = 'Unos US$' + (p[1] / n).toFixed(2).replace('.', ',') + ' por persona';
+      $('cS').textContent = 'US$' + miles(p[3]);
+      $('cA').textContent = 'US$' + miles(p[2]);
+      $('cAh').textContent = 'Ahorras US$' + miles(p[3] - p[2]) + '. Son más de dos meses de regalo.';
     };
     R.addEventListener('input', calc); calc();
   }

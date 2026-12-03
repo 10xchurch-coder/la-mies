@@ -201,11 +201,11 @@
       if (mas) return;
       var p = PLANES.filter(function(x){ return n <= x[0]; })[0];
       $('cK').textContent = 'Plan hasta ' + miles(p[0]) + ' personas activas';
-      $('cM').textContent = '$' + miles(p[1]);
-      $('cX').textContent = 'Unos $' + (p[1] / n).toFixed(2).replace('.', ',') + ' por persona';
-      $('cS').textContent = '$' + miles(p[3]);
-      $('cA').textContent = '$' + miles(p[2]);
-      $('cAh').textContent = 'Ahorras $' + miles(p[3] - p[2]) + '. Son más de dos meses de regalo.';
+      $('cM').textContent = 'US$' + miles(p[1]);
+      $('cX').textContent = 'Unos US$' + (p[1] / n).toFixed(2).replace('.', ',') + ' por persona';
+      $('cS').textContent = 'US$' + miles(p[3]);
+      $('cA').textContent = 'US$' + miles(p[2]);
+      $('cAh').textContent = 'Ahorras US$' + miles(p[3] - p[2]) + '. Son más de dos meses de regalo.';
     };
     R.addEventListener('input', calc); calc();
   }
