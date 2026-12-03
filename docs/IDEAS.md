@@ -17,13 +17,13 @@ Las tres primeras para hacer (según la recomendación): 4 (pagos), 1 (turnos) y
 
 ## Segunda tanda
 
-- [ ] 9. **Página web de cada iglesia**: una página (por ejemplo lamies.app/victoria) hecha sola con los datos de la app (horarios, eventos, prédicas, cómo llegar). También se puede vender como extra.
+- [ ] 9. **Página web de cada iglesia**: una página (por ejemplo lamies.app/victoria) hecha sola con los datos de la app (horarios, eventos, prédicas, cómo llegar). Viene incluida en todos los planes, sin costo extra (punto de venta de la suscripción).
 - [ ] 10. **Mapa compartido entre iglesias**: iglesias de la misma ciudad ven qué cuadras ya visitó otra (sin datos de personas), y totales por red o convención.
 - [ ] 11. **Ayuda entre hermanos**: cuando alguien está enfermo o tuvo un bebé, una lista para anotarse a llevar comida, hacer mandados o llevar a la iglesia.
 - [ ] 13. **Oración urgente**: al cargar un pedido de oración hay un botón "Urgente". El pedido aparece enseguida arriba de todo en la app de cada hermano de la iglesia, como un anuncio bien visible, y queda ahí el resto de ese día.
 - [ ] 14. **Mi semana**: cada hermano ve lo suyo (lectura, asistencia, salidas) con rachas que animan a seguir.
-- [ ] 15. **Calendario en el teléfono**: los eventos de la iglesia aparecen solos en el calendario del teléfono.
-- [ ] 16. **WhatsApp para los que no tienen la app**: reciben el devocional y los avisos por WhatsApp.
+- [ ] 15. **Calendario en el teléfono**: con un toque en "Agregar al calendario", los eventos de la iglesia aparecen solos en el calendario del teléfono, con recordatorios. Incluido en todos los planes (punto de venta).
+- [ ] 16. **WhatsApp para los que no tienen la app**: reciben el devocional y los avisos por WhatsApp. Aprobada la idea, pero antes hay que averiguar bien el costo (WhatsApp cobra por mensaje) y decidir quién lo paga.
 - [ ] 17. **Metas para viajes y proyectos**: una página con la meta y cuánto se juntó (por ejemplo el viaje a Fuegos de Evangelismo).
 - [ ] 19. **Salud de la iglesia**: un puntaje simple (crecimiento, cuántos vuelven, rapidez del seguimiento) y cómo está comparada con iglesias parecidas, sin nombres.
 - [ ] 20. **Modo liviano**: la app más rápida y más chica para teléfonos viejos.
