@@ -29,3 +29,15 @@ Las tres primeras para hacer (según la recomendación): 4 (pagos), 1 (turnos) y
 - [ ] 20. **Modo liviano**: la app más rápida y más chica para teléfonos viejos.
 
 No se hacen por ahora: Testimonios y Portugués.
+
+## Tercera tanda (aprobadas el 3 de diciembre)
+
+- [ ] 24. **¿Cómo nos conociste?**: el visitante elige volante, puerta, amigo, Instagram, colectivo; el pastor ve qué trae más gente.
+- [ ] 25. **Vehículos de la iglesia**: registro de cada vehículo (service, combustible, seguro, quién maneja) con aviso antes de que venza algo. Se une al fondo de vehículos.
+- [ ] 26. **Papeles de la iglesia**: contrato de alquiler, seguros y permisos guardados, con aviso antes de que venzan.
+- [ ] 27. **Reservar salas**: calendario de salas y del edificio para que dos grupos no pidan lo mismo.
+- [ ] 28. **Futuros líderes**: quién está creciendo para liderar, capacitaciones hechas, ministerios donde sirvió, lista de pasos.
+- [ ] 29. **Plan de series de prédicas**: planear series con meses de anticipación; las notas de grupos pequeños y los devocionales se enganchan solos.
+- [ ] 30. **Informe anual de la iglesia**: un toque arma un PDF lindo del año (salidas, contactos, bautismos, asistencia, finanzas) para la asamblea o para los que apoyan.
+
+No se hacen por ahora: "Hoy llamá a…", "Mis 5 por los que oro" e "Invitar a toda una zona".
