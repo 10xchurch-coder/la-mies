@@ -41,3 +41,18 @@ No se hacen por ahora: Testimonios y Portugués.
 - [ ] 30. **Informe anual de la iglesia**: un toque arma un PDF lindo del año (salidas, contactos, bautismos, asistencia, finanzas) para la asamblea o para los que apoyan.
 
 No se hacen por ahora: "Hoy llamá a…", "Mis 5 por los que oro" e "Invitar a toda una zona".
+
+## Ministerio de música (aprobadas el 3 de diciembre, idea parecida a MultiTracks)
+
+Las grabaciones por instrumento de cada canción no se pueden copiar: cada iglesia sube las suyas o las compra. Todo lo demás se arma en La Mies y se une al modo presentación.
+
+- [ ] 31. **Lista de canciones de cada reunión**: el líder elige canciones, tono y orden; cada músico recibe aviso y confirma. Se une a turnos de servicio (#1).
+- [ ] 32. **Cifrados**: letra con acordes, cambiar el tono con un toque, sugerencia de capo y acordes en números.
+- [ ] 33. **Ensayo con pistas**: subir las pistas de la canción; cada músico sube o apaga su instrumento, baja la velocidad sin cambiar el tono y repite una parte difícil. (Necesita compilación nueva para las tiendas.)
+- [ ] 34. **Click y cuenta**: metrónomo a la velocidad de la canción y "uno, dos, tres, cuatro" antes de empezar.
+- [ ] 35. **Pads en todos los tonos**: fondo suave para oración y transiciones, hechos por nosotros (sin licencia). (Compilación nueva.)
+- [ ] 36. **En vivo**: desde un iPad, pistas a los parlantes, click solo en los auriculares de los músicos, un toque para saltar al coro o al puente. (Compilación nueva.)
+- [ ] 37. **Diapositivas que siguen la música**: la letra pasa sola con la pista en el modo presentación. (Compilación nueva.)
+- [ ] 38. **Pantalla de músicos**: otro teléfono o tablet en el escenario con letra, acordes y lo que viene.
+
+Empezar por 31 y 32 (se usan todas las semanas y no necesitan revisión de las tiendas).
