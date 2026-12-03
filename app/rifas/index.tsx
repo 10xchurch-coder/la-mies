@@ -35,6 +35,7 @@ export default function Rifas() {
             </Card>
           </Pressable>
         ))}
+        <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center', marginTop: 8 }}>{tx('Sorteo gratuito organizado por tu iglesia entre los presentes. No hay que pagar ni comprar nada para participar. Apple no patrocina ni participa de este sorteo.')}</Text>
       </Screen>
     </View>
   );
