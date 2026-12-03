@@ -42,6 +42,25 @@
       });
   }
 
+
+  function coverSrc(b, small) { return b.listo ? img(b.tapa, small ? 360 : 720) : BASE + b.portada + (small ? '-s.jpg' : '.jpg'); }
+  /* ---------- Pared de tapas ---------- */
+  function wall(el, data) {
+    var order = [5, 1, 14, 27, 2, 40, 9, 22, 3, 45, 33, 4, 18, 50, 25, 7, 36, 52, 11, 30];
+    el.innerHTML = order.map(function (n) { var b = data.libros[n - 1]; return '<img src="' + coverSrc(b, true) + '" alt="" loading="lazy">'; }).join('');
+  }
+  /* ---------- Los que ya salieron ---------- */
+  function ready(el, data) {
+    el.innerHTML = data.libros.filter(function (b) { return b.listo; }).map(function (b) {
+      return '<a class="ayt-rcard" href="/' + b.pagina + '"><img src="' + coverSrc(b, false) + '" alt="Tapa del libro ' + esc(b.titulo) + '" loading="lazy"><div><small>Libro ' + b.n + ' · ' + esc(b.tema) +
+        '</small><b>' + esc(b.titulo) + '</b><p>' + esc(b.desc) + '</p><span class="go">Leer gratis →</span></div></a>';
+    }).join('');
+  }
+  /* ---------- Botones de trimestre ---------- */
+  function qnav(el, data) {
+    el.innerHTML = data.categorias.map(function (c) { return '<a href="#trimestre-' + c.id + '" style="--c:' + c.color + '">' + c.id + ' · ' + esc(c.name) + '</a>'; }).join('');
+  }
+
   /* ---------- Estantería ---------- */
   function shelf(el, data) {
     var h = '';
@@ -49,7 +68,7 @@
       var list = data.libros.filter(function (b) { return b.cat === c.id; });
       var ready = list.filter(function (b) { return b.listo; }).length;
       h += '<div class="ayt-cat" id="trimestre-' + c.id + '" style="--c:' + c.color + '"><div class="ayt-cat-head"><h3>' + esc(c.name) +
-        '</h3><span>Trimestre ' + c.id + ' · libros ' + c.de + ' al ' + c.a + (ready ? ' · ' + ready + ' ya disponibles' : '') + '</span></div><div class="ayt-grid">';
+        '</h3><span>Trimestre ' + c.id + ' · libros ' + c.de + ' al ' + c.a + (ready ? ' · ' + ready + ' ya disponibles' : '') + '</span>' + (c.desc ? '<p>' + esc(c.desc) + '</p>' : '') + '</div><div class="ayt-grid">';
       list.forEach(function (b) {
         h += '<a class="ayt-item" href="' + bookUrl(b) + '">' + cover(b, c) + '<b>' + esc(b.titulo) + '</b><small>' +
           (b.listo ? 'Disponible · ' : 'Próximamente · clase lista · ') + esc(b.tema) + '</small></a>';
@@ -197,7 +216,7 @@
   }
 
   load(function (data) {
-    var map = { shelf: shelf, book: book, donate: donate, progress: progress, stats: stats };
+    var map = { shelf: shelf, book: book, donate: donate, progress: progress, stats: stats, wall: wall, ready: ready, qnav: qnav };
     var els = document.querySelectorAll('[data-ayt]');
     for (var i = 0; i < els.length; i++) {
       var f = map[els[i].getAttribute('data-ayt')];
