@@ -151,10 +151,8 @@ function UpcomingCover({ b, q, onPress }: { b: KidsUpcoming; q: KidsQuarter; onP
     >
       <View style={{ borderRadius: 12, overflow: 'hidden', backgroundColor: q.color, aspectRatio: 1 }}>
         <Image source={{ uri: upcomingCover(b.n, true) }} style={{ width: '100%', height: '100%' }} contentFit="cover" />
-        <View style={{ position: 'absolute', top: 5, left: 5, backgroundColor: '#FFD45C', borderRadius: 8, paddingHorizontal: 5, paddingVertical: 1 }}>
-          <Text style={{ color: '#0E1D28', fontSize: 8, fontWeight: '800' }}>{tx('Próximamente')}</Text>
-        </View>
       </View>
+      <Text style={{ fontSize: 10, fontWeight: '800', color: colors.blue, textAlign: 'center' }}>{tx('Próximamente')}</Text>
       <Text numberOfLines={2} style={{ fontSize: 11, color: colors.muted, textAlign: 'center' }}>{b.lesson}</Text>
     </Pressable>
   );

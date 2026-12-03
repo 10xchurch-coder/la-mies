@@ -27,7 +27,7 @@
     }
     if (b.portada) {
       return '<div class="ayt-cover' + (big ? ' big' : '') + '" style="--c:' + c.color + '"><img src="' + BASE + b.portada + (big ? '.jpg' : '-s.jpg') +
-        '" alt="Tapa del libro ' + esc(b.titulo) + ', próximamente" loading="lazy"><span class="badge">Próximamente</span></div>';
+        '" alt="Tapa del libro ' + esc(b.titulo) + ', próximamente" loading="lazy"></div>';
     }
     return '<div class="ayt-cover soon' + (big ? ' big' : '') + '" style="--c:' + c.color + '" role="img" aria-label="Tapa del libro ' + esc(b.titulo) + ', próximamente">' +
       '<span class="badge">Próximamente</span><span class="k">Abi y Tito</span><span class="t">' + esc(b.titulo) +
@@ -52,7 +52,7 @@
         '</h3><span>Trimestre ' + c.id + ' · libros ' + c.de + ' al ' + c.a + (ready ? ' · ' + ready + ' ya disponibles' : '') + '</span></div><div class="ayt-grid">';
       list.forEach(function (b) {
         h += '<a class="ayt-item" href="' + bookUrl(b) + '">' + cover(b, c) + '<b>' + esc(b.titulo) + '</b><small>' +
-          (b.listo ? 'Disponible · ' : 'Clase lista · ') + esc(b.tema) + '</small></a>';
+          (b.listo ? 'Disponible · ' : 'Próximamente · clase lista · ') + esc(b.tema) + '</small></a>';
       });
       h += '</div></div>';
     });
