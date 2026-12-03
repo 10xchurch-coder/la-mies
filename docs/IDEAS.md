@@ -1,0 +1,31 @@
+# Ideas para hacer (lista de Benjamin, 2 de diciembre de 2026)
+
+Ideas guardadas para hacer más adelante. Cuando una se hace, se marca con [x] y la fecha.
+
+## Primera tanda (las 8 primeras)
+
+- [ ] 1. **Turnos de servicio**: quién sirve cada domingo (ujieres, música, guardería, colectivo), recordatorio a cada uno y pedir cambio a otro.
+- [ ] 2. **Ruta de visitas**: elegir varias personas para visitar y la app las ordena en el mejor recorrido y abre Google Maps.
+- [ ] 3. **Imagen del resultado de la salida**: al terminar, un toque arma una imagen linda (cuadras, contactos) para compartir por WhatsApp.
+- [ ] 4. **Pagar dentro de la app**: la iglesia paga su plan con Mercado Pago o tarjeta, con aviso antes de que terminen los 4 meses gratis.
+- [ ] 5. **Uso por iglesia (para Central)**: qué funciones usa cada iglesia y cuáles iglesias dejaron de usarla.
+- [ ] 6. **Videos cortos de ayuda**: botón "¿Cómo se usa?" en cada pantalla principal con un video de 30 segundos.
+- [ ] 7. **Inicio según el rol**: el capitán ve salidas primero, el maestro su clase, los papás los chicos y el colectivo.
+- [ ] 8. **Funciona sin señal**: las salidas guardan todo sin señal y lo mandan al volver. Primero revisar cómo anda hoy.
+
+Las tres primeras para hacer: 4 (pagos), 1 (turnos) y 3 (imagen de la salida).
+
+## Segunda tanda
+
+- [ ] 9. **Página web de cada iglesia**: hecha sola con los datos de la app (horarios, eventos, prédicas, cómo llegar). También se puede vender como extra.
+- [ ] 10. **Mapa compartido entre iglesias**: iglesias de la misma ciudad ven qué cuadras ya visitó otra (sin datos de personas), y totales por red o convención.
+- [ ] 11. **Ayuda entre hermanos**: cuando alguien está enfermo o tuvo un bebé, una lista para anotarse a llevar comida, hacer mandados o llevar a la iglesia.
+- [ ] 12. **Testimonios**: los hermanos cuentan lo que Dios hizo; el pastor aprueba antes de que se vea.
+- [ ] 13. **Cadena de oración urgente**: un pedido urgente avisa al instante al equipo de oración.
+- [ ] 14. **Mi semana**: cada hermano ve lo suyo (lectura, asistencia, salidas) con rachas que animan a seguir.
+- [ ] 15. **Calendario en el teléfono**: los eventos de la iglesia aparecen solos en el calendario del teléfono.
+- [ ] 16. **WhatsApp para los que no tienen la app**: reciben el devocional y los avisos por WhatsApp.
+- [ ] 17. **Metas para viajes y proyectos**: una página con la meta y cuánto se juntó (por ejemplo el viaje a Fuegos de Evangelismo).
+- [ ] 18. **Portugués**: para llegar a iglesias de Brasil.
+- [ ] 19. **Salud de la iglesia**: un puntaje simple (crecimiento, cuántos vuelven, rapidez del seguimiento) y cómo está comparada con iglesias parecidas, sin nombres.
+- [ ] 20. **Modo liviano**: la app más rápida y más chica para teléfonos viejos.
