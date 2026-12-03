@@ -45,7 +45,17 @@ const NO_KEY = 'lamies.loc.no.';
  * Pide la ubicación mostrando antes el aviso. Devuelve qué permisos quedaron dados.
  * `quiet`: si la persona ya dijo "Ahora no" a este aviso, no se vuelve a mostrar solo (para pantallas que lo piden al abrir).
  */
-export async function askLocation(use: LocUse, opts: { background?: boolean; quiet?: boolean } = {}): Promise<{ fg: boolean; bg: boolean }> {
+// Si dos pantallas piden la ubicación a la vez (por ejemplo el mapa y el punto azul), se muestra un solo aviso.
+let pending: Promise<{ fg: boolean; bg: boolean }> | null = null;
+
+export function askLocation(use: LocUse, opts: { background?: boolean; quiet?: boolean } = {}): Promise<{ fg: boolean; bg: boolean }> {
+  if (pending) return pending.then(() => askOnce(use, opts));
+  const p = askOnce(use, opts).finally(() => { if (pending === p) pending = null; });
+  pending = p;
+  return p;
+}
+
+async function askOnce(use: LocUse, opts: { background?: boolean; quiet?: boolean }): Promise<{ fg: boolean; bg: boolean }> {
   const wantBg = !!opts.background && Platform.OS !== 'web';
   let fg = (await Location.getForegroundPermissionsAsync().catch(() => null))?.status === 'granted';
   let bg = wantBg ? (await Location.getBackgroundPermissionsAsync().catch(() => null))?.status === 'granted' : false;
