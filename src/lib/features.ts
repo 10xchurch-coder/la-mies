@@ -368,8 +368,12 @@ export const childrenOf = (key: FeatureKey): Feature[] => FEATURES.filter((f) =>
 export const topFeatures = (group: FeatureGroup): Feature[] => FEATURES.filter((f) => f.group === group && !f.parent);
 
 /** ¿Está prendida? Una parte está apagada si ella o la función de la que depende están apagadas. */
+// Funciones que este teléfono no puede tener (por ejemplo, chips NFC en el iPhone de esta versión).
+let platformOff: FeatureKey[] = [];
+export function setPlatformOff(keys: FeatureKey[]): void { platformOff = keys; }
+
 export function featureOn(disabled: Disabled, key: FeatureKey): boolean {
-  const off = disabled ?? [];
+  const off = [...(disabled ?? []), ...platformOff];
   if (off.includes(key)) return false;
   const parent = BY_KEY.get(key)?.parent;
   return !parent || !off.includes(parent);

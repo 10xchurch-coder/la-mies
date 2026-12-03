@@ -6,7 +6,7 @@ import { showActions } from '@/components/ActionSheet';
 import { supabase, errorMessage } from './supabase';
 import { tx } from './i18n';
 
-export type ReportKind = 'comment' | 'prayer' | 'ministry_message' | 'announcement' | 'church_chat' | 'outing_chat';
+export type ReportKind = 'comment' | 'prayer' | 'ministry_message' | 'announcement' | 'church_chat' | 'outing_chat' | 'group_message';
 
 const REASONS = ['Ofensivo o irrespetuoso', 'Contenido inapropiado', 'Información privada de otra persona', 'Spam o engaño', 'Otro motivo'];
 

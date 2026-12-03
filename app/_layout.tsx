@@ -38,6 +38,11 @@ import { loadTabs } from '@/lib/tabsPref';
 import { loadMenu } from '@/lib/menuPref';
 import { useOtaUpdates } from '@/lib/otaUpdates';
 import { startOfflineSync } from '@/lib/offline';
+import { nfcBuilt } from '@/lib/nfc';
+import { setPlatformOff } from '@/lib/features';
+
+// iPhone sin lector de chips en esta versión: la entrada con chip no aparece.
+if (Platform.OS === 'ios' && !nfcBuilt) setPlatformOff(['asistencia_chips']);
 import { bgAudioMode } from '@/lib/bgAudio';
 
 bgAudioMode(); // prédicas, radio y Biblia narrada siguen sonando con la pantalla bloqueada

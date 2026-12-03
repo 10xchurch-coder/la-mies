@@ -56,18 +56,18 @@ export default function Credenciales() {
         {web ? React.createElement('style', null, '@media print { [data-noprint] { display: none !important; } [data-badge] { break-inside: avoid; } body { background: #fff !important; } }') : null}
         <View {...(web ? ({ dataSet: { noprint: '1' } } as object) : {})} style={{ gap: 12 }}>
           <Card style={{ gap: 8 }}>
-            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('Credencial con QR y chip juntos')}</Text>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{nfcBuilt || web ? tx('Credencial con QR y chip juntos') : tx('Credencial con QR')}</Text>
             <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>
               {tx('1. Imprimí: desde la computadora, tocá “Imprimir”. Sale una credencial por persona con su nombre, su tipo de entrada y su código QR.')}
             </Text>
-            <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>
+            {nfcBuilt || web ? <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>
               {tx('2. Grabá el chip: pegale un chip a la credencial y, con un teléfono que lea NFC, tocá “Grabar chip” y apoyalo. El chip guarda el mismo código que el QR.')}
-            </Text>
+            </Text> : null}
             <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>
-              {tx('En la puerta se lee el chip o el QR, el que sea más rápido. Si un chip falla, el QR sirve igual.')}
+              {nfcBuilt || web ? tx('En la puerta se lee el chip o el QR, el que sea más rápido. Si un chip falla, el QR sirve igual.') : tx('En la puerta se lee el QR de la credencial.')}
             </Text>
-            {!web ? (
-              <Tag tone={nfc === 'ok' ? 'green' : 'amber'} text={nfc === 'ok' ? tx('Este teléfono puede grabar chips') : nfc === 'off' ? tx('Prendé el NFC en los ajustes del teléfono') : nfcBuilt ? tx('Este teléfono no tiene NFC') : tx('Para grabar chips hace falta la versión nueva de la app')} />
+            {!web ? (nfcBuilt ? 
+              <Tag tone={nfc === 'ok' ? 'green' : 'amber'} text={nfc === 'ok' ? tx('Este teléfono puede grabar chips') : nfc === 'off' ? tx('Prendé el NFC en los ajustes del teléfono') : nfcBuilt ? tx('Este teléfono no tiene NFC') : tx('Para grabar chips hace falta la versión nueva de la app')} /> : null
             ) : <Button title={tx('Imprimir las credenciales de esta lista')} icon="printer" onPress={print} />}
           </Card>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 46, borderRadius: 12, backgroundColor: colors.bgSoft, paddingHorizontal: 12 }}>

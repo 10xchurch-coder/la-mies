@@ -15,10 +15,10 @@ function ask(): Promise<boolean> {
     Alert.alert(
       tx('Para que el recorrido no se corte'),
       tx('Tu teléfono pone a dormir las apps con la pantalla apagada y la salida deja de marcar las calles. ') +
-        tx('Tocá "Permitir" y en el aviso que sigue elegí "Permitir" para que La Mies pueda seguir en segundo plano (solo usa el GPS durante una salida).'),
+        tx('Tocá "Abrir ajustes", buscá La Mies en la lista y elegí "No optimizar" (o "Sin restricciones") para que pueda seguir en segundo plano durante una salida.'),
       [
         { text: tx('Ahora no'), style: 'cancel', onPress: () => resolve(false) },
-        { text: tx('Permitir'), onPress: () => resolve(true) },
+        { text: tx('Abrir ajustes'), onPress: () => resolve(true) },
       ],
       { cancelable: false },
     );
@@ -35,14 +35,11 @@ export async function ensureNoBatteryOptimization(): Promise<void> {
     return;
   }
   if (!enabled || !(await ask())) return;
+  // Abre la lista de ahorro de batería del teléfono (no necesita permisos especiales; Google Play restringe el pedido directo).
   try {
-    await IntentLauncher.startActivityAsync(IntentLauncher.ActivityAction.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, { data: `package:${PKG}` });
+    await IntentLauncher.startActivityAsync(IntentLauncher.ActivityAction.IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
   } catch {
-    try {
-      await IntentLauncher.startActivityAsync(IntentLauncher.ActivityAction.IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-    } catch {
-      // sin pantalla de ajustes: seguimos igual
-    }
+    try { await IntentLauncher.startActivityAsync(IntentLauncher.ActivityAction.APPLICATION_DETAILS_SETTINGS, { data: `package:${PKG}` }); } catch { /* seguimos igual */ }
   }
 }
 

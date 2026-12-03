@@ -247,7 +247,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   };
 
   const excerpt = (m: ChatMessage) => (m.kind === 'image' ? tx('[Foto] {body}', { body: m.body }).trim() : m.kind === 'file' ? tx('[Documento] {attachment_name} {body}', { attachment_name: m.attachment_name ?? '', body: m.body }).trim() : m.kind === 'poll' ? tx('[Encuesta] {body}', { body: m.body }) : m.kind === 'location' || m.kind === 'live' ? tx('[Ubicación] {body}', { body: m.body }).trim() : m.body);
-  const modKind = room === 'church' ? 'church_chat' : room === 'outing' ? 'outing_chat' : 'ministry_message';
+  const modKind = room === 'church' ? 'church_chat' : room === 'outing' ? 'outing_chat' : room === 'group' ? 'group_message' : 'ministry_message';
 
   const options = (m: ChatMessage) => {
     const acts = [

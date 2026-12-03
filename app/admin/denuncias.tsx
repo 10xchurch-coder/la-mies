@@ -10,7 +10,7 @@ import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
 type Row = { id: string; kind: string; target_id: string; excerpt: string | null; reason: string | null; status: 'open' | 'removed' | 'kept'; created_at: string; author: { display_name: string } | null };
-const KIND: Record<string, string> = { get comment() { return tx('Comentario del devocional'); }, get prayer() { return tx('Pedido de oración'); }, get ministry_message() { return tx('Mensaje de ministerio'); }, get announcement() { return tx('Anuncio'); }, get profile() { return tx('Perfil'); } };
+const KIND: Record<string, string> = { get comment() { return tx('Comentario del devocional'); }, get prayer() { return tx('Pedido de oración'); }, get ministry_message() { return tx('Mensaje de ministerio'); }, get announcement() { return tx('Anuncio'); }, get profile() { return tx('Perfil'); }, get church_chat() { return tx('Chat de la iglesia'); }, get outing_chat() { return tx('Chat de la salida'); }, get group_message() { return tx('Mensaje de un grupo'); } };
 
 export default function Denuncias() {
   const [tab, setTab] = useState<'open' | 'done'>('open');

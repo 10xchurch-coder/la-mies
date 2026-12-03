@@ -41,8 +41,7 @@
         "FOREGROUND_SERVICE",
         "FOREGROUND_SERVICE_LOCATION",
         "USE_BIOMETRIC",
-        "USE_FINGERPRINT",
-        "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        "USE_FINGERPRINT"
       ],
       "config": {
         "googleMaps": {
@@ -55,17 +54,19 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
       ],
       "googleServicesFile": "./google-services.json"
     },
     "plugins": [
+      "./plugins/withStoreTexts",
       "expo-router",
       "expo-secure-store",
       [
         "expo-camera",
         {
-          "cameraPermission": "La Mies usa la cámara solo para leer el código QR de las entradas en la puerta de un evento.",
+          "cameraPermission": "La Mies usa la cámara para sacar la foto de una persona, mandar fotos en el chat y leer el código QR de las entradas en la puerta de un evento.",
           "recordAudioAndroid": false
         }
       ],
@@ -89,7 +90,7 @@
         "expo-image-picker",
         {
           "photosPermission": "La Mies usa tus fotos para poner la foto de cada persona y para mandar fotos en el chat.",
-          "cameraPermission": "La Mies usa la cámara para sacar la foto de cada persona y para mandar fotos en el chat.",
+          "cameraPermission": "La Mies usa la cámara para sacar la foto de una persona, mandar fotos en el chat y leer el código QR de las entradas en la puerta de un evento.",
           "microphonePermission": false
         }
       ],
