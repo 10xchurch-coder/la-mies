@@ -9,6 +9,9 @@ export type KidsUpcoming = { n: number; quarter: number; title: string; lesson: 
 export const KIDS_SITE = 'https://www.iglesiavictoria.com/';
 /** La página del libro en la web: la clase completa y el botón para ayudar a producirlo. */
 export const upcomingPage = (n: number) => `${KIDS_SITE}libro.html?n=${n}`;
+/** La tapa del libro (ya tiene el título). small = la versión chica para la grilla. */
+export const upcomingCover = (n: number, small = false) =>
+  `https://10xchurch-coder.github.io/la-mies/abi-y-tito/tapas/${n}${small ? '-s' : ''}.jpg`;
 /** La página para donar, con el libro ya marcado (o sin nada marcado). */
 export const donatePage = (n?: number) => `${KIDS_SITE}donar.html${n ? `?libros=${n}` : ''}`;
 

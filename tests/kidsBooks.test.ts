@@ -42,3 +42,13 @@ test('los 52 libros: del 5 al 52 por trimestre, con su página y su donación', 
   assert.equal(upcomingPage(27), 'https://www.iglesiavictoria.com/libro.html?n=27');
   assert.equal(donatePage(5), 'https://www.iglesiavictoria.com/donar.html?libros=5');
 });
+
+test('cada libro que viene tiene su tapa', async () => {
+  const { upcomingCover } = await import('../src/lib/kidsSeries');
+  const fs = await import('node:fs');
+  for (let n = 5; n <= 52; n++) {
+    assert.ok(fs.existsSync(`public/abi-y-tito/tapas/${n}-s.jpg`), `tapa ${n}`);
+    assert.ok(fs.existsSync(`public/abi-y-tito/tapas/${n}.jpg`), `tapa grande ${n}`);
+  }
+  assert.equal(upcomingCover(7, true), 'https://10xchurch-coder.github.io/la-mies/abi-y-tito/tapas/7-s.jpg');
+});

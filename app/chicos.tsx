@@ -9,7 +9,7 @@ import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Card, SectionTitle } from '@/components/ui';
 import { KIDS_PAGE, KIDS_TRAILER, KIND_ICON, kidsBooks, readyFirst, wixImage, type KidsBook, type KidsDownload } from '@/lib/kidsBooks';
-import { donatePage, kidsQuarters, kidsUpcoming, upcomingPage, type KidsQuarter, type KidsUpcoming } from '@/lib/kidsSeries';
+import { donatePage, kidsQuarters, kidsUpcoming, upcomingCover, upcomingPage, type KidsQuarter, type KidsUpcoming } from '@/lib/kidsSeries';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -149,12 +149,8 @@ function UpcomingCover({ b, q, onPress }: { b: KidsUpcoming; q: KidsQuarter; onP
       onPress={onPress}
       style={({ pressed }) => ({ width: '31%', gap: 4, opacity: pressed ? 0.75 : 1 })}
     >
-      <View style={{ borderRadius: 12, overflow: 'hidden', backgroundColor: q.color, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
-        <View style={{ position: 'absolute', top: -14, right: -14, width: 56, height: 56, borderRadius: 28, backgroundColor: 'rgba(255,255,255,0.16)' }} />
-        <View style={{ position: 'absolute', bottom: -18, left: -10, width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.12)' }} />
-        <Text style={{ color: '#FFF', fontSize: 8, fontWeight: '800', letterSpacing: 1 }}>ABI Y TITO</Text>
-        <Text numberOfLines={3} style={{ color: '#FFF', fontSize: 13, fontWeight: '900', textAlign: 'center', marginVertical: 3 }}>{b.title}</Text>
-        <Text style={{ color: '#FFF', fontSize: 9, opacity: 0.9 }}>{tx('Libro {n}', { n: b.n })}</Text>
+      <View style={{ borderRadius: 12, overflow: 'hidden', backgroundColor: q.color, aspectRatio: 1 }}>
+        <Image source={{ uri: upcomingCover(b.n, true) }} style={{ width: '100%', height: '100%' }} contentFit="cover" />
         <View style={{ position: 'absolute', top: 5, left: 5, backgroundColor: '#FFD45C', borderRadius: 8, paddingHorizontal: 5, paddingVertical: 1 }}>
           <Text style={{ color: '#0E1D28', fontSize: 8, fontWeight: '800' }}>{tx('Próximamente')}</Text>
         </View>
@@ -190,9 +186,12 @@ function UpcomingSheet({ b, onClose }: { b: KidsUpcoming | null; onClose: () => 
             <Text style={{ flex: 1, fontSize: 12, fontWeight: '800', color: colors.blue, letterSpacing: 0.6 }}>{tx('ABI Y TITO · {lesson}', { lesson: b.lesson.toUpperCase() })}</Text>
             <Pressable onPress={onClose} hitSlop={10} accessibilityLabel={tx('Cerrar')}><Feather name="x" size={22} color={colors.text} /></Pressable>
           </View>
-          <View>
+          <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+            <Image source={{ uri: upcomingCover(b.n, true) }} style={{ width: 96, height: 96, borderRadius: 12 }} contentFit="cover" accessibilityLabel={tx('Tapa del libro {title}', { title: b.title })} />
+            <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 22, fontWeight: '900', color: colors.text }}>{b.title}</Text>
             <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Libro {n}', { n: b.n })} · {q.name}</Text>
+            </View>
           </View>
           <Text style={{ fontSize: 14, color: colors.label, lineHeight: 20 }}>{tx('El libro, el libro para colorear y las diapositivas salen próximamente. La clase para los maestros ya está lista.')}</Text>
           <ActionButton solid icon="book-open" label={tx('Ver la clase')} onPress={() => open(upcomingPage(b.n))} />

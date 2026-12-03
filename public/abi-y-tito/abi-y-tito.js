@@ -25,6 +25,10 @@
       return '<div class="ayt-cover' + (big ? ' big' : '') + '" style="--c:' + c.color + '"><img src="' + img(b.tapa, big ? 720 : 360) +
         '" alt="Tapa del libro ' + esc(b.titulo) + '" loading="lazy"></div>';
     }
+    if (b.portada) {
+      return '<div class="ayt-cover' + (big ? ' big' : '') + '" style="--c:' + c.color + '"><img src="' + BASE + b.portada + (big ? '.jpg' : '-s.jpg') +
+        '" alt="Tapa del libro ' + esc(b.titulo) + ', próximamente" loading="lazy"><span class="badge">Próximamente</span></div>';
+    }
     return '<div class="ayt-cover soon' + (big ? ' big' : '') + '" style="--c:' + c.color + '" role="img" aria-label="Tapa del libro ' + esc(b.titulo) + ', próximamente">' +
       '<span class="badge">Próximamente</span><span class="k">Abi y Tito</span><span class="t">' + esc(b.titulo) +
       '</span><span class="n">Libro ' + b.n + '</span></div>';
