@@ -18,6 +18,7 @@ import { CONTENT_MAX_WIDTH, useLayout } from '@/lib/layout';
 import type { Cancellation, ChurchService, SheetRow } from '@/types';
 import { tx } from '@/lib/i18n';
 import { IfOn } from '@/components/IfOn';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -37,6 +38,7 @@ function defaultPick(services: ChurchService[]): { service: ChurchService | null
 
 export default function Asistencia() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [services, setServices] = useState<ChurchService[]>([]);
   const [service, setService] = useState<ChurchService | null>(null);
   const [date, setDate] = useState(isoDate(new Date()));
@@ -274,7 +276,7 @@ export default function Asistencia() {
           )}
         />
       )}
-      {isOff ? null : <View style={styles.bottom}>
+      {isOff ? null : <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, 16) + 12 }]}>
         <View style={{ flexDirection: 'row', gap: 8, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' }}>
         <TextInput value={quickName} onChangeText={setQuickName} placeholder={tx('Visita nueva: nombre y apellido')} placeholderTextColor="#8B918C" style={styles.quick} />
         <Button title={tx('Anotar')} small onPress={quickAdd} loading={adding} disabled={quickName.trim().length < 2} style={{ paddingHorizontal: 18 }} />

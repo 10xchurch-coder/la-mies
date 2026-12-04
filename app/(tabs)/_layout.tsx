@@ -3,6 +3,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { ALL_TABS, tabInfo, tabRoute, useTabs, type TabKey } from '@/lib/tabsPref';
 import { colors, toneOf, type Tone } from '@/theme';
@@ -33,6 +34,10 @@ export const unstable_settings = { initialRouteName: 'iglesia' };
 
 export default function TabsLayout() {
   const chosen = useTabs();
+  // En Android la barra de botones del teléfono (atrás, inicio, recientes) tapaba la barra de abajo:
+  // la altura se suma al espacio que ocupa la barra del teléfono (en iPhone queda igual que antes).
+  const insets = useSafeAreaInsets();
+  const bottomGap = Math.max(insets.bottom, 8);
   const { church } = useAuth();
   // Las pestañas de funciones que la iglesia apagó no se ven (Iglesia y Yo siempre quedan).
   const off = church?.disabled_features;
@@ -48,7 +53,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.green,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
-        tabBarStyle: { borderTopColor: colors.border, backgroundColor: colors.bg, height: 84, paddingTop: 6 },
+        tabBarStyle: { borderTopColor: colors.border, backgroundColor: colors.bg, height: 50 + bottomGap, paddingTop: 6, paddingBottom: bottomGap },
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
