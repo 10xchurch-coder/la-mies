@@ -104,7 +104,10 @@ export default function Iglesia() {
   };
 
   const refresh = useCallback(() => {
-    myUpcoming(21).then(setUpcoming).catch(() => undefined);
+    // "Esta semana te toca": solo hasta el domingo de esta semana (antes mostraba las próximas 3 semanas).
+    const hoy = new Date();
+    const domingo = isoDate(addDays(hoy, (7 - hoy.getDay()) % 7));
+    myUpcoming(7).then((rows) => setUpcoming(rows.filter((r) => r.on_date <= domingo))).catch(() => undefined);
     dailyFor(null).then((d) => {
       setDaily(d);
       if (d) dailySocial(d.on_date).then(setSocial).catch(() => undefined);
