@@ -56,3 +56,13 @@ Las grabaciones por instrumento de cada canción no se pueden copiar: cada igles
 - [ ] 38. **Pantalla de músicos**: otro teléfono o tablet en el escenario con letra, acordes y lo que viene.
 
 Empezar por 31 y 32 (se usan todas las semanas y no necesitan revisión de las tiendas).
+
+## Biblia (pedidas el 5 de diciembre)
+
+- [ ] 47. **Elegir cualquier color para subrayar**: después de los colores fijos, un botón para elegir el color que uno quiera.
+- [ ] 48. **"Palabras originales" solo en la KJV**: hoy aparece también en las versiones en español, pero el número de cada palabra (Strong) está atado al texto en inglés. Mostrarlo solo cuando se lee la KJV.
+- [ ] 49. **Palabras griegas y hebreas para las versiones en español**: conseguir los datos que unen cada palabra en español con su palabra original (toda la Biblia) para que la función ande también en RV1960 y las demás.
+- [ ] 50. **Comentario bíblico**: notas por versículo o capítulo al lado del texto.
+- [ ] 51. **Diccionario bíblico**: tocar una palabra o un nombre (persona, lugar) y ver qué significa.
+
+Para 49, 50 y 51 primero hay que encontrar fuentes que se puedan usar sin problemas de derechos (dominio público o con permiso).
