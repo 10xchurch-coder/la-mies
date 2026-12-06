@@ -635,9 +635,17 @@ export async function setRsvp(eventId: string, on: string, going: boolean): Prom
 export async function prayerList(): Promise<PrayerRow[]> {
   return ok(await supabase.rpc('prayer_list')) ?? [];
 }
-export async function addPrayer(body: string, visibility: PrayerRow['visibility'], people: string[], anonymous: boolean, category: 'salud' | 'salvacion' | 'otro' = 'otro'): Promise<void> {
+export async function addPrayer(body: string, visibility: PrayerRow['visibility'], people: string[], anonymous: boolean, category: 'salud' | 'salvacion' | 'otro' = 'otro', urgent = false): Promise<void> {
   const { data: u } = await supabase.auth.getUser();
-  ok(await supabase.from('prayer_requests').insert({ body, visibility, people, anonymous, user_id: u.user?.id, category }));
+  // "Urgente": el día lo pone la base (el de la iglesia); acá solo se marca.
+  const row: Record<string, unknown> = { body, visibility, people, anonymous, user_id: u.user?.id, category };
+  if (urgent && visibility === 'church') row.urgent_on = new Date().toISOString().slice(0, 10);
+  ok(await supabase.from('prayer_requests').insert(row));
+}
+export type UrgentPrayer = { id: string; author: string | null; body: string; created_at: string; prayed: number; i_prayed: boolean; mine: boolean };
+/** Los pedidos urgentes de hoy, para mostrar arriba de todo en el inicio. */
+export async function prayerUrgentToday(): Promise<UrgentPrayer[]> {
+  return ok(await supabase.rpc('prayer_urgent_today')) ?? [];
 }
 export async function setPrayed(id: string, prayed: boolean): Promise<void> {
   const { data: u } = await supabase.auth.getUser();

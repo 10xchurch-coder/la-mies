@@ -394,7 +394,7 @@ export type EventRegistration = {
 };
 export type PrayerRow = {
   id: string; user_id: string; author: string | null; body: string; visibility: 'church' | 'pastor' | 'people'; people: string[];
-  anonymous: boolean; answered_at: string | null; answer_note: string | null; created_at: string; prayed: number; i_prayed: boolean; mine: boolean;
+  anonymous: boolean; answered_at: string | null; answer_note: string | null; created_at: string; prayed: number; i_prayed: boolean; mine: boolean; urgent?: boolean;
 };
 export type Announcement = {
   id: string; church_id: string; author_id: string | null; title: string; body: string;

@@ -20,7 +20,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UpcomingList } from '@/components/Upcoming';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { dailyFor, dailySocial, setDailyLike, teamLive, liveState, listAnnouncements, listClasses, listMinistries, ministryMembers, myBiblePlan, myUpcoming, readingStreak, type BiblePlanRow } from '@/lib/api';
-import { pastorUnread } from '@/lib/api';
+import { pastorUnread, prayerUrgentToday, setPrayed, type UrgentPrayer } from '@/lib/api';
 import { dmUnread } from '@/lib/dm';
 import { planStatus } from '@/lib/biblePlan';
 import { parseReading } from '@/lib/bible';
@@ -59,6 +59,8 @@ export default function Iglesia() {
   const extras = useChurchExtras();
   const [live, setLive] = useState<{ id: string; title: string | null } | null>(null);
   const [upcoming, setUpcoming] = useState<UpcomingItem[]>([]);
+  // Pedidos de oración urgentes de hoy: van arriba de todo.
+  const [urgent, setUrgent] = useState<UrgentPrayer[]>([]);
   const [takesAttendance, setTakesAttendance] = useState(false);
   const [daily, setDaily] = useState<DailyContent | null>(null);
   const [streak, setStreak] = useState(0);
@@ -108,6 +110,7 @@ export default function Iglesia() {
     const hoy = new Date();
     const domingo = isoDate(addDays(hoy, (7 - hoy.getDay()) % 7));
     myUpcoming(7).then((rows) => setUpcoming(rows.filter((r) => r.on_date <= domingo))).catch(() => undefined);
+    prayerUrgentToday().then(setUrgent).catch(() => setUrgent([]));
     dailyFor(null).then((d) => {
       setDaily(d);
       if (d) dailySocial(d.on_date).then(setSocial).catch(() => undefined);
@@ -386,6 +389,22 @@ export default function Iglesia() {
       <Screen>
         <Text style={styles.hello}>{greeting()}{firstName ? `, ${firstName}` : ''}</Text>
         <SetupBanner />
+        {on('oracion') && on('oracion_urgente') ? urgent.map((u) => (
+          <Pressable key={u.id} onPress={() => router.push('/oracion' as Href)} accessibilityRole="button" accessibilityLabel={tx('Oración urgente')}
+            style={{ padding: 14, borderRadius: 16, backgroundColor: colors.redSoft, borderWidth: 1.5, borderColor: colors.red, gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Feather name="alert-circle" size={18} color={colors.redText} />
+              <Text style={{ flex: 1, fontSize: 12, fontWeight: '900', color: colors.redText, letterSpacing: 0.5 }}>{tx('ORACIÓN URGENTE')}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.redText }}>{u.author ?? tx('Un hermano')}</Text>
+            </View>
+            <Text style={{ fontSize: 15, color: colors.text, lineHeight: 21 }} numberOfLines={4}>{u.body}</Text>
+            <Pressable onPress={() => { setUrgent((list) => list.map((x) => (x.id === u.id ? { ...x, i_prayed: !x.i_prayed, prayed: x.prayed + (x.i_prayed ? -1 : 1) } : x))); setPrayed(u.id, !u.i_prayed).catch(() => refresh()); }}
+              accessibilityRole="button" style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: u.i_prayed ? colors.red : colors.bg }}>
+              <Feather name="heart" size={15} color={u.i_prayed ? '#FFF' : colors.redText} />
+              <Text style={{ fontSize: 13, fontWeight: '800', color: u.i_prayed ? '#FFF' : colors.redText }}>{u.i_prayed ? tx('Oré') : tx('Orar')}{u.prayed ? ` · ${u.prayed}` : ''}</Text>
+            </Pressable>
+          </Pressable>
+        )) : null}
         {menu.top ? menuBlock : null}
         {on('predicas') && tomorrow ? (
           <Pressable onPress={() => router.push(`/predica/${tomorrow.id}` as Href)} accessibilityRole="button">

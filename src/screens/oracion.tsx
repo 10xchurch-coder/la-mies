@@ -16,6 +16,7 @@ import type { PrayerRow, Profile } from '@/types';
 import { moderate, useHidden } from '@/lib/moderation';
 import { tx } from '@/lib/i18n';
 import { IfOn } from '@/components/IfOn';
+import { useFeatures } from '@/lib/useFeatures';
 import { CAT_LABEL, PRAYER_CATS, type PrayerCat } from '@/lib/prayerSheet';
 
 const VIS_LABEL = { church: 'Toda la iglesia', pastor: 'Solo el pastor', people: 'Personas elegidas' } as const;
@@ -34,6 +35,8 @@ export default function Oracion() {
   const [vis, setVis] = useState<PrayerRow['visibility']>('church');
   const [cat, setCat] = useState<PrayerCat>('otro');
   const [chosen, setChosen] = useState<string[]>([]);
+  const [urgent, setUrgent] = useState(false);
+  const { on } = useFeatures();
   const anon = false; // los pedidos van siempre con el nombre (Apple no permite publicar sin nombre)
   const isHidden = useHidden();
   const [busy, setBusy] = useState(false);
@@ -54,8 +57,8 @@ export default function Oracion() {
     }
     setBusy(true);
     try {
-      await addPrayer(body.trim(), vis, vis === 'people' ? chosen : [], anon, cat);
-      setBody(''); setChosen([]); setVis('church'); setCat('otro'); setWriting(false);
+      await addPrayer(body.trim(), vis, vis === 'people' ? chosen : [], anon, cat, urgent && vis === 'church' && on('oracion_urgente'));
+      setBody(''); setChosen([]); setVis('church'); setCat('otro'); setUrgent(false); setWriting(false);
       load();
     } catch (e) {
       Alert.alert(tx('No se pudo enviar'), errorMessage(e));
@@ -110,6 +113,16 @@ export default function Oracion() {
                 })}
               </View>
             ) : null}
+            {vis === 'church' && on('oracion_urgente') ? (
+              <Pressable onPress={() => setUrgent((u) => !u)} accessibilityRole="switch" accessibilityState={{ checked: urgent }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, borderWidth: 1.5, borderColor: urgent ? colors.red : colors.input, backgroundColor: urgent ? colors.redSoft : colors.bg }}>
+                <Feather name={urgent ? 'check-square' : 'square'} size={20} color={urgent ? colors.red : colors.muted} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 15, fontWeight: '800', color: urgent ? colors.redText : colors.text }}>{tx('Urgente')}</Text>
+                  <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Aparece arriba de todo en el inicio de cada hermano por el resto del día, y les llega un aviso.')}</Text>
+                </View>
+              </Pressable>
+            ) : null}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Button title={tx('Cancelar')} variant="ghost" onPress={() => setWriting(false)} style={{ flex: 1 }} />
               <Button title={tx('Enviar')} onPress={send} loading={busy} disabled={body.trim().length < 2} style={{ flex: 2 }} />
@@ -125,6 +138,7 @@ export default function Oracion() {
           <Card key={r.id} style={{ gap: 8, padding: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Text style={{ flex: 1, fontSize: 13, fontWeight: '800', color: colors.text }}>{r.author ?? tx('Un hermano')} · <Text style={{ fontWeight: '500', color: colors.muted }}>{fmtRelativeDay(r.created_at)}</Text></Text>
+              {r.urgent && !r.answered_at ? <Tag text={tx('Urgente')} tone="red" /> : null}
               {r.visibility !== 'church' ? <Tag text={tx(VIS_LABEL[r.visibility])} tone="gray" /> : null}
               {r.answered_at ? <Tag text={tx('¡Respondida!')} tone="green" /> : null}
             </View>

@@ -92,7 +92,7 @@ test('las partes cuelgan de una función principal del mismo grupo, y nunca de o
     assert.equal(p.parent, undefined, `${f.key}: su principal no puede ser una parte`);
     assert.equal(p.group, f.group, f.key);
   }
-  assert.deepEqual(childrenOf('oracion').map((f) => f.key), ['oracion_respondidas', 'oracion_hoja']);
+  assert.deepEqual(childrenOf('oracion').map((f) => f.key), ['oracion_respondidas', 'oracion_hoja', 'oracion_urgente']);
   assert.ok(topFeatures('Dinero e informes').some((f) => f.key === 'ofrendas_persona'));
   // Entre todos los grupos están todas las funciones, una sola vez.
   const all = FEATURE_GROUPS.flatMap((g) => topFeatures(g).flatMap((f) => [f.key, ...childrenOf(f.key).map((c) => c.key)]));

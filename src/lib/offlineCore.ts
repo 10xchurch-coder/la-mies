@@ -13,7 +13,7 @@ finance_level_of follow_context has_perm has_role house_sides_in_bbox houses_in_
 is_blocked_by_me is_captain_or_admin is_ministry_leader is_ministry_member is_network_admin is_staff is_teacher_of is_top_role list_outings
 live_comments_list ministry_chat_list ministry_people_list my_baptism_certificate_id my_birthdate my_follow_ups my_followups my_permissions my_profile
 my_progress my_upcoming network_summary outing_chat_list outing_points outing_sheet people_engagement period_start person_journey pipeline_report
-prayer_list profiles_private reading_board reading_streak rides_bus roads_in_bbox route_riders scoreboard search_people session_summary side_history
+prayer_list prayer_urgent_today profiles_private reading_board reading_streak rides_bus roads_in_bbox route_riders scoreboard search_people session_summary side_history
 suggestions_list teaches_contact team_totals today_birthdays upcoming_birthdays weekend_absences weekly_report zone_progress`.split(/\s+/));
 
 /** Cambios que se pueden repetir sin problema: si no hay señal se anotan y se suben después. */
