@@ -20,7 +20,7 @@ Las tres primeras para hacer (según la recomendación): 4 (pagos), 1 (turnos) y
 - [ ] 9. **Página web de cada iglesia**: una página (por ejemplo lamies.app/victoria) hecha sola con los datos de la app (horarios, eventos, prédicas, cómo llegar). Viene incluida en todos los planes, sin costo extra (punto de venta de la suscripción).
 - [ ] 10. **Mapa compartido entre iglesias**: iglesias de la misma ciudad ven qué cuadras ya visitó otra (sin datos de personas), y totales por red o convención.
 - [ ] 11. **Ayuda entre hermanos**: cuando alguien está enfermo o tuvo un bebé, una lista para anotarse a llevar comida, hacer mandados o llevar a la iglesia.
-- [ ] 13. **Oración urgente**: al cargar un pedido de oración hay un botón "Urgente". El pedido aparece enseguida arriba de todo en la app de cada hermano de la iglesia, como un anuncio bien visible, y queda ahí el resto de ese día.
+- [x] 13. **Oración urgente**: al cargar un pedido de oración hay un botón "Urgente". El pedido aparece enseguida arriba de todo en la app de cada hermano de la iglesia, como un anuncio bien visible, y queda ahí el resto de ese día.
 - [ ] 14. **Mi semana**: cada hermano ve lo suyo (lectura, asistencia, salidas) con rachas que animan a seguir.
 - [ ] 15. **Calendario en el teléfono**: con un toque en "Agregar al calendario", los eventos de la iglesia aparecen solos en el calendario del teléfono, con recordatorios. Incluido en todos los planes (punto de venta).
 - [ ] 16. **WhatsApp para los que no tienen la app**: reciben el devocional y los avisos por WhatsApp. Aprobada la idea, pero antes hay que averiguar bien el costo (WhatsApp cobra por mensaje) y decidir quién lo paga.
@@ -59,8 +59,8 @@ Empezar por 31 y 32 (se usan todas las semanas y no necesitan revisión de las t
 
 ## Biblia (pedidas el 5 de diciembre)
 
-- [ ] 47. **Elegir cualquier color para subrayar**: después de los colores fijos, un botón para elegir el color que uno quiera.
-- [ ] 48. **"Palabras originales" solo en la KJV**: hoy aparece también en las versiones en español, pero el número de cada palabra (Strong) está atado al texto en inglés. Mostrarlo solo cuando se lee la KJV.
+- [x] 47. **Elegir cualquier color para subrayar**: después de los colores fijos, un botón para elegir el color que uno quiera.
+- [x] 48. **"Palabras originales" solo en la KJV**: hoy aparece también en las versiones en español, pero el número de cada palabra (Strong) está atado al texto en inglés. Mostrarlo solo cuando se lee la KJV.
 - [ ] 49. **Palabras griegas y hebreas para las versiones en español**: conseguir los datos que unen cada palabra en español con su palabra original (toda la Biblia) para que la función ande también en RV1960 y las demás.
 - [ ] 50. **Comentario bíblico**: notas por versículo o capítulo al lado del texto.
 - [ ] 51. **Diccionario bíblico**: tocar una palabra o un nombre (persona, lugar) y ver qué significa.
