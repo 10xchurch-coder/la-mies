@@ -104,7 +104,7 @@ export default function PlanLectura() {
                 {PLANS.filter((p) => p.group === g && !p.hidden).map((p) => (
                   <Pressable key={p.id} onPress={() => start(p.id)} accessibilityRole="button" accessibilityLabel={tx('Empezar: {title}', { title: p.title })}>
                     <Card style={{ padding: 0, overflow: 'hidden' }}>
-                      <Image source={PLAN_IMAGES[p.id]} style={{ width: '100%', aspectRatio: 16 / 7 }} resizeMode="cover" accessibilityIgnoresInvertColors />
+                      <Image source={PLAN_IMAGES[p.id]} style={{ width: '100%', height: 140 }} resizeMode="cover" accessibilityIgnoresInvertColors />
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 }}>
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{p.title}</Text>
@@ -120,7 +120,7 @@ export default function PlanLectura() {
           </>
         ) : (
           <>
-            <Image source={PLAN_IMAGES[row.plan]} style={{ width: '100%', aspectRatio: 16 / 7, borderRadius: 16 }} resizeMode="cover" accessibilityIgnoresInvertColors />
+            <Image source={PLAN_IMAGES[row.plan]} style={{ width: '100%', height: 150, borderRadius: 16 }} resizeMode="cover" accessibilityIgnoresInvertColors />
             <Card style={{ gap: 6 }}>
               <Text style={{ fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: colors.muted }}>{tx('HOY · DÍA {v1} DE {planDays}', { v1: status.day + 1, planDays: planDays(row.plan) })}</Text>
               {status.today ? line(status.day, true) : <Text style={{ fontSize: 16, color: colors.text, paddingVertical: 6 }}>{tx('Hoy no hay lectura nueva. {pl}', { pl: status.behind.length ? tx('Aprovechá para ponerte al día.') : tx('Vas al día.') })}</Text>}
