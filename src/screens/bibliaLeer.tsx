@@ -568,11 +568,11 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={() => setPaletteOpen(false)} accessibilityLabel={tx('Cerrar')} />
         <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: insets.bottom + 18, gap: 12 }}>
           <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{tx('Elegí un color')}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, width: 8 * 36 + 7 * 6, alignSelf: 'center' }}>
             {PICKER_COLORS.map((c) => (
               <Pressable key={c} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
                 onPress={() => { setRecentColors((r) => addRecentColor(r, c)); apply({ color: c }); setPaletteOpen(false); }}
-                style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c, borderWidth: 1, borderColor: colors.border }} />
+                style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c, borderWidth: 1, borderColor: colors.border }} />
             ))}
           </View>
         </View>
