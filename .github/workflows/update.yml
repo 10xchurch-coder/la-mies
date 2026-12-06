@@ -11,6 +11,11 @@ on:
         description: "Qué cambió"
         type: string
         default: "Mejoras"
+      plataforma:
+        description: "A qué teléfonos (all = Android y iPhone, android = solo Android)"
+        type: choice
+        options: [all, android]
+        default: all
 
 concurrency:
   group: update
@@ -34,6 +39,7 @@ jobs:
       - name: Publicar para Android (canal preview) y iPhone (canal production)
         env:
           MSG: ${{ inputs.mensaje }}
+          PLAT: ${{ inputs.plataforma }}
         run: |
-          eas update --channel preview --message "$MSG" --environment preview --non-interactive
-          eas update --channel production --message "$MSG" --environment production --non-interactive
+          eas update --channel preview --platform "$PLAT" --message "$MSG" --environment preview --non-interactive
+          eas update --channel production --platform "$PLAT" --message "$MSG" --environment production --non-interactive
