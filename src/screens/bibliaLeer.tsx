@@ -21,7 +21,8 @@ import { BOOKS } from '@/lib/biblePlan';
 import { alignVerses, compareColumns, compareNotice, compareVersion, COMPARE_WIDE } from '@/lib/bibleCompare';
 import { loadBibleFont } from '@/lib/bibleFonts';
 import { useBibleReady } from '@/lib/bibleReady';
-import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, SPACINGS, fontOf, markBg, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
+import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, PICKER_COLORS, SPACINGS, fontOf, markBg, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
+import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
@@ -61,6 +62,10 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const { on: fOn } = useFeatures();
   const [refsOpen, setRefsOpen] = useState(false);
   const [wordsOpen, setWordsOpen] = useState(false);
+  // Colores elegidos a mano: los últimos usados y la paleta para elegir otro.
+  const [recentColors, setRecentColors] = useState<string[]>([]);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  useEffect(() => { loadRecentColors().then(setRecentColors).catch(() => undefined); }, []);
   // Comparar dos versiones: cuál es la segunda (nada = no se compara) y si en el teléfono van en dos columnas.
   const [compareId, setCompareId] = useState<string | undefined>(undefined);
   const [compareCols, setCompareCols] = useState(false);
@@ -414,7 +419,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               <Text style={{ fontSize: 13, fontWeight: '800', color: colors.blueText }}>{tx('Referencias')}</Text>
             </Pressable>
             ) : null}
-            {fOn('biblia_originales') ? (
+            {/* Las palabras originales están unidas palabra por palabra al texto de la King James; en las versiones en español no coinciden. */}
+            {fOn('biblia_originales') && version.id === 'kjv' ? (
             <Pressable onPress={() => setWordsOpen(true)} accessibilityRole="button" accessibilityLabel={tx('{wordsTitle}: el versículo en hebreo o griego, con los números de Strong', { wordsTitle: wordsTitle(version) })}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 11, borderRadius: 999, backgroundColor: colors.blueSoft }}>
               <Feather name="book-open" size={14} color={colors.blueText} />
@@ -423,7 +429,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             ) : null}
           </View>
           {fOn('biblia_marcas') ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             {MARK_COLORS.map((c) => {
               const on = sorted.every((v) => marks[v]?.color === c.id);
               return (
@@ -431,6 +437,17 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.dot, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
               );
             })}
+            {recentColors.map((c) => {
+              const on = sorted.every((v) => marks[v]?.color === c);
+              return (
+                <Pressable key={c} onPress={() => apply({ color: on ? null : c })} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
+                  style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
+              );
+            })}
+            <Pressable onPress={() => setPaletteOpen(true)} accessibilityRole="button" accessibilityLabel={tx('Elegir otro color')}
+              style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
+              <Feather name="plus" size={18} color={colors.muted} />
+            </Pressable>
             <Pressable onPress={() => apply({ color: null })} accessibilityRole="button" accessibilityLabel={tx('Quitar el color')}
               style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
               <Feather name="slash" size={16} color={colors.muted} />
@@ -546,6 +563,21 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       </Modal>
 
       {/* La nota del versículo */}
+      {/* Elegir cualquier color para resaltar */}
+      <Modal visible={paletteOpen} transparent animationType="slide" onRequestClose={() => setPaletteOpen(false)}>
+        <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={() => setPaletteOpen(false)} accessibilityLabel={tx('Cerrar')} />
+        <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: insets.bottom + 18, gap: 12 }}>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{tx('Elegí un color')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+            {PICKER_COLORS.map((c) => (
+              <Pressable key={c} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
+                onPress={() => { setRecentColors((r) => addRecentColor(r, c)); apply({ color: c }); setPaletteOpen(false); }}
+                style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c, borderWidth: 1, borderColor: colors.border }} />
+            ))}
+          </View>
+        </View>
+      </Modal>
+
       <Modal visible={noteOpen} transparent animationType="slide" onRequestClose={() => setNoteOpen(false)}>
         <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={() => setNoteOpen(false)} accessibilityLabel={tx('Cerrar')} />
         <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: insets.bottom + 18, gap: 12 }}>

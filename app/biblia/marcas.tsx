@@ -6,7 +6,7 @@ import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Card, Empty, Loading } from '@/components/ui';
 import { bookNameIn, chapterText, versionOf } from '@/lib/bible';
-import { MARK_COLORS } from '@/lib/bibleLook';
+import { markDot } from '@/lib/bibleLook';
 import { useBibleReady } from '@/lib/bibleReady';
 import { myMarks, type BibleMark } from '@/lib/bibleMarks';
 import { loadBiblePrefs } from '@/lib/bibleStore';
@@ -56,7 +56,7 @@ export default function MisMarcas() {
         {rows === null ? <Loading /> : !list.length ? <Empty icon={TABS.find((t) => t.id === tab)!.icon} title={tx('Todavía no hay nada acá')} text={TABS.find((t) => t.id === tab)!.empty} /> : null}
         {list.map((m) => {
           const text = chapterText(version, m.book, m.chapter)[m.verse - 1] ?? '';
-          const dot = MARK_COLORS.find((c) => c.id === m.color)?.dot;
+          const dot = markDot(m.color);
           return (
             <Pressable key={`${m.book}-${m.chapter}-${m.verse}`} accessibilityRole="button"
               onPress={() => router.push({ pathname: '/biblia/leer', params: { libro: String(m.book), cap: String(m.chapter), v: version.id, ver: String(m.verse) } })}>

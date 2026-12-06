@@ -50,7 +50,29 @@ export const MARK_COLORS: { id: string; label: string; light: string; dark: stri
   { id: 'naranja', get label() { return tx('Naranja'); }, light: '#FFDDB8', dark: '#7A4410', dot: '#F28C28' },
   { id: 'violeta', get label() { return tx('Violeta'); }, light: '#E3D4FF', dark: '#4A2E86', dot: '#8E63E6' },
 ];
+/** Un color elegido libremente se guarda como "#rrggbb". */
+export const isCustomColor = (color: string | null | undefined): boolean => !!color && /^#[0-9a-f]{6}$/.test(color);
+/** Mezcla un color con blanco (claro) o negro (oscuro) para que el texto se siga leyendo encima. */
+function blend(hex: string, toward: number, amount: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (toward - v) * amount));
+  return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
 export const markBg = (color: string | null | undefined, dark: boolean): string | undefined => {
+  if (color && isCustomColor(color)) return dark ? blend(color, 0, 0.55) : blend(color, 255, 0.6);
   const c = MARK_COLORS.find((m) => m.id === color);
   return c ? (dark ? c.dark : c.light) : undefined;
 };
+/** El punto de color que se muestra en listas (marcas guardadas, selector). */
+export const markDot = (color: string | null | undefined): string | undefined =>
+  color && isCustomColor(color) ? color : MARK_COLORS.find((m) => m.id === color)?.dot;
+
+/** Paleta para "Elegir otro color": 6 filas de tonos, de claro a fuerte. */
+export const PICKER_COLORS: string[] = [
+  '#ffcdd2', '#f8bbd0', '#e1bee7', '#d1c4e9', '#c5cae9', '#bbdefb', '#b2ebf2', '#b2dfdb', '#c8e6c9', '#f0f4c3', '#ffecb3', '#ffe0b2',
+  '#ef9a9a', '#f48fb1', '#ce93d8', '#b39ddb', '#9fa8da', '#90caf9', '#80deea', '#80cbc4', '#a5d6a7', '#e6ee9c', '#ffe082', '#ffcc80',
+  '#e57373', '#f06292', '#ba68c8', '#9575cd', '#7986cb', '#64b5f6', '#4dd0e1', '#4db6ac', '#81c784', '#dce775', '#ffd54f', '#ffb74d',
+  '#ef5350', '#ec407a', '#ab47bc', '#7e57c2', '#5c6bc0', '#42a5f5', '#26c6da', '#26a69a', '#66bb6a', '#d4e157', '#ffca28', '#ffa726',
+  '#e53935', '#d81b60', '#8e24aa', '#5e35b1', '#3949ab', '#1e88e5', '#00acc1', '#00897b', '#43a047', '#c0ca33', '#ffb300', '#fb8c00',
+  '#bcaaa4', '#a1887f', '#8d6e63', '#b0bec5', '#90a4ae', '#78909c', '#bdbdbd', '#9e9e9e', '#c5e1a5', '#fff59d', '#ffab91', '#ff8a65',
+];
