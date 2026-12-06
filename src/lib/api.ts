@@ -1031,16 +1031,19 @@ export async function startBiblePlan(plan: PlanId, startedOn: string): Promise<v
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) throw new Error(tx('Tenés que entrar con tu cuenta.'));
   ok(await supabase.from('bible_plans').upsert({ profile_id: u.user.id, plan, started_on: startedOn, done: [], updated_at: new Date().toISOString() }, { onConflict: 'profile_id' }));
+  import('./planReminder').then((m) => m.syncPlanReminders({ plan, started_on: startedOn, done: [] })).catch(() => undefined);
 }
 export async function saveBiblePlanDone(done: number[]): Promise<void> {
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) return;
   ok(await supabase.from('bible_plans').update({ done: [...new Set(done)].sort((a, b) => a - b), updated_at: new Date().toISOString() }).eq('profile_id', u.user.id));
+  import('./planReminder').then((m) => m.syncPlanReminders()).catch(() => undefined);
 }
 export async function stopBiblePlan(): Promise<void> {
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) return;
   ok(await supabase.from('bible_plans').delete().eq('profile_id', u.user.id));
+  import('./planReminder').then((m) => m.syncPlanReminders(null)).catch(() => undefined);
 }
 
 /** De dónde salió cada persona de "Mis contactos para seguir" (por id), y su nota. */

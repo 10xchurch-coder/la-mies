@@ -2,7 +2,7 @@
 // (Todavía no se lee la Biblia dentro de la app: acá va solo la guía de lectura.)
 // No importa nada de la app para poder probarse sola.
 
-export type PlanId = 'new30' | 'new90' | 'new180' | 'bible' | 'psalms' | 'chrono' | 'nt' | 'ot';
+export type PlanId = 'new30' | 'new90' | 'new180' | 'bible' | 'psalms' | 'chrono' | 'nt' | 'ot' | 'bible_psalm' | 'bible_proverb';
 
 /** Libros en el orden de la Reina-Valera 1960, con la cantidad de capítulos. Los primeros 39 son el Antiguo Testamento. */
 export const BOOKS: [string, number][] = [
@@ -26,6 +26,8 @@ export const PLANS: PlanInfo[] = [
   { id: 'new180', group: 'new', title: 'Nuevos creyentes: 6 meses', hint: 'Cada día: un capítulo de Proverbios y un capítulo de lo principal (Juan, Hechos, Romanos, Génesis y las cartas)', days: 180 },
   { id: 'bible', group: 'year', title: 'Toda la Biblia en un año', hint: 'De Génesis a Apocalipsis · unos 3 capítulos por día', days: 365 },
   { id: 'psalms', group: 'year', title: 'La Biblia en un año, con un salmo y un proverbio', hint: 'Cada día: tu lectura, un salmo y un capítulo de Proverbios', days: 365 },
+  { id: 'bible_psalm', group: 'year', title: 'La Biblia y los Salmos en un año', hint: 'Cada día: tu lectura y un salmo', days: 365 },
+  { id: 'bible_proverb', group: 'year', title: 'La Biblia y Proverbios en un año', hint: 'Cada día: tu lectura y un capítulo de Proverbios (Proverbios entero cada mes)', days: 365 },
   { id: 'chrono', group: 'year', title: 'La Biblia en orden cronológico', hint: 'Los libros en el orden en que pasaron las cosas · un año', days: 365 },
   { id: 'nt', group: 'year', title: 'El Nuevo Testamento en un año', hint: 'Un capítulo, 5 días por semana', days: 365 },
   { id: 'ot', group: 'year', title: 'El Antiguo Testamento en un año', hint: 'Entre 2 y 3 capítulos por día', days: 365 },
@@ -53,7 +55,9 @@ const NEW90: Seg[] = ['Juan', '1 Juan', 'Hechos', 'Romanos', 'Efesios', 'Filipen
 // 180 capítulos justos (uno por día). Además, cada día un capítulo de Proverbios (se repite el libro cada 31 días).
 const NEW180: Seg[] = ['Juan', '1 Juan', 'Marcos', 'Hechos', 'Romanos', 'Génesis', 'Gálatas', 'Efesios', 'Filipenses', 'Colosenses', '1 Tesalonicenses', 'Santiago', '1 Pedro', '2 Timoteo', 'Tito', 'Filemón', 'Judas'];
 /** Planes que suman un capítulo de Proverbios por día. */
-const DAILY_PROVERB = new Set<PlanId>(['psalms', 'new180']);
+const DAILY_PROVERB = new Set<PlanId>(['psalms', 'new180', 'bible_proverb']);
+/** Planes que suman un salmo por día. */
+const DAILY_PSALM = new Set<PlanId>(['psalms', 'bible_psalm']);
 
 /**
  * Orden cronológico por libros y tramos (no versículo por versículo): Job con los patriarcas, los Salmos con David,
@@ -82,6 +86,8 @@ export function chaptersOf(plan: PlanId): Chapter[] {
     case 'ot': return expand(all.slice(0, OT));
     // Con un salmo y un proverbio por día, esos dos libros no van en la lectura principal.
     case 'psalms': return expand(all.filter((b) => b !== 'Salmos' && b !== 'Proverbios'));
+    case 'bible_psalm': return expand(all.filter((b) => b !== 'Salmos'));
+    case 'bible_proverb': return expand(all.filter((b) => b !== 'Proverbios'));
     default: return expand(all);
   }
 }
@@ -111,7 +117,7 @@ export function planDayChapters(plan: PlanId, d: number): { book: string; ch: nu
   const from = Math.ceil((d * chs.length) / days);
   const to = Math.ceil(((d + 1) * chs.length) / days);
   const out = chs.slice(from, to).map((c) => ({ book: c.book, ch: c.ch }));
-  if (plan === 'psalms' && out.length) out.push({ book: 'Salmos', ch: (d % 150) + 1 });
+  if (DAILY_PSALM.has(plan) && out.length) out.push({ book: 'Salmos', ch: (d % 150) + 1 });
   if (DAILY_PROVERB.has(plan) && out.length) out.push({ book: 'Proverbios', ch: (d % 31) + 1 });
   return out;
 }
@@ -133,7 +139,7 @@ export function planReadings(plan: PlanId): string[] {
     const from = Math.ceil((d * chs.length) / days);
     const to = Math.ceil(((d + 1) * chs.length) / days);
     let text = label(chs.slice(from, to));
-    if (plan === 'psalms') text = `${text} · Salmo ${(d % 150) + 1}`;
+    if (DAILY_PSALM.has(plan)) text = `${text} · Salmo ${(d % 150) + 1}`;
     if (DAILY_PROVERB.has(plan)) text = `${text} · Proverbios ${(d % 31) + 1}`;
     out.push(text);
   }

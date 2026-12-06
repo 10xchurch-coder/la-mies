@@ -43,7 +43,7 @@ test('parseReading entiende las lecturas de los planes', () => {
 });
 
 test('toda lectura de todos los planes se puede abrir en la Biblia', () => {
-  for (const plan of ['new30', 'new90', 'new180', 'bible', 'psalms', 'chrono', 'nt', 'ot'] as const) {
+  for (const plan of ['new30', 'new90', 'new180', 'bible', 'psalms', 'chrono', 'nt', 'ot', 'bible_psalm', 'bible_proverb'] as const) {
     for (const r of planReadings(plan).filter(Boolean)) assert.ok(parseReading(r), `${plan}: ${r}`);
   }
 });

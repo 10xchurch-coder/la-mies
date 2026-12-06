@@ -33,6 +33,7 @@ import { useCentralRole } from '@/lib/centralData';
 import { useFeatures } from '@/lib/useFeatures';
 import { useChurchExtras } from '@/lib/useChurchExtras';
 import { SetupBanner } from '@/components/SetupBanner';
+import { PushNudge } from '@/components/PushNudge';
 import { pathOn } from '@/lib/features';
 import { setDeskPref } from '@/components/desk/DeskShell';
 import { canUseDesk, norm } from '@/lib/desk';
@@ -389,6 +390,7 @@ export default function Iglesia() {
       <Screen>
         <Text style={styles.hello}>{greeting()}{firstName ? `, ${firstName}` : ''}</Text>
         <SetupBanner />
+        <PushNudge />
         {on('oracion') && on('oracion_urgente') ? urgent.map((u) => (
           <Pressable key={u.id} onPress={() => router.push('/oracion' as Href)} accessibilityRole="button" accessibilityLabel={tx('Oración urgente')}
             style={{ padding: 14, borderRadius: 16, backgroundColor: colors.redSoft, borderWidth: 1.5, borderColor: colors.red, gap: 6 }}>

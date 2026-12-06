@@ -8,7 +8,8 @@ import '@/lib/famLocTask'; // y la de la ubicación en familia
 import React, { useEffect, useState, useRef } from 'react';
 import { ActionSheetHost } from '@/components/ActionSheet';
 import { RulesGate } from '@/components/RulesGate';
-import { Stack, usePathname, useRouter, useSegments, type Href } from 'expo-router';
+import { syncPlanReminders } from '@/lib/planReminder';
+import { Stack, usePathname, useRootNavigationState, useRouter, useSegments, type Href } from 'expo-router';
 import { featureInfo, featureOfPath, pathOn } from '@/lib/features';
 import { setChurchBible } from '@/lib/bible';
 import { setDailyVerseWritten } from '@/lib/dailyVerse';
@@ -75,14 +76,33 @@ if (Platform.OS !== 'web') {
   });
 }
 
-/** Al tocar un aviso del teléfono, abrir la pantalla que corresponde. */
-function useNotificationLinks() {
+/**
+ * Al tocar un aviso del teléfono, abrir la pantalla que corresponde.
+ * Va dentro de la app ya armada (con sesión cargada y la navegación lista): antes, al abrir la app tocando un aviso,
+ * se intentaba ir a la pantalla mientras todavía estaba "Cargando…" y la app quedaba trabada sin abrir.
+ * Cada aviso se abre una sola vez (la app se vuelve a armar al cambiar idioma o colores y no debe repetirlo).
+ */
+const openedNotifications = new Set<string>();
+function NotificationLinks() {
   const router = useRouter();
+  // Recordatorios del plan de lectura: se vuelven a armar cada vez que se abre la app.
+  const { church } = useAuth();
+  const planOn = !(church?.disabled_features ?? []).some((k) => k === 'plan_lectura');
+  useEffect(() => { syncPlanReminders(undefined, planOn).catch(() => undefined); }, [planOn]);
+  const nav = useRootNavigationState();
+  const ready = !!nav?.key;
   useEffect(() => {
-    if (Platform.OS === 'web') return;
+    if (Platform.OS === 'web' || !ready) return;
     const open = (r: Notifications.NotificationResponse | null) => {
-      const link = r?.notification.request.content.data?.link;
-      if (typeof link === 'string' && link.startsWith('/')) setTimeout(() => router.push(link as Href), 300);
+      if (!r) return;
+      const id = r.notification.request.identifier;
+      if (openedNotifications.has(id)) return;
+      openedNotifications.add(id);
+      const link = r.notification.request.content.data?.link;
+      if (typeof link === 'string' && link.startsWith('/')) {
+        setTimeout(() => { try { router.push(link as Href); } catch { /* si no se puede abrir, queda en el inicio */ } }, 150);
+      }
+      Notifications.clearLastNotificationResponseAsync().catch(() => undefined);
     };
     Notifications.getLastNotificationResponseAsync().then(open).catch(() => undefined);
     const sub = Notifications.addNotificationResponseReceivedListener(open);
@@ -92,7 +112,8 @@ function useNotificationLinks() {
       if (d?.kind === 'nursery_call' && typeof d.link === 'string' && d.link.startsWith('/')) router.push(d.link as Href);
     });
     return () => { sub.remove(); got.remove(); };
-  }, [router]);
+  }, [router, ready]);
+  return null;
 }
 
 // Pantallas que se pueden ver sin haber entrado.
@@ -141,7 +162,6 @@ function Gate() {
   const cachedRequired = useLockRequiredCache();
   const required = perms.length ? needsAppLock(perms) : !!cachedRequired;
   useEffect(() => { if (perms.length) rememberLockRequired(needsAppLock(perms)); }, [perms]);
-  useNotificationLinks();
   useAuthGuard();
   const offKey = useFeatureGuard();
   const suspended = useChurchSuspended();
@@ -161,6 +181,7 @@ function Gate() {
         </View>
       ) : null}
       <PhotoCropperHost />
+      {session ? <NotificationLinks /> : null}
     </LockGate>
   );
 }

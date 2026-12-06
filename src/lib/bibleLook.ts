@@ -63,6 +63,19 @@ export const markBg = (color: string | null | undefined, dark: boolean): string 
   const c = MARK_COLORS.find((m) => m.id === color);
   return c ? (dark ? c.dark : c.light) : undefined;
 };
+/** Cómo se ve un versículo marcado: con fondo de color (resaltado) o con línea y letra de color (subrayado). */
+export const markStyle = (m: { color: string | null; underline?: boolean } | null | undefined, dark: boolean): { backgroundColor?: string; color?: string; textDecorationLine?: 'underline'; textDecorationColor?: string } | null => {
+  if (!m?.color) return null;
+  if (m.underline) {
+    const dot = markDot(m.color);
+    if (!dot) return null;
+    // La letra va del mismo color (más oscura en fondo claro) para que se note también en Android, donde la línea sale del color de la letra.
+    const ink = dark ? blend(dot, 255, 0.25) : blend(dot, 0, 0.35);
+    return { color: ink, textDecorationLine: 'underline', textDecorationColor: dot };
+  }
+  const bg = markBg(m.color, dark);
+  return bg ? { backgroundColor: bg } : null;
+};
 /** El punto de color que se muestra en listas (marcas guardadas, selector). */
 export const markDot = (color: string | null | undefined): string | undefined =>
   color && isCustomColor(color) ? color : MARK_COLORS.find((m) => m.id === color)?.dot;

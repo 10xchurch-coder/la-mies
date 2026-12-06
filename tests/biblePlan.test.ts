@@ -90,3 +90,15 @@ test('un plan corto termina en su último día', () => {
   assert.equal(s.total, 30);
   assert.equal(s.behind.length, 29);
 });
+
+test('La Biblia y los Salmos / y Proverbios en un año: un salmo o un proverbio por día además de la lectura', () => {
+  assert.equal(chaptersOf('bible_psalm').length, 1189 - 150);
+  assert.equal(chaptersOf('bible_proverb').length, 1189 - 31);
+  const ps = planReadings('bible_psalm');
+  const pr = planReadings('bible_proverb');
+  assert.equal(ps.length, 365);
+  assert.match(ps[0], /· Salmo 1$/);
+  assert.match(ps[150], /· Salmo 1$/);
+  assert.match(pr[0], /· Proverbios 1$/);
+  assert.match(pr[31], /· Proverbios 1$/);
+});

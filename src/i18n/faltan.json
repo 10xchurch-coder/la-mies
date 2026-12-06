@@ -1,8 +1,10 @@
 {
- "Oración urgente": "",
- "ORACIÓN URGENTE": "",
- "Un pedido urgente aparece arriba de todo en el inicio de cada hermano ese día, con un aviso al teléfono.": "",
- "El botón \"Urgente\" al pedir oración.": "",
- "Urgente": "",
- "Aparece arriba de todo en el inicio de cada hermano por el resto del día, y les llega un aviso.": ""
+ "Tenés los avisos apagados": "",
+ "Prendelos para ver en la pantalla del teléfono de qué se trata cada aviso: pedidos de oración, turnos, clases y anuncios.": "",
+ "Prender avisos": "",
+ "⏳ Te queda 1 hora para la lectura de hoy": "",
+ "⏳ Te quedan {n} horas para la lectura de hoy": "",
+ "Hoy: {reading}. Tocá para leer.": "",
+ "Resaltar": "",
+ "Subrayar": ""
 }

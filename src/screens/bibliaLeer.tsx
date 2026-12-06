@@ -6,7 +6,7 @@
 // "Referencias" abre los versículos relacionados con el que se tocó. La versión (español o inglés) se cambia en los tres puntos.
 // "Palabras originales" muestra el versículo en hebreo o griego con los números de Strong.
 // En los tres puntos también está "Comparar dos versiones": las dos a la vez, versículo por versículo. Si no se compara, la segunda ni se carga.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,7 +21,7 @@ import { BOOKS } from '@/lib/biblePlan';
 import { alignVerses, compareColumns, compareNotice, compareVersion, COMPARE_WIDE } from '@/lib/bibleCompare';
 import { loadBibleFont } from '@/lib/bibleFonts';
 import { useBibleReady } from '@/lib/bibleReady';
-import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, PICKER_COLORS, SPACINGS, fontOf, markBg, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
+import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, PICKER_COLORS, SPACINGS, fontOf, markStyle, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
 import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
@@ -65,6 +65,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   // Colores elegidos a mano: los últimos usados y la paleta para elegir otro.
   const [recentColors, setRecentColors] = useState<string[]>([]);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  // Resaltar (fondo de color) o subrayar (línea de color): se elige antes de tocar el color.
+  const [underline, setUnderline] = useState(false);
   useEffect(() => { loadRecentColors().then(setRecentColors).catch(() => undefined); }, []);
   // Comparar dos versiones: cuál es la segunda (nada = no se compara) y si en el teléfono van en dos columnas.
   const [compareId, setCompareId] = useState<string | undefined>(undefined);
@@ -156,6 +158,27 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       // Sin internet o sin sesión: se vuelve a intentar la próxima vez que lea este capítulo.
     }
   };
+  // Se marca solo: llegar al final del capítulo después de estar al menos 20 segundos en él cuenta como leído
+  // (así no se marca con solo pasar rápido por la pantalla). Un capítulo corto que entra entero, a los 20 segundos.
+  const openedAt = useRef(Date.now());
+  const atEnd = useRef(false);
+  const autoDone = useRef(false);
+  const view = useRef({ h: 0, content: 0 });
+  useEffect(() => { openedAt.current = Date.now(); atEnd.current = false; autoDone.current = false; }, [book, chapter]);
+  const tryAutoMark = () => {
+    if (autoDone.current || !inPlan || isRead || !verses.length) return;
+    if (!atEnd.current || Date.now() - openedAt.current < 20000) return;
+    autoDone.current = true;
+    markRead();
+  };
+  useEffect(() => {
+    const t = setInterval(tryAutoMark, 4000);
+    return () => clearInterval(t);
+  });
+  const onEndCheck = (y: number) => {
+    const { h, content } = view.current;
+    if (content > 0 && y + h >= content - 160) { atEnd.current = true; tryAutoMark(); }
+  };
   const goNext = () => {
     if (!next) return;
     // Pasar al capítulo siguiente es haber leído este.
@@ -175,7 +198,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const sorted = [...picked].sort((a, b) => a - b);
 
   /** Guarda un cambio (color, nota o guardado) en los versículos tocados. Se ve al instante; si falla, vuelve atrás. */
-  const apply = (patch: Partial<Pick<BibleMark, 'color' | 'note' | 'saved'>>, on = sorted) => {
+  const apply = (patch: Partial<Pick<BibleMark, 'color' | 'note' | 'saved' | 'underline'>>, on = sorted) => {
     const before = marks;
     const optimistic = { ...marks };
     for (const v of on) {
@@ -241,7 +264,10 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         {fOn('biblia_buscar') ? plainBtn('search', tx('Buscar en la Biblia'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
         {plainBtn('more-horizontal', tx('Letra, fondo, tamaño y comparar dos versiones'), () => setMenu(true))}
       </View>
-      <ScrollView key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
+      <ScrollView key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
+        onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); }}
+        onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); }}
+        onScroll={(e) => onEndCheck(e.nativeEvent.contentOffset.y)} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
         {note ? (
           <View style={{ backgroundColor: colors.greenSoft, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 }}>
             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.greenText }}>{note}</Text>
@@ -271,7 +297,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const n = r.n;
               const on = picked.includes(n);
               const m = marks[n];
-              const bg = speaking === n ? (look.dark ? '#3A4A2A' : '#E4F3D8') : markBg(m?.color, look.dark);
+              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark);
               const deco = on ? { textDecorationLine: 'underline' as const, textDecorationStyle: 'solid' as const, textDecorationColor: look.accent } : null;
               const fsB = twoCols ? fs : Math.round(fs * 0.9);
               const lhB = twoCols ? lh : Math.round(lh * 0.9);
@@ -282,7 +308,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   style={[{ fontSize: fs, lineHeight: lh, color: look.text }, twoCols ? { flex: 1 } : null, family()]}>
                   <Text style={[{ fontSize: Math.round(fs * 0.72), color: look.accent }, family(true)]}>{n}{' '}</Text>
                   {!twoCols ? <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800', color: look.accent }}>{version.short}{'  '}</Text> : null}
-                  {r.a != null ? <Text style={[bg ? { backgroundColor: bg } : null, deco]}>{r.a}</Text> : <Text style={{ color: look.muted }}>—</Text>}
+                  {r.a != null ? <Text style={[bg, deco]}>{r.a}</Text> : <Text style={{ color: look.muted }}>—</Text>}
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
                   {m?.saved ? <Text style={{ color: look.accent }}>{' ★'}</Text> : null}
                 </Text>
@@ -292,7 +318,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   style={[{ fontSize: fsB, lineHeight: lhB, color: look.muted }, twoCols ? { flex: 1 } : { marginTop: Math.round(fs * 0.12) }, family()]}>
                   {twoCols ? <Text style={[{ fontSize: Math.round(fs * 0.72) }, family(true)]}>{n}{' '}</Text>
                     : <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800' }}>{second.short}{'  '}</Text>}
-                  {r.b != null ? <Text style={[bg ? { backgroundColor: bg } : null, deco]}>{r.b}</Text> : <Text>—</Text>}
+                  {r.b != null ? <Text style={[bg, deco]}>{r.b}</Text> : <Text>—</Text>}
                 </Text>
               );
               return (
@@ -311,12 +337,12 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const n = i + 1;
               const on = picked.includes(n);
               const m = marks[n];
-              const bg = speaking === n ? (look.dark ? '#3A4A2A' : '#E4F3D8') : markBg(m?.color, look.dark);
+              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark);
               return (
                 <Text key={n} onPress={() => toggle(n)} accessibilityLabel={tx('Versículo {n}. {t}', { n, t })} suppressHighlighting>
                   {byLine && i ? '\n' : null}
                   <Text style={{ fontSize: Math.round(fs * 0.62), color: look.muted }}>{n}{'\u00A0'}</Text>
-                  <Text style={[bg ? { backgroundColor: bg } : null, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
+                  <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
                   {m?.saved ? <Text style={{ color: look.accent }}>{' ★'}</Text> : null}
                   {' '}
@@ -429,18 +455,29 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             ) : null}
           </View>
           {fOn('biblia_marcas') ? (
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {[{ u: false, label: tx('Resaltar'), icon: 'edit-2' as const }, { u: true, label: tx('Subrayar'), icon: 'underline' as const }].map((o) => (
+              <Pressable key={o.label} onPress={() => setUnderline(o.u)} accessibilityRole="button" accessibilityState={{ selected: underline === o.u }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1.5, borderColor: underline === o.u ? colors.green : colors.border, backgroundColor: underline === o.u ? colors.greenSoft : 'transparent' }}>
+                <Feather name={o.icon} size={14} color={colors.text} />
+                <Text style={{ fontSize: 13, fontWeight: underline === o.u ? '800' : '600', color: colors.text }}>{o.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          ) : null}
+          {fOn('biblia_marcas') ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             {MARK_COLORS.map((c) => {
-              const on = sorted.every((v) => marks[v]?.color === c.id);
+              const on = sorted.every((v) => marks[v]?.color === c.id && !!marks[v]?.underline === underline);
               return (
-                <Pressable key={c.id} onPress={() => apply({ color: on ? null : c.id })} accessibilityRole="button" accessibilityLabel={tx('Resaltar en {label}', { label: c.label.toLowerCase() })}
+                <Pressable key={c.id} onPress={() => apply({ color: on ? null : c.id, underline })} accessibilityRole="button" accessibilityLabel={tx('Resaltar en {label}', { label: c.label.toLowerCase() })}
                   style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.dot, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
               );
             })}
             {recentColors.map((c) => {
-              const on = sorted.every((v) => marks[v]?.color === c);
+              const on = sorted.every((v) => marks[v]?.color === c && !!marks[v]?.underline === underline);
               return (
-                <Pressable key={c} onPress={() => apply({ color: on ? null : c })} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
+                <Pressable key={c} onPress={() => apply({ color: on ? null : c, underline })} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
                   style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
               );
             })}
@@ -571,7 +608,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, width: 8 * 36 + 7 * 6, alignSelf: 'center' }}>
             {PICKER_COLORS.map((c) => (
               <Pressable key={c} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
-                onPress={() => { setRecentColors((r) => addRecentColor(r, c)); apply({ color: c }); setPaletteOpen(false); }}
+                onPress={() => { setRecentColors((r) => addRecentColor(r, c)); apply({ color: c, underline }); setPaletteOpen(false); }}
                 style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c, borderWidth: 1, borderColor: colors.border }} />
             ))}
           </View>
