@@ -9,6 +9,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useRouter, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Face } from '@/components/Face';
+import { ReplyBar, ReplyQuote, SwipeReply } from '@/components/SwipeReply';
 import { showActions } from '@/components/ActionSheet';
 import { AttachSheet, type AttachItem } from '@/components/AttachSheet';
 import { LocationBubble } from '@/components/LocationBubble';
@@ -77,6 +78,15 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   const [viewer, setViewer] = useState<string | null>(null);
   const loadingMore = useRef(false);
   const rowsRef = useRef<ChatMessage[] | null>(null);
+  // Responder a un mensaje (deslizándolo o desde el menú): queda citado arriba de donde se escribe.
+  const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const inputRef = useRef<React.ElementRef<typeof TextInput>>(null);
+  const listRef = useRef<FlatList<ChatMessage>>(null);
+  const startReply = (m: ChatMessage) => { if (readOnly) return; setReplyTo(m); setTimeout(() => inputRef.current?.focus(), 50); };
+  const goTo = (id: string | null | undefined) => {
+    const i = (rowsRef.current ?? []).findIndex((x) => x.id === id);
+    if (i >= 0) { try { listRef.current?.scrollToIndex({ index: i, viewPosition: 0.5, animated: true }); } catch { /* fuera de la lista */ } }
+  };
   rowsRef.current = rows;
   const lastRead = useRef(0);
   const presenceRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -188,9 +198,10 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
     if (!body) return;
     setBusy(true);
     try {
-      await chatSend(ref, body, announce && canAnnounce);
+      await chatSend(ref, body, announce && canAnnounce, replyTo?.id ?? null);
       setText('');
       setAnnounce(false);
+      setReplyTo(null);
       load();
     } catch (e) {
       Alert.alert(tx('No se envió'), errorMessage(e));
@@ -205,13 +216,14 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   };
   const sendFile = (pick: () => Promise<ChatAttachment | null>) => {
     if (!church?.id) return;
-    guard(async () => { const a = await pick(); if (a) { await chatSendAttachment(ref, a, text); setText(''); } });
+    guard(async () => { const a = await pick(); if (a) { await chatSendAttachment(ref, a, text, replyTo?.id ?? null); setText(''); setReplyTo(null); } });
   };
 
   const [recording, setRecording] = useState(false);
   const sendVoice = async (uri: string) => {
     if (!church?.id) return;
-    await chatSendAttachment(ref, await uploadChatVoice(church.id, uri), '');
+    await chatSendAttachment(ref, await uploadChatVoice(church.id, uri), '', replyTo?.id ?? null);
+    setReplyTo(null);
     load();
   };
 
@@ -251,6 +263,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
 
   const options = (m: ChatMessage) => {
     const acts = [
+      ...(!readOnly ? [{ text: tx('Responder'), icon: 'corner-up-left' as const, onPress: () => startReply(m) }] : []),
       ...(m.body && m.kind !== 'poll' ? [{ text: tx('Copiar'), icon: 'copy' as const, onPress: () => { Clipboard.setStringAsync(m.body).catch(() => undefined); } }] : []),
       ...(m.mine && !readOnly ? [{ text: tx('Info (quién lo vio)'), icon: 'info' as const, onPress: () => { loadReceipts(); setInfo(m); } }] : []),
       ...(m.mine || isStaff ? [{
@@ -272,6 +285,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
     return (
       <>
         {m.kind === 'announcement' ? <Text style={styles.annTag}>{tx('📢 ANUNCIO')}</Text> : null}
+        {m.reply_to ? <ReplyQuote name={m.reply_name ?? null} body={m.reply_body ?? null} kind={m.reply_kind ?? null} onPress={() => goTo(m.reply_to)} /> : null}
         {m.kind === 'image' && m.attachment_path ? <ChatImage path={m.attachment_path} onOpen={setViewer} onLong={() => options(m)} /> : null}
         {m.kind === 'file' && isVoice(m.attachment_name) && m.attachment_path ? <VoiceBubble path={m.attachment_path} onLong={() => options(m)} /> : m.kind === 'file' ? (
           <Pressable onPress={() => openFile(m)} onLongPress={() => options(m)} delayLongPress={300} accessibilityRole="button" accessibilityLabel={tx('Abrir {attachment_name}', { attachment_name: m.attachment_name ?? tx('documento') })} style={styles.file}>
@@ -316,7 +330,9 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
         </View>
       ) : (
         <FlatList
+          ref={listRef}
           inverted
+          onScrollToIndexFailed={() => undefined}
           data={rows ? rows.filter((m) => !isHidden(m.id)) : rows}
           keyExtractor={(m) => m.id}
           extraData={[polls, receipts, rx.map]}
@@ -332,8 +348,9 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
             return (
               <View style={{ marginTop: sameAuthor ? 0 : 6 }}>
                 {newDay ? <Text style={styles.day}>{fmtRelativeDay(m.created_at)}</Text> : null}
+                <SwipeReply onReply={() => startReply(m)} disabled={readOnly}>
                 <Pressable onLongPress={() => options(m)} delayLongPress={300}
-                  style={[styles.row, m.mine && { justifyContent: 'flex-end' }]} accessibilityHint={tx('Mantené apretado para más opciones')}>
+                  style={[styles.row, m.mine && { justifyContent: 'flex-end' }]} accessibilityHint={tx('Deslizá para responder. Mantené apretado para más opciones')}>
                   {!m.mine ? (sameAuthor ? <View style={{ width: 32 }} /> : <Face name={m.name} path={m.photo_path} size={32} />) : null}
                   <View style={[styles.bubble, m.mine ? styles.mine : styles.theirs, m.kind === 'announcement' && styles.announce, (m.kind === 'poll' || m.kind === 'location' || m.kind === 'live') && { maxWidth: '88%' }]}>
                     {!m.mine && !sameAuthor ? <Text style={styles.name}>{m.name}</Text> : null}
@@ -344,6 +361,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
                     </View>
                   </View>
                 </Pressable>
+                </SwipeReply>
                 <ReactionChips list={rx.map[m.id]} mine={m.mine} indent={38} onToggle={readOnly ? undefined : (e) => reactTo(m.id, e)} />
               </View>
             );
@@ -358,6 +376,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
               <Text style={{ fontSize: 13, fontWeight: '700', color: colors.amberText, flex: 1 }}>{tx('Mandar como anuncio (les llega aviso al teléfono a todos)')}</Text>
             </Pressable>
           ) : null}
+          {replyTo ? <ReplyBar title={tx('Respondiendo a')} name={replyTo.mine ? tx('vos') : replyTo.name} body={replyTo.body || replyTo.attachment_name || ''} kind={replyTo.kind} onCancel={() => setReplyTo(null)} /> : null}
           {recording ? <View style={styles.inputLine}><VoiceRecorder onSend={sendVoice} onCancel={() => setRecording(false)} /></View> : (
           <View style={styles.inputLine}>
             <View style={styles.pill}>
@@ -366,7 +385,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
                   {sending ? <ActivityIndicator color={colors.green} /> : <Feather name="plus" size={24} color={colors.muted} />}
                 </Pressable>
               ) : <View style={{ width: 8 }} />}
-              <TextInput value={text} onChangeText={onType} placeholder={placeholder} placeholderTextColor="#8B918C" multiline maxLength={room === 'ministry' || room === 'group' ? 4000 : 1000} style={styles.input} />
+              <TextInput ref={inputRef} value={text} onChangeText={onType} placeholder={placeholder} placeholderTextColor="#8B918C" multiline maxLength={room === 'ministry' || room === 'group' ? 4000 : 1000} style={styles.input} />
             </View>
             {voiceAvailable && !text.trim() && !busy && room !== 'outing' ? (
               <Pressable onPress={() => setRecording(true)} style={[styles.sendBtn, { backgroundColor: colors.violet }]} accessibilityRole="button" accessibilityLabel={tx('Grabar un mensaje de voz')}>

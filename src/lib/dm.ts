@@ -6,6 +6,7 @@ import { tx } from './i18n';
 export type DmMessage = {
   id: string; body: string; kind: 'text' | 'image' | 'file'; attachment_path: string | null; attachment_name: string | null; attachment_size: number | null;
   created_at: string; mine: boolean; read_at: string | null;
+  reply_to?: string | null; reply_name?: string | null; reply_body?: string | null; reply_kind?: string | null;
 };
 export type DmThreadRow = {
   other_id: string; name: string; photo_path: string | null; last_body: string; last_kind: 'text' | 'image' | 'file'; last_name: string | null;
@@ -25,9 +26,9 @@ export const dmThread = async (withId: string) => (await rpc<DmMessage[] | null>
 export const dmPeople = async () => (await rpc<DmPerson[] | null>('dm_people')) ?? [];
 export const dmUnread = async () => Number((await rpc<number | null>('dm_unread')) ?? 0);
 export const dmRead = (withId: string) => rpc<void>('dm_read', { p_with: withId });
-export const dmSend = (to: string, body: string) => rpc<string>('dm_send', { p_to: to, p_body: body });
-export const dmSendAttachment = (to: string, a: ChatAttachment, caption = '') =>
-  rpc<string>('dm_send', { p_to: to, p_body: caption, p_kind: a.kind, p_path: a.path, p_name: a.name, p_size: a.size || null });
+export const dmSend = (to: string, body: string, replyTo: string | null = null) => rpc<string>('dm_send', { p_to: to, p_body: body, ...(replyTo ? { p_reply: replyTo } : {}) });
+export const dmSendAttachment = (to: string, a: ChatAttachment, caption = '', replyTo: string | null = null) =>
+  rpc<string>('dm_send', { p_to: to, p_body: caption, p_kind: a.kind, p_path: a.path, p_name: a.name, p_size: a.size || null, ...(replyTo ? { p_reply: replyTo } : {}) });
 export const dmDelete = (id: string) => rpc<void>('dm_delete', { p_id: id });
 export const dmBlock = (user: string, on: boolean) => rpc<void>('dm_block', { p_user: user, p_on: on });
 export const dmReport = (messageId: string, reason: string) => rpc<void>('dm_report', { p_message: messageId, p_reason: reason });

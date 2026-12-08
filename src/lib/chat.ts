@@ -9,6 +9,7 @@ export type ChatMessage = {
   id: string; user_id: string; name: string; photo_path: string | null; body: string; created_at: string; mine: boolean;
   kind: ChatKind; attachment_path: string | null; attachment_name: string | null; attachment_size: number | null;
   lat: number | null; lng: number | null; live_until: string | null; live_updated_at: string | null;
+  reply_to?: string | null; reply_name?: string | null; reply_body?: string | null; reply_kind?: string | null;
 };
 export type PollOption = { message_id: string; option_id: string; sort: number; label: string; votes: number; mine: boolean; multiple: boolean; closes_at: string | null; voters: number };
 import type { Receipt } from './chatTicks';
@@ -33,16 +34,19 @@ export async function chatList(r: RoomRef, before?: string | null): Promise<Chat
 
 const base = (r: RoomRef) => (r.room === 'ministry' ? { ministry_id: r.ministryId } : r.room === 'group' ? { group_id: r.ministryId } : {});
 
-export async function chatSend(r: RoomRef, body: string, announce = false): Promise<void> {
+export async function chatSend(r: RoomRef, body: string, announce = false, replyTo: string | null = null): Promise<void> {
   const row: Record<string, unknown> = { ...base(r), body: body.trim().slice(0, r.room === 'ministry' || r.room === 'group' ? 4000 : 1000) };
+  // Respuesta a un mensaje: la base copia sola el nombre y el texto citado.
+  if (replyTo) row.reply_to = replyTo;
   if (r.room === 'ministry') row.kind = announce ? 'announcement' : 'message';
   const { error } = await supabase.from(TABLE[r.room]).insert(row);
   if (error) throw error;
 }
 
-export async function chatSendAttachment(r: RoomRef, a: ChatAttachment, caption = ''): Promise<void> {
+export async function chatSendAttachment(r: RoomRef, a: ChatAttachment, caption = '', replyTo: string | null = null): Promise<void> {
   const { error } = await supabase.from(TABLE[r.room]).insert({
     ...base(r), kind: a.kind, body: caption.trim().slice(0, 1000), attachment_path: a.path, attachment_name: a.name, attachment_size: a.size || null,
+    ...(replyTo ? { reply_to: replyTo } : {}),
   });
   if (error) throw error;
 }

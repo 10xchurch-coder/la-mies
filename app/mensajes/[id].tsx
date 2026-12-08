@@ -1,5 +1,6 @@
 // Una conversación privada con otro hermano: texto, fotos, documentos y mensajes de voz.
-// Mantener apretado un mensaje: copiar, borrar el propio o denunciar el del otro. Arriba a la derecha: bloquear.
+// Deslizar un mensaje: responderlo (queda citado). Mantener apretado: responder, copiar, borrar el propio o denunciar el del otro.
+// Arriba a la derecha: bloquear.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
@@ -11,6 +12,7 @@ import { Header } from '@/components/Screen';
 import { showActions } from '@/components/ActionSheet';
 import { AttachSheet, type AttachItem } from '@/components/AttachSheet';
 import { ReactionChips } from '@/components/ReactionChips';
+import { ReplyBar, ReplyQuote, SwipeReply } from '@/components/SwipeReply';
 import { REACTIONS, myReaction, useReactions } from '@/lib/reactions';
 import { VoiceBubble, VoiceRecorder, isVoice, voiceAvailable } from '@/components/ChatVoice';
 import { dmBlock, dmDelete, dmPeople, dmRead, dmReport, dmSend, dmSendAttachment, dmThread, type DmMessage } from '@/lib/dm';
@@ -45,6 +47,9 @@ export default function Conversacion() {
   const [attach, setAttach] = useState(false);
   const [recording, setRecording] = useState(false);
   const [viewer, setViewer] = useState<string | null>(null);
+  const [replyTo, setReplyTo] = useState<DmMessage | null>(null);
+  const inputRef = useRef<React.ElementRef<typeof TextInput>>(null);
+  const listRef = useRef<FlatList<DmMessage>>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const ids = useMemo(() => (rows ?? []).map((m) => m.id).reverse(), [rows]);
   const reactErr = useCallback((e: unknown) => Alert.alert(tx('No se pudo reaccionar'), errorMessage(e)), []);
@@ -79,15 +84,16 @@ export default function Conversacion() {
   const send = () => {
     const t = text.trim();
     if (!t || !id) return;
-    guard(async () => { await dmSend(id, t); setText(''); });
+    guard(async () => { await dmSend(id, t, replyTo?.id ?? null); setText(''); setReplyTo(null); });
   };
   const sendFile = (pick: () => Promise<ChatAttachment | null>) => {
     if (!church?.id || !id) return;
-    guard(async () => { const a = await pick(); if (a) { await dmSendAttachment(id, a, text); setText(''); } });
+    guard(async () => { const a = await pick(); if (a) { await dmSendAttachment(id, a, text, replyTo?.id ?? null); setText(''); setReplyTo(null); } });
   };
   const sendVoice = async (uri: string) => {
     if (!church?.id || !id) return;
-    await dmSendAttachment(id, await uploadChatVoice(church.id, uri));
+    await dmSendAttachment(id, await uploadChatVoice(church.id, uri), '', replyTo?.id ?? null);
+    setReplyTo(null);
     load();
   };
   const attachItems = (): AttachItem[] => {
@@ -123,7 +129,9 @@ export default function Conversacion() {
       .catch((e) => Alert.alert(tx('No se pudo'), errorMessage(e))) })),
     { text: tx('Cancelar'), icon: 'x' as const },
   ]);
+  const startReply = (m: DmMessage) => { if (other?.blocked) return; setReplyTo(m); setTimeout(() => inputRef.current?.focus(), 50); };
   const onLong = (m: DmMessage) => showActions(tx('Mensaje'), undefined, [
+    ...(!other?.blocked ? [{ text: tx('Responder'), icon: 'corner-up-left' as const, onPress: () => startReply(m) }] : []),
     ...(m.body ? [{ text: tx('Copiar'), icon: 'copy' as const, onPress: () => { Clipboard.setStringAsync(m.body).catch(() => undefined); } }] : []),
     ...(m.mine
       ? [{ text: tx('Borrar para los dos'), icon: 'trash-2' as const, destructive: true, onPress: () => dmDelete(m.id).then(load).catch((e) => Alert.alert(tx('No se pudo'), errorMessage(e))) }]
@@ -132,6 +140,10 @@ export default function Conversacion() {
   ], other?.blocked ? undefined : { options: REACTIONS, current: myReaction(rx.map[m.id]), onPick: (e) => { rx.toggle(m.id, e); } });
 
   const data = rows ? [...rows].reverse() : [];
+  const goTo = (rid: string | null | undefined) => {
+    const i = data.findIndex((x) => x.id === rid);
+    if (i >= 0) { try { listRef.current?.scrollToIndex({ index: i, viewPosition: 0.5, animated: true }); } catch { /* fuera de la lista */ } }
+  };
   const renderItem = ({ item: m, index }: { item: DmMessage; index: number }) => {
     const older = data[index + 1];
     const day = fmtRelativeDay(m.created_at);
@@ -140,7 +152,9 @@ export default function Conversacion() {
       <View style={{ gap: 4, marginBottom: 6 }}>
         {showDay ? <Text style={styles.day}>{day}</Text> : null}
         <View style={{ alignItems: m.mine ? 'flex-end' : 'flex-start' }}>
-          <Pressable onLongPress={() => onLong(m)} delayLongPress={300} accessibilityHint={tx('Mantené apretado para más opciones')} style={[styles.bubble, m.mine ? styles.mine : styles.theirs]}>
+          <SwipeReply onReply={() => startReply(m)} disabled={!!other?.blocked}>
+          <Pressable onLongPress={() => onLong(m)} delayLongPress={300} accessibilityHint={tx('Deslizá para responder. Mantené apretado para más opciones')} style={[styles.bubble, m.mine ? styles.mine : styles.theirs]}>
+            {m.reply_to ? <ReplyQuote name={m.reply_name ?? null} body={m.reply_body ?? null} kind={m.reply_kind ?? null} onPress={() => goTo(m.reply_to)} /> : null}
             {m.kind === 'image' && m.attachment_path ? <DmImage path={m.attachment_path} onOpen={setViewer} onLong={() => onLong(m)} /> : null}
             {m.kind === 'file' && m.attachment_path && isVoice(m.attachment_name) ? <VoiceBubble path={m.attachment_path} onLong={() => onLong(m)} /> : m.kind === 'file' ? (
               <Pressable onPress={() => openFile(m)} onLongPress={() => onLong(m)} style={styles.file} accessibilityRole="button" accessibilityLabel={tx('Abrir {attachment_name}', { attachment_name: m.attachment_name ?? tx('el documento') })}>
@@ -154,6 +168,7 @@ export default function Conversacion() {
               {m.mine ? <Feather name={m.read_at ? 'check-circle' : 'check'} size={12} color={m.read_at ? '#2E9BD6' : colors.muted} /> : null}
             </View>
           </Pressable>
+          </SwipeReply>
           <ReactionChips list={rx.map[m.id]} mine={m.mine} onToggle={other?.blocked ? undefined : (e) => { rx.toggle(m.id, e); }} />
         </View>
       </View>
@@ -172,7 +187,7 @@ export default function Conversacion() {
             <Text style={{ fontSize: 14, color: colors.muted, textAlign: 'center' }}>{tx('Mandale un saludo a {title}.', { title })}</Text>
           </View>
         ) : (
-          <FlatList inverted data={data} extraData={rx.map} keyExtractor={(m) => m.id} renderItem={renderItem} contentContainerStyle={{ padding: 12 }} keyboardShouldPersistTaps="handled" />
+          <FlatList ref={listRef} onScrollToIndexFailed={() => undefined} inverted data={data} extraData={rx.map} keyExtractor={(m) => m.id} renderItem={renderItem} contentContainerStyle={{ padding: 12 }} keyboardShouldPersistTaps="handled" />
         )}
         {other?.blocked ? (
           <View style={{ padding: 14, paddingBottom: 14 + insets.bottom, gap: 8, alignItems: 'center', backgroundColor: colors.bg }}>
@@ -180,14 +195,15 @@ export default function Conversacion() {
             <Text onPress={() => setBlocked(false)} style={{ fontSize: 14, fontWeight: '800', color: colors.violet }}>{tx('Desbloquear')}</Text>
           </View>
         ) : (
-          <View style={[styles.inputRow, { paddingBottom: 8 + insets.bottom }]}>
+          <View style={[styles.inputRow, { paddingBottom: 8 + insets.bottom, gap: 6 }]}>
+            {replyTo ? <ReplyBar title={tx('Respondiendo a')} name={replyTo.mine ? tx('vos') : title} body={replyTo.body || replyTo.attachment_name || ''} kind={replyTo.kind} onCancel={() => setReplyTo(null)} /> : null}
             {recording ? <View style={styles.inputLine}><VoiceRecorder onSend={sendVoice} onCancel={() => setRecording(false)} /></View> : (
               <View style={styles.inputLine}>
                 <View style={styles.pill}>
                   <Pressable onPress={() => setAttach(true)} style={styles.plus} accessibilityRole="button" accessibilityLabel={tx('Adjuntar una foto o un documento')}>
                     <Feather name="plus" size={24} color={colors.muted} />
                   </Pressable>
-                  <TextInput value={text} onChangeText={setText} placeholder={tx('Escribí un mensaje…')} placeholderTextColor={colors.muted} multiline maxLength={4000}
+                  <TextInput ref={inputRef} value={text} onChangeText={setText} placeholder={tx('Escribí un mensaje…')} placeholderTextColor={colors.muted} multiline maxLength={4000}
                     accessibilityLabel={tx('Mensaje')} style={styles.input} />
                 </View>
                 {voiceAvailable && !text.trim() && !busy ? (
