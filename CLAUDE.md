@@ -100,7 +100,7 @@ App id on both stores: `com.hopeforargentina.lamies`, version `0.7.0`
 
 ## Where things stand (Nov 29, 2026)
 
-- iPhone 0.7.0: waiting for Apple review (rejected once on Nov 23 for an iPad loading problem, fixed).
+- iPhone 0.7.0: approved by Apple on Dec 7, 2026 and live on the App Store. Updates now go to all phones (`plataforma=all`).
 - Android: closed test "Iglesia Victoria" in Google Play (Argentina only, about 41 testers);
   production access applied for. Testers join with
   https://play.google.com/apps/testing/com.hopeforargentina.lamies — Google does not email them.
