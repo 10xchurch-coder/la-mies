@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>enviar</title>
+<script>
+// Ayudante para cargar las capturas en las tiendas: la página de la tienda le pide archivos por nombre
+// y esta página (del mismo sitio que las capturas) se los manda.
+addEventListener('message', async (e) => {
+  const d = e.data || {};
+  if (!Array.isArray(d.want)) return;
+  for (const name of d.want) {
+    if (!/^[a-z0-9-]+\.(jpg|png|json)$/.test(name)) continue;
+    const r = await fetch(name);
+    const buf = await r.arrayBuffer();
+    e.source.postMessage({ name, buf, type: r.headers.get('content-type') }, e.origin, [buf]);
+  }
+});
+(window.opener || window.parent).postMessage({ ready: true }, '*');
+</script>
