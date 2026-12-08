@@ -66,7 +66,7 @@ export function ColorWheel({ underline, start, dark, textColor, bg, onPick }: Pr
     <View style={{ gap: 14, alignItems: 'center' }}>
       <View style={{ width: SIZE, height: SIZE }} {...wheelPan.panHandlers} accessibilityLabel={tx('Rueda de colores')}>
         <Image source={WHEEL} style={{ width: SIZE, height: SIZE }} pointerEvents="none" />
-        <View pointerEvents="none" style={{ position: 'absolute', left: SIZE / 2 - R, top: 0, width: SIZE, height: SIZE, borderRadius: R, backgroundColor: `rgba(0,0,0,${1 - v})` }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: SIZE / 2 - R, top: 0, width: SIZE, height: SIZE, borderRadius: R, backgroundColor: `rgba(0,0,0,${((1 - v) * 0.45).toFixed(2)})` }} />
         <View pointerEvents="none" style={{ position: 'absolute', left: dotX - 14, top: dotY - 14, width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: '#FFF', backgroundColor: hex, shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 4 }} />
       </View>
 
