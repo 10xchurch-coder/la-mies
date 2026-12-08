@@ -9,9 +9,9 @@
     "info": {
       "es-MX": {
         "title": "La Mies: iglesia y evangelismo",
-        "subtitle": "Salidas, asistencia y más",
-        "promoText": "La app de la iglesia: salí a evangelizar casa por casa, seguí a cada persona, tomá asistencia y enterate de todo lo que pasa en la iglesia.",
-        "description": "La Mies es la app de la Iglesia Bautista Victoria (Posadas, Misiones) para los hermanos de la iglesia. Para entrar hace falta el código que da el pastor.\n\n\"¿No decís vosotros: Aún faltan cuatro meses para que llegue la siega? He aquí os digo: Alzad vuestros ojos y mirad los campos, porque ya están blancos para la siega\" Juan 4:35\n\nEVANGELISMO CASA POR CASA\n• Iniciá una salida y la app marca en el mapa las cuadras y veredas que recorriste.\n• Mirá qué calles ya se visitaron y cuáles hace meses que nadie pasa.\n• Cargá cada contacto en segundos: nombre, si le presentaste el evangelio, si prometió venir y una nota.\n• Salidas en equipo: cada uno ve el recorrido de los demás.\n• Zonas asignadas y avance de cada barrio.\n\nSEGUIMIENTO DE CADA PERSONA\n• Avisos el día que alguien prometió venir, con un mensaje de WhatsApp listo para mandar.\n• Lista de los que faltaron 1, 2 o 3 semanas, con mensajes para animarlos y recordatorio de visitarlos.\n• Registro de visitas con notas.\n\nVIDA DE LA IGLESIA\n• Versículo y devocional de cada día.\n• Prédicas con video, resumen, audio y bosquejo para completar.\n• Calendario con los horarios de cada semana y las fechas especiales.\n• Pedidos de oración (para toda la iglesia, solo para el pastor o para personas elegidas).\n• Anuncios, ministerios, clases, turnos y directorio.\n• Sugerencias para la iglesia.\n\nPARA EL PASTOR Y LA SECRETARÍA\n• Asistencia por reunión y por clase.\n• Informe semanal y progreso de la iglesia mes a mes.\n• Finanzas de la iglesia con fondos, comprobantes por mes e informes (solo para quienes tienen permiso).\n\nPRIVACIDAD\nLa ubicación se usa solo durante una salida de evangelismo, para marcar las calles recorridas. Los datos de cada iglesia los ven solo sus miembros. Podés borrar tu cuenta desde la app.",
+        "subtitle": "Evangelismo y vida de iglesia",
+        "promoText": "Sal a evangelizar casa por casa con un mapa que marca cada cuadra, da seguimiento por WhatsApp y lleva toda la vida de tu iglesia en una sola app.",
+        "description": "La Mies es la app para iglesias que salen a ganar almas. Une el evangelismo casa por casa con toda la vida de la iglesia: personas, seguimiento, asistencia, Biblia, devocionales, oración, clases, ministerios, finanzas e informes.\n\nHecha por la Iglesia Bautista Victoria (Posadas, Argentina), que la usa cada semana.\n\nEVANGELISMO CASA POR CASA\n• Inicia una salida y el mapa marca cada cuadra y vereda que recorres, aunque el teléfono esté bloqueado.\n• Volantes en naranja, puertas en verde: sabes qué calles faltan y cuáles hace meses que nadie visita.\n• Ve a tu equipo en vivo durante la salida y asigna zonas a cada grupo.\n• Guarda cada contacto en segundos: nombre, si escuchó el evangelio y si prometió venir.\n\nSEGUIMIENTO\n• Avisos el día que alguien prometió venir, con el mensaje de WhatsApp ya escrito.\n• Quién faltó 1, 2 o 3 semanas, con mensajes para animarlos y recordatorio de visita.\n• Bienvenida para quien vino por primera vez.\n\nLA VIDA DE LA IGLESIA\n• Versículo del día y devocional, con racha de lectura.\n• Biblia en varias versiones: resalta y subraya con el color que quieras, notas y versículos guardados.\n• Planes de lectura (la Biblia en un año, con Salmos o con Proverbios, cronológico y más) con recordatorio antes de que termine el día.\n• Pedidos de oración, y oración urgente que aparece arriba de todo para toda la iglesia.\n• Prédicas, anuncios, eventos, chat, ministerios, clases y directorio.\n\nPARA EL PASTOR Y LA SECRETARÍA\n• Asistencia tocando las caras, por reunión y por clase.\n• Informe semanal y progreso de la iglesia mes a mes.\n• Finanzas con fondos, ofrendas, gastos y comprobantes (solo para quien tiene permiso).\n• Cada función se puede prender o apagar para tu iglesia.\n\nPARA TU IGLESIA\nCada iglesia tiene su propio espacio. Los miembros entran con el código que les da su pastor. Las iglesias nuevas se anotan en lamies.app. La app está en español y en inglés.\n\nPRIVACIDAD\nLa ubicación se usa solo durante una salida de evangelismo, para marcar las calles recorridas. Los datos de cada iglesia los ven solo sus miembros. Puedes borrar tu cuenta desde la app.",
         "keywords": [
           "iglesia",
           "evangelismo",
@@ -19,21 +19,21 @@
           "asistencia",
           "devocional",
           "biblia",
-          "prédicas",
           "oración",
-          "misiones",
-          "ganar almas"
+          "ganar almas",
+          "prédicas",
+          "misiones"
         ],
-        "releaseNotes": "Primera versión pública: evangelismo casa por casa con mapa, seguimiento, asistencia, devocional, prédicas, calendario, oración, anuncios e informes.",
-        "marketingUrl": "https://iglesiavictoria.com",
+        "releaseNotes": "Biblia: resalta y subraya con el color que quieras. Planes de lectura nuevos, con fotos y recordatorio. Oración urgente. Los avisos abren la pantalla correcta.",
+        "marketingUrl": "https://lamies.app",
         "supportUrl": "https://10xchurch-coder.github.io/la-mies/privacidad.html",
         "privacyPolicyUrl": "https://10xchurch-coder.github.io/la-mies/privacidad.html"
       },
       "en-US": {
         "title": "La Mies: iglesia y evangelismo",
-        "subtitle": "Church and soul winning",
-        "promoText": "The church app of Iglesia Bautista Victoria: door-to-door soul winning with a live street map, follow-up, attendance and church life. In Spanish.",
-        "description": "La Mies is the church app of Iglesia Bautista Victoria in Posadas, Argentina. The app is in Spanish. Members join with a code from the pastor.\n\nDOOR-TO-DOOR SOUL WINNING\n• Start an outing and the app marks on the map the blocks and sides of the street you walked.\n• See which streets were already visited and which have not been visited in months.\n• Save each contact in seconds: name, whether you shared the gospel, whether they promised to come, and a note.\n• Team outings, assigned zones and progress by neighborhood.\n\nFOLLOW-UP\n• Reminders on the day someone promised to come, with a ready-to-send WhatsApp message.\n• Lists of people who missed 1, 2 or 3 weeks, with encouragement messages and visit reminders.\n\nCHURCH LIFE\n• Daily verse and devotional, sermons with video, summary, audio and fill-in notes, calendar, prayer requests, announcements, ministries, classes and directory.\n\nFOR THE PASTOR AND SECRETARY\n• Attendance by service and class, weekly report, monthly church progress, and church finances with funds, monthly receipt folders and reports (only for authorized people).\n\nPRIVACY\nLocation is used only during a soul-winning outing, to mark the streets walked. Each church's data is visible only to its members. You can delete your account from the app.",
+        "subtitle": "Soul winning & church life",
+        "promoText": "Go door to door with a map that marks every block, follow up on WhatsApp, and run your whole church in one app.",
+        "description": "La Mies is the app for churches that go out soul winning. It brings door-to-door evangelism together with the whole life of the church: people, follow-up, attendance, Bible, devotionals, prayer, classes, ministries, finances and reports.\n\nMade by Iglesia Bautista Victoria (Posadas, Argentina), which uses it every week.\n\nDOOR-TO-DOOR SOUL WINNING\n• Start an outing and the map marks every block and side of the street you walk, even with the phone locked.\n• Flyers in orange, doors in green: see which streets are left and which nobody has visited in months.\n• See your team live during the outing and assign zones to each group.\n• Save each contact in seconds: name, whether they heard the gospel, and whether they promised to come.\n\nFOLLOW-UP\n• Reminders on the day someone promised to come, with the WhatsApp message already written.\n• Who missed 1, 2 or 3 weeks, with encouragement messages and visit reminders.\n• A welcome for first-time visitors.\n\nCHURCH LIFE\n• Verse of the day and devotional, with a reading streak.\n• Bible in several versions: highlight and underline in any color, notes and saved verses.\n• Reading plans (the Bible in a year, with Psalms or with Proverbs, chronological and more) with a reminder before the day ends.\n• Prayer requests, and urgent prayer that shows at the top for the whole church.\n• Sermons, announcements, events, chat, ministries, classes and directory.\n\nFOR THE PASTOR AND SECRETARY\n• Attendance by tapping faces, by service and by class.\n• Weekly report and month-by-month church progress.\n• Finances with funds, offerings, expenses and receipts (only for authorized people).\n• Every feature can be turned on or off for your church.\n\nFOR YOUR CHURCH\nEach church has its own space. Members join with a code from their pastor. New churches sign up at lamies.app. The app is in Spanish and English.\n\nPRIVACY\nLocation is used only during a soul-winning outing, to mark the streets walked. Each church's data is visible only to its members. You can delete your account from the app.",
         "keywords": [
           "church",
           "evangelism",
@@ -42,12 +42,12 @@
           "attendance",
           "devotional",
           "bible",
-          "sermons",
           "prayer",
-          "missions"
+          "sermons",
+          "reading plan"
         ],
-        "releaseNotes": "First public version.",
-        "marketingUrl": "https://iglesiavictoria.com",
+        "releaseNotes": "Bible: highlight and underline in any color. New reading plans with pictures and reminders. Urgent prayer. Notifications open the right screen.",
+        "marketingUrl": "https://lamies.app",
         "supportUrl": "https://10xchurch-coder.github.io/la-mies/privacidad.html",
         "privacyPolicyUrl": "https://10xchurch-coder.github.io/la-mies/privacidad.html"
       }

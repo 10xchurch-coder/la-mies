@@ -63,8 +63,10 @@ For screens, look at them (Playwright on the web export) before saying they work
    `app.config.js`, version bump): build again with **"App iPhone"** (`ios.yml`) or
    **"App Android"** (`android.yml`) and send to the stores. That needs store review, so say so.
 
-App id on both stores: `com.hopeforargentina.lamies`, version `0.7.0`
-(`runtimeVersion` follows the app version, so a version bump cuts off over-the-air updates).
+App id on both stores: `com.hopeforargentina.lamies`. Store version `0.7.1` (Dec 8: new App Store
+screenshots need a new version), but `runtimeVersion` is pinned to `"0.7.0"` in app.json so
+over-the-air updates keep reaching 0.7.0 and 0.7.1 phones. Change `runtimeVersion` only when something
+native changes (new native module, permission or plugin), and then build both stores again.
 
 ## Database (Supabase)
 

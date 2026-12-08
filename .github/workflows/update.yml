@@ -1,6 +1,6 @@
 # Manda los cambios de pantallas (JavaScript) directo a los teléfonos que ya tienen la app,
 # sin reinstalar: la app los baja sola al abrirse y los usa la próxima vez que se abre.
-# Solo sirve para la misma versión instalada (runtimeVersion = versión de la app). Si cambia algo
+# Solo sirve para teléfonos con el mismo runtimeVersion (fijo en app.json, hoy "0.7.0"). Si cambia algo
 # nativo (permisos, módulos nuevos), hay que compilar de nuevo con "App Android" / "App iPhone".
 name: Actualizar app
 

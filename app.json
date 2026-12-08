@@ -2,7 +2,7 @@
   "expo": {
     "name": "La Mies",
     "slug": "la-mies",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "orientation": "default",
     "scheme": "lamies",
     "icon": "./assets/icon.png",
@@ -134,9 +134,7 @@
         "projectId": "e56b4a45-747b-4dfa-8424-ed0b9c479a58"
       }
     },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "0.7.0",
     "web": {
       "bundler": "metro",
       "output": "single",
