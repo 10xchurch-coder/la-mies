@@ -21,8 +21,9 @@ import { BOOKS } from '@/lib/biblePlan';
 import { alignVerses, compareColumns, compareNotice, compareVersion, COMPARE_WIDE } from '@/lib/bibleCompare';
 import { loadBibleFont } from '@/lib/bibleFonts';
 import { useBibleReady } from '@/lib/bibleReady';
-import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, PICKER_COLORS, SPACINGS, fontOf, markStyle, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
+import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, SPACINGS, fontOf, markStyle, spacingOf, themeOf, type BibleFontId, type BibleTheme } from '@/lib/bibleLook';
 import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
+import { ColorWheel } from '@/components/ColorWheel';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
@@ -67,6 +68,17 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [paletteOpen, setPaletteOpen] = useState(false);
   // Resaltar (fondo de color) o subrayar (línea de color): se elige antes de tocar el color.
   const [underline, setUnderline] = useState(false);
+  // El último color que se usó: "Subrayar" o "Resaltar" lo aplican enseguida con ese color.
+  const [lastColor, setLastColor] = useState<string>('amarillo');
+  /** Tocar Resaltar o Subrayar marca enseguida lo elegido (con su color o el último usado); si ya estaba así, lo saca. */
+  const markAs = (u: boolean) => {
+    setUnderline(u);
+    if (!sorted.length) return;
+    const already = sorted.every((v) => marks[v]?.color && !!marks[v]?.underline === u);
+    if (already) { apply({ color: null, underline: false }); return; }
+    const color = sorted.map((v) => marks[v]?.color).find(Boolean) ?? lastColor;
+    apply({ color, underline: u });
+  };
   useEffect(() => { loadRecentColors().then(setRecentColors).catch(() => undefined); }, []);
   // Comparar dos versiones: cuál es la segunda (nada = no se compara) y si en el teléfono van en dos columnas.
   const [compareId, setCompareId] = useState<string | undefined>(undefined);
@@ -457,7 +469,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           {fOn('biblia_marcas') ? (
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {[{ u: false, label: tx('Resaltar'), icon: 'edit-2' as const }, { u: true, label: tx('Subrayar'), icon: 'underline' as const }].map((o) => (
-              <Pressable key={o.label} onPress={() => setUnderline(o.u)} accessibilityRole="button" accessibilityState={{ selected: underline === o.u }}
+              <Pressable key={o.label} onPress={() => markAs(o.u)} accessibilityRole="button" accessibilityState={{ selected: underline === o.u }}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1.5, borderColor: underline === o.u ? colors.green : colors.border, backgroundColor: underline === o.u ? colors.greenSoft : 'transparent' }}>
                 <Feather name={o.icon} size={14} color={colors.text} />
                 <Text style={{ fontSize: 13, fontWeight: underline === o.u ? '800' : '600', color: colors.text }}>{o.label}</Text>
@@ -470,14 +482,14 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             {MARK_COLORS.map((c) => {
               const on = sorted.every((v) => marks[v]?.color === c.id && !!marks[v]?.underline === underline);
               return (
-                <Pressable key={c.id} onPress={() => apply({ color: on ? null : c.id, underline })} accessibilityRole="button" accessibilityLabel={tx('Resaltar en {label}', { label: c.label.toLowerCase() })}
+                <Pressable key={c.id} onPress={() => { if (!on) setLastColor(c.id); apply({ color: on ? null : c.id, underline }); }} accessibilityRole="button" accessibilityLabel={tx('Resaltar en {label}', { label: c.label.toLowerCase() })}
                   style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.dot, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
               );
             })}
             {recentColors.map((c) => {
               const on = sorted.every((v) => marks[v]?.color === c && !!marks[v]?.underline === underline);
               return (
-                <Pressable key={c} onPress={() => apply({ color: on ? null : c, underline })} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
+                <Pressable key={c} onPress={() => { if (!on) setLastColor(c); apply({ color: on ? null : c, underline }); }} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
                   style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c, borderWidth: on ? 3 : 1, borderColor: on ? colors.text : colors.border }} />
               );
             })}
@@ -605,13 +617,11 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={() => setPaletteOpen(false)} accessibilityLabel={tx('Cerrar')} />
         <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: insets.bottom + 18, gap: 12 }}>
           <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{tx('Elegí un color')}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, width: 8 * 36 + 7 * 6, alignSelf: 'center' }}>
-            {PICKER_COLORS.map((c) => (
-              <Pressable key={c} accessibilityRole="button" accessibilityLabel={tx('Resaltar con un color elegido')}
-                onPress={() => { setRecentColors((r) => addRecentColor(r, c)); apply({ color: c, underline }); setPaletteOpen(false); }}
-                style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c, borderWidth: 1, borderColor: colors.border }} />
-            ))}
-          </View>
+          <Text style={{ fontSize: 13, color: colors.muted, marginTop: -6 }}>{underline ? tx('Mové el punto para elegir el color del subrayado.') : tx('Mové el punto para elegir el color del resaltado.')}</Text>
+          {paletteOpen ? (
+            <ColorWheel underline={underline} start={recentColors[0]} dark={look.dark} textColor={look.text} bg={look.bg}
+              onPick={(c) => { setRecentColors((r) => addRecentColor(r, c)); setLastColor(c); apply({ color: c, underline }); setPaletteOpen(false); }} />
+          ) : null}
         </View>
       </Modal>
 

@@ -1,7 +1,7 @@
 // Lo leído en la Biblia pasa solo al plan de lectura: al pasar de capítulo (o tocar "Marcar como leído"),
 // el capítulo queda anotado, y cuando se leyeron todos los de un día, ese día se tilda en el plan.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { saveBiblePlanDone, type BiblePlanRow } from '@/lib/api';
+import { markReading, saveBiblePlanDone, type BiblePlanRow } from '@/lib/api';
 import { chapterKey, daysCompletedBy } from '@/lib/bible';
 import { planReadings } from '@/lib/biblePlan';
 import { tx } from './i18n';
@@ -49,6 +49,7 @@ export async function markChapterRead(row: BiblePlanRow, book: number, chapter: 
   const done = [...row.done, ...newly];
   if (newly.length) {
     await saveBiblePlanDone(done);
+    markReading().catch(() => undefined); // también cuenta para la racha de lectura
     last = { text: tx('✓ Marcado en tu plan: {planReadings}', { planReadings: planReadings(row.plan)[newly[newly.length - 1]] }), at: Date.now() };
     listeners.forEach((fn) => fn(last!.text));
   }

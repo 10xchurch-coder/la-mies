@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Linking,
-  ActivityIndicator, Alert, FlatList, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, AppState, FlatList, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   useWindowDimensions,
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -82,6 +82,20 @@ export default function Devocional() {
   const H = winH;
   const today = isoDate(new Date());
   const [date, setDate] = useState<string>(fecha || today);
+  // Si la pantalla quedó abierta de un día para el otro (pestaña del navegador o la app en segundo plano),
+  // al volver se pasa solo al devocional de hoy. Antes se quedaba en el de ayer y ese día no contaba para la racha.
+  const openedFor = useRef(today);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active') return;
+      const now = isoDate(new Date());
+      if (now !== openedFor.current) {
+        if (date === openedFor.current) setDate(now);
+        openedFor.current = now;
+      }
+    });
+    return () => sub.remove();
+  }, [date]);
   const [item, setItem] = useState<DailyContent | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   const [social, setSocial] = useState<DailySocial>({ comments: 0, likes: 0, liked: false, open: false });
@@ -109,6 +123,12 @@ export default function Devocional() {
 
   useFocusEffect(
     useCallback(() => {
+      const now = isoDate(new Date());
+      if (now !== openedFor.current) {
+        const wasToday = date === openedFor.current;
+        openedFor.current = now;
+        if (wasToday) { setDate(now); return; }
+      }
       load(date);
     }, [date, load]),
   );
@@ -810,7 +830,7 @@ function StreakSheet({ visible, streak, onClose, onBoard }: { visible: boolean; 
           ))}
         </View>
         <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
-          {tx('La racha cuenta cada día que abrís el devocional de hoy. Si un día no lo abrís, vuelve a cero, pero la mejor racha y los premios quedan.')}
+          {tx('La racha cuenta cada día que abrís el devocional de hoy o hacés la lectura de tu plan. Si un día no hacés ninguna de las dos, vuelve a cero, pero la mejor racha y los premios quedan.')}
         </Text>
         <Button title={tx('Ver los lectores de la iglesia')} variant="outline" icon="users" onPress={onBoard} />
       </View>

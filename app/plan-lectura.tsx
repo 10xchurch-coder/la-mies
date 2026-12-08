@@ -7,7 +7,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Loading, SectionTitle } from '@/components/ui';
-import { myBiblePlan, saveBiblePlanDone, startBiblePlan, stopBiblePlan, type BiblePlanRow } from '@/lib/api';
+import { markReading, myBiblePlan, saveBiblePlanDone, startBiblePlan, stopBiblePlan, type BiblePlanRow } from '@/lib/api';
 import { parseReading } from '@/lib/bible';
 import { PLANS, planDays, planReadings, planStatus, type PlanId } from '@/lib/biblePlan';
 import { addDays, isoDate } from '@/lib/format';
@@ -62,6 +62,8 @@ export default function PlanLectura() {
     const before = row;
     setRow({ ...row, done });
     saveBiblePlanDone(done).catch((e) => { setRow(before); Alert.alert(tx('No se pudo guardar'), errorMessage(e)); });
+    // Leer la Biblia en el plan también cuenta para la racha de lectura de cada día.
+    if (!row.done.includes(d)) markReading().catch(() => undefined);
   };
 
   const change = () => {
