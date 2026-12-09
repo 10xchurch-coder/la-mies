@@ -49,3 +49,27 @@ export function useLockRequiredCache(): boolean | null {
   useEffect(() => { let alive = true; loadLockRequired().then((x) => { if (alive) setV(x); }); return () => { alive = false; }; }, []);
   return v;
 }
+
+// ---------- Candado solo en finanzas y administración ----------
+// Quien maneja finanzas o administración pone Face ID / huella / código al entrar a esas partes.
+// Una vez que lo puso, queda abierto mientras la app siga abierta. Si la app se cierra o el teléfono se
+// bloquea (pasa más de un minuto en el fondo), se vuelve a pedir.
+
+/** Las partes de la app con candado. */
+export const LOCKED_SECTIONS = ['/finanzas', '/admin', '/escritorio', '/central', '/informes', '/panel'];
+export const isLockedSection = (path: string): boolean => {
+  const p = (path || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  return LOCKED_SECTIONS.some((s) => p === s || p.startsWith(`${s}/`));
+};
+
+let sectionOpen = false;
+const sectionListeners = new Set<(v: boolean) => void>();
+export function setSectionUnlocked(v: boolean) {
+  sectionOpen = v;
+  sectionListeners.forEach((l) => l(v));
+}
+export function useSectionUnlocked(): boolean {
+  const [v, setV] = useState(sectionOpen);
+  useEffect(() => { sectionListeners.add(setV); setV(sectionOpen); return () => { sectionListeners.delete(setV); }; }, []);
+  return v;
+}

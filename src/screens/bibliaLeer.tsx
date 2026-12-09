@@ -8,7 +8,8 @@
 // En los tres puntos también está "Comparar dos versiones": las dos a la vez, versículo por versículo. Si no se compara, la segunda ni se carga.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { loadResume, savedScroll, setBibleOpen, setBibleScroll } from '@/lib/bibleResume';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import { Feather } from '@expo/vector-icons';
@@ -176,6 +177,37 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const atEnd = useRef(false);
   const autoDone = useRef(false);
   const view = useRef({ h: 0, content: 0 });
+  // Volver a donde se dejó: al abrir, baja a la misma altura del capítulo (salvo que se pidió un versículo puntual).
+  const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
+  const restoreY = useRef(0);
+  const placeRef = useRef(place);
+  placeRef.current = place;
+  useEffect(() => {
+    if (start.verse) return;
+    loadResume().then(() => {
+      const y = savedScroll(start.book, start.chapter);
+      if (y > 0 && placeRef.current.book === start.book && placeRef.current.chapter === start.chapter) { restoreY.current = y; tryRestore(); }
+    }).catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const tryRestore = () => {
+    const y = restoreY.current;
+    const { h, content } = view.current;
+    if (!y || !h || !content) return;
+    restoreY.current = 0;
+    const to = Math.min(y, Math.max(0, content - h));
+    setTimeout(() => scrollRef.current?.scrollTo({ y: to, animated: false }), 30);
+  };
+  // Mientras la Biblia está a la vista queda anotado; si la app se cierra así, al abrirla vuelve acá.
+  useFocusEffect(React.useCallback(() => {
+    setBibleOpen(true, placeRef.current.book, placeRef.current.chapter);
+    return () => setBibleOpen(false, placeRef.current.book, placeRef.current.chapter);
+  }, []));
+  const firstPlace = useRef(true);
+  useEffect(() => {
+    if (firstPlace.current) { firstPlace.current = false; return; }
+    setBibleOpen(true, book, chapter);
+  }, [book, chapter]);
   useEffect(() => { openedAt.current = Date.now(); atEnd.current = false; autoDone.current = false; }, [book, chapter]);
   const tryAutoMark = () => {
     if (autoDone.current || !inPlan || isRead || !verses.length) return;
@@ -264,7 +296,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             <Feather name="chevron-left" size={26} color={look.text} />
           </Pressable>
         ) : null}
-        <Pressable onPress={() => { setBookOpen(book); setBooksOpen(true); }} accessibilityRole="button" accessibilityLabel={tx('Elegir libro y capítulo. Estás en {name}', { name: `${bookNameIn(version, book)} ${chapter}` })}
+        <Pressable onPress={() => { setBookOpen(null); setBooksOpen(true); }} accessibilityRole="button" accessibilityLabel={tx('Elegir libro y capítulo. Estás en {name}', { name: `${bookNameIn(version, book)} ${chapter}` })}
           style={{ paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: look.dark ? '#FFFFFF14' : '#00000008', flexShrink: 1 }}>
           <Text numberOfLines={1} style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{(single ? bookNameIn(version, book) : `${bookNameIn(version, book)} ${chapter}`).toUpperCase()}</Text>
         </Pressable>
@@ -276,10 +308,10 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         {fOn('biblia_buscar') ? plainBtn('search', tx('Buscar en la Biblia'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
         {plainBtn('more-horizontal', tx('Letra, fondo, tamaño y comparar dos versiones'), () => setMenu(true))}
       </View>
-      <ScrollView key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
-        onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); }}
-        onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); }}
-        onScroll={(e) => onEndCheck(e.nativeEvent.contentOffset.y)} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
+      <ScrollView ref={scrollRef} key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
+        onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); }}
+        onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); tryRestore(); }}
+        onScroll={(e) => { const y = e.nativeEvent.contentOffset.y; onEndCheck(y); setBibleScroll(book, chapter, y); }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
         {note ? (
           <View style={{ backgroundColor: colors.greenSoft, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 }}>
             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.greenText }}>{note}</Text>
@@ -318,7 +350,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const cellA = (
                 <Text onPress={press} accessibilityRole={press ? 'button' : undefined} accessibilityLabel={tx('Versículo {n}, {short}. {a}', { n, short: version.short, a: r.a ?? tx('No está en esta Biblia.') })} suppressHighlighting
                   style={[{ fontSize: fs, lineHeight: lh, color: look.text }, twoCols ? { flex: 1 } : null, family()]}>
-                  <Text style={[{ fontSize: Math.round(fs * 0.72), color: look.accent }, family(true)]}>{n}{' '}</Text>
+                  <Text style={[{ fontSize: fs, fontWeight: '800', color: look.accent }, family(true)]}>{n}{' '}</Text>
                   {!twoCols ? <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800', color: look.accent }}>{version.short}{'  '}</Text> : null}
                   {r.a != null ? <Text style={[bg, deco]}>{r.a}</Text> : <Text style={{ color: look.muted }}>—</Text>}
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
@@ -328,7 +360,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const cellB = (
                 <Text onPress={press} accessibilityRole={press ? 'button' : undefined} accessibilityLabel={tx('Versículo {n}, {short}. {b}', { n, short: second.short, b: r.b ?? tx('No está en esta Biblia.') })} suppressHighlighting
                   style={[{ fontSize: fsB, lineHeight: lhB, color: look.muted }, twoCols ? { flex: 1 } : { marginTop: Math.round(fs * 0.12) }, family()]}>
-                  {twoCols ? <Text style={[{ fontSize: Math.round(fs * 0.72) }, family(true)]}>{n}{' '}</Text>
+                  {twoCols ? <Text style={[{ fontSize: fsB, fontWeight: '800' }, family(true)]}>{n}{' '}</Text>
                     : <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800' }}>{second.short}{'  '}</Text>}
                   {r.b != null ? <Text style={[bg, deco]}>{r.b}</Text> : <Text>—</Text>}
                 </Text>
@@ -353,7 +385,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               return (
                 <Text key={n} onPress={() => toggle(n)} accessibilityLabel={tx('Versículo {n}. {t}', { n, t })} suppressHighlighting>
                   {byLine && i ? '\n' : null}
-                  <Text style={{ fontSize: Math.round(fs * 0.62), color: look.muted }}>{n}{'\u00A0'}</Text>
+                  <Text style={{ fontSize: fs, fontWeight: '800', color: look.accent }}>{n}{'\u00A0'}</Text>
                   <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
                   {m?.saved ? <Text style={{ color: look.accent }}>{' ★'}</Text> : null}
@@ -396,6 +428,23 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             <Text style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '800', color: colors.text, marginRight: 44 }}>{tx('Libros')}</Text>
           </View>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: insets.bottom + 30, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+            {/* Arriba, el libro que se está leyendo con sus capítulos: para ir a otro capítulo sin buscar el libro. */}
+            <View style={{ paddingTop: 4, paddingBottom: 14, marginBottom: 6, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('Estás leyendo')}</Text>
+              <Text style={{ fontSize: 22, fontWeight: '800', color: colors.text, paddingVertical: 8 }}>{bookNameIn(version, book).toUpperCase()}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {Array.from({ length: chaptersIn(book) }, (_x, k) => k + 1).map((c) => {
+                  const here = c === chapter;
+                  return (
+                    <Pressable key={c} onPress={() => open({ book, chapter: c })} accessibilityRole="button" accessibilityLabel={`${bookNameIn(version, book)} ${c}`}
+                      style={{ minWidth: 50, height: 46, paddingHorizontal: 8, borderRadius: 12, backgroundColor: here ? colors.text : colors.input, alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ fontSize: 16, fontWeight: '700', color: here ? colors.bg : colors.text }}>{c}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted, marginTop: 18 }}>{tx('Todos los libros')}</Text>
+            </View>
             {BOOKS.map((_, i) => {
               const isOpen = bookOpen === i;
               const one = chaptersIn(i) === 1;

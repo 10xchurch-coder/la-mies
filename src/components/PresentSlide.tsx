@@ -145,11 +145,16 @@ export function PresentSlide({ live, width, height, output, clockOffset = 0, log
   const head = typeof s.head === 'string' && s.head.trim() ? s.head.trim() : null;
   const size = fitFont(s.text, width * 0.88, height * ((s.footer ? 0.7 : 0.84) - (head ? 0.14 : 0)), height / 6.5);
   const foot = Math.max(7, height * 0.05);
+  // Con foto de fondo: la foto oscurecida atrás y una sombra suave en la letra, para que se lea de lejos.
+  const bg = typeof s.bg === 'string' && s.bg ? s.bg : null;
+  const shadow = bg ? { textShadowColor: 'rgba(0,0,0,0.75)', textShadowOffset: { width: 0, height: Math.max(1, height * 0.004) }, textShadowRadius: Math.max(2, height * 0.012) } : null;
   return (
     <View style={[box, { paddingHorizontal: width * 0.06 }]}>
-      {head ? <Text numberOfLines={2} style={{ color: '#FFD54A', fontSize: foot, lineHeight: foot * 1.25, fontWeight: '700', textAlign: 'center', marginBottom: height * 0.04 }}>{head}</Text> : null}
-      <Text style={{ color: WHITE, fontSize: size, lineHeight: size * 1.3, fontWeight: '700', textAlign: 'center' }}>{s.text}</Text>
-      {s.footer ? <Text style={{ color: SOFT, fontSize: foot, fontWeight: '600', textAlign: 'center', marginTop: height * 0.05 }}>{s.footer}</Text> : null}
+      {bg ? <Image source={{ uri: bg }} style={{ position: 'absolute', left: 0, top: 0, width, height }} resizeMode="cover" /> : null}
+      {bg ? <View style={{ position: 'absolute', left: 0, top: 0, width, height, backgroundColor: `rgba(0,0,0,${typeof s.dim === 'number' ? s.dim : 0.5})` }} /> : null}
+      {head ? <Text numberOfLines={2} style={[{ color: '#FFD54A', fontSize: foot, lineHeight: foot * 1.25, fontWeight: '700', textAlign: 'center', marginBottom: height * 0.04 }, shadow]}>{head}</Text> : null}
+      <Text style={[{ color: WHITE, fontSize: size, lineHeight: size * 1.3, fontWeight: '700', textAlign: 'center' }, shadow]}>{s.text}</Text>
+      {s.footer ? <Text style={[{ color: bg ? '#E8EDE9' : SOFT, fontSize: foot, fontWeight: '600', textAlign: 'center', marginTop: height * 0.05 }, shadow]}>{s.footer}</Text> : null}
     </View>
   );
 }

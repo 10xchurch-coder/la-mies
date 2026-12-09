@@ -10,7 +10,15 @@ export type MediaRef = { path: string; name: string };
 
 export type PresentItemType = 'countdown' | 'song' | 'passage' | 'image' | 'video' | 'music' | 'text' | 'notice' | 'announcements' | 'sermon';
 
-type Base = { id: string; title: string };
+/** Fondo de las diapositivas de texto: una foto de las que trae la app (Unsplash) o una de la colección de la iglesia. */
+export type PresentBg = { photo: string } | { media: MediaRef };
+/** Las partes que pueden llevar fondo: letras de canciones, pasajes, texto libre y la prédica. */
+export const BG_TYPES: PresentItemType[] = ['song', 'passage', 'text', 'sermon'];
+/** Cuánto se oscurece la foto para que la letra se lea de lejos (0.2 a 0.8). */
+export const DIM_DEFAULT = 0.5;
+export const DIMS = [0.3, 0.5, 0.7];
+
+type Base = { id: string; title: string; bg?: PresentBg | null; dim?: number };
 export type CountdownItem = Base & { type: 'countdown'; minutes: number; message: string };
 export type SongItem = Base & {
   type: 'song';
@@ -105,6 +113,15 @@ export function newItem(type: PresentItemType): PresentItem {
   }
 }
 
+export function cleanBg(v: unknown): PresentBg | null {
+  const b = v as { photo?: unknown; media?: unknown } | null;
+  if (!b || typeof b !== 'object') return null;
+  if (typeof b.photo === 'string' && /^photo-[A-Za-z0-9-]{4,80}$/.test(b.photo)) return { photo: b.photo };
+  const m = cleanMedia(b.media);
+  return m ? { media: m } : null;
+}
+export const cleanDim = (v: unknown) => clamp(num(v, DIM_DEFAULT), 0.2, 0.8);
+
 function cleanMedia(v: unknown): MediaRef | null {
   const m = v as { path?: unknown; name?: unknown } | null;
   if (!m || typeof m.path !== 'string' || !m.path) return null;
@@ -155,6 +172,11 @@ export function cleanItems(raw: unknown): PresentItem[] {
       }); break;
       case 'sermon': out.push({ id, type: 'sermon', title, outline: str(r.outline, 20000), version: str(r.version, 20, 'rv1909'), perSlide: clamp(Math.round(num(r.perSlide, 1)), 1, 4) }); break;
       default: break;
+    }
+    const last = out[out.length - 1];
+    if (last && last.id === id && BG_TYPES.includes(last.type)) {
+      const bg = cleanBg(r.bg);
+      if (bg) { last.bg = bg; last.dim = cleanDim(r.dim); }
     }
   }
   return out;
@@ -378,7 +400,8 @@ export function fitFont(text: string, w: number, h: number, max = h / 5): number
 // ---------- Lo que viaja a la pantalla ----------
 
 export type LiveSlide =
-  | { kind: 'text'; text: string; label: string | null; footer: string | null; /** Renglón chico arriba del texto (en la prédica, el punto al que pertenece un sub-punto). */ head?: string }
+  | { kind: 'text'; text: string; label: string | null; footer: string | null; /** Renglón chico arriba del texto (en la prédica, el punto al que pertenece un sub-punto). */ head?: string;
+      /** Foto de fondo (link https) y cuánto se oscurece. Las pantallas viejas no lo miran: siguen en negro. */ bg?: string; dim?: number }
   | { kind: 'notice'; title: string; body: string }
   /** endsAt: hora (reloj del operador) en que llega a cero. */
   | { kind: 'countdown'; endsAt: number; message: string }
@@ -473,7 +496,12 @@ export function cleanLive(raw: unknown): LiveState | null {
       || (s.kind === 'video' && typeof s.url === 'string' && /^https:\/\//.test(s.url));
     if (!okSlide) return null;
   }
-  const out: LiveState = { v: 1, mode: r.mode, slide: r.mode === 'slide' ? (s as LiveSlide) : null, stamp: r.stamp, at: r.at };
+  let slide: LiveSlide | null = r.mode === 'slide' ? (s as LiveSlide) : null;
+  if (slide && slide.kind === 'text' && slide.bg !== undefined) {
+    const { bg, dim, ...rest } = slide;
+    slide = typeof bg === 'string' && /^https:\/\//.test(bg) ? { ...rest, bg, dim: cleanDim(dim) } : rest;
+  }
+  const out: LiveState = { v: 1, mode: r.mode, slide, stamp: r.stamp, at: r.at };
   const stage = cleanStage(r.stage);
   if (stage) out.stage = stage;
   return out;

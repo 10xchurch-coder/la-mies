@@ -124,3 +124,23 @@ test('cleanLive e isNewer', () => {
   assert.equal(isNewer(a, { ...a, stamp: 'b', at: 200 }), true);
   assert.equal(isNewer(a, { ...a, stamp: 'b', at: 50 }), false);
 });
+
+test('presentación: fondo de las letras y pasajes', async () => {
+  const { cleanItems, cleanLive } = await import('../src/lib/present');
+  const items = cleanItems([
+    { id: 'a', type: 'song', title: 'X', lyrics: 'hola', bg: { photo: 'photo-1595024600400-2a49b9fce270' }, dim: 0.7 },
+    { id: 'b', type: 'passage', title: '', ref: 'Juan 3:16', bg: { media: { path: 'c/x.jpg', name: 'x' } } },
+    { id: 'c', type: 'countdown', title: '', minutes: 5, bg: { photo: 'photo-1595024600400-2a49b9fce270' } },
+    { id: 'd', type: 'text', title: '', body: 'x', bg: { photo: 'javascript:alert(1)' } },
+  ]);
+  assert.deepEqual(items[0].bg, { photo: 'photo-1595024600400-2a49b9fce270' });
+  assert.equal(items[0].dim, 0.7);
+  assert.deepEqual(items[1].bg, { media: { path: 'c/x.jpg', name: 'x' } });
+  assert.equal(items[1].dim, 0.5);
+  assert.equal(items[2].bg, undefined);
+  assert.equal(items[3].bg, undefined);
+  const ok = cleanLive({ v: 1, mode: 'slide', stamp: 's', at: 1, slide: { kind: 'text', text: 'a', label: null, footer: null, bg: 'https://x/y.jpg', dim: 2 } });
+  assert.equal(ok?.slide && ok.slide.kind === 'text' ? ok.slide.dim : null, 0.8);
+  const bad = cleanLive({ v: 1, mode: 'slide', stamp: 's', at: 1, slide: { kind: 'text', text: 'a', label: null, footer: null, bg: 'http://x/y.jpg' } });
+  assert.equal(bad?.slide && bad.slide.kind === 'text' ? bad.slide.bg : 'x', undefined);
+});

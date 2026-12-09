@@ -22,14 +22,14 @@ import * as Notifications from 'expo-notifications';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/store/auth';
 import { OutingProvider } from '@/store/outing';
-import { LockGate } from '@/components/LockGate';
+import { LockGate, SectionLock } from '@/components/LockGate';
 import { SuspendedScreen, useChurchSuspended } from '@/components/SuspendedGate';
 import { OutingBanner } from '@/components/OutingBanner';
 import { SharingBanner } from '@/components/SharingBanner';
 import { MemberViewBanner } from '@/components/MemberViewBanner';
 import { PhotoCropperHost } from '@/components/PhotoCropper';
 import { loadDeskPref } from '@/components/desk/DeskShell';
-import { rememberLockRequired, useLockOptIn, useLockRequiredCache } from '@/lib/lockPref';
+import { isLockedSection, rememberLockRequired, useLockOptIn, useLockRequiredCache } from '@/lib/lockPref';
 import { needsAppLock } from '@/lib/perms';
 import { Loading } from '@/components/ui';
 import { APP_VERSION, ErrorBoundary, reportError } from '@/components/ErrorScreen';
@@ -152,6 +152,7 @@ function useFeatureGuard() {
 function Gate() {
   const { loading, session, realPerms: perms, church, can, profile } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   // La Biblia que permite la iglesia: se deja lista antes de dibujar cualquier pantalla.
   setChurchBible(church?.bible ?? null);
   setDailyVerseWritten(church?.daily_verse_written);
@@ -167,8 +168,10 @@ function Gate() {
   const suspended = useChurchSuspended();
   if (loading || optIn === null || cachedRequired === null) return <Loading />;
   if (session && suspended) return <SuspendedScreen />;
-  // Solo se pide Face ID / huella a quien maneja finanzas o administración, o al que lo activó.
-  const lock = Platform.OS !== 'web' && !!session && (required || optIn);
+  // Toda la app se bloquea solo si la persona lo activó en Ajustes. Quien maneja finanzas o administración
+  // pone el código solo al entrar a esas partes (y queda abierto hasta que cierre la app).
+  const lock = Platform.OS !== 'web' && !!session && !!optIn;
+  const sectionLock = Platform.OS !== 'web' && !!session && required && !optIn;
   return (
     <LockGate enabled={lock}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
@@ -182,6 +185,8 @@ function Gate() {
       ) : null}
       <PhotoCropperHost />
       {session ? <NotificationLinks /> : null}
+      <SectionLock enabled={sectionLock} active={isLockedSection(pathname)}
+        onCancel={() => { if (router.canGoBack()) router.back(); else router.replace('/(tabs)/iglesia'); }} />
     </LockGate>
   );
 }

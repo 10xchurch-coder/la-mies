@@ -8,6 +8,8 @@ import { Feather } from '@expo/vector-icons';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Header } from '@/components/Screen';
 import { PresentSlide } from '@/components/PresentSlide';
+import { BgField } from '@/components/PresentBgPicker';
+import { bgUrl } from '@/lib/presentBg';
 import { useChurchLogo } from '@/components/BrandFooter';
 import { Button, Card, Empty, Field, Loading, Tag, Toggle } from '@/components/ui';
 import { createPresentSet, deletePresentSet, getPresentSet, listPresentSets, listSongs, savePresentSet } from '@/lib/api';
@@ -15,8 +17,8 @@ import { allowedVersions, versionOf } from '@/lib/bible';
 import { useBibleReady } from '@/lib/bibleReady';
 import { pickPresentMedia, presentUrl, removePresentFiles } from '@/lib/files';
 import {
-  BLACK, ITEM_TYPES, SECS_MAX, SECS_MIN, SPEEDS, autoMs, autoNext, autoOf, cleanItems, clock, itemSlides, itemTitle, newId, newItem, parsePassage, stageOf, step, typeInfo,
-  type AnnouncementsItem, type LiveSlide, type LiveState, type MediaRef, type PresentItem, type PresentItemType, type RemoteCommand, type Slide,
+  BG_TYPES, BLACK, ITEM_TYPES, SECS_MAX, SECS_MIN, SPEEDS, autoMs, autoNext, autoOf, cleanItems, clock, itemSlides, itemTitle, newId, newItem, parsePassage, stageOf, step, typeInfo,
+  type AnnouncementsItem, type LiveSlide, type PresentBg, type LiveState, type MediaRef, type PresentItem, type PresentItemType, type RemoteCommand, type Slide,
 } from '@/lib/present';
 import { getServicePlanEntries, listServicePlans, loadAnnouncementCards, type ServicePlanRow } from '@/lib/presentData';
 import { planToItems } from '@/lib/presentExtras';
@@ -313,7 +315,13 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       out = s.kind === 'image' ? { kind: 'image', url } : { kind: 'video', url, playing: true, startedAt: Date.now() };
     } else if (s.kind === 'countdown') {
       out = { kind: 'countdown', endsAt: Date.now() + s.minutes * 60000, message: s.message };
-    } else out = s;
+    } else {
+      // Letra o pasaje sobre una foto: se manda el link de la foto (la pantalla la baja sola).
+      const it = itemsRef.current.find((i) => i.id === id);
+      const url = s.kind === 'text' && it?.bg ? await bgUrl(it.bg) : null;
+      if (mine !== req.current) return;
+      out = url && s.kind === 'text' ? { ...s, bg: url, dim: it?.dim ?? 0.5 } : s;
+    }
     setLiveAt({ id, slide: index });
     setSel(id);
     setPaused(false);
@@ -633,6 +641,15 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
 
       {edit ? <Editor item={selected} songs={songs} churchId={churchId} patch={(p) => patch(selected.id, p)} slideCount={list.length}
         refresh={() => refreshCards(selected.id)} refreshing={refreshing === selected.id} /> : null}
+      {edit && BG_TYPES.includes(selected.type) ? (
+        <BgField bg={selected.bg} dim={selected.dim} churchId={churchId}
+          onChange={(bg, dim) => patch(selected.id, (bg ? { bg, dim } : { bg: null, dim: undefined }) as Partial<PresentItem>)}
+          onAll={() => {
+            const all = itemsRef.current.filter((i) => BG_TYPES.includes(i.type)).length;
+            change(itemsRef.current.map((i) => (BG_TYPES.includes(i.type) ? ({ ...i, bg: selected.bg ?? null, dim: selected.dim } as PresentItem) : i)));
+            Alert.alert(tx('Listo'), tx('Ahora las {all} canciones, pasajes y textos de esta lista usan este fondo.', { all }));
+          }} />
+      ) : null}
 
       {selected.type === 'announcements' ? (
         <View style={{ gap: 6 }}>
@@ -685,7 +702,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
               return (
                 <Pressable key={i} onPress={() => show(selected.id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })} style={{ gap: 4 }}>
                   <View style={{ borderRadius: 8, overflow: 'hidden', borderWidth: 3, borderColor: isLive ? LIVE_RED : colors.border }}>
-                    <Thumb slide={s} width={thumbW} />
+                    <Thumb slide={s} width={thumbW} bg={selected.bg} dim={selected.dim} />
                   </View>
                   <Text style={{ fontSize: 11, fontWeight: '700', color: isLive ? LIVE_RED : colors.muted, width: thumbW }} numberOfLines={1}>
                     {i + 1}{s.kind === 'text' && s.label ? ` · ${s.label}` : ''}{isLive ? tx(' · EN PANTALLA') : ''}
@@ -755,8 +772,15 @@ function readPos(setId: string): SavedPos | null {
 }
 
 /** Una diapositiva en chiquito, tal como va a salir. */
-function Thumb({ slide, width }: { slide: Slide; width: number }) {
+function Thumb({ slide, width, bg, dim }: { slide: Slide; width: number; bg?: PresentBg | null; dim?: number }) {
   const [url, setUrl] = useState<string | null>(null);
+  const [bgU, setBgU] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    if (!bg || slide.kind !== 'text') { setBgU(null); return; }
+    bgUrl(bg, true).then((u) => { if (alive) setBgU(u); });
+    return () => { alive = false; };
+  }, [bg, slide.kind]);
   const path = slide.kind === 'image' ? slide.media.path : null;
   useEffect(() => {
     let alive = true;
@@ -768,7 +792,7 @@ function Thumb({ slide, width }: { slide: Slide; width: number }) {
     slide.kind === 'countdown' ? { kind: 'text', text: clock(slide.minutes * 60), label: null, footer: slide.message || null }
     : slide.kind === 'image' ? (url ? { kind: 'image', url } : { kind: 'text', text: tx('Foto'), label: null, footer: slide.media.name })
     : slide.kind === 'video' ? { kind: 'text', text: tx('Video'), label: null, footer: slide.media.name }
-    : slide;
+    : bgU && slide.kind === 'text' ? { ...slide, bg: bgU, dim: dim ?? 0.5 } : slide;
   return <PresentSlide live={{ v: 1, mode: 'slide', slide: s, stamp: 'mini', at: 0 }} width={width} height={Math.round((width * 9) / 16)} />;
 }
 

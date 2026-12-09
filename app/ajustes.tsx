@@ -136,10 +136,9 @@ export default function Ajustes() {
           <Toggle
             label={tx('Pedir {label} para abrir la app', { label: bio.label })}
             hint={!bio.available ? tx('Tu teléfono no tiene Face ID, huella ni código configurado.')
-              : mustLock ? tx('Obligatorio porque podés ver finanzas o datos de administración. También se pide si la app estuvo cerrada más de 2 minutos.')
+              : mustLock ? tx('Finanzas y administración siempre lo piden al entrar (y queda abierto hasta que cierres la app). Si activás esto, se pide para toda la app.')
               : tx('Opcional. Si lo activás, también se pide si la app estuvo cerrada más de 2 minutos.')}
-            value={mustLock || !!optIn}
-            disabled={mustLock}
+            value={!!optIn}
             onChange={(v) => { setLockOptIn(v); }}
           />
           <View style={{ flexDirection: 'row', gap: 12, paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border }}>
