@@ -28,6 +28,20 @@ function rememberUser(s: AuthSession | null) {
   if (s?.user.id && s.access_token) AsyncStorage.setItem(LAST_USER, JSON.stringify({ id: s.user.id, email: s.user.email })).catch(() => undefined);
 }
 
+// Lo último que se leyó de la cuenta (perfil, permisos, iglesia, ficha, grupo). Al abrir la app se muestra esto
+// al instante y se actualiza por detrás con internet: así la app abre sin esperar. La seguridad no cambia: lo que se
+// puede ver y hacer lo decide la base en cada pedido, no esta copia.
+const SNAP = 'lamies.auth.snap';
+type Snap = { v: 1; userId: string; session: AuthSession; profile: Profile | null; perms: string[]; church: Church | null; me: Contact | null; group: Group | null };
+async function readSnap(): Promise<Snap | null> {
+  try {
+    const raw = await AsyncStorage.getItem(SNAP);
+    const s = raw ? (JSON.parse(raw) as Snap) : null;
+    return s && s.v === 1 && s.userId && s.session?.user?.id === s.userId && Array.isArray(s.perms) ? s : null;
+  } catch { return null; }
+}
+const clearSnap = () => AsyncStorage.removeItem(SNAP).catch(() => undefined);
+
 type AuthState = {
   loading: boolean;
   session: AuthSession | null;
@@ -85,6 +99,45 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [realPerms, setPerms] = useState<string[]>([]);
   const [viewAsMember, setViewAsMemberRaw] = useState(false);
 
+  // Una sola lectura a la vez por persona (al abrir llegan dos avisos de sesión casi juntos).
+  const inflight = React.useRef<{ id: string; p: Promise<void> } | null>(null);
+  const sessionRef = React.useRef<AuthSession | null>(null);
+
+  const fetchProfile = useCallback(async (userId: string) => {
+    // Lo propio se lee con my_profile() (el teléfono y domicilio de los demás no se leen directo).
+    let { data: p, error: e1 } = await supabase.rpc('my_profile');
+    if (!p || !(p as Profile).id) ({ data: p, error: e1 } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', userId).maybeSingle());
+    if (e1) throw e1;
+    const prof = (p as Profile | null) ?? null;
+    // Lo demás depende solo del perfil: se pide todo junto, no uno detrás del otro.
+    const [permsRes, churchRes, meRes, groupRes] = await Promise.all([
+      supabase.rpc('my_permissions'),
+      prof?.church_id ? supabase.from('churches').select('*').eq('id', prof.church_id).maybeSingle() : Promise.resolve({ data: null }),
+      prof?.church_id ? supabase.from('contacts').select('*').eq('profile_id', userId).maybeSingle() : Promise.resolve({ data: null }),
+      prof?.group_id ? supabase.from('groups').select('*').eq('id', prof.group_id).maybeSingle() : Promise.resolve({ data: null }),
+    ]);
+    let m = (meRes.data as Contact | null) ?? null;
+    if (prof?.church_id && !m) {
+      const { data: newId } = await supabase.rpc('ensure_my_card');
+      if (newId) ({ data: m } = await supabase.from('contacts').select('*').eq('id', newId as string).maybeSingle() as unknown as { data: Contact | null });
+    }
+    const perms = !permsRes.error && Array.isArray(permsRes.data) ? (permsRes.data as string[]) : permsOf(prof);
+    const c = prof?.church_id ? ((churchRes.data as Church | null) ?? null) : null;
+    const g = prof?.group_id ? ((groupRes.data as Group | null) ?? null) : null;
+    setProfile(prof);
+    setPerms(perms);
+    setChurch(c);
+    setFollowupConfig(c?.followup ?? null);
+    setMe(prof?.church_id ? m : null);
+    setGroup(g);
+    if (prof?.church_id) registerForPush(userId);
+    const sess = sessionRef.current;
+    if (sess?.access_token && sess.user.id === userId) {
+      const snap: Snap = { v: 1, userId, session: sess, profile: prof, perms, church: c, me: prof?.church_id ? m : null, group: g };
+      AsyncStorage.setItem(SNAP, JSON.stringify(snap)).catch(() => undefined);
+    }
+  }, []);
+
   const loadProfile = useCallback(async (userId: string | undefined) => {
     if (!userId) {
       setViewAsMemberRaw(false);
@@ -95,54 +148,57 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setMe(null);
       return;
     }
-    // Lo propio se lee con my_profile() (el teléfono y domicilio de los demás no se leen directo).
-    let { data: p } = await supabase.rpc('my_profile');
-    if (!p || !(p as Profile).id) ({ data: p } = await supabase.from('profiles').select(PROFILE_COLS).eq('id', userId).maybeSingle());
-    const prof = (p as Profile | null) ?? null;
-    setProfile(prof);
-    const { data: pp, error: pe } = await supabase.rpc('my_permissions');
-    setPerms(!pe && Array.isArray(pp) ? (pp as string[]) : permsOf(prof));
-    if (prof?.church_id) {
-      const { data: c } = await supabase.from('churches').select('*').eq('id', prof.church_id).maybeSingle();
-      setChurch((c as Church | null) ?? null);
-      setFollowupConfig((c as Church | null)?.followup ?? null);
-    } else {
-      setChurch(null);
-    }
-    if (prof?.church_id) {
-      let { data: m } = await supabase.from('contacts').select('*').eq('profile_id', userId).maybeSingle();
-      if (!m) {
-        const { data: newId } = await supabase.rpc('ensure_my_card');
-        if (newId) ({ data: m } = await supabase.from('contacts').select('*').eq('id', newId as string).maybeSingle());
-      }
-      setMe((m as Contact | null) ?? null);
-      registerForPush(userId);
-    } else {
-      setMe(null);
-    }
-    if (prof?.group_id) {
-      const { data: g } = await supabase.from('groups').select('*').eq('id', prof.group_id).maybeSingle();
-      setGroup((g as Group | null) ?? null);
-    } else {
-      setGroup(null);
-    }
-  }, []);
+    if (inflight.current?.id === userId) return inflight.current.p;
+    const p = fetchProfile(userId).catch(() => undefined).finally(() => { if (inflight.current?.p === p) inflight.current = null; });
+    inflight.current = { id: userId, p };
+    return p;
+  }, [fetchProfile]);
 
   useEffect(() => {
     let mounted = true;
+    let shown = false;
+    // 1) Al instante: lo último guardado en el teléfono.
+    readSnap().then((snap) => {
+      if (!mounted || shown || !snap) return;
+      shown = true;
+      sessionRef.current = snap.session;
+      setSession(snap.session);
+      setProfile(snap.profile);
+      setPerms(snap.perms);
+      setChurch(snap.church);
+      setFollowupConfig(snap.church?.followup ?? null);
+      setMe(snap.me);
+      setGroup(snap.group);
+      setLoading(false);
+    });
+    // 2) Por detrás: la sesión de verdad y los datos al día.
     supabase.auth.getSession().then(async ({ data }) => {
       if (!mounted) return;
       const s = data.session ?? (await offlineSession());
       rememberUser(s);
+      if (!s) clearSnap();
+      sessionRef.current = s;
       setSession(s);
-      await loadProfile(s?.user.id);
-      setLoading(false);
+      if (!shown || !s) {
+        // Sin nada guardado (primera vez o se cerró la sesión): hay que esperar.
+        shown = true;
+        await loadProfile(s?.user.id);
+        setLoading(false);
+      } else {
+        // Ya se ve la app: se actualiza sin tapar nada. Si no hay señal, queda lo guardado.
+        if (netState().online) loadProfile(s.user.id);
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange(async (event, real) => {
-      if (event === 'SIGNED_OUT') AsyncStorage.removeItem(LAST_USER).catch(() => undefined);
+      if (event === 'INITIAL_SESSION') return; // ya lo resuelve getSession arriba
+      if (event === 'SIGNED_OUT') { AsyncStorage.removeItem(LAST_USER).catch(() => undefined); clearSnap(); }
       const s = real ?? (event === 'SIGNED_OUT' ? null : await offlineSession());
       rememberUser(s);
+      const sameUser = !!s && sessionRef.current?.user.id === s.user.id;
+      sessionRef.current = s;
       setSession(s);
+      // Renovar el token no cambia nada de la persona: no hace falta volver a leer todo.
+      if (event === 'TOKEN_REFRESHED' && sameUser) return;
       await loadProfile(s?.user.id);
       setLoading(false);
     });
