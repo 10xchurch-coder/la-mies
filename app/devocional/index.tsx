@@ -359,17 +359,35 @@ export default function Devocional() {
                   <BrandFooter bible={bibleOf(item)} />
                 </View>
               ) : (
-                <View style={[styles.slide, { paddingTop: padTop, paddingBottom: padBottom, alignItems: 'center', justifyContent: 'center', gap: 14 }]}>
+                // Última página: el devocional entero para leer ahí mismo (lectura, estudio y oración).
+                <View style={[styles.slide, { paddingTop: padTop, paddingBottom: padBottom }]}>
                   <DayBackground background={item.background} date={item.on_date} width={W} height={H} dim="strong" />
-                  <Feather name="book-open" size={50} color="#FFFFFF" />
-                  <Text style={styles.fullTitle}>{tx('Devocional completo')}</Text>
-                  <Text style={styles.fullText}>
-                    {tx('La lectura de hoy, {pl}y una oración para terminar. Para leer con calma y compartir.', { pl: item.study ? tx('el estudio de 5 a 10 minutos ') : '' })}
-                  </Text>
-                  <Pressable onPress={() => setSheet('reader')} style={styles.readBtn} accessibilityRole="button">
-                    <Feather name="maximize-2" size={17} color="#1F6B45" />
-                    <Text style={{ color: '#1F6B45', fontWeight: '800', fontSize: 16 }}>{tx('Leer ahora')}</Text>
-                  </Pressable>
+                  <Text style={styles.slideLabel}>{tx('Devocional completo · {reference}', { reference: item.reference })}</Text>
+                  <ScrollView style={{ flex: 1, marginVertical: 14 }} contentContainerStyle={{ gap: 14, paddingBottom: 20 }} nestedScrollEnabled showsVerticalScrollIndicator>
+                    {item.devotional ? (
+                      <>
+                        <Text style={styles.fullSection}>{tx('Lectura de hoy')}</Text>
+                        <Paragraphs text={item.devotional} size={17} color="#FFFFFF" headingColor="#FFFFFF" />
+                      </>
+                    ) : null}
+                    {item.study ? (
+                      <>
+                        <Text style={styles.fullSection}>{tx('Estudio')}</Text>
+                        <Paragraphs text={item.study} size={17} color="#FFFFFF" headingColor="#FFFFFF" />
+                      </>
+                    ) : null}
+                    {item.prayer ? (
+                      <>
+                        <Text style={styles.fullSection}>{tx('Oración')}</Text>
+                        <Text style={{ fontSize: 17, lineHeight: 27, color: '#FFFFFF', fontStyle: 'italic' }}>{item.prayer}</Text>
+                      </>
+                    ) : null}
+                    <Pressable onPress={shareFull} style={[styles.readBtn, { alignSelf: 'center', marginTop: 8 }]} accessibilityRole="button">
+                      <Feather name="share-2" size={17} color="#1F6B45" />
+                      <Text style={{ color: '#1F6B45', fontWeight: '800', fontSize: 16 }}>{tx('Compartir el devocional completo')}</Text>
+                    </Pressable>
+                  </ScrollView>
+                  <BrandFooter bible={bibleOf(item)} />
                 </View>
               )}
             </View>
@@ -380,9 +398,9 @@ export default function Devocional() {
         {slides.length > 1 ? (
           <>
             <Pressable onPress={() => page > 0 && goTo(page - 1)} accessibilityRole="button" accessibilityLabel={tx('Página anterior')}
-              style={{ position: 'absolute', left: 0, top: padTop, bottom: padBottom, width: W * (slides[page] === 'reading' ? 0.16 : 0.26) }} />
+              style={{ position: 'absolute', left: 0, top: padTop, bottom: padBottom, width: W * (slides[page] === 'reading' || slides[page] === 'full' ? 0.12 : 0.26) }} />
             <Pressable onPress={() => page < slides.length - 1 && goTo(page + 1)} accessibilityRole="button" accessibilityLabel={tx('Página siguiente')}
-              style={{ position: 'absolute', right: 0, top: padTop, bottom: padBottom, width: W * (slides[page] === 'reading' ? 0.16 : 0.26) }} />
+              style={{ position: 'absolute', right: 0, top: padTop, bottom: padBottom, width: W * (slides[page] === 'reading' || slides[page] === 'full' ? 0.12 : 0.26) }} />
           </>
         ) : null}
 
@@ -845,6 +863,7 @@ const styles = themed(() => StyleSheet.create({
   phrase: { color: '#FFFFFF', fontSize: 30, lineHeight: 40, fontWeight: '800', letterSpacing: -0.3, textShadowColor: 'rgba(0,0,0,0.4)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 1 } },
   slideRef: { color: 'rgba(255,255,255,0.95)', fontSize: 15, fontWeight: '700' },
   foot: { color: 'rgba(255,255,255,0.85)', fontSize: 12, fontWeight: '700', textAlign: 'right' },
+  fullSection: { fontSize: 13, fontWeight: '800', color: '#FFFFFF', opacity: 0.85, textTransform: 'uppercase', letterSpacing: 1, marginTop: 6 },
   fullTitle: { color: '#FFFFFF', fontSize: 26, fontWeight: '800', textAlign: 'center' },
   fullText: { color: 'rgba(255,255,255,0.9)', fontSize: 15, lineHeight: 22, textAlign: 'center', maxWidth: 320 },
   readBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFFFFF', paddingHorizontal: 22, height: 48, borderRadius: 999, marginTop: 6 },

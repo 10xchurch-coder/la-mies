@@ -26,6 +26,7 @@ import { planStatus } from '@/lib/biblePlan';
 import { parseReading } from '@/lib/bible';
 import { isoDate as isoDay } from '@/lib/format';
 import { fmtRelativeDay } from '@/lib/format';
+import { HomeDeck } from '@/components/HomeDeck';
 import { VerseCard } from '@/components/VerseCard';
 import type { DailyContent, DailySocial } from '@/types';
 import { useAuth } from '@/store/auth';
@@ -494,10 +495,11 @@ export default function Iglesia() {
             </View>
           </Card>
         ) : null}
-        {on('devocional') && daily ? (
-          <View>
+        {/* Arriba: el versículo del día y, pasando solas, las tarjetas de anuncios y próximas actividades. */}
+        <HomeDeck height={DECK_H} events={on('eventos')} verse={on('devocional') && daily ? (
+          <View style={{ height: DECK_H }}>
             <Pressable onPress={() => router.push('/devocional')} accessibilityRole="button" accessibilityLabel={tx('Abrir el devocional de hoy')}>
-              <VerseCard item={daily} church={church?.name} compact big hideMessage style={styles.dailyCard} />
+              <VerseCard item={daily} church={church?.name} compact big hideMessage style={[styles.dailyCard, { height: DECK_H }]} />
             </Pressable>
             {/* Como en las apps de la Biblia: corazones, comentarios y compartir, sobre la misma foto. */}
             <View style={styles.dailyBar} pointerEvents="box-none">
@@ -524,7 +526,7 @@ export default function Iglesia() {
               ) : null}
             </View>
           </View>
-        ) : null}
+        ) : null} />
         {/* El plan de lectura vive en Crecimiento. Acá queda solo si la iglesia apagó Crecimiento. */}
         {!on('plan_lectura') || on('crecimiento') ? null : (() => {
           const st = biblePlan ? planStatus(biblePlan.plan, biblePlan.started_on, biblePlan.done, isoDay(new Date())) : null;
@@ -626,6 +628,9 @@ export default function Iglesia() {
     </View>
   );
 }
+
+/** Alto de las tarjetas de arriba (versículo, anuncios y actividades). */
+const DECK_H = 340;
 
 const styles = themed(() => StyleSheet.create({
   hello: { fontSize: 24, fontWeight: '800', color: colors.text, letterSpacing: -0.3, marginTop: 14, marginBottom: -4 },
