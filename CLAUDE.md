@@ -112,4 +112,6 @@ native changes (new native module, permission or plugin), and then build both st
   `lista_espera`; the team sees them in Central → "Lista de espera" with WhatsApp buttons. Only an invited email
   (estado `invitado`) can create its church (`alta_selfserve_create` wraps `alta_selfserve_create_core`), unless the
   owner opens sign-up (`lista_espera_config.alta_abierta`). The invite link is `/empezar?invitado=1`.
+- Color-coded study Bible (Dec 10, 2026): built, but **in preview, only Benjamin (network owner) sees it**. 16 topics, 848 passages with notes.
+  How to edit it and how to open it to everyone: `docs/BIBLIA_ESTUDIO.md`. Don't open it to everyone until he says so.
 - More notes for each area are in `docs/` (Spanish).

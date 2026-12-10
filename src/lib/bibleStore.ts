@@ -9,7 +9,9 @@ export type BiblePrefs = { version?: string; book: number; chapter: number; size
   /** En el teléfono: true para ver las dos versiones en dos columnas en vez de una debajo de la otra. */
   compareCols?: boolean;
   /** true: cada versículo empieza en su renglón. Si falta, el texto corre seguido como en un libro. */
-  byLine?: boolean };
+  byLine?: boolean;
+  /** false: leer sin los colores de la Biblia de estudio. Si falta, se muestran (a quien la tiene). */
+  study?: boolean };
 export const DEFAULT_PREFS: BiblePrefs = { book: 42, chapter: 1, size: 19 };
 export const SIZES = [14, 15, 17, 19, 22, 26, 30];
 
@@ -29,6 +31,7 @@ export async function loadBiblePrefs(): Promise<BiblePrefs> {
       compare: typeof p.compare === 'string' && p.compare ? p.compare : undefined,
       compareCols: p.compareCols === true ? true : undefined,
       byLine: p.byLine === true ? true : undefined,
+      study: p.study === false ? false : undefined,
     };
   } catch {
     return DEFAULT_PREFS;
