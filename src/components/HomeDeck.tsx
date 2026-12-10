@@ -3,7 +3,7 @@
 // con las próximas actividades de la iglesia, una detrás de otra, en ronda. Con el dedo apoyado se queda quieto.
 // Tocar una tarjeta abre ese evento en el calendario (o el devocional, en la del versículo).
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Animated, Easing, PanResponder, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Feather } from '@expo/vector-icons';
@@ -59,17 +59,24 @@ function DeckCardView({ c, width, height, now, first, onPress }: { c: DeckCard; 
   );
 }
 
+/** Cuánto se asoman las cartas de atrás (abajo), para que se vea que es un mazo. */
+const FAN = 22;
+
 export function HomeDeck({ verse, height, events = true }: { verse: React.ReactNode | null; height: number; /** La iglesia tiene el calendario prendido. */ events?: boolean }) {
   const router = useRouter();
   const [width, setWidth] = useState(0);
   const [cards, setCards] = useState<DeckCard[]>([]);
   const [now, setNow] = useState(() => new Date());
   const [page, setPage] = useState(0);
-  const scroller = useRef<React.ElementRef<typeof ScrollView>>(null);
   const pageRef = useRef(0);
   const held = useRef(false);
   const resumeAt = useRef(0);
+  const busy = useRef(false);
   const [active, setActive] = useState(false);
+  // Cuánto se corrió la carta de arriba con el dedo (o al irse sola).
+  const dragRef = useRef(new Animated.Value(0));
+  // Cada carta nueva arriba usa su propio valor: así la que se fue no vuelve a aparecer en el medio ni un instante.
+  const fresh = () => { dragRef.current = new Animated.Value(0); };
 
   // Se arma con el calendario; se vuelve a armar al volver a la pantalla (por si ya pasó una actividad).
   const load = useCallback(() => {
@@ -83,20 +90,35 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
   useFocusEffect(useCallback(() => {
     load();
     // Cada vez que se vuelve a Iglesia, empieza otra vez por el versículo.
+    fresh();
     pageRef.current = 0;
     setPage(0);
-    scroller.current?.scrollTo({ x: 0, animated: false });
     setActive(true);
     return () => setActive(false);
   }, [load]));
 
   const pages = (verse ? 1 : 0) + cards.length;
-  const goTo = useCallback((i: number, animated = true) => {
-    if (!width) return;
-    pageRef.current = i;
-    setPage(i);
-    scroller.current?.scrollTo({ x: i * width, animated });
-  }, [width]);
+  const pagesRef = useRef(pages);
+  pagesRef.current = pages;
+  const widthRef = useRef(width);
+  widthRef.current = width;
+
+  const setTop = (i: number) => { pageRef.current = i; setPage(i); };
+  /** La carta de arriba sale volando para un costado y la de atrás pasa adelante. */
+  const fly = useCallback((to: number, ms: number, easing?: (v: number) => number) => {
+    busy.current = true;
+    Animated.timing(dragRef.current, { toValue: to, duration: ms, easing, useNativeDriver: true }).start(() => {
+      fresh();
+      setTop((pageRef.current + 1) % pagesRef.current);
+      busy.current = false;
+    });
+  }, []);
+  const next = useCallback(() => {
+    const w = widthRef.current;
+    if (pagesRef.current < 2 || !w || busy.current) return;
+    fly(-w * 1.25, 420, Easing.in(Easing.quad));
+  }, [fly]);
+  const goTo = (i: number) => { if (i === pageRef.current || busy.current) return; fresh(); setTop(i); };
 
   // Pasa solo: el primero a los 2 segundos, después uno cada tanto, en ronda. Quieto mientras hay un dedo encima.
   useEffect(() => {
@@ -106,45 +128,84 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
       const wait = pageRef.current === 0 && verse ? FIRST_MS : EACH_MS;
       t = setTimeout(() => {
         if (held.current || Date.now() < resumeAt.current) { tick(); return; }
-        goTo(pageRef.current + 1 >= pages ? 0 : pageRef.current + 1);
+        next();
         tick();
       }, wait);
     };
     tick();
     return () => clearTimeout(t);
-  }, [active, pages, width, goTo, verse]);
+  }, [active, pages, width, next, verse]);
 
-  const onEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (!width) return;
-    const i = Math.round(e.nativeEvent.contentOffset.x / width);
-    pageRef.current = i;
-    setPage(i);
-  };
   const hold = () => { held.current = true; };
   const release = () => { held.current = false; resumeAt.current = Date.now() + RESUME_MS; };
+
+  // Arrastrar la carta de arriba: se inclina y sigue al dedo; si se la tira lejos, se va.
+  const pan = useMemo(() => PanResponder.create({
+    onMoveShouldSetPanResponder: (_e, g) => !busy.current && Math.abs(g.dx) > 10 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderGrant: () => { held.current = true; },
+    onPanResponderMove: (_e, g) => dragRef.current.setValue(g.dx),
+    onPanResponderRelease: (_e, g) => {
+      const w = widthRef.current || 1;
+      release();
+      if (g.dx < -w * 0.28 || g.vx < -0.6) fly(-w * 1.25, 220);
+      else if (g.dx > w * 0.28 || g.vx > 0.6) fly(w * 1.25, 220);
+      else Animated.spring(dragRef.current, { toValue: 0, friction: 6, tension: 80, useNativeDriver: true }).start();
+    },
+    onPanResponderTerminate: () => { release(); Animated.spring(dragRef.current, { toValue: 0, useNativeDriver: true }).start(); },
+  }), [fly]);
 
   const open = (c: DeckCard) => {
     if (c.eventId) router.push({ pathname: '/evento/[id]', params: { id: c.eventId, fecha: c.date } } as unknown as Href);
     else router.push('/eventos' as Href);
   };
 
-  const list = useMemo(() => cards, [cards]);
-  if (!verse && !list.length) return null;
+  if (!verse && !cards.length) return null;
+  const firstActivity = cards.findIndex((x) => x.kind === 'activity');
+  const face = (i: number) => {
+    if (verse && i === 0) return verse;
+    const ci = i - (verse ? 1 : 0);
+    const c = cards[ci];
+    return c ? <DeckCardView c={c} width={width} height={height} now={now} first={ci === firstActivity} onPress={() => open(c)} /> : null;
+  };
+
+  // Se dibujan 3 cartas: la de arriba y dos asomando atrás (giradas un poquito, como un mazo abierto).
+  const depthCount = Math.min(3, pages);
+  const w = width || 1;
+  const drag = dragRef.current;
+  const pull = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [1, 0, 1], extrapolate: 'clamp' });
+  const layers = Array.from({ length: depthCount }, (_, d) => d).reverse().map((d) => {
+    const i = (page + d) % Math.max(pages, 1);
+    if (d === 0) {
+      const rotate = drag.interpolate({ inputRange: [-w, 0, w], outputRange: ['-14deg', '0deg', '14deg'] });
+      const lift = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [-18, 0, -18] });
+      return (
+        <Animated.View key={`card-${i}`} {...pan.panHandlers}
+          style={[shadow, { position: 'absolute', left: 0, top: 0, width, height, zIndex: 10, transform: [{ translateX: drag }, { translateY: lift }, { rotate }] }]}>
+          <View style={{ flex: 1, borderRadius: 20, overflow: 'hidden' }}>{face(i)}</View>
+        </Animated.View>
+      );
+    }
+    // Las de atrás: más chicas, más abajo y giradas; al tirar la de arriba, la siguiente avanza a su lugar.
+    const side = d % 2 ? 1 : -1;
+    const scale = pull.interpolate({ inputRange: [0, 1], outputRange: [1 - d * 0.05, 1 - (d - 1) * 0.05] });
+    const ty = pull.interpolate({ inputRange: [0, 1], outputRange: [d * (FAN / 2), (d - 1) * (FAN / 2)] });
+    const rot = pull.interpolate({ inputRange: [0, 1], outputRange: [`${side * d * 2.2}deg`, `${side * (d - 1) * 2.2}deg`] });
+    return (
+      <Animated.View key={`card-${i}`} pointerEvents="none"
+        style={[shadow, { position: 'absolute', left: 0, top: 0, width, height, zIndex: 10 - d, opacity: d > 1 ? 0.85 : 1, transform: [{ translateY: ty }, { rotate: rot }, { scale }] }]}>
+        <View style={{ flex: 1, borderRadius: 20, overflow: 'hidden' }}>{face(i)}</View>
+      </Animated.View>
+    );
+  });
+
   return (
     <View onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={{ gap: 8 }}>
       {width ? (
-        <ScrollView ref={scroller} horizontal pagingEnabled showsHorizontalScrollIndicator={false} decelerationRate="fast"
-          onMomentumScrollEnd={onEnd} onScrollBeginDrag={hold} onScrollEndDrag={release}
-          onTouchStart={hold} onTouchEnd={release} onTouchCancel={release}
-          style={{ width, height }} contentContainerStyle={{ height }}>
-          {verse ? <View style={{ width, height }}>{verse}</View> : null}
-          {list.map((c, i) => (
-            <View key={c.key} style={{ width, height }}>
-              <DeckCardView c={c} width={width} height={height} now={now} first={c.kind === 'activity' && list.findIndex((x) => x.kind === 'activity') === i} onPress={() => open(c)} />
-            </View>
-          ))}
-        </ScrollView>
-      ) : <View style={{ height }} />}
+        <View onTouchStart={hold} onTouchEnd={release} onTouchCancel={release} style={{ width, height: height + FAN }}>
+          {layers}
+        </View>
+      ) : <View style={{ height: height + FAN }} />}
       {pages > 1 ? (
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6 }} accessibilityElementsHidden>
           {Array.from({ length: pages }, (_, i) => (
@@ -156,3 +217,5 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
     </View>
   );
 }
+
+const shadow = { shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 5, borderRadius: 20, backgroundColor: '#1F2A24' };

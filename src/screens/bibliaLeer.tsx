@@ -45,6 +45,9 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [place, setPlace] = useState({ book: start.book, chapter: start.chapter });
   const [versionId, setVersionId] = useState<string | undefined>(start.version);
   const [firstVerse, setFirstVerse] = useState<number | undefined>(start.verse);
+  // El versículo buscado queda arriba de la pantalla al abrir el capítulo.
+  const [goal, setGoal] = useState<number | undefined>(start.verse);
+  const goalDone = useRef(false);
   const { book, chapter } = place;
   const version = versionOf(versionId);
   const [booksOpen, setBooksOpen] = useState(false);
@@ -142,6 +145,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   }, [fontId]);
   useEffect(() => {
     setPicked(firstVerse ? [firstVerse].filter((n) => n >= 1 && (!verses.length || n <= verses.length)) : []);
+    setGoal(firstVerse);
+    goalDone.current = false;
     setFirstVerse(undefined);
     setCopied(false);
     setMarksState({});
@@ -197,6 +202,13 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     restoreY.current = 0;
     const to = Math.min(y, Math.max(0, content - h));
     setTimeout(() => scrollRef.current?.scrollTo({ y: to, animated: false }), 30);
+  };
+  /** Lleva el versículo buscado arriba de todo (un poquito de aire arriba). */
+  const onGoalLayout = (y: number) => {
+    if (goalDone.current) return;
+    goalDone.current = true;
+    restoreY.current = 0;
+    setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, y - 10), animated: false }), 60);
   };
   // Mientras la Biblia está a la vista queda anotado; si la app se cierra así, al abrirla vuelve acá.
   useFocusEffect(React.useCallback(() => {
@@ -366,7 +378,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                 </Text>
               );
               return (
-                <View key={n} style={twoCols
+                <View key={n} onLayout={goal === n ? (e) => onGoalLayout(e.nativeEvent.layout.y) : undefined} style={twoCols
                   ? { flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: Math.round(fs * 0.45) }
                   : { marginBottom: Math.round(fs * 0.6), paddingBottom: Math.round(fs * 0.45), borderBottomWidth: 1, borderBottomColor: look.line }}>
                   {cellA}
@@ -376,15 +388,18 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             })}
           </>
         ) : (
-          <Text style={[{ fontSize: fs, lineHeight: lh, color: look.text }, family()]}>
-            {verses.map((t, i) => {
+          (() => {
+            // Con un versículo buscado, el texto se parte ahí: así se sabe dónde empieza y se lo lleva arriba.
+            const cut = goal && goal > 1 && goal <= verses.length ? goal - 1 : 0;
+            const part = (from: number, to: number) => verses.slice(from, to).map((t, k) => {
+              const i = from + k;
               const n = i + 1;
               const on = picked.includes(n);
               const m = marks[n];
               const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark);
               return (
                 <Text key={n} onPress={() => toggle(n)} accessibilityLabel={tx('Versículo {n}. {t}', { n, t })} suppressHighlighting>
-                  {byLine && i ? '\n' : null}
+                  {byLine && k ? '\n' : null}
                   <Text style={{ fontSize: fs, fontWeight: '800', color: look.accent }}>{n}{'\u00A0'}</Text>
                   <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
@@ -392,8 +407,16 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   {' '}
                 </Text>
               );
-            })}
-          </Text>
+            });
+            const style = [{ fontSize: fs, lineHeight: lh, color: look.text }, family()];
+            if (!cut) return <Text style={style}>{part(0, verses.length)}</Text>;
+            return (
+              <>
+                <Text style={style}>{part(0, cut)}</Text>
+                <Text style={[style, { marginTop: byLine ? 0 : Math.round(lh * 0.2) }]} onLayout={(e) => onGoalLayout(e.nativeEvent.layout.y)}>{part(cut, verses.length)}</Text>
+              </>
+            );
+          })()
         )}
         {!verses.length ? <Text style={{ fontSize: 14, color: look.muted, textAlign: 'center', marginVertical: 24 }}>{tx('Cargando el texto…')}</Text> : null}
         {inPlan ? (
