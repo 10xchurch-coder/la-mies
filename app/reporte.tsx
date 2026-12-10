@@ -10,6 +10,7 @@ import { shareText } from '@/lib/share';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
 import { downloadView } from '@/lib/download';
+import { WeekFinance, loadWeekFinance, weekFinanceText, type WeekFin } from '@/components/WeekFinance';
 import type { PipelineRow, WeeklyReport } from '@/types';
 import { tx, txLocale } from '@/lib/i18n';
 
@@ -22,7 +23,7 @@ function mondayOf(d: Date): string {
 
 export default function Reporte() {
   const shot = useRef<React.ComponentRef<typeof View>>(null);   // lo que se descarga como imagen (o se imprime en la web)
-  const { church } = useAuth();
+  const { church, financeLevel } = useAuth();
   const router = useRouter();
   const [monday, setMonday] = useState(mondayOf(new Date()));
   const [r, setR] = useState<WeeklyReport | null>(null);
@@ -35,6 +36,13 @@ export default function Reporte() {
   useEffect(() => {
     pipelineReport(6).then(setPipe).catch(() => undefined);
   }, []);
+  // Finanzas de la semana: solo para quien tiene acceso a finanzas.
+  const [fin, setFin] = useState<WeekFin | null>(null);
+  useEffect(() => {
+    setFin(null);
+    if (!r || financeLevel < 1) return;
+    loadWeekFinance(r.from, r.to).then(setFin).catch(() => undefined);
+  }, [r, financeLevel]);
 
   const text = r
     ? tx('Informe semanal · {name}\nDel {fmtDateShort} al {fmtDateShort2}\n\n', { name: church?.name ?? '', fmtDateShort: fmtDateShort(r.from), fmtDateShort2: fmtDateShort(r.to) })
@@ -43,6 +51,7 @@ export default function Reporte() {
       + (r.services?.length ? `\n\nPOR REUNIÓN\n${r.services.map((x) => `${x.name}: ${x.cancelled && !x.count ? tx('no hubo') : x.count}`).join('\n')}` : '')
       + (r.cancelled?.length ? `\n\nNO HUBO\n${r.cancelled.map((x) => `${x.name} (${fmtDateShort(x.date)})${x.note ? ` · ${x.note}` : ''}`).join('\n')}` : '')
       + (r.classes?.length ? tx('\n\nPOR CLASE\n{map}\nTotal en clases: {reduce}', { map: r.classes.map((x) => `${x.name}: ${x.days ? x.present : '–'}`).join('\n'), reduce: r.classes.reduce((a, x) => a + x.present, 0) }) : '')
+      + (fin ? weekFinanceText(fin) : '')
     : '';
 
   return (
@@ -129,6 +138,7 @@ export default function Reporte() {
                 </Text>
               </>
             ) : null}
+            {fin ? <WeekFinance w={fin} /> : null}
             <Button title={tx('Compartir / mandar por email')} icon="share-2" onPress={() => shareText(text, tx('Informe semanal'))} />
           </>
         )}
