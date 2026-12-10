@@ -14,15 +14,16 @@ function Title({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Banderas en grilla: cada bandera con el nombre centrado abajo. */
 function FlagGrid({ items }: { items: { name: string; flag: string | null }[] }) {
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 10 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, marginTop: 4 }}>
       {items.map((x) => (
-        <View key={x.name} style={{ width: '25%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: 6 }}>
+        <View key={x.name} style={{ width: '16.666%', alignItems: 'center', gap: 5, paddingHorizontal: 3 }}>
           {x.flag ? (
-            <Image source={{ uri: encodeURI(x.flag) }} style={{ width: 30, height: 20, borderWidth: 0.5, borderColor: LINE }} resizeMode="cover" accessibilityLabel={tx('Bandera de {name}', { name: x.name })} />
-          ) : <View style={{ width: 30, height: 20, borderWidth: 0.5, borderColor: LINE, backgroundColor: '#F2F4F2' }} />}
-          <Text style={{ flex: 1, fontSize: 11.5, color: INK }}>{x.name}</Text>
+            <Image source={{ uri: encodeURI(x.flag) }} style={{ width: 54, height: 36, borderRadius: 3, borderWidth: 0.5, borderColor: LINE }} resizeMode="cover" accessibilityLabel={tx('Bandera de {name}', { name: x.name })} />
+          ) : <View style={{ width: 54, height: 36, borderRadius: 3, borderWidth: 0.5, borderColor: LINE, backgroundColor: '#F2F4F2' }} />}
+          <Text numberOfLines={2} style={{ fontSize: 11, lineHeight: 13, color: INK, textAlign: 'center', fontWeight: '600' }}>{x.name}</Text>
         </View>
       ))}
     </View>
