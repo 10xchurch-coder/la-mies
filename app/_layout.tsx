@@ -23,6 +23,21 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/store/auth';
 import { OutingProvider } from '@/store/outing';
 import { LockGate, SectionLock } from '@/components/LockGate';
+import * as SplashScreen from 'expo-splash-screen';
+import { loadResume } from '@/lib/bibleResume';
+
+// El logo verde queda hasta que se ve la primera pantalla de verdad (sin pantalla blanca con ruedita en el medio).
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+let splashDone = false;
+function hideSplash() {
+  if (splashDone) return;
+  splashDone = true;
+  SplashScreen.hideAsync().catch(() => undefined);
+}
+// Por las dudas, nunca más de 4 segundos.
+setTimeout(hideSplash, 4000);
+// Lo que se necesita para elegir la primera pantalla se lee ya, en paralelo.
+loadResume().catch(() => undefined);
 import { SuspendedScreen, useChurchSuspended } from '@/components/SuspendedGate';
 import { OutingBanner } from '@/components/OutingBanner';
 import { SharingBanner } from '@/components/SharingBanner';
@@ -166,7 +181,9 @@ function Gate() {
   useAuthGuard();
   const offKey = useFeatureGuard();
   const suspended = useChurchSuspended();
-  if (loading || optIn === null || cachedRequired === null) return <Loading />;
+  const ready = !(loading || optIn === null || cachedRequired === null);
+  useEffect(() => { if (ready) { const t = setTimeout(hideSplash, 120); return () => clearTimeout(t); } }, [ready]);
+  if (!ready) return <Loading />;
   if (session && suspended) return <SuspendedScreen />;
   // Toda la app se bloquea solo si la persona lo activó en Ajustes. Quien maneja finanzas o administración
   // pone el código solo al entrar a esas partes (y queda abierto hasta que cierre la app).

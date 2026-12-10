@@ -6,7 +6,7 @@ import { useOuting } from '@/store/outing';
 import { Loading } from '@/components/ui';
 import { deskFits, deskPrefOff } from '@/components/desk/DeskShell';
 import { canUseDesk } from '@/lib/desk';
-import { firstLaunchCheck, loadResume, shouldReopen } from '@/lib/bibleResume';
+import { firstLaunchCheck, loadResume, peekResume, shouldReopen } from '@/lib/bibleResume';
 import { featureOfPath, featureOn } from '@/lib/features';
 
 export default function Index() {
@@ -14,10 +14,17 @@ export default function Index() {
   const { width, height } = useWindowDimensions();
   const outing = useOuting();
   // Si la app se cerró leyendo la Biblia, abre ahí de nuevo (solo al arrancar, no cada vez que se vuelve al inicio).
-  const [bible, setBible] = useState<boolean | null>(null);
+  const [bible, setBible] = useState<boolean | null>(() => {
+    // Casi siempre ya está leído (se empieza a leer al cargar la app): se decide sin esperar.
+    const r = peekResume();
+    if (r === undefined) return null;
+    return firstLaunchCheck() ? shouldReopen(r) : false;
+  });
   useEffect(() => {
+    if (bible !== null) return;
     if (!firstLaunchCheck()) { setBible(false); return; }
     loadResume().then((r) => setBible(shouldReopen(r))).catch(() => setBible(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (loading || bible === null) return <Loading />;
   if (!session) return <Redirect href="/login" />;

@@ -41,6 +41,9 @@ async function readSnap(): Promise<Snap | null> {
   } catch { return null; }
 }
 const clearSnap = () => AsyncStorage.removeItem(SNAP).catch(() => undefined);
+// Se empieza a leer apenas carga la app, antes de que se dibuje nada.
+let snapEarly: Promise<Snap | null> | null = readSnap();
+const takeSnap = () => { const p = snapEarly ?? readSnap(); snapEarly = null; return p; };
 
 type AuthState = {
   loading: boolean;
@@ -157,22 +160,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let mounted = true;
     let shown = false;
-    // 1) Al instante: lo último guardado en el teléfono.
-    readSnap().then((snap) => {
-      if (!mounted || shown || !snap) return;
-      shown = true;
-      sessionRef.current = snap.session;
-      setSession(snap.session);
-      setProfile(snap.profile);
-      setPerms(snap.perms);
-      setChurch(snap.church);
-      setFollowupConfig(snap.church?.followup ?? null);
-      setMe(snap.me);
-      setGroup(snap.group);
-      setLoading(false);
-    });
-    // 2) Por detrás: la sesión de verdad y los datos al día.
-    supabase.auth.getSession().then(async ({ data }) => {
+    // 1) Al instante: lo último guardado en el teléfono. Va SIEMPRE primero (antes se cruzaba con el
+    //    chequeo de sesión y, si ese ganaba, la app esperaba internet con la ruedita).
+    // 2) Después, por detrás: la sesión de verdad y los datos al día.
+    (async () => {
+      const snap = await takeSnap();
+      if (!mounted) return;
+      if (snap) {
+        shown = true;
+        sessionRef.current = snap.session;
+        setSession(snap.session);
+        setProfile(snap.profile);
+        setPerms(snap.perms);
+        setChurch(snap.church);
+        setFollowupConfig(snap.church?.followup ?? null);
+        setMe(snap.me);
+        setGroup(snap.group);
+        setLoading(false);
+      }
+      const { data } = await supabase.auth.getSession();
       if (!mounted) return;
       const s = data.session ?? (await offlineSession());
       rememberUser(s);
@@ -185,10 +191,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await loadProfile(s?.user.id);
         setLoading(false);
       } else {
-        // Ya se ve la app: se actualiza sin tapar nada. Si no hay señal, queda lo guardado.
-        if (netState().online) loadProfile(s.user.id);
+        // Ya se ve la app: se actualiza sin tapar nada.
+        loadProfile(s.user.id);
       }
-    });
+    })();
     const { data: sub } = supabase.auth.onAuthStateChange(async (event, real) => {
       if (event === 'INITIAL_SESSION') return; // ya lo resuelve getSession arriba
       if (event === 'SIGNED_OUT') { AsyncStorage.removeItem(LAST_USER).catch(() => undefined); clearSnap(); }

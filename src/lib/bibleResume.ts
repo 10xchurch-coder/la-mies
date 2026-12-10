@@ -26,12 +26,14 @@ export function cleanResume(raw: unknown): BibleResume | null {
   return { open: r.open === true, book: r.book!, chapter: r.chapter!, y: typeof r.y === 'number' && r.y > 0 ? Math.round(r.y) : 0, at: typeof r.at === 'number' ? r.at : 0 };
 }
 
+let loaded = false;
 export async function loadResume(): Promise<BibleResume | null> {
-  if (mem) return mem;
+  if (loaded || mem) return mem;
   try {
     const raw = await AsyncStorage.getItem(KEY);
-    mem = raw ? cleanResume(JSON.parse(raw)) : null;
-  } catch { mem = null; }
+    if (!mem) mem = raw ? cleanResume(JSON.parse(raw)) : null;
+  } catch { /* sin dato */ }
+  loaded = true;
   return mem;
 }
 
@@ -56,6 +58,11 @@ export function setBibleScroll(book: number, chapter: number, y: number) {
 /** Lo que bajó en este capítulo la última vez (0 si era otro capítulo). */
 export function savedScroll(book: number, chapter: number): number {
   return mem && mem.book === book && mem.chapter === chapter ? mem.y : 0;
+}
+
+/** Lo ya leído (sin esperar), o undefined si todavía no se leyó. */
+export function peekResume(): BibleResume | null | undefined {
+  return loaded ? mem : undefined;
 }
 
 // Se abre una sola vez por arranque: después, volver al inicio va a Iglesia como siempre.
