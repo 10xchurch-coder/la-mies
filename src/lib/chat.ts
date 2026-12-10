@@ -1,5 +1,6 @@
 // Chats en vivo: el de toda la iglesia, el de los que están en salida de evangelismo, el de cada ministerio y los grupos.
 // En los grupos, `ministryId` lleva el id del grupo (las funciones de la base usan el mismo dato).
+import { clearChatUnread } from './chatUnread';
 import { supabase } from './supabase';
 import type { ChatAttachment } from './files';
 
@@ -75,6 +76,7 @@ export async function chatLiveStop(room: ChatRoomKind, id: string): Promise<void
 
 // ---------- Tildes y privacidad ----------
 export async function chatMarkRead(r: RoomRef): Promise<void> {
+  if (r.room === 'church') clearChatUnread();
   await supabase.rpc('chat_mark_read', { p_room: r.room, p_ministry: r.ministryId ?? null });
 }
 export async function chatMarkDelivered(): Promise<void> {

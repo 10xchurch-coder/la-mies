@@ -6,7 +6,8 @@ import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Linking, Moda
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as Clipboard from 'expo-clipboard';
-import { useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { setChurchChatViewing } from '@/lib/chatUnread';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Face } from '@/components/Face';
 import { ReplyBar, ReplyQuote, SwipeReply } from '@/components/SwipeReply';
@@ -110,6 +111,13 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   }, []);
 
   const loadReceipts = useCallback(() => { chatReceipts(ref).then(setReceipts).catch(() => undefined); }, [ref]);
+
+  // Con el chat de la iglesia en pantalla, el numerito del botón Chat queda en 0.
+  useFocusEffect(useCallback(() => {
+    if (room !== 'church' || readOnly) return undefined;
+    setChurchChatViewing(true);
+    return () => setChurchChatViewing(false);
+  }, [room, readOnly]));
 
   // Abrí el chat y estás mirando: todo lo que hay queda visto.
   const markRead = useCallback(() => {

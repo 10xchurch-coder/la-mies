@@ -12,6 +12,7 @@ import { colors, toneOf, type Tone } from '@/theme';
 const TAB_TONE: Partial<Record<TabKey, Tone>> = { mapa: 'teal', biblia: 'blue', personas: 'amber', chat: 'violet', directorio: 'violet', crecimiento: 'blue', predicas: 'blue', oracion: 'pink', eventos: 'green' };
 import { featureOfPath, featureOn } from '@/lib/features';
 import { useAuth } from '@/store/auth';
+import { unreadLabel, useChatUnread } from '@/lib/chatUnread';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 
@@ -44,6 +45,8 @@ export default function TabsLayout() {
   const shown = chosen.filter((k) => { const f = featureOfPath(`/${tabRoute(k)}`); return f === null || featureOn(off, f); });
   // El orden de las pestañas es el orden en que se declaran: primero las elegidas, después las ocultas.
   const order: TabKey[] = [...shown, ...ALL_TABS.filter((k) => !shown.includes(k))];
+  // Mensajes del chat de la iglesia sin leer: un numerito azul suave en el botón Chat.
+  const unread = useChatUnread(church?.id, shown.includes('chat'));
   return (
     <Tabs
       key={shown.join()} // al cambiar el orden en Ajustes, la barra se vuelve a armar
@@ -64,7 +67,11 @@ export default function TabsLayout() {
           <Tabs.Screen key={k} name={tabRoute(k)} options={{ title: t.title, tabBarIcon: churchIcon, href: visible ? undefined : null,
             tabBarLabelStyle: { fontSize: 11, fontWeight: '900', color: colors.green }, tabBarIconStyle: { width: 52 } }} />
         ) : (
-          <Tabs.Screen key={k} name={tabRoute(k)} options={{ title: t.title, tabBarIcon: icon(t.icon), href: visible ? undefined : null, tabBarActiveTintColor: toneOf(TAB_TONE[k]).solid }} />
+          <Tabs.Screen key={k} name={tabRoute(k)} options={{ title: t.title, tabBarIcon: icon(t.icon), href: visible ? undefined : null, tabBarActiveTintColor: toneOf(TAB_TONE[k]).solid,
+            ...(k === 'chat' ? {
+              tabBarBadge: unreadLabel(unread),
+              tabBarBadgeStyle: { backgroundColor: colors.blue, color: '#FFFFFF', fontSize: 10, fontWeight: '700', minWidth: 17, height: 17, lineHeight: 15, borderRadius: 9 },
+            } : null) }} />
         );
       })}
     </Tabs>
