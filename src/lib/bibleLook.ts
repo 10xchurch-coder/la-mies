@@ -69,9 +69,8 @@ export const markStyle = (m: { color: string | null; underline?: boolean } | nul
   if (m.underline) {
     const dot = markDot(m.color);
     if (!dot) return null;
-    // La letra va del mismo color (más oscura en fondo claro) para que se note también en Android, donde la línea sale del color de la letra.
-    const ink = dark ? blend(dot, 255, 0.25) : blend(dot, 0, 0.35);
-    return { color: ink, textDecorationLine: 'underline', textDecorationColor: dot };
+    // Subrayar no cambia el color de la letra: solo pone la línea (del color elegido; en Android sale del color de la letra).
+    return { textDecorationLine: 'underline', textDecorationColor: dot };
   }
   const bg = markBg(m.color, dark);
   return bg ? { backgroundColor: bg } : null;

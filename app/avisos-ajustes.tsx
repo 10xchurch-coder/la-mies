@@ -36,7 +36,7 @@ export default function AvisosAjustes() {
               value={!allOff} onChange={(v) => flip('todo', v)} />
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border }}>
               <Toggle label={tx('Número en el ícono de la app')}
-                hint={tx('Como en WhatsApp: en la pantalla de inicio del teléfono, el ícono muestra cuántos mensajes y avisos tenés sin ver.')}
+                hint={tx('Como en WhatsApp: en la pantalla de inicio del teléfono, el ícono muestra cuántos mensajes de chat tenés sin leer.')}
                 value={!off.includes('sin_numero')} onChange={(v) => flip('sin_numero', v)} />
             </View>
           </Card>
