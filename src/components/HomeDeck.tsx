@@ -61,6 +61,8 @@ function DeckCardView({ c, width, height, now, first, onPress }: { c: DeckCard; 
 
 /** Cuánto se asoman las cartas de atrás (abajo), para que se vea que es un mazo. */
 const FAN = 22;
+/** Al tirar para la derecha (volver), la carta anterior entra desde la izquierda: llega a su lugar cuando el dedo corrió esto. */
+const BACK = 1.1;
 
 export function HomeDeck({ verse, height, events = true }: { verse: React.ReactNode | null; height: number; /** La iglesia tiene el calendario prendido. */ events?: boolean }) {
   const router = useRouter();
@@ -105,11 +107,11 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
 
   const setTop = (i: number) => { pageRef.current = i; setPage(i); };
   /** La carta de arriba sale volando para un costado y la de atrás pasa adelante. */
-  const fly = useCallback((to: number, ms: number, easing?: (v: number) => number) => {
+  const fly = useCallback((to: number, ms: number, easing?: (v: number) => number, step: 1 | -1 = 1) => {
     busy.current = true;
     Animated.timing(dragRef.current, { toValue: to, duration: ms, easing, useNativeDriver: true }).start(() => {
       fresh();
-      setTop((pageRef.current + 1) % pagesRef.current);
+      setTop((pageRef.current + step + pagesRef.current) % pagesRef.current);
       busy.current = false;
     });
   }, []);
@@ -149,7 +151,7 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
       const w = widthRef.current || 1;
       release();
       if (g.dx < -w * 0.28 || g.vx < -0.6) fly(-w * 1.25, 220);
-      else if (g.dx > w * 0.28 || g.vx > 0.6) fly(w * 1.25, 220);
+      else if (g.dx > w * 0.28 || g.vx > 0.6) fly(w * BACK, 240, undefined, -1);
       else Animated.spring(dragRef.current, { toValue: 0, friction: 6, tension: 80, useNativeDriver: true }).start();
     },
     onPanResponderTerminate: () => { release(); Animated.spring(dragRef.current, { toValue: 0, useNativeDriver: true }).start(); },
@@ -173,15 +175,19 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
   const depthCount = Math.min(3, pages);
   const w = width || 1;
   const drag = dragRef.current;
-  const pull = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [1, 0, 1], extrapolate: 'clamp' });
+  // Solo al tirar para la izquierda (siguiente) la de atrás avanza.
+  const pull = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [1, 0, 0], extrapolate: 'clamp' });
   const layers = Array.from({ length: depthCount }, (_, d) => d).reverse().map((d) => {
     const i = (page + d) % Math.max(pages, 1);
     if (d === 0) {
-      const rotate = drag.interpolate({ inputRange: [-w, 0, w], outputRange: ['-14deg', '0deg', '14deg'] });
-      const lift = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [-18, 0, -18] });
+      const rotate = drag.interpolate({ inputRange: [-w, 0, w], outputRange: ['-14deg', '0deg', '0deg'] });
+      const lift = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [-18, 0, 0] });
+      const tx = drag.interpolate({ inputRange: [-w, 0, w], outputRange: [-w, 0, 0] });
+      // Al volver, la de arriba se achica un poco y baja, como si pasara a estar atrás.
+      const back = drag.interpolate({ inputRange: [0, w * BACK], outputRange: [1, 0.95], extrapolate: 'clamp' });
       return (
         <Animated.View key={`card-${i}`} {...pan.panHandlers}
-          style={[shadow, { position: 'absolute', left: 0, top: 0, width, height, zIndex: 10, transform: [{ translateX: drag }, { translateY: lift }, { rotate }] }]}>
+          style={[shadow, { position: 'absolute', left: 0, top: 0, width, height, zIndex: 10, transform: [{ translateX: tx }, { translateY: lift }, { rotate }, { scale: back }] }]}>
           <View style={{ flex: 1, borderRadius: 20, overflow: 'hidden' }}>{face(i)}</View>
         </Animated.View>
       );
@@ -199,11 +205,27 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
     );
   });
 
+  // La carta anterior: escondida a la izquierda; al tirar para la derecha entra inclinada y se pone arriba.
+  const prevI = (page - 1 + pages) % Math.max(pages, 1);
+  const prevLayer = pages > 1 ? (
+    <Animated.View key={`prev-${prevI}`} pointerEvents="none"
+      style={[shadow, { position: 'absolute', left: 0, top: 0, width, height, zIndex: 20,
+        opacity: drag.interpolate({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' }),
+        transform: [
+          { translateX: drag.interpolate({ inputRange: [0, w * BACK], outputRange: [-w * BACK, 0], extrapolate: 'clamp' }) },
+          { translateY: drag.interpolate({ inputRange: [0, w * BACK], outputRange: [-18, 0], extrapolate: 'clamp' }) },
+          { rotate: drag.interpolate({ inputRange: [0, w * BACK], outputRange: ['-14deg', '0deg'], extrapolate: 'clamp' }) },
+        ] }]}>
+      <View style={{ flex: 1, borderRadius: 20, overflow: 'hidden' }}>{face(prevI)}</View>
+    </Animated.View>
+  ) : null;
+
   return (
     <View onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))} style={{ gap: 8 }}>
       {width ? (
         <View onTouchStart={hold} onTouchEnd={release} onTouchCancel={release} style={{ width, height: height + FAN }}>
           {layers}
+          {prevLayer}
         </View>
       ) : <View style={{ height: height + FAN }} />}
       {pages > 1 ? (
