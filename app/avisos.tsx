@@ -8,6 +8,8 @@ import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Empty, Loading } from '@/components/ui';
 import { listNotifications, markRead } from '@/lib/api';
+import { syncAppBadge } from '@/lib/notifPrefs';
+import { supabase } from '@/lib/supabase';
 import { fmtRelativeDay, fmtTime } from '@/lib/format';
 import { useFeatures } from '@/lib/useFeatures';
 import { colors } from '@/theme';
@@ -28,6 +30,8 @@ export default function Avisos() {
     useCallback(() => {
       // Los avisos viejos de una función que la iglesia apagó no se muestran (los nuevos ya ni se crean).
       listNotifications().then((list) => setRows(list.filter((n) => !n.link || pathOk(n.link)))).catch(() => setRows([]));
+      // Ya miró la campanita: los avisos que había dejan de sumar en el número del ícono (siguen acá).
+      supabase.rpc('mark_notifs_seen').then(() => syncAppBadge(), () => undefined);
     }, [off]),
   );
 
