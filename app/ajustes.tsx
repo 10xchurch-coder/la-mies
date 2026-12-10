@@ -131,6 +131,11 @@ export default function Ajustes() {
           </>
         ) : null}
 
+        <SectionTitle>{tx('Avisos')}</SectionTitle>
+        <Card>
+          <RowLink title={tx('Avisos del teléfono')} subtitle={tx('Elegí de qué te llegan avisos y el número en el ícono de la app')} icon="bell" onPress={() => router.push('/avisos-ajustes' as never)} />
+        </Card>
+
         <SectionTitle>{tx('Seguridad y ubicación')}</SectionTitle>
         <Card>
           <Toggle

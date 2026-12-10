@@ -25,6 +25,7 @@ import { OutingProvider } from '@/store/outing';
 import { LockGate, SectionLock } from '@/components/LockGate';
 import * as SplashScreen from 'expo-splash-screen';
 import { loadResume } from '@/lib/bibleResume';
+import { startAppBadge } from '@/lib/notifPrefs';
 
 // El logo verde queda hasta que se ve la primera pantalla de verdad (sin pantalla blanca con ruedita en el medio).
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -181,6 +182,8 @@ function Gate() {
   useAuthGuard();
   const offKey = useFeatureGuard();
   const suspended = useChurchSuspended();
+  // El número en el ícono de la app (pantalla de inicio del teléfono).
+  useEffect(() => (session ? startAppBadge() : undefined), [session?.user.id]);
   const ready = !(loading || optIn === null || cachedRequired === null);
   useEffect(() => { if (ready) { const t = setTimeout(hideSplash, 120); return () => clearTimeout(t); } }, [ready]);
   if (!ready) return <Loading />;

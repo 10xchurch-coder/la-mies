@@ -1,4 +1,5 @@
 // Llamadas a la base, con tipos. Si algo falla, lanza un Error con mensaje legible.
+import { badgeSoon } from './notifPrefs';
 import type { PlanId } from './biblePlan';
 import { localizeDaily } from './dailyVerse';
 import type { PanelDetail } from './outings';
@@ -412,6 +413,7 @@ export async function markRead(id?: string): Promise<void> {
   let q = supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
   if (id) q = q.eq('id', id);
   ok(await q);
+  badgeSoon();
 }
 
 // Prédicas
