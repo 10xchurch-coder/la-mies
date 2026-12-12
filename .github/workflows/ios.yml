@@ -37,6 +37,10 @@ jobs:
       - name: Compilar (y subir a TestFlight)
         env:
           SUBIR: ${{ inputs.subir && '--auto-submit' || '' }}
+          # Con el equipo de Apple dicho, EAS puede entrar con la clave guardada y prender solo los permisos nuevos
+          # de la app (por ejemplo "Associated Domains" para lamies.app) antes de compilar.
+          EXPO_APPLE_TEAM_ID: 8VK7D3J6QX
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
         run: |
           eas build --platform ios --profile production --non-interactive $SUBIR --json > build.json
           cat build.json
