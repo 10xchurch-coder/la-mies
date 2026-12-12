@@ -137,6 +137,7 @@ export default function Ajustes() {
             <SectionTitle>{tx('Inicio')}</SectionTitle>
             <Card>
               <RowLink title={tx('Tarjetas de Inicio')} subtitle={tx('Agregá, editá u ocultá las tarjetas que pasan arriba de Iglesia')} icon="layers" onPress={() => router.push('/tarjetas-inicio' as never)} />
+              <RowLink title={tx('Vincular un calendario')} subtitle={tx('Lo del calendario de Google o de Apple aparece solo en la app')} icon="link" onPress={() => router.push('/calendario-vinculado' as never)} />
             </Card>
           </>
         ) : null}

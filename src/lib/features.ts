@@ -207,7 +207,7 @@ export const FEATURES: Feature[] = [
   { key: 'eventos', get label() { return tx('Calendario y eventos'); }, group: 'Comunidad',
     get hint() { return tx('Los eventos de la iglesia, con inscripción y cómo llegar.'); },
     get hides() { return tx('El calendario, los eventos, sus avisos y la página pública de cada evento.'); },
-    routes: ['/eventos', '/t-eventos', '/evento', '/e', '/tarjetas-inicio'] },
+    routes: ['/eventos', '/t-eventos', '/evento', '/e', '/tarjetas-inicio', '/calendario-vinculado'] },
   { key: 'evento_plan', parent: 'eventos', get label() { return tx('Planificador de eventos grandes'); }, group: 'Comunidad',
     get hint() { return tx('Para un campamento o una conferencia: entradas, programa, oradores, equipo y turnos de voluntarios.'); },
     get hides() { return tx('El botón "Planificar" de cada evento.'); },

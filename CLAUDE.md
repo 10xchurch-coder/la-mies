@@ -113,4 +113,11 @@ native changes (new native module, permission or plugin), and then build both st
   `lista_espera`; the team sees them in Central → "Lista de espera" with WhatsApp buttons. Only an invited email
   (estado `invitado`) can create its church (`alta_selfserve_create` wraps `alta_selfserve_create_core`), unless the
   owner opens sign-up (`lista_espera_config.alta_abierta`). The invite link is `/empezar?invitado=1`.
+- Linked calendars (Dec 12, migrations 0123–0124): Ajustes → "Vincular un calendario" (`/calendario-vinculado`).
+  A church pastes its Google/iCloud iCal link; edge function `sincronizar-calendario` (+ `ics.ts`, a copy of
+  `src/lib/ics.ts`, a test checks they match) runs hourly from cron `lamies-calendarios`. Events get
+  `source_id = feed:<feed>:<uid>`; existing app events that match (same day, similar name) are adopted, not doubled;
+  `feed_hash` keeps app edits until the calendar changes. Skips titles with "potencial/potential/tentativo".
+  The host church is linked to Benjamin's iCloud "Church" calendar.
+- Desktop/tablet calendar (`src/components/MonthCalendar.tsx`, `src/lib/calSpans.ts`): Apple-style month grid with names in each day and multi-day bars.
 - More notes for each area are in `docs/` (Spanish).

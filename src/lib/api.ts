@@ -593,7 +593,9 @@ export async function pipelineReport(months = 6): Promise<PipelineRow[]> {
 
 // Eventos
 export async function listEvents(): Promise<ChurchEvent[]> {
-  return ok(await supabase.from('events').select('*').order('starts_at').limit(400)) ?? [];
+  // Lo semanal, lo anual y todo desde hace un año (para que las fechas viejas no tapen las nuevas).
+  const since = new Date(Date.now() - 400 * 86400000).toISOString();
+  return ok(await supabase.from('events').select('*').or(`weekly.eq.true,yearly.eq.true,starts_at.gte.${since}`).order('starts_at').limit(1500)) ?? [];
 }
 const EXTRA_EVENT_KEYS = ['photo_path', 'image_key', 'cost', 'transport', 'bring', 'program', 'contact_name', 'contact_phone', 'registration', 'reg_price', 'reg_capacity', 'reg_deadline', 'reg_ask_ride', 'reg_ask_lodging'] as const;
 export async function saveEvent(e: Partial<ChurchEvent> & { title: string; starts_at: string }): Promise<string> {

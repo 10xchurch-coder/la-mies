@@ -8,6 +8,8 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { EventImage } from '@/components/EventImage';
+import { MonthCalendar } from '@/components/MonthCalendar';
+import { useLayout } from '@/lib/layout';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Choice, Field, Loading, Segmented, SectionTitle, Toggle } from '@/components/ui';
@@ -111,6 +113,7 @@ export default function Eventos() {
   const { can, session } = useAuth();
   const isStaff = can('cal.editar');
   const router = useRouter();
+  const { isWide } = useLayout();
   const open = (ev: ChurchEvent, date?: string) => router.push({ pathname: '/evento/[id]', params: date ? { id: ev.id, fecha: date } : { id: ev.id } });
   const [events, setEvents] = useState<ChurchEvent[] | null>(null);
   const [services, setServices] = useState<ChurchService[]>([]);
@@ -233,6 +236,7 @@ export default function Eventos() {
       <Screen>
         {events === null ? <Loading /> : (
           <>
+            {isWide ? <MonthCalendar events={events} weekly={week} onOpen={(ev, d) => open(ev, d)} /> : null}
             <SectionTitle>{tx('Cada semana')}</SectionTitle>
             <Card style={{ padding: 0 }}>
               {WEEK_ORDER.filter((d) => week.some((w) => w.dow === d)).map((d, di, arr) => (
@@ -274,8 +278,8 @@ export default function Eventos() {
               </>
             ) : null}
 
-            <Button title={showGrid ? tx('Ocultar el calendario') : tx('Ver el calendario del año')} icon="calendar" variant={showGrid ? 'ghost' : 'outline'} onPress={() => { setShowGrid((v) => !v); setSel(null); }} />
-            {showGrid ? (
+            {isWide ? null : <Button title={showGrid ? tx('Ocultar el calendario') : tx('Ver el calendario del año')} icon="calendar" variant={showGrid ? 'ghost' : 'outline'} onPress={() => { setShowGrid((v) => !v); setSel(null); }} />}
+            {showGrid && !isWide ? (
               <Card style={{ gap: 8 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Pressable onPress={() => setYm((x) => (x.m === 0 ? { y: x.y - 1, m: 11 } : { y: x.y, m: x.m - 1 }))} hitSlop={10} accessibilityLabel={tx('Mes anterior')} style={{ padding: 6 }}>
@@ -303,6 +307,9 @@ export default function Eventos() {
                 <Button title={tx('Fecha especial')} icon="plus" variant="outline" onPress={() => router.push({ pathname: '/evento/editar', params: { tipo: 'special' } })} style={{ flex: 1 }} />
                 <Button title={tx('Cada semana')} icon="plus" variant="outline" onPress={() => router.push({ pathname: '/evento/editar', params: { tipo: 'week' } })} style={{ flex: 1 }} />
               </View>
+            ) : null}
+            {isStaff ? (
+              <Button title={tx('Vincular el calendario de Google o Apple')} icon="link" variant="ghost" onPress={() => router.push('/calendario-vinculado' as never)} />
             ) : null}
             <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Tocá cualquier fecha para ver los detalles, anotarte o compartirla.')}</Text>
             {isStaff ? <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Si una reunión o una actividad de cada semana no se hace, tocala en "Cada semana" y marcá la fecha: no baja los números.')}</Text> : null}
