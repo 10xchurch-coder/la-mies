@@ -41,7 +41,7 @@ export default function TarjetasInicio() {
     const t = new Date();
     Promise.all([listEvents(), listCancellations(isoLocal(t), isoLocal(new Date(t.getTime() + 16 * 86400000)))]).then(([e, offs]) => {
       setEvents(e);
-      setAuto(announcementCards(e, offs, t).map((c) => ({ id: c.eventId!, title: c.title, date: c.date })));
+      setAuto(announcementCards(e, offs, t, 7).map((c) => ({ id: c.eventId!, title: c.title, date: c.date })));
     }).catch(() => undefined);
   }, [church]);
   useFocusEffect(load);
@@ -110,7 +110,7 @@ export default function TarjetasInicio() {
       <Header title={tx('Tarjetas de Inicio')} back />
       <Screen>
         <Card style={{ gap: 6 }}>
-          <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>{tx('Son las tarjetas que pasan solas arriba de Iglesia. Primero va siempre el versículo del día; después, tus tarjetas; después, las fechas especiales del calendario y la de las actividades de la semana.')}</Text>
+          <Text style={{ fontSize: 14, color: colors.text, lineHeight: 20 }}>{tx('Son las tarjetas que pasan solas arriba de Iglesia. Primero va siempre el versículo del día; después, los eventos especiales de esta semana; después, tus tarjetas; y al final, la de las actividades de todas las semanas.')}</Text>
         </Card>
 
         <SectionTitle>{tx('Tus tarjetas')}</SectionTitle>
@@ -148,7 +148,7 @@ export default function TarjetasInicio() {
               <Toggle label={a.title} hint={tx('Fecha especial del calendario · {date}', { date: fmtDateAR(a.date) })} value={!hidden.includes(`evento:${a.id}`)} onChange={(v) => show(`evento:${a.id}`, v)} />
             </View>
           ))}
-          {!auto.length ? <Text style={{ padding: 12, fontSize: 13, color: colors.muted, borderTopWidth: 1, borderTopColor: colors.border }}>{tx('No hay fechas especiales en las próximas 2 semanas. Las que cargues en el calendario aparecen solas.')}</Text> : null}
+          {!auto.length ? <Text style={{ padding: 12, fontSize: 13, color: colors.muted, borderTopWidth: 1, borderTopColor: colors.border }}>{tx('No hay eventos especiales en los próximos 7 días. Las que cargues en el calendario aparecen solas.')}</Text> : null}
         </Card>
       </Screen>
 
