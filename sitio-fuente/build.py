@@ -42,5 +42,8 @@ def versiona(t): return REF.sub(lambda m: f'{m.group(1)}?v={ver[m.group(1)]}' if
 for nombre, t in paginas.items(): open(f'{OUT}/{nombre}', 'w').write(versiona(t))
 for extra in ('_redirects', '_headers', 'robots.txt', 'sitemap.xml'):
     shutil.copyfile(f'{S}/src/{extra}', f'{OUT}/{extra}')
+# Para que el iPhone una la app con lamies.app (contraseñas y códigos de verificación guardados en Contraseñas).
+os.makedirs(f'{OUT}/.well-known', exist_ok=True)
+shutil.copyfile(f'{S}/src/.well-known/apple-app-site-association', f'{OUT}/.well-known/apple-app-site-association')
 peso = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
 print('index.html', len(paginas['index.html'].encode()), 'bytes ·', len(usados), 'archivos usados · sitio entero', round(peso / 1e6, 2), 'MB')

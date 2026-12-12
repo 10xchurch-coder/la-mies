@@ -6,9 +6,15 @@
 // Las fechas suspendidas ("no hubo") no aparecen. Todo se arma solo: no hay que cargar nada aparte.
 import type { Cancellation, ChurchEvent, ChurchService } from '@/types';
 
+export type WeekItem = { title: string; start: Date; date: string; allDay: boolean; eventId: string | null };
+
 export type DeckCard = {
   key: string;
-  kind: 'announcement' | 'activity';
+  kind: 'announcement' | 'activity' | 'week' | 'custom';
+  /** En la tarjeta de la semana: todas las actividades semanales, en orden. */
+  items?: WeekItem[];
+  /** En las tarjetas propias: el texto corto. */
+  body?: string | null;
   title: string;
   start: Date;
   /** Último día (para anuncios de varios días). */
@@ -131,4 +137,34 @@ export function cheer(imageKey: string): string {
     case 'futbol': return '¡Vení a jugar y traé a un amigo!';
     default: return '¡Te esperamos!';
   }
+}
+
+/** Una sola tarjeta con todo lo que se hace cada semana, en orden desde lo más próximo. */
+export function weekCard(services: ChurchService[], events: ChurchEvent[], offs: Cancellation[], now: Date): DeckCard | null {
+  const all = activityCards(services, events, offs, now, 30);
+  if (!all.length) return null;
+  const items: WeekItem[] = all.map((c) => ({ title: c.title, start: c.start, date: c.date, allDay: c.allDay, eventId: c.eventId }));
+  const first = all[0];
+  return {
+    key: 'semana', kind: 'week', title: 'Esta semana en la iglesia', start: first.start, lastDay: first.date, allDay: false, place: null,
+    ev: { title: 'culto', photo_path: null, image_key: 'culto' }, eventId: null, serviceId: null, date: first.date, items,
+  };
+}
+
+/** Lo que guarda la iglesia en "Tarjetas de Inicio". */
+export type HomeCardRow = {
+  id: string; title: string; body: string | null; image_key: string | null; photo_path: string | null;
+  event_id: string | null; starts_on: string | null; ends_on: string | null; sort_order: number; active: boolean;
+};
+
+/** Las tarjetas propias que tocan hoy (prendidas y dentro de sus fechas). */
+export function customCards(rows: HomeCardRow[], now: Date): DeckCard[] {
+  const today = isoLocal(now);
+  return rows
+    .filter((r) => r.active && (!r.starts_on || r.starts_on <= today) && (!r.ends_on || r.ends_on >= today))
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((r) => ({
+      key: `c-${r.id}`, kind: 'custom' as const, title: r.title, body: r.body, start: now, lastDay: r.ends_on ?? today, allDay: true, place: null,
+      ev: { title: r.title, photo_path: r.photo_path, image_key: r.image_key }, eventId: r.event_id, serviceId: null, date: today,
+    }));
 }

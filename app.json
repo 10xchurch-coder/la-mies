@@ -2,7 +2,7 @@
   "expo": {
     "name": "La Mies",
     "slug": "la-mies",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "orientation": "default",
     "scheme": "lamies",
     "icon": "./assets/icon.png",
@@ -15,6 +15,9 @@
     "ios": {
       "bundleIdentifier": "com.hopeforargentina.lamies",
       "supportsTablet": true,
+      "associatedDomains": [
+        "webcredentials:lamies.app"
+      ],
       "infoPlist": {
         "UIBackgroundModes": [
           "location"

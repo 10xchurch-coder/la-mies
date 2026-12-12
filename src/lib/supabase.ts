@@ -62,3 +62,11 @@ export function errorMessage(e: unknown): string {
   if (/rate limit|too many requests/i.test(m)) return tx('Demasiados intentos. Esperá unos minutos y probá de nuevo.');
   return m;
 }
+
+/**
+ * Nombre único para un canal de tiempo real que escucha cambios de la base (postgres_changes).
+ * Si dos pantallas (o la misma, al volver rápido) piden el mismo nombre, supabase devuelve el canal que ya
+ * estaba suscripto y agregarle escuchas da error ("cannot add postgres_changes callbacks after subscribe").
+ * No usar para presencia ni para mensajes entre teléfonos: ahí el nombre tiene que ser igual para todos.
+ */
+export const uniqueChannel = (name: string) => `${name}-${Math.random().toString(36).slice(2, 10)}`;

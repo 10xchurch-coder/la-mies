@@ -45,3 +45,19 @@ test('anuncios: la feria de 3 días es una sola tarjeta; lo de todos los años y
   assert.deepEqual(later.map((c) => c.title), ['Fin de año']);
   assert.equal(later[0].date, '2026-12-31');
 });
+
+test('tarjetas: todo lo semanal va en una sola tarjeta, en orden', async () => {
+  const { weekCard } = await import('../src/lib/homeDeck');
+  const wed = new Date(2026, 11, 9, 12, 0);
+  const w = weekCard(services, events, [], wed);
+  assert.ok(w);
+  assert.deepEqual(w!.items!.map((i) => i.title), ['Evangelismo personal', 'Culto del sábado', 'Culto del domingo']);
+});
+
+test('tarjetas propias: solo las prendidas y dentro de sus fechas', async () => {
+  const { customCards } = await import('../src/lib/homeDeck');
+  const now = new Date(2026, 11, 12, 10, 0);
+  const row = (o: object) => ({ id: 'x', title: 't', body: null, image_key: null, photo_path: null, event_id: null, starts_on: null, ends_on: null, sort_order: 0, active: true, ...o });
+  const c = customCards([row({ id: 'a' }), row({ id: 'b', active: false }), row({ id: 'c', ends_on: '2026-12-11' }), row({ id: 'd', starts_on: '2026-12-13' })], now);
+  assert.deepEqual(c.map((x) => x.key), ['c-a']);
+});

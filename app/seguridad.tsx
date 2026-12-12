@@ -147,7 +147,7 @@ export default function Seguridad() {
             <Text style={styles.p}>
               <Text style={{ fontWeight: '800' }}>3.</Text> {tx('Escribí acá el código de 6 números que muestra la app.')}
             </Text>
-            <Field label={tx('Código')} keyboardType="number-pad" autoComplete="one-time-code" value={code} onChangeText={setCode} maxLength={6} />
+            <Field label={tx('Código')} keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode" value={code} onChangeText={setCode} maxLength={6} />
             <Button title={tx('Activar')} onPress={confirmEnroll} loading={busy} disabled={code.replace(/\D/g, '').length !== 6} />
             <Button title={tx('Cancelar')} variant="ghost" onPress={cancelEnroll} />
           </Card>

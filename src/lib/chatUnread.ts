@@ -2,7 +2,7 @@
 // Se actualiza al momento cuando llega un mensaje (tiempo real), al volver a la app y cada tanto por si se cortó la señal.
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import { supabase } from './supabase';
+import { supabase, uniqueChannel } from './supabase';
 
 let count = 0;
 const listeners = new Set<(n: number) => void>();
@@ -45,7 +45,7 @@ export function useChatUnread(churchId: string | null | undefined, enabled: bool
     // Si llegan varios juntos, se cuenta una sola vez.
     const soon = () => { if (t) clearTimeout(t); t = setTimeout(refreshChatUnread, 800); };
     const ch = supabase
-      .channel(`unread-church-${churchId}`)
+      .channel(uniqueChannel(`unread-church-${churchId}`))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'church_chat_messages', filter: `church_id=eq.${churchId}` }, soon)
       .subscribe();
     const every = setInterval(refreshChatUnread, 60000);

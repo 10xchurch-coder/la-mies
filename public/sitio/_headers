@@ -1,3 +1,5 @@
+/.well-known/apple-app-site-association
+  Content-Type: application/json
 /img/*
   Cache-Control: public, max-age=2592000
 /v/*

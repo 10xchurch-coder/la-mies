@@ -9,7 +9,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Feather } from '@expo/vector-icons';
 import { EventImage } from '@/components/EventImage';
 import { listCancellations, listEvents, listServices } from '@/lib/api';
-import { activityCards, announcementCards, cheer, isoLocal, type DeckCard } from '@/lib/homeDeck';
+import { announcementCards, cheer, customCards, isoLocal, weekCard, type DeckCard, type HomeCardRow } from '@/lib/homeDeck';
+import { supabase } from '@/lib/supabase';
+import { useAuth } from '@/store/auth';
 import { guessImageKey } from '@/lib/eventImages';
 import { dayName, fmtDay, fmtTime } from '@/lib/format';
 import { colors } from '@/theme';
@@ -36,9 +38,46 @@ function whenText(c: DeckCard, now: Date): string {
   return `${day.charAt(0).toUpperCase()}${day.slice(1)}${hour}`;
 }
 
+/** La tarjeta con todo lo de la semana: la lista con día y hora, lo más próximo resaltado. */
+function WeekCardView({ c, width, height, now, onPress }: { c: DeckCard; width: number; height: number; now: Date; onPress: () => void }) {
+  const items = (c.items ?? []).slice(0, 7);
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${tx('Esta semana en la iglesia')}: ${items.map((i) => `${i.title}, ${whenOf(i.date, i.start, i.allDay, now)}`).join('. ')}`}>
+      <EventImage ev={c.ev} width={width} height={height} radius={20}>
+        <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.7)', 'rgba(0,0,0,0.85)']} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
+        <View style={{ position: 'absolute', left: 18, right: 18, top: 16, bottom: 14, gap: 8 }}>
+          <View style={{ alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.92)' }}>
+            <Text style={{ fontSize: 11, fontWeight: '800', color: colors.greenText, letterSpacing: 0.5, textTransform: 'uppercase' }}>{tx('Cada semana')}</Text>
+          </View>
+          <Text style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF' }}>{tx('Esta semana en la iglesia')}</Text>
+          <View style={{ gap: 6, marginTop: 2 }}>
+            {items.map((i, k) => (
+              <View key={`${i.title}-${i.date}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4, paddingHorizontal: k === 0 ? 10 : 0, borderRadius: 10, backgroundColor: k === 0 ? 'rgba(255,255,255,0.16)' : 'transparent' }}>
+                <Text style={{ width: 118, fontSize: 14, fontWeight: '800', color: k === 0 ? '#FFD54A' : '#E8EDE9' }} numberOfLines={1}>{whenOf(i.date, i.start, i.allDay, now)}</Text>
+                <Text style={{ flex: 1, fontSize: 15, fontWeight: k === 0 ? '800' : '600', color: '#FFFFFF' }} numberOfLines={1}>{i.title}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </EventImage>
+    </Pressable>
+  );
+}
+
+function whenOf(date: string, start: Date, allDay: boolean, now: Date): string {
+  const today = isoLocal(now);
+  const tomorrow = isoLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  const hour = allDay ? '' : ` ${fmtTime(start)}`;
+  if (date === today) return `${tx('Hoy')}${hour}`;
+  if (date === tomorrow) return `${tx('Mañana')}${hour}`;
+  const d = dayName(start.getDay());
+  return `${d.charAt(0).toUpperCase()}${d.slice(1)}${hour}`;
+}
+
 function DeckCardView({ c, width, height, now, first, onPress }: { c: DeckCard; width: number; height: number; now: Date; first: boolean; onPress: () => void }) {
+  if (c.kind === 'week') return <WeekCardView c={c} width={width} height={height} now={now} onPress={onPress} />;
   const key = c.ev.image_key || guessImageKey(c.title);
-  const tag = c.kind === 'announcement' ? tx('Anuncio') : first ? tx('Próxima actividad') : tx('Esta semana');
+  const tag = c.kind === 'announcement' || c.kind === 'custom' ? tx('Anuncio') : first ? tx('Próxima actividad') : tx('Esta semana');
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${tag}: ${c.title}. ${whenText(c, now)}`}>
       <EventImage ev={c.ev} width={width} height={height} radius={20}>
@@ -48,11 +87,13 @@ function DeckCardView({ c, width, height, now, first, onPress }: { c: DeckCard; 
             <Text style={{ fontSize: 11, fontWeight: '800', color: c.kind === 'announcement' ? '#3A2A00' : colors.greenText, letterSpacing: 0.5, textTransform: 'uppercase' }}>{tag}</Text>
           </View>
           <Text numberOfLines={2} style={{ fontSize: 26, lineHeight: 31, fontWeight: '800', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 } }}>{c.title}</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Feather name="calendar" size={15} color="#FFFFFF" />
-            <Text numberOfLines={1} style={{ flex: 1, fontSize: 15, fontWeight: '700', color: '#FFFFFF' }}>{whenText(c, now)}{c.place ? ` · ${c.place}` : ''}</Text>
-          </View>
-          <Text numberOfLines={1} style={{ fontSize: 15, color: '#F1F5F2', fontStyle: 'italic' }}>{tx(cheer(key))}</Text>
+          {c.kind !== 'custom' ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Feather name="calendar" size={15} color="#FFFFFF" />
+              <Text numberOfLines={1} style={{ flex: 1, fontSize: 15, fontWeight: '700', color: '#FFFFFF' }}>{whenText(c, now)}{c.place ? ` · ${c.place}` : ''}</Text>
+            </View>
+          ) : null}
+          <Text numberOfLines={c.kind === 'custom' ? 3 : 1} style={{ fontSize: 15, color: '#F1F5F2', fontStyle: c.kind === 'custom' ? 'normal' : 'italic', lineHeight: 20 }}>{c.kind === 'custom' ? (c.body ?? '') : tx(cheer(key))}</Text>
         </View>
       </EventImage>
     </Pressable>
@@ -66,6 +107,9 @@ const BACK = 1.1;
 
 export function HomeDeck({ verse, height, events = true }: { verse: React.ReactNode | null; height: number; /** La iglesia tiene el calendario prendido. */ events?: boolean }) {
   const router = useRouter();
+  const { church } = useAuth();
+  const hiddenRef = useRef<string[]>([]);
+  hiddenRef.current = ((church as unknown as { home_hidden?: string[] } | null)?.home_hidden) ?? [];
   const [width, setWidth] = useState(0);
   const [cards, setCards] = useState<DeckCard[]>([]);
   const [now, setNow] = useState(() => new Date());
@@ -85,8 +129,16 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
     const t = new Date();
     setNow(t);
     if (!events) { setCards([]); return; }
-    Promise.all([listServices(), listEvents(), listCancellations(isoLocal(new Date(t.getTime() - 86400000)), isoLocal(new Date(t.getTime() + 16 * 86400000)))])
-      .then(([s, e, offs]) => setCards([...announcementCards(e, offs, t), ...activityCards(s, e, offs, t)]))
+    // Las tarjetas propias de la iglesia (si todavía no existe la tabla, no pasa nada).
+    const own = supabase.from('home_cards').select('id, title, body, image_key, photo_path, event_id, starts_on, ends_on, sort_order, active')
+      .then(({ data }) => (data ?? []) as HomeCardRow[], () => [] as HomeCardRow[]);
+    Promise.all([listServices(), listEvents(), listCancellations(isoLocal(new Date(t.getTime() - 86400000)), isoLocal(new Date(t.getTime() + 16 * 86400000))), own])
+      .then(([s, e, offs, rows]) => {
+        const hidden = new Set(hiddenRef.current);
+        const ann = announcementCards(e, offs, t).filter((c) => !c.eventId || !hidden.has(`evento:${c.eventId}`));
+        const week = hidden.has('semana') ? null : weekCard(s, e, offs, t);
+        setCards([...customCards(rows, t), ...ann, ...(week ? [week] : [])]);
+      })
       .catch(() => undefined);
   }, [events]);
   useFocusEffect(useCallback(() => {
@@ -159,7 +211,7 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
 
   const open = (c: DeckCard) => {
     if (c.eventId) router.push({ pathname: '/evento/[id]', params: { id: c.eventId, fecha: c.date } } as unknown as Href);
-    else router.push('/eventos' as Href);
+    else if (c.kind !== 'custom') router.push('/eventos' as Href);
   };
 
   if (!verse && !cards.length) return null;

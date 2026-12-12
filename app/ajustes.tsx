@@ -1,4 +1,5 @@
 // Ajustes: perfil, cómo comparto, Face ID, ubicación, cuenta.
+import { featureOn } from '@/lib/features';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -127,6 +128,15 @@ export default function Ajustes() {
             <SectionTitle>{tx('Personas de la iglesia')}</SectionTitle>
             <Card style={{ padding: 0 }}>
               <RowLink title={tx('Importar desde una planilla')} subtitle={tx('Subí tu Excel o CSV y agregá a todos de una vez')} icon="upload" onPress={() => router.push('/importar' as never)} />
+            </Card>
+          </>
+        ) : null}
+
+        {can('cal.editar') && featureOn(church?.disabled_features, 'eventos') ? (
+          <>
+            <SectionTitle>{tx('Inicio')}</SectionTitle>
+            <Card>
+              <RowLink title={tx('Tarjetas de Inicio')} subtitle={tx('Agregá, editá u ocultá las tarjetas que pasan arriba de Iglesia')} icon="layers" onPress={() => router.push('/tarjetas-inicio' as never)} />
             </Card>
           </>
         ) : null}

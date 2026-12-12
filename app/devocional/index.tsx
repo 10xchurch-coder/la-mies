@@ -27,7 +27,7 @@ import { renderCardPng, shareCardBlob, type CardKind } from '@/lib/shareCardWeb'
 import { cachedSignedUrl } from '@/lib/files';
 import { BACKGROUNDS } from '@/lib/backgroundColors';
 import { chosenPhotoId } from '@/lib/backgrounds';
-import { supabase, errorMessage } from '@/lib/supabase';
+import { supabase, errorMessage, uniqueChannel } from '@/lib/supabase';
 import { addDays, fmtDateShort, fmtTime, isoDate } from '@/lib/format';
 import { useAuth } from '@/store/auth';
 import { useKeyboardHeight } from '@/lib/keyboard';
@@ -694,7 +694,7 @@ function CommentsSheet({ visible, date, today, isStaff, onClose, onCount }: {
     setRows(null);
     load();
     const ch = supabase
-      .channel(`daily-comments-${date}`)
+      .channel(uniqueChannel(`daily-comments-${date}`))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'daily_comments', filter: `on_date=eq.${date}` }, () => load())
       .subscribe();
     return () => {

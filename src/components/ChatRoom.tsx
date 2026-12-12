@@ -26,7 +26,7 @@ import { currentPlace, startLiveShare, stopLiveShare } from '@/lib/chatLive';
 import { downloadUrl, pickChatDocument, pickChatImage, signedUrl, uploadChatVoice, type ChatAttachment } from '@/lib/files';
 import { VoiceBubble, VoiceRecorder, isVoice, voiceAvailable } from '@/components/ChatVoice';
 import { moderate, useHidden } from '@/lib/moderation';
-import { errorMessage, supabase } from '@/lib/supabase';
+import { errorMessage, supabase, uniqueChannel } from '@/lib/supabase';
 import { fmtRelativeDay, fmtTime } from '@/lib/format';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { useAuth } from '@/store/auth';
@@ -148,7 +148,7 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
     loadReceipts();
     const filter = room === 'ministry' ? { filter: `ministry_id=eq.${ministryId}` } : room === 'group' ? { filter: `group_id=eq.${ministryId}` } : {};
     const ch = supabase
-      .channel(`chat-${key}`)
+      .channel(uniqueChannel(`chat-${key}`))
       .on('postgres_changes', { event: '*', schema: 'public', table: chatTable(room), ...filter }, () => load())
       .subscribe();
     // Por si se corta el tiempo real (señal mala en la calle), se revisa cada tanto. Los votos y las tildes se ven por acá.

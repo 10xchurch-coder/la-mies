@@ -12,7 +12,7 @@ import {
   addMinistryPerson, listDuties, listMinistries, listPeople, listProfiles, ministryMembers, ministryMessages, ministryPeople, removeMinistryPerson,
   sendMinistryMessage, setMinistryPersonLeader,
 } from '@/lib/api';
-import { supabase, errorMessage } from '@/lib/supabase';
+import { supabase, errorMessage, uniqueChannel } from '@/lib/supabase';
 import { fmtDateShort, fmtRelativeDay, fmtTime, isoDate } from '@/lib/format';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
@@ -68,7 +68,7 @@ export default function MinisterioDetalle() {
   // Mensajes nuevos en vivo.
   useEffect(() => {
     const ch = supabase
-      .channel(`ministry-${id}`)
+      .channel(uniqueChannel(`ministry-${id}`))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'ministry_messages', filter: `ministry_id=eq.${id}` }, (payload) => {
         const row = payload.new as MinistryMessage;
         setMsgs((prev) => (prev.some((x) => x.id === row.id) ? prev : [row, ...prev]));
