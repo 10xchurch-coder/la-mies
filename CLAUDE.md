@@ -63,9 +63,10 @@ For screens, look at them (Playwright on the web export) before saying they work
    `app.config.js`, version bump): build again with **"App iPhone"** (`ios.yml`) or
    **"App Android"** (`android.yml`) and send to the stores. That needs store review, so say so.
 
-App id on both stores: `com.hopeforargentina.lamies`. Store version `0.7.1` (Dec 8: new App Store
-screenshots need a new version), but `runtimeVersion` is pinned to `"0.7.0"` in app.json so
-over-the-air updates keep reaching 0.7.0 and 0.7.1 phones. Change `runtimeVersion` only when something
+App id on both stores: `com.hopeforargentina.lamies`. Store version `0.7.2` (Dec 12: links the app to lamies.app
+for saved passwords and verification codes; Associated Domains is on for the App ID; sent to review with the new screenshots), but `runtimeVersion` is pinned to `"0.7.0"` in app.json so
+over-the-air updates keep reaching 0.7.0, 0.7.1 and 0.7.2 phones.
+`.github/workflows/ios.yml` passes `EXPO_APPLE_TEAM_ID` (8VK7D3J6QX) so EAS can renew the signing profile by itself when a capability changes. Change `runtimeVersion` only when something
 native changes (new native module, permission or plugin), and then build both stores again.
 
 ## Database (Supabase)
