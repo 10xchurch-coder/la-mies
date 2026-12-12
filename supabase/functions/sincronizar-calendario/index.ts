@@ -64,6 +64,9 @@ async function syncFeed(admin: ReturnType<typeof createClient>, feed: Feed) {
     const { data: rows } = await admin.from('events').select('id, title, starts_at, all_day, weekly, yearly, source_id, feed_hash').eq('church_id', feed.church_id)
       .or(`source_id.like.${prefix}%,weekly.eq.true,yearly.eq.true,starts_at.gte.${new Date(Date.now() - 14 * DAY).toISOString()}`);
     const all = (rows ?? []) as Existing[];
+    // Lo que se borró en la app no vuelve.
+    const { data: ign } = await admin.from('calendar_feed_ignored').select('source_id').eq('feed_id', feed.id);
+    const ignored = new Set(((ign ?? []) as { source_id: string }[]).map((x) => x.source_id));
     const have = new Map(all.filter((e) => e.source_id?.startsWith(prefix)).map((e) => [e.source_id!, e]));
     // Lo que ya estaba en la app (cargado a mano o traído antes) y es lo mismo: se adopta en vez de duplicarlo.
     const loose = all.filter((e) => !e.source_id?.startsWith('feed:'));
@@ -73,6 +76,7 @@ async function syncFeed(admin: ReturnType<typeof createClient>, feed: Feed) {
     for (const it of items as IcsEvent[]) {
       const sid = `${prefix}${it.key}`.slice(0, 500);
       keep.add(sid);
+      if (ignored.has(sid)) continue;
       const hash = JSON.stringify([it.title, it.starts_at, it.ends_at, it.all_day, it.place, it.description, it.weekly, it.yearly]);
       const cur = have.get(sid);
       if (cur) {
