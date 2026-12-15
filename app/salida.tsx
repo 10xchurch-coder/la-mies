@@ -89,7 +89,11 @@ export default function Salida() {
   const myTrail = useMemo(() => [{ id: 'me', points: outing.points.map((p) => ({ lat: p.lat, lng: p.lng })) }], [outing.points]);
   const me: LiveMember[] = last && session ? [{ user_id: session.user.id, display_name: 'Vos', lat: last.lat, lng: last.lng, me: true }] : [];
 
-  const markHouse = () => {
+  const markHouse = (lugar: 'casa' | 'calle' = 'casa') => {
+    if (!last && lugar === 'calle') {
+      router.push({ pathname: '/contacto/nuevo', params: { lugar: 'calle' } });
+      return;
+    }
     if (!last) {
       Alert.alert(tx('Esperando el GPS'), tx('Todavía no tenemos tu ubicación. Esperá unos segundos.'));
       return;
@@ -103,6 +107,7 @@ export default function Salida() {
         roadName: outing.side.match?.roadName ?? '',
         side: outing.side.match ? String(outing.side.overridden ? -outing.side.match.side : outing.side.match.side) : '',
         sideName: outing.side.name ?? '',
+        lugar,
       },
     });
   };
@@ -199,7 +204,10 @@ export default function Salida() {
       </View>
 
       <View style={[styles.actions, { paddingBottom: insets.bottom + 8 }]}>
-        <Button title={tx('Marcar esta casa')} icon="map-pin" onPress={markHouse} />
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Button title={tx('Marcar esta casa')} icon="map-pin" onPress={() => markHouse('casa')} style={{ flex: 3 }} />
+          <Button title={tx('En la calle')} icon="user-plus" variant="outline" onPress={() => markHouse('calle')} style={{ flex: 2 }} />
+        </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Button title={tx('Arreglar el recorrido')} variant="ghost" small onPress={() => router.push({ pathname: '/recortar', params: { session: outing.active?.id ?? '' } })} style={{ flex: 1 }} />
           <Button title={tx('Finalizar salida')} variant="danger" icon="square" small onPress={finish} loading={ending} style={{ flex: 1 }} />

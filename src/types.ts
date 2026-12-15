@@ -136,6 +136,8 @@ export type Contact = {
   pickup: boolean;
   pickup_time: string | null;
   gospel_presented: boolean;
+  /** Lo invitaron a la iglesia (o prometió venir). */
+  invited?: boolean;
   discipleship_since: string | null;
   /** Clases del programa de discipulado que completó (ver lib/discipleship). */
   discipleship?: import('./lib/discipleship').Discipleship | null;
@@ -182,6 +184,7 @@ export type ContactVisit = {
   note: string | null;
   gospel_presented: boolean;
   promise_day: 'sat' | 'sun' | null;
+  invited?: boolean;
 };
 
 export type Attendance = { id: string; contact_id: string; attended_on: string; service: 'sat' | 'sun' | 'other'; service_id: string };
@@ -408,7 +411,7 @@ export type PastorThreadRow = { member_id: string; name: string; photo_path: str
 export type DirectoryRow = { id: string; display_name: string; phone: string | null; title: string | null; photo_path: string | null; contact_id: string | null };
 export type WeeklyReport = {
   from: string; to: string; outings: number; people_out: number; minutes: number; km: number; houses: number; contacts: number; gospel: number;
-  promises: number; visits: number; attendance: number; first_time: number; saved: number; baptisms: number; new_members: number; absent: number;
+  promises: number; invited?: number; visits: number; attendance: number; first_time: number; saved: number; baptisms: number; new_members: number; absent: number;
   services?: { name: string; dow: number; count: number; visitors: number; cancelled?: boolean }[];
   /** Lo que no se hizo esa semana (reuniones y actividades semanales). */
   cancelled?: { name: string; date: string; kind: 'service' | 'event'; note: string | null }[];

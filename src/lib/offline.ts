@@ -10,7 +10,7 @@ const KEY = 'lamies.offline.contacts';
 export type OfflineContact = {
   contact: Record<string, unknown> & { id: string; name: string };
   kids: { name: string; age: number | null }[];
-  visit: { session_id: string | null; note: string | null; gospel_presented: boolean; promise_day: string | null };
+  visit: { session_id: string | null; note: string | null; gospel_presented: boolean; promise_day: string | null; invited?: boolean };
   shares: string[];
   savedAt: number;
 };

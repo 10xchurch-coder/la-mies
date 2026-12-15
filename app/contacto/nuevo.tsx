@@ -1,5 +1,7 @@
-// Marcar una casa: todo en una pantalla.
-// Arriba lo rápido (nombre, ¿evangelio?, ¿prometió venir?, nota). Abajo, si hay tiempo, el resto de los datos.
+// Anotar a alguien: todo en una pantalla.
+// En una salida: "en su casa" deja un punto en el mapa; "en la calle" lo anota sin punto (no es su casa).
+// Fuera de una salida (el día a día) cualquier hermano lo puede anotar, sin punto en el mapa.
+// Arriba lo rápido (nombre, ¿evangelio?, ¿invitado?, ¿prometió venir?, nota). Abajo, si hay tiempo, el resto.
 import { PhoneField, phoneInputValue } from '@/components/PhoneField';
 import { formatPhone, phoneProblem } from '@/lib/phone';
 import React, { useEffect, useState } from 'react';
@@ -32,12 +34,17 @@ function BigCheck({ label, on, onPress, icon }: { label: string; on: boolean; on
 
 export default function NuevoContacto() {
   const router = useRouter();
-  const p = useLocalSearchParams<{ lat: string; lng: string; road: string; roadName: string; side: string; sideName: string }>();
+  const p = useLocalSearchParams<{ lat: string; lng: string; road: string; roadName: string; side: string; sideName: string; lugar: string }>();
   const { profile, group, church } = useAuth();
   const outing = useOuting();
 
+  const hasSpot = !!p.lat && !!p.lng && Number.isFinite(Number(p.lat));
+  const [where, setWhere] = useState<'casa' | 'calle'>(p.lugar === 'calle' || !hasSpot ? 'calle' : 'casa');
+  const atHome = hasSpot && where === 'casa';
+  const [address, setAddress] = useState('');
   const [name, setName] = useState('');
   const [gospel, setGospel] = useState(false);
+  const [invited, setInvited] = useState(false);
   const [promised, setPromised] = useState(false);
   const [promiseDay, setPromiseDay] = useState<'sat' | 'sun'>('sun');
   const [pickup, setPickup] = useState(false);
@@ -75,21 +82,24 @@ export default function NuevoContacto() {
           sex,
           marital,
           phone: formatPhone(phone) || null,
-          lat: Number(p.lat),
-          lng: Number(p.lng),
-          address_hint: p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : null,
-          road_id: p.road ? Number(p.road) : null,
-          side: p.side === '1' ? 1 : p.side === '-1' ? -1 : null,
+          // Solo "en su casa" deja un punto en el mapa.
+          lat: atHome ? Number(p.lat) : null,
+          lng: atHome ? Number(p.lng) : null,
+          address_hint: atHome && p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : !atHome && hasSpot && p.roadName ? tx('Lo conocí en la calle ({road})', { road: p.roadName }) : null,
+          address: address.trim() || null,
+          road_id: atHome && p.road ? Number(p.road) : null,
+          side: atHome ? (p.side === '1' ? 1 : p.side === '-1' ? -1 : null) : null,
           interest,
           promise_day: day,
           pickup: !!day && pickup,
           pickup_time: day && pickup ? pickupTime || null : null,
           gospel_presented: gospel,
+          invited: invited || !!day,
           share_mode: share,
           session_id: outing.active?.id ?? null,
         },
         kids: hasChildren === 'yes' ? children.filter((k) => k.name.trim()).map((k) => ({ name: k.name.trim(), age: k.age ? Number(k.age) : null })) : [],
-        visit: { session_id: outing.active?.id ?? null, note: notes.trim() || null, gospel_presented: gospel, promise_day: day },
+        visit: { session_id: outing.active?.id ?? null, note: notes.trim() || null, gospel_presented: gospel, promise_day: day, invited: invited || !!day },
         shares: share === 'custom' ? chosen : [],
         savedAt: Date.now(),
       };
@@ -100,8 +110,9 @@ export default function NuevoContacto() {
         await queueContact(item);
         Alert.alert(tx('Guardado en el teléfono'), tx('No hay señal. El contacto quedó guardado y se sube solo cuando vuelva la señal.'));
       }
-      router.dismissAll();
-      router.replace(outing.active ? '/salida' : '/personas');
+      if (outing.active) { router.dismissAll(); router.replace('/salida'); }
+      else if (router.canGoBack()) router.back();
+      else router.replace('/seguimiento');
     } catch (e) {
       Alert.alert(tx('No se pudo guardar'), errorMessage(e));
     } finally {
@@ -115,14 +126,28 @@ export default function NuevoContacto() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Header title={tx('Nuevo contacto')} subtitle={p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : tx('Marcado donde estás parado')} back />
+      <Header
+        title={atHome ? tx('Nuevo contacto') : tx('Anotar a alguien')}
+        subtitle={atHome ? (p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : tx('Marcado donde estás parado')) : tx('Sin punto en el mapa')}
+        back
+      />
       <Screen style={{ gap: 14 }}>
+        {hasSpot ? (
+          <View style={{ gap: 6 }}>
+            <Text style={styles.label}>{tx('¿Dónde lo conociste?')}</Text>
+            <Segmented options={[{ value: 'casa', label: tx('En su casa') }, { value: 'calle', label: tx('En la calle') }]} value={where} onChange={setWhere} />
+            <Text style={{ fontSize: 12, color: colors.muted }}>{where === 'casa' ? tx('Queda un punto en el mapa, en esta casa.') : tx('No queda ningún punto en el mapa. Cuenta igual como contacto de la salida.')}</Text>
+          </View>
+        ) : (
+          <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 18 }}>{tx('Para alguien que conociste en el día a día: en el trabajo, en la calle, en el colectivo. Cuenta como contacto de la iglesia.')}</Text>
+        )}
         <Field label={tx('Nombre')} value={name} onChangeText={setName} autoCapitalize="words" autoFocus />
 
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <BigCheck label={tx('Le presenté el evangelio')} icon="book-open" on={gospel} onPress={() => setGospel(!gospel)} />
-          <BigCheck label={tx('Prometió venir')} icon="calendar" on={promised} onPress={() => setPromised(!promised)} />
+          <BigCheck label={tx('Lo invité a la iglesia')} icon="home" on={invited || promised} onPress={() => { if (promised) return; setInvited(!invited); }} />
         </View>
+        <BigCheck label={tx('Prometió venir')} icon="calendar" on={promised} onPress={() => { setPromised(!promised); if (!promised) setInvited(true); }} />
         {promised ? (
           <View style={styles.promise}>
             <Segmented options={[{ value: 'sat', label: tx('Sábado') }, { value: 'sun', label: tx('Domingo') }]} value={promiseDay} onChange={setPromiseDay} />
@@ -141,6 +166,7 @@ export default function NuevoContacto() {
 
         <Text style={styles.more}>{tx('Más datos (opcional)')}</Text>
         <PhoneField label={tx('Teléfono')} hint={tx('(si te lo dio)')} value={phone} onChangeText={setPhone} />
+        {!atHome ? <Field label={tx('Dirección o barrio')} hint={tx('(si lo sabés)')} value={address} onChangeText={setAddress} placeholder={tx('Barrio Itaembé Miní, calle 12')} /> : null}
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-end' }}>
           <Field label={tx('Edad')} value={age} onChangeText={(v) => setAge(v.replace(/\D/g, ''))} keyboardType="number-pad" style={{ width: 104 }} />
           <View style={{ flex: 1, gap: 6 }}>

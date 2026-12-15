@@ -46,7 +46,7 @@ export default function Reporte() {
 
   const text = r
     ? tx('Informe semanal · {name}\nDel {fmtDateShort} al {fmtDateShort2}\n\n', { name: church?.name ?? '', fmtDateShort: fmtDateShort(r.from), fmtDateShort2: fmtDateShort(r.to) })
-      + tx('EVANGELISMO\n{outings} salidas · {people_out} hermanos · {fmtMinutes} · {km} km\n{houses} casas · {contacts} contactos · {gospel} con el evangelio presentado · {promises} promesas\n\n', { outings: r.outings, people_out: r.people_out, fmtMinutes: fmtMinutes(r.minutes), km: r.km, houses: r.houses, contacts: r.contacts, gospel: r.gospel, promises: r.promises })
+      + tx('EVANGELISMO\n{outings} salidas · {people_out} hermanos · {fmtMinutes} · {km} km\n{houses} casas · {contacts} contactos · {gospel} con el evangelio presentado · {invited} invitados a la iglesia · {promises} promesas\n\n', { outings: r.outings, people_out: r.people_out, fmtMinutes: fmtMinutes(r.minutes), km: r.km, houses: r.houses, contacts: r.contacts, gospel: r.gospel, invited: r.invited ?? 0, promises: r.promises })
       + tx('IGLESIA\n{attendance} asistencias · {first_time} vinieron por primera vez · {visits} visitas a casas\n{baptisms} bautismos · {new_members} miembros nuevos\n{v1}', { attendance: r.attendance, first_time: r.first_time, visits: r.visits, baptisms: r.baptisms, new_members: r.new_members, v1: r.weekend_cancelled ? tx('El fin de semana no hubo reunión: no se cuentan ausencias') : tx('{absent} miembros faltaron el último fin de semana', { absent: r.absent }) })
       + (r.services?.length ? `\n\nPOR REUNIÓN\n${r.services.map((x) => `${x.name}: ${x.cancelled && !x.count ? tx('no hubo') : x.count}`).join('\n')}` : '')
       + (r.cancelled?.length ? `\n\nNO HUBO\n${r.cancelled.map((x) => `${x.name} (${fmtDateShort(x.date)})${x.note ? ` · ${x.note}` : ''}`).join('\n')}` : '')
@@ -77,6 +77,11 @@ export default function Reporte() {
               <Stat value={r.gospel} label={tx('Evangelio presentado')} tone="green" />
               <Stat value={r.promises} label={tx('Promesas')} tone="amber" />
             </View>
+            {r.invited != null ? (
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <Stat value={r.invited} label={tx('Invitados a la iglesia')} tone="blue" />
+              </View>
+            ) : null}
             <SectionTitle>{tx('Iglesia')}</SectionTitle>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Stat value={r.attendance} label={tx('Asistencias')} />

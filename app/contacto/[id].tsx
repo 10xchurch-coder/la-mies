@@ -181,6 +181,7 @@ export default function PersonaDetalle() {
   const [note, setNote] = useState('');
   const [gospel, setGospel] = useState<'yes' | 'no'>('no');
   const [promise, setPromise] = useState<'none' | 'sat' | 'sun'>('none');
+  const [invitedNow, setInvitedNow] = useState<'yes' | 'no'>('no');
   const [busy, setBusy] = useState(false);
   const [picker, setPicker] = useState<null | 'followup' | 'group' | 'merge'>(null);
   const [mergeList, setMergeList] = useState<Contact[]>([]);
@@ -255,6 +256,7 @@ export default function PersonaDetalle() {
       note: note.trim() || null,
       gospel_presented: gospel === 'yes',
       promise_day: promise === 'none' ? null : promise,
+      invited: invitedNow === 'yes' || promise !== 'none',
     });
     setBusy(false);
     if (error) {
@@ -264,11 +266,13 @@ export default function PersonaDetalle() {
     const patch: Partial<Contact> = {};
     if (promise !== 'none' && c && c.promise_day !== promise) patch.promise_day = promise;
     if (gospel === 'yes' && c && !c.gospel_presented) patch.gospel_presented = true;
+    if ((invitedNow === 'yes' || promise !== 'none') && c && !c.invited) patch.invited = true;
     if (Object.keys(patch).length) await update(patch);
     setAdding(false);
     setNote('');
     setGospel('no');
     setPromise('none');
+    setInvitedNow('no');
     load();
   };
 
@@ -338,6 +342,7 @@ export default function PersonaDetalle() {
     rows.push({ k: gw, v: group?.name ?? `Sin ${gw.toLowerCase()}`, right: isStaff || hasRole(profile, 'captain') ? <Small label={tx('Cambiar')} onPress={() => setPicker('group')} /> : undefined });
   }
   if (c.status === 'contact') {
+    rows.push({ k: tx('Evangelio e invitación'), v: [c.gospel_presented ? tx('Le presentaron el evangelio') : tx('Evangelio: todavía no'), c.invited || c.promise_day ? tx('Invitado a la iglesia') : tx('Sin invitar todavía')].join(' · ') });
     rows.push({ k: tx('Prometió venir'), v: c.promise_day ? `${PROMISE_LABEL[c.promise_day]}${c.pickup ? tx(' · pasar a buscar{v1}', { v1: c.pickup_time ? ` ${c.pickup_time}` : '' }) : ''}` : tx('Todavía no') });
   }
   if (!isMember) rows.push({ k: tx('Discipulado'), v: c.discipleship_since ? tx('Desde {fmtDateOnly}', { fmtDateOnly: fmtDateOnly(c.discipleship_since) }) : tx('Todavía no') });
@@ -468,6 +473,10 @@ export default function PersonaDetalle() {
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('¿Le presentaste el evangelio?')}</Text>
                 <Segmented style={{ width: 130 }} options={[{ value: 'yes', label: tx('Sí') }, { value: 'no', label: tx('No') }]} value={gospel} onChange={setGospel} />
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('¿Lo invitaste a la iglesia?')}</Text>
+                <Segmented style={{ width: 130 }} options={[{ value: 'yes', label: tx('Sí') }, { value: 'no', label: tx('No') }]} value={invitedNow} onChange={setInvitedNow} />
               </View>
               <Text style={{ fontSize: 13, fontWeight: '600', color: colors.label }}>{tx('¿Se comprometió a venir?')}</Text>
               <Choice columns={3} options={[{ value: 'none', label: tx('No') }, { value: 'sat', label: tx('Sábado') }, { value: 'sun', label: tx('Domingo') }]} value={promise} onChange={setPromise} />
@@ -625,7 +634,7 @@ export default function PersonaDetalle() {
               <View style={{ flex: 1, gap: 3 }}>
                 <Text style={{ fontSize: 12, fontWeight: '600', color: colors.muted }}>
                   {nameOf(v.user_id)} · {fmtDay(v.visited_at)} · {fmtTime(v.visited_at)}
-                  {v.gospel_presented ? tx(' · evangelio') : ''}{v.promise_day ? tx(' · prometió {PROMISE_LABEL}', { PROMISE_LABEL: PROMISE_LABEL[v.promise_day] }) : ''}
+                  {v.gospel_presented ? tx(' · evangelio') : ''}{v.invited && !v.promise_day ? tx(' · invitado') : ''}{v.promise_day ? tx(' · prometió {PROMISE_LABEL}', { PROMISE_LABEL: PROMISE_LABEL[v.promise_day] }) : ''}
                 </Text>
                 <Text style={{ fontSize: 14, lineHeight: 20, color: colors.text }}>{v.note ?? tx('Sin notas')}</Text>
               </View>

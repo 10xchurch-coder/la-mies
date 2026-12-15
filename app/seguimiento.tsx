@@ -156,6 +156,7 @@ export default function Seguimiento() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <Header title={tx('Mis contactos para seguir')} subtitle={rows ? tx('{n} personas · {n2} sin contacto esta semana', { n: rows.length, n2: pending.length }) : undefined} back />
       <Screen>
+        <Button title={tx('Anotar a alguien que conocí')} icon="user-plus" onPress={() => router.push('/contacto/nuevo' as never)} />
         {tasks.length || rows?.length ? (
           <Button title={tx('Descargar la lista para visitar')} icon="download" variant="outline" small onPress={() => {
             const due = (t: FirstVisitTask) => (t.overdue ? 'atrasado' : new Date(t.due_at).toLocaleDateString(txLocale(), { weekday: 'long', day: 'numeric', month: 'long' }));

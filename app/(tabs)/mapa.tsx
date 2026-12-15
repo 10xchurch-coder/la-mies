@@ -583,6 +583,7 @@ export default function Mapa() {
             <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Tu ubicación se comparte con el equipo solo mientras la salida está activa')}</Text>
           </>
         )}
+        {!outing.active ? <Button title={tx('Anotar a alguien que conocí')} icon="user-plus" variant="outline" small onPress={() => router.push('/contacto/nuevo' as never)} /> : null}
         <IfOn feature="biblioteca">{Platform.OS === 'web' ? <Button title={tx('Capacitación para evangelizar')} icon="compass" variant="outline" small onPress={() => router.push('/capacitacion')} /> : null}</IfOn>
       </View>
 
