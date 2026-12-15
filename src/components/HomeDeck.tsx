@@ -136,9 +136,12 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
       .then(([s, e, offs, rows]) => {
         const hidden = new Set(hiddenRef.current);
         // Orden: (versículo) → los eventos especiales de esta semana → tus tarjetas → lo de todas las semanas.
-        const ann = announcementCards(e, offs, t, 7).filter((c) => !c.eventId || !hidden.has(`evento:${c.eventId}`));
+        const own = customCards(rows, t);
+        // Si una tarjeta propia ya habla de un evento, ese evento no sale dos veces.
+        const ownEvents = new Set(own.map((c) => c.eventId).filter(Boolean));
+        const ann = announcementCards(e, offs, t, 7).filter((c) => !c.eventId || (!hidden.has(`evento:${c.eventId}`) && !ownEvents.has(c.eventId)));
         const week = hidden.has('semana') ? null : weekCard(s, e, offs, t);
-        setCards([...ann, ...customCards(rows, t), ...(week ? [week] : [])]);
+        setCards([...ann, ...own, ...(week ? [week] : [])]);
       })
       .catch(() => undefined);
   }, [events]);
