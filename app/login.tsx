@@ -17,7 +17,9 @@ export default function Login() {
   useLang(); // al cambiar de idioma esta pantalla se redibuja sola, sin perder lo escrito
   const router = useRouter();
   // Viene de "Crear cuenta": el correo ya queda escrito.
-  const { email: emailParam } = useLocalSearchParams<{ email?: string }>();
+  const { email: emailParam, next } = useLocalSearchParams<{ email?: string; next?: string }>();
+  // Después de entrar, volver a donde venía (por ejemplo, la pantalla para conectar la IA).
+  const goOn = () => router.replace((typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/') as never);
   const [email, setEmail] = useState(typeof emailParam === 'string' ? emailParam : '');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -36,7 +38,7 @@ export default function Login() {
         return;
       }
     }
-    router.replace('/');
+    goOn();
   };
 
   const signIn = async () => {
@@ -70,7 +72,7 @@ export default function Login() {
     const { error: e } = await supabase.auth.mfa.challengeAndVerify({ factorId, code: code.replace(/\D/g, '') });
     setBusy(false);
     if (e) setError(errorMessage(e));
-    else router.replace('/');
+    else goOn();
   };
 
   const cancelMfa = async () => {

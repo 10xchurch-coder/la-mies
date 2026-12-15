@@ -141,6 +141,14 @@ export default function Ajustes() {
             </Card>
           </>
         ) : null}
+        {perms.includes('personas.editar') ? (
+          <>
+            <SectionTitle>{tx('Inteligencia artificial')}</SectionTitle>
+            <Card style={{ padding: 0 }}>
+              <RowLink title={tx('Conectar tu IA')} subtitle={tx('Pedile a Claude, ChatGPT u otra IA que cargue cosas en La Mies')} icon="cpu" onPress={() => router.push('/conectar-ia' as never)} />
+            </Card>
+          </>
+        ) : null}
 
         <SectionTitle>{tx('Avisos')}</SectionTitle>
         <Card>
