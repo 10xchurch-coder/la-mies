@@ -120,4 +120,10 @@ native changes (new native module, permission or plugin), and then build both st
   `feed_hash` keeps app edits until the calendar changes. Skips titles with "potencial/potential/tentativo".
   The host church is linked to Benjamin's iCloud "Church" calendar.
 - Desktop/tablet calendar (`src/components/MonthCalendar.tsx`, `src/lib/calSpans.ts`): Apple-style month grid with names in each day and multi-day bars.
+- AI connector (Dec 15): MCP server = edge function `mcp` (verify_jwt off; https://kntylzdronpglqqgroqv.supabase.co/functions/v1/mcp).
+  Sign-in is Supabase's OAuth 2.1 server (beta; on, dynamic client registration on, authorization path `/autorizar`).
+  Consent page `app/autorizar.tsx`; settings `app/conectar-ia.tsx` (link, steps, connected AIs, disconnect).
+  Staff only (is_staff) for now. Tools act with the user's own token, so row-level security applies.
+- Evangelism (Dec 14, migration 0126): contacts can be added "en la calle" (no map pin) or outside an outing
+  ("Anotar a alguien que conocí"); `invited` on contacts and contact_visits; weekly report counts `invited`.
 - More notes for each area are in `docs/` (Spanish).
