@@ -47,7 +47,7 @@ export default function ConectarIA() {
   };
 
   const steps = [
-    { app: 'Claude', how: tx('Configuración → Conectores → Agregar conector personalizado. Nombre: La Mies. Pegá el enlace y tocá Conectar.') },
+    { app: 'Claude', how: tx('Personalizar → Conectores → Agregar → Personalizado → Web. Nombre: La Mies. Pegá el enlace, tocá Continuar y Agregar, y después Conectar.') },
     { app: 'ChatGPT', how: tx('Configuración → Aplicaciones y conectores → Crear (conector personalizado). Pegá el enlace y elegí OAuth.') },
     { app: tx('Otra IA'), how: tx('Buscá "conector MCP" o "servidor MCP remoto" en su configuración y pegá el enlace.') },
   ];
