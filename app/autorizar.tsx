@@ -86,7 +86,7 @@ export default function Autorizar() {
             </View>
             <Card style={{ gap: 8 }}>
               <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Lo que va a poder hacer cuando se lo pidas')}</Text>
-              {[tx('Ver y cambiar el calendario de actividades'), tx('Poner y sacar tarjetas en el inicio'), tx('Mandar anuncios (te pregunta antes)'), tx('Buscar personas y anotar contactos y visitas'), tx('Leer el informe semanal')].map((t) => (
+              {[tx('Ver y cambiar el calendario de actividades'), tx('Poner y sacar tarjetas en el inicio'), tx('Mandar anuncios (te pregunta antes)'), tx('Buscar personas y anotar contactos y visitas'), tx('Cargar canciones, letras y enlaces en el cancionero'), tx('Leer el informe semanal')].map((t) => (
                 <View key={t} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
                   <Feather name="check" size={16} color={colors.green} style={{ marginTop: 2 }} />
                   <Text style={{ flex: 1, fontSize: 14, color: colors.text }}>{t}</Text>

@@ -296,6 +296,48 @@ const TOOLS: Tool[] = [
     },
   },
   {
+    name: 'list_songs',
+    description: 'The church songbook (cancionero): title, author, key and the Spotify/YouTube links. Use missing_links=true to see songs that still have no link.',
+    inputSchema: S({ search: str('Optional words in the title or author.'), missing_links: bool('Only songs without a Spotify or YouTube link.'), with_lyrics: bool('Include the full lyrics (long).') }),
+    annotations: { readOnlyHint: true },
+    async run(a, c) {
+      let q = c.db.from('songs').select(a.with_lyrics ? 'id, title, author, song_key, spotify_url, youtube_url, lyrics' : 'id, title, author, song_key, spotify_url, youtube_url')
+        .eq('church_id', c.church).order('position').order('title').limit(500);
+      if (typeof a.search === 'string' && a.search.trim()) { const t = a.search.trim().replace(/[%,()]/g, ' '); q = q.or(`title.ilike.%${t}%,author.ilike.%${t}%`); }
+      if (a.missing_links) q = q.is('spotify_url', null).is('youtube_url', null);
+      return ok(await q);
+    },
+  },
+  {
+    name: 'update_song',
+    description: 'Change a song in the songbook: add or fix its Spotify link, YouTube link, lyrics, key, author or title. Send the id (from list_songs) and only what changes. Links must be the full https:// address of that exact song (e.g. https://open.spotify.com/track/...). Send an empty string to remove a link.',
+    inputSchema: S({ id: str('Song id.'), title: str('Title.'), author: str('Author / artist.'), song_key: str('Musical key, e.g. "G" or "Re".'), spotify_url: str('https://open.spotify.com/track/… link.'), youtube_url: str('https://www.youtube.com/watch?v=… link.'), lyrics: str('Full lyrics (Spanish), verses separated by a blank line.') }, ['id']),
+    async run(a, c) {
+      const row: Record<string, unknown> = {};
+      for (const k of ['title', 'author', 'song_key', 'lyrics']) if (typeof a[k] === 'string') row[k] = (a[k] as string).trim() || (k === 'lyrics' ? '' : null);
+      for (const k of ['spotify_url', 'youtube_url']) if (typeof a[k] === 'string') {
+        const v = (a[k] as string).trim();
+        if (v && !/^https?:\/\//i.test(v)) throw new Error(`${k} must start with https://`);
+        row[k] = v || null;
+      }
+      if (!Object.keys(row).length) throw new Error('Nothing to change');
+      row.updated_at = new Date().toISOString();
+      const r = ok(await c.db.from('songs').update(row).eq('id', String(a.id)).select('id, title, spotify_url, youtube_url').maybeSingle());
+      if (!r) throw new Error('Song not found (or you cannot edit the songbook)');
+      return { updated: r };
+    },
+  },
+  {
+    name: 'create_song',
+    description: 'Add a new song to the songbook. Check list_songs first so it is not added twice.',
+    inputSchema: S({ title: str('Title.'), author: str('Author / artist.'), lyrics: str('Full lyrics.'), song_key: str('Musical key.'), spotify_url: str('Spotify link (https://).'), youtube_url: str('YouTube link (https://).') }, ['title']),
+    async run(a, c) {
+      const row: Record<string, unknown> = { church_id: c.church, title: String(a.title).trim(), lyrics: typeof a.lyrics === 'string' ? a.lyrics : '' };
+      for (const k of ['author', 'song_key', 'spotify_url', 'youtube_url']) if (typeof a[k] === 'string' && (a[k] as string).trim()) row[k] = (a[k] as string).trim();
+      return { created: ok(await c.db.from('songs').insert(row).select('id, title').single()) };
+    },
+  },
+  {
     name: 'weekly_report',
     description: 'The weekly report (evangelism, attendance, baptisms, new members…) for the week before the given Monday (default: last week).',
     inputSchema: S({ monday: str('A Monday, YYYY-MM-DD. The report covers the 7 days before it.') }),
@@ -320,7 +362,7 @@ async function handle(msg: { id?: unknown; method?: string; params?: Record<stri
       return reply({
         protocolVersion: ['2025-06-18', '2025-03-26', '2024-11-05'].includes(v) ? v : '2025-06-18',
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'La Mies', version: '1.0.0' },
+        serverInfo: { name: 'La Mies', version: '1.1.0' },
         instructions: INSTRUCTIONS,
       });
     }
