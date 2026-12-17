@@ -104,9 +104,8 @@ native changes (new native module, permission or plugin), and then build both st
 ## Where things stand (Nov 29, 2026)
 
 - iPhone 0.7.0: approved by Apple on Dec 7, 2026 and live on the App Store. Updates now go to all phones (`plataforma=all`).
-- Android: closed test "Iglesia Victoria" in Google Play (Argentina only, about 41 testers);
-  production access applied for. Testers join with
-  https://play.google.com/apps/testing/com.hopeforargentina.lamies — Google does not email them.
+- Android: public on Google Play (checked Dec 17, 2026): https://play.google.com/store/apps/details?id=com.hopeforargentina.lamies
+- iPhone: https://apps.apple.com/app/id6831673724
 - Pricing: $29/100 people, $59/300, $99/600, $150/1,000, $300/3,000 (USD a month), custom above;
   20% off paying yearly; 4 months free for new churches.
 - Waiting list (Dec 1, 2026, migration 0097): new churches sign up at lamies.app (#lista) or /empezar into
