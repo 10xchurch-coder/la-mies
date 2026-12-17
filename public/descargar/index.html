@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descargá La Mies</title>
+<script>
+  // Un solo código QR: el iPhone va al App Store, Android a Google Play.
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var and = /Android/i.test(ua);
+  if (ios) location.replace('https://apps.apple.com/app/id6831673724');
+  else if (and) location.replace('https://play.google.com/store/apps/details?id=com.hopeforargentina.lamies');
+</script>
+<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:60px auto;padding:0 20px;text-align:center;color:#1b2a22}
+a{display:block;margin:14px 0;padding:16px;border-radius:14px;background:#2e7d4f;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+a.g{background:#1b2a22}</style></head>
+<body><h1>La Mies</h1><p>Elegí tu teléfono:</p>
+<a href="https://apps.apple.com/app/id6831673724">iPhone (App Store)</a>
+<a class="g" href="https://play.google.com/store/apps/details?id=com.hopeforargentina.lamies">Android (Google Play)</a>
+</body></html>
