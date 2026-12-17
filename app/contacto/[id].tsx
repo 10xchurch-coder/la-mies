@@ -157,7 +157,7 @@ export default function PersonaDetalle() {
   const { id, vinculo, wa: waKind, visita } = useLocalSearchParams<{ id: string; vinculo?: string; wa?: string; visita?: string }>();
   const { profile, church, isStaff, isLeader, can } = useAuth();
   // Los cuadros de funciones que la iglesia apagó no se ven en la ficha.
-  const { on: fOn } = useFeatures();
+  const { on: fOn, pathOk } = useFeatures();
   const outing = useOuting();
   const [c, setC] = useState<Contact | null>(null);
   const [children, setChildren] = useState<ContactChild[]>([]);
@@ -574,6 +574,9 @@ export default function PersonaDetalle() {
             />
           ) : null}
 
+          {isStaff && pathOk('/progreso') && c.status !== 'contact' ? (
+            <Button title={tx('Ver su progreso y niveles')} icon="award" variant="outline" small onPress={() => router.push({ pathname: '/progreso', params: { persona: c.id } } as never)} />
+          ) : null}
           <PersonasPanel c={c} onChanged={load} />
           {isLeader && fOn('discipulado') ? <DiscipleshipCard c={c} onSave={(patch) => update(patch)} /> : null}
 

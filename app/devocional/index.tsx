@@ -23,6 +23,7 @@ import * as Clipboard from 'expo-clipboard';
 import { shareImage, shareText, tryShareText, WEB_URL } from '@/lib/share';
 import { ShareShot, type ShotKind, type ShotView } from '@/components/ShareShot';
 import { bibleOf } from '@/lib/dailyVerse';
+import { readSeconds } from '@/lib/readTime';
 import { renderCardPng, shareCardBlob, type CardKind } from '@/lib/shareCardWeb';
 import { cachedSignedUrl } from '@/lib/files';
 import { BACKGROUNDS } from '@/lib/backgroundColors';
@@ -118,8 +119,37 @@ export default function Devocional() {
       setFailed(true);
       setItem(null);
     }
-    (d === today ? markReading() : readingStreak()).then(setStreak).catch(() => undefined);
+    // Hoy no cuenta solo por abrir: cuenta cuando el versículo quedó abierto el tiempo de leerlo (ver más abajo).
+    readingStreak().then(setStreak).catch(() => undefined);
   }, [today]);
+
+  // Tiempo de lectura: el versículo de hoy tiene que quedar abierto unos segundos (según lo largo que sea)
+  // con la app en primer plano. Recién ahí se anota el día en la racha.
+  const [readPct, setReadPct] = useState(0);
+  const [justRead, setJustRead] = useState(false);
+  const [focused, setFocused] = useState(true);
+  const [active, setActive] = useState(true);
+  useFocusEffect(useCallback(() => { setFocused(true); return () => setFocused(false); }, []));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => setActive(st === 'active'));
+    return () => sub.remove();
+  }, []);
+  const needsRead = !!item && date === today && item.on_date === today && !!streak && !streak.read_today;
+  useEffect(() => {
+    if (!needsRead || !focused || !active || !item) return;
+    const total = readSeconds(item.verse) * 1000;
+    const start = Date.now();
+    setReadPct(0);
+    const t = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / total);
+      setReadPct(p);
+      if (p >= 1) {
+        clearInterval(t);
+        markReading().then((s) => { setStreak(s); setJustRead(true); setTimeout(() => setJustRead(false), 4000); }).catch(() => undefined);
+      }
+    }, 200);
+    return () => clearInterval(t);
+  }, [needsRead, focused, active, item?.id]);
 
   useFocusEffect(
     useCallback(() => {
@@ -431,6 +461,22 @@ export default function Devocional() {
               <Text style={{ color: '#FFF', fontWeight: '800', fontSize: 14 }}>{streak?.current ?? 0}</Text>
             </Pressable>
           </View>
+          {needsRead ? (
+            <View style={styles.readPill} accessibilityLabel={tx('Leé el versículo con calma: en unos segundos cuenta para tu racha')}>
+              <Feather name="book-open" size={13} color="#FFF" />
+              <View style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.3)', overflow: 'hidden' }}>
+                <View style={{ width: `${Math.round(readPct * 100)}%`, height: '100%', backgroundColor: '#FFD54A' }} />
+              </View>
+              <Text style={{ color: '#FFF', fontSize: 12, fontWeight: '700' }}>{tx('Leyendo…')}</Text>
+            </View>
+          ) : justRead ? (
+            <View style={[styles.readPill, { backgroundColor: 'rgba(31,107,69,0.9)' }]}>
+              <Feather name="check-circle" size={15} color="#FFF" />
+              <Text style={{ color: '#FFF', fontSize: 13, fontWeight: '800' }}>
+                {streak && streak.current > 1 ? tx('¡Leído! Racha de {n} días', { n: streak.current }) : tx('¡Leído! Empezaste tu racha')}
+              </Text>
+            </View>
+          ) : null}
         </View>
 
         {/* Abajo: compartir, comentarios, corazón y días anteriores. */}
@@ -871,6 +917,7 @@ const styles = themed(() => StyleSheet.create({
   seg: { height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.35)' },
   segOn: { backgroundColor: '#FFFFFF' },
   roundBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.3)' },
+  readPill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center', minWidth: 190, maxWidth: 320, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.45)' },
   streakChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 34, paddingHorizontal: 12, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.35)' },
   bottomBar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', paddingTop: 10, paddingHorizontal: 8 },
   action: { alignItems: 'center', gap: 4, minWidth: 70, paddingVertical: 4 },

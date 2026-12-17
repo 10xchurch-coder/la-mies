@@ -1,8 +1,8 @@
 // La barra de abajo. Cada uno elige en Ajustes qué 5 pestañas ve y en qué orden.
 // Las demás pantallas siguen existiendo (se abren desde Iglesia), pero no ocupan lugar en la barra.
-import React from 'react';
-import { View } from 'react-native';
-import { Tabs } from 'expo-router';
+import React, { useEffect } from 'react';
+import { AppState, View } from 'react-native';
+import { Tabs, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { ALL_TABS, tabInfo, tabRoute, useTabs, type TabKey } from '@/lib/tabsPref';
@@ -13,6 +13,34 @@ const TAB_TONE: Partial<Record<TabKey, Tone>> = { mapa: 'teal', biblia: 'blue', 
 import { featureOfPath, featureOn } from '@/lib/features';
 import { useAuth } from '@/store/auth';
 import { unreadLabel, useChatUnread } from '@/lib/chatUnread';
+import { claimMorningVerse } from '@/lib/morningVerse';
+import { readingStreak } from '@/lib/api';
+import { isDemoNow } from '@/lib/demo';
+
+/** La primera vez que se abre la app cada día: el versículo del día a pantalla completa. */
+function useMorningVerse(on: boolean) {
+  const router = useRouter();
+  useEffect(() => {
+    if (!on || isDemoNow()) return;
+    let busy = false;
+    const check = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const s = await readingStreak().catch(() => null);
+        if (s?.read_today) return;            // ya leyó hoy (en este u otro teléfono)
+        if (!(await claimMorningVerse())) return;
+        router.push({ pathname: '/devocional', params: { al_abrir: '1' } } as never);
+      } finally {
+        busy = false;
+      }
+    };
+    check();
+    // Si la app quedó abierta de un día para el otro, al volver a primer plano también.
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') check(); });
+    return () => sub.remove();
+  }, [on, router]);
+}
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 
@@ -47,6 +75,7 @@ export default function TabsLayout() {
   const order: TabKey[] = [...shown, ...ALL_TABS.filter((k) => !shown.includes(k))];
   // Mensajes del chat de la iglesia sin leer: un numerito azul suave en el botón Chat.
   const unread = useChatUnread(church?.id, shown.includes('chat'));
+  useMorningVerse(!!church && featureOn(off, 'devocional') && featureOn(off, 'devocional_al_abrir'));
   return (
     <Tabs
       key={shown.join()} // al cambiar el orden en Ajustes, la barra se vuelve a armar

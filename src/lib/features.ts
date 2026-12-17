@@ -10,7 +10,7 @@ export type FeatureKey =
   | 'asistencia' | 'asistencia_chips' | 'ausencias' | 'fidelidad'
   | 'culto' | 'preguntas' | 'ninos' | 'clases' | 'grupos' | 'clase_lecciones' | 'clase_versiculos' | 'ministerios'
   | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
-  | 'devocional' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas'
+  | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas'
   | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
   | 'chat' | 'oracion' | 'oracion_respondidas' | 'oracion_hoja' | 'oracion_urgente' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
   | 'directorio' | 'hogares' | 'cumples' | 'anuncios' | 'sugerencias' | 'misioneros' | 'mensajes_pastor' | 'bautismos'
@@ -182,6 +182,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('El versículo del día con una frase y un estudio corto, con comentarios y rachas de lectura.'); },
     get hides() { return tx('La tarjeta del versículo en el inicio, el devocional y "Escribir devocionales".'); },
     routes: ['/devocional', '/admin/devocionales'] },
+  { key: 'devocional_al_abrir', parent: 'devocional', get label() { return tx('Versículo al abrir la app'); }, group: 'La Biblia y crecer',
+    get hint() { return tx('La primera vez que cada hermano abre la app en el día, lo primero que ve es el versículo del día a pantalla completa. Si lo deja abierto el tiempo de leerlo, cuenta para su racha.'); },
+    get hides() { return tx('La app abre directo en el inicio, sin el versículo.'); },
+    routes: [] },
   { key: 'plan_lectura', get label() { return tx('Planes de lectura'); }, group: 'La Biblia y crecer',
     get hint() { return tx('Cada hermano elige un plan y la app le dice qué leer cada día.'); },
     get hides() { return tx('La tarjeta "Plan de lectura" del inicio y los planes.'); },

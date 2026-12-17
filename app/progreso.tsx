@@ -1,141 +1,147 @@
-// Mi progreso y niveles: mi crecimiento espiritual (nivel, rachas, plan de lectura, discipulado,
-// fidelidad a la iglesia, reconocimientos) y, abajo, mi progreso ganando almas.
+// Mi progreso y niveles: dónde estoy hoy en mi caminar con Dios.
+// Arriba: crecer (etapas que se desbloquean de a una), rachas, plan de lectura, discipulado y fidelidad.
+// Abajo: la Gran Comisión, de la primera salida hasta discípulos que hacen discípulos.
+// El pastor o la secretaría ven el de cualquier persona desde su ficha (/progreso?persona=<contacto>).
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
-import { Button, Card, Loading, SectionTitle, Stat } from '@/components/ui';
-import { myBiblePlan, myGrowth, myProgress, readingStreak, type BiblePlanRow } from '@/lib/api';
-import { LEVELS, badgesFor, levelFor, type Progress } from '@/lib/levels';
-import { PLANS, planStatus } from '@/lib/biblePlan';
+import { Button, Card, Empty, Loading, SectionTitle, Segmented, Stat } from '@/components/ui';
+import { growthOf } from '@/lib/api';
+import { PLANS, planStatus, type PlanId } from '@/lib/biblePlan';
 import { followupConfig } from '@/lib/messages';
 import { DEFAULT_COURSE } from '@/lib/personas';
-import { GROWTH_LEVELS, countDone, faithfulness, growthLevel, growthPoints, readyToServe, recognitions, weekStreaks, type GrowthData } from '@/lib/growth';
+import { countDone, faithfulness, growthLadder, missionLadder, nextGoal, readyToServe, weekStreaks, type Goal, type GrowthOf, type Ladder } from '@/lib/growth';
 import { useFeatures } from '@/lib/useFeatures';
-import type { ReadingStreak } from '@/types';
+import { errorMessage } from '@/lib/supabase';
 import { colors, themed } from '@/theme';
 import { tx } from '@/lib/i18n';
 
 type Icon = React.ComponentProps<typeof Feather>['name'];
-const EMPTY: Progress = { sessions: 0, minutes: 0, km: 0, presentations: 0, promises: 0, came: 0, discipleship: 0, baptisms: 0, streak_weeks: 0, last_session: null } as Progress;
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const pl = (n: number, one: string, many: string) => (n === 1 ? one : many);
+const GOLD = '#9A6B00', GOLD_SOFT = '#FFF3C4', GOLD_BAR = '#D9A400';
 
 export default function Progreso() {
   const router = useRouter();
+  const { persona } = useLocalSearchParams<{ persona?: string }>();
   const { pathOk } = useFeatures();
-  const [g, setG] = useState<GrowthData | null>(null);
-  const [p, setP] = useState<Progress | null>(null);
-  const [rs, setRs] = useState<ReadingStreak | null>(null);
-  const [plan, setPlan] = useState<BiblePlanRow | null>(null);
+  const [g, setG] = useState<GrowthOf | null>(null);
+  const [err, setErr] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [open, setOpen] = useState<Goal | null>(null);
+  const [tab, setTab] = useState<'crecer' | 'mision'>('crecer');
 
   useFocusEffect(useCallback(() => {
-    Promise.all([
-      myGrowth().catch(() => null),
-      myProgress().then((x) => x as Progress).catch(() => EMPTY),
-      readingStreak().catch(() => null),
-      myBiblePlan().catch(() => null),
-    ]).then(([a, b, c, d]) => { setG(a); setP(b); setRs(c); setPlan(d); setLoaded(true); });
-  }, []));
+    growthOf(persona ?? null).then(setG).catch((e) => setErr(errorMessage(e))).finally(() => setLoaded(true));
+  }, [persona]));
 
-  if (!loaded || !p) return <Loading />;
+  if (!loaded) return <Loading />;
+  if (!g) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.bg }}>
+        <Header title={tx('Progreso y niveles')} back />
+        <Empty icon="award" title={tx('No hay progreso para mostrar')} text={err ?? tx('Todavía no estás cargado como persona de la iglesia.')} />
+      </View>
+    );
+  }
 
-  const today = g?.today ?? new Date().toISOString().slice(0, 10);
+  const self = g.self;
+  const today = g.today;
   const cfg = followupConfig();
   const oneTotal = cfg.disc_one_classes, courseTotal = cfg.disc_course_classes;
-  const disc = g?.contact?.discipleship ?? null;
+  const disc = g.contact?.discipleship ?? null;
   const oneDone = Math.min(oneTotal, countDone(disc?.one));
   const courseDone = Math.min(courseTotal, countDone(disc?.course));
-  const memberDone = countDone(g?.member_class?.done);
-  const att = g?.attendance ?? [];
+  const att = g.attendance ?? [];
   const attStreak = weekStreaks(att, today);
   const faith = faithfulness(att, today, 12);
-  const weeksAttended = att.filter((w) => w.n > 0).length;
-  const ps = plan ? planStatus(plan.plan, plan.started_on, plan.done, today) : null;
-  const planInfo = plan ? PLANS.find((x) => x.id === plan.plan) : null;
-  const baptized = !!g?.contact?.baptized_on;
-  const member = !!g?.contact?.member_since;
-
-  const points = growthPoints({ readTotal: rs?.total ?? 0, planDone: ps?.done ?? 0, weeksAttended, outings: p.sessions, oneDone, courseDone, memberDone, baptized, member });
-  const lvl = growthLevel(points);
-  const recs = recognitions({
-    readBest: rs?.best ?? 0, attendBest: attStreak.best, attendCurrent: attStreak.current,
-    outingStreak: p.streak_weeks, outings: p.sessions, oneDone, oneTotal, courseDone, courseTotal,
-    planDone: ps?.done ?? 0, planTotal: ps?.total ?? 0, baptized, member,
-  }).filter((r) => (r.id.startsWith('read') ? pathOk('/devocional') : r.id === 'plan' ? pathOk('/plan-lectura') : r.id.startsWith('win') ? pathOk('/mapa') : r.id === 'one' ? oneTotal > 0 : r.id === 'course' ? courseTotal > 0 : true));
-  const earned = recs.filter((r) => r.earned).length;
+  const known = g.plan ? PLANS.find((x) => x.id === g.plan!.plan) : null;
+  const ps = g.plan && known ? planStatus(g.plan.plan as PlanId, g.plan.started_on, g.plan.done ?? [], today) : null;
+  const courseName = (g.course_name ?? '').trim() || DEFAULT_COURSE;
+  const useReading = pathOk('/devocional') && !!g.contact?.has_account;
+  const usePlan = pathOk('/plan-lectura') && !!g.contact?.has_account;
   const canServe = readyToServe(oneDone, oneTotal, courseDone, courseTotal);
-  const courseName = (g?.course_name ?? '').trim() || DEFAULT_COURSE;
+  const firstName = (g.contact?.name ?? '').split(' ').filter((w) => !/^(pastor|pastora|hno\.?|hna\.?)$/i.test(w))[0] ?? '';
+
+  const grow = growthLadder({
+    readBest: g.reading?.best ?? 0, attendBest: attStreak.best, planStarted: !!ps, planDone: ps?.done ?? 0, planTotal: ps?.total ?? 0,
+    oneDone, oneTotal, courseDone, courseTotal, courseName,
+    baptized: !!g.contact?.baptized, member: !!g.contact?.is_member, serving: g.serving, useReading, usePlan,
+  });
+  const ev = g.evangelism;
+  const mission = ev && pathOk('/mapa') ? missionLadder({
+    sessions: ev.sessions, streak: ev.streak_weeks, presentations: ev.presentations, reached: ev.reached, came: ev.came, baptized: ev.baptized,
+    reachedDiscipled: ev.reached_discipled, discDone: g.disciples?.done ?? 0, multiplying: g.disciples?.multiplying ?? 0, gen3: g.disciples?.gen3 ?? 0,
+    useDisc: oneTotal > 0,
+  }) : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <Header title={tx('Mi progreso y niveles')} back />
+      <Header title={self ? tx('Mi progreso y niveles') : g.contact?.name ?? tx('Progreso y niveles')} back />
       <Screen>
-        {/* Nivel de crecimiento */}
-        <View style={styles.hero}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <View style={styles.heroIcon}><Text style={{ color: '#FFFFFF', fontSize: 26, fontWeight: '800' }}>{lvl.current.n}</Text></View>
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text style={styles.heroKicker}>{tx('Nivel {n} de {total}', { n: lvl.current.n, total: GROWTH_LEVELS.length })}</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 24, fontWeight: '800', letterSpacing: -0.4 }}>{lvl.current.name}</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600', opacity: 0.9 }}>{lvl.current.hint}</Text>
-            </View>
+        {!self && g.contact ? (
+          <View style={styles.viewing}>
+            <Feather name="eye" size={16} color={colors.blueText} />
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: '700', color: colors.blueText }}>{tx('Lo ves como pastor. {name} ve lo mismo en su app.', { name: firstName })}</Text>
+            <Text onPress={() => router.push({ pathname: '/contacto/[id]', params: { id: g.contact!.id } } as never)} style={{ fontSize: 12, fontWeight: '800', color: colors.blue }}>{tx('Su ficha')}</Text>
           </View>
-          <View style={{ gap: 6 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-              <Text style={styles.heroSmall}>{lvl.next ? tx('Rumbo a {name}', { name: lvl.next.name }) : tx('Llegaste al nivel más alto')}</Text>
-              <Text style={styles.heroSmall}>{lvl.next ? tx('{a} de {b} puntos', { a: points, b: lvl.next.min }) : tx('{a} puntos', { a: points })}</Text>
-            </View>
-            <View style={styles.heroTrack}><View style={[styles.heroFill, { width: `${lvl.pct}%` }]} /></View>
-          </View>
-          <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '600', opacity: 0.85, lineHeight: 16 }}>
-            {tx('Sumás puntos leyendo la Palabra, viniendo a la iglesia, saliendo a evangelizar y avanzando en el discipulado.')}
-          </Text>
-        </View>
+        ) : null}
+
+        {mission ? (
+          <Segmented options={[{ value: 'crecer', label: tx('Crecer') }, { value: 'mision', label: tx('Gran Comisión') }]} value={tab} onChange={setTab} />
+        ) : null}
+
+        {tab === 'crecer' || !mission ? (
+        <>
+        <Hero ladder={grow} color={colors.green} icon="feather" topName={tx('Grano lleno')} self={self} onOpen={setOpen} />
 
         {/* Rachas */}
-        <SectionTitle>{tx('Mis rachas')}</SectionTitle>
+        <SectionTitle>{self ? tx('Mis rachas') : tx('Rachas')}</SectionTitle>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          {pathOk('/devocional') ? (
-            <Streak icon="book-open" tone="violet" title={tx('Devocional')} cur={rs?.current ?? 0} best={rs?.best ?? 0} unit={(n) => pl(n, tx('día seguido'), tx('días seguidos'))} onPress={() => router.push('/devocional')} />
+          {useReading ? (
+            <Streak icon="book-open" tone="violet" title={tx('Devocional')} cur={g.reading.current} best={g.reading.best} unit={(n) => pl(n, tx('día seguido'), tx('días seguidos'))} />
           ) : null}
           <Streak icon="home" tone="green" title={tx('Iglesia')} cur={attStreak.current} best={attStreak.best} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
-          {pathOk('/mapa') ? (
-            <Streak icon="map" tone="amber" title={tx('Salidas')} cur={p.streak_weeks} best={null} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
-          ) : null}
         </View>
-        {pathOk('/devocional') && g?.reading?.length ? (
+
+        {/* Etapas de crecimiento */}
+        <SectionTitle>{tx('Etapas para crecer')}</SectionTitle>
+        <LadderView ladder={grow} color={colors.green} onOpen={setOpen} />
+
+        {useReading && g.reading?.weeks?.length ? (
           <Card style={{ gap: 10 }}>
             <Text style={styles.cardTitle}>{tx('Días con el devocional, por semana')}</Text>
-            <Bars data={g.reading.map((w) => ({ v: w.n, label: w.week }))} max={7} color={colors.violet} today={today} />
-            <Text style={styles.note}>{tx('{n} días en total con la Palabra', { n: rs?.total ?? 0 })}</Text>
+            <Bars data={g.reading.weeks.map((w) => ({ v: w.n, label: w.week }))} max={7} color={colors.violet} />
+            <Text style={styles.note}>{tx('{n} días en total con la Palabra', { n: g.reading.total })}</Text>
           </Card>
         ) : null}
 
         {/* Plan de lectura */}
-        {pathOk('/plan-lectura') ? (
+        {usePlan ? (
           <>
-            <SectionTitle>{tx('Mi plan de lectura')}</SectionTitle>
-            {ps && planInfo ? (
+            <SectionTitle>{self ? tx('Mi plan de lectura') : tx('Plan de lectura')}</SectionTitle>
+            {ps && known ? (
               <Card style={{ gap: 10 }}>
-                <Text style={styles.cardTitle}>{tx(planInfo.title)}</Text>
+                <Text style={styles.cardTitle}>{tx(known.title)}</Text>
                 <PlanBar done={ps.done} total={ps.total} expected={Math.min(ps.total, ps.day + 1)} />
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   <Stat value={`${ps.total ? Math.round((ps.done / ps.total) * 100) : 0}%`} label={tx('Leído')} tone="blue" />
                   <Stat value={ps.day + 1} label={tx('Día del plan')} />
                   <Stat value={ps.behind.length} label={tx('Atrasadas')} tone={ps.behind.length ? 'amber' : 'green'} />
                 </View>
-                <Text style={styles.note}>
-                  {ps.behind.length ? tx('Te faltan {n} lecturas para ponerte al día. ¡Vos podés!', { n: ps.behind.length }) : tx('¡Vas al día! Seguí así.')}
-                </Text>
-                <Button title={tx('Abrir mi plan')} variant="outline" onPress={() => router.push('/plan-lectura')} />
+                {self ? (
+                  <>
+                    <Text style={styles.note}>{ps.behind.length ? tx('Te faltan {n} lecturas para ponerte al día. ¡Vos podés!', { n: ps.behind.length }) : tx('¡Vas al día! Seguí así.')}</Text>
+                    <Button title={tx('Abrir mi plan')} variant="outline" onPress={() => router.push('/plan-lectura')} />
+                  </>
+                ) : null}
               </Card>
             ) : (
               <Card style={{ gap: 10 }}>
-                <Text style={styles.note}>{tx('Todavía no empezaste un plan. Elegí uno y leé la Biblia todos los días.')}</Text>
-                <Button title={tx('Elegir un plan')} onPress={() => router.push('/plan-lectura')} />
+                <Text style={styles.note}>{self ? tx('Todavía no empezaste un plan. Elegí uno y leé la Biblia todos los días.') : tx('No tiene un plan de lectura empezado.')}</Text>
+                {self ? <Button title={tx('Elegir un plan')} onPress={() => router.push('/plan-lectura')} /> : null}
               </Card>
             )}
           </>
@@ -151,7 +157,7 @@ export default function Progreso() {
               <View style={[styles.serve, { backgroundColor: canServe ? colors.greenSoft : colors.amberSoft }]}>
                 <Feather name={canServe ? 'check-circle' : 'lock'} size={20} color={canServe ? colors.greenText : colors.amberText} />
                 <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', lineHeight: 18, color: canServe ? colors.greenText : colors.amberText }}>
-                  {canServe ? tx('¡Graduado! Ya podés servir en un ministerio.') : tx('Para servir en un ministerio, terminá las dos partes del discipulado.')}
+                  {canServe ? tx('¡Graduado! Ya puede servir en un ministerio.') : tx('Para servir en un ministerio hay que terminar las dos partes del discipulado.')}
                 </Text>
               </View>
             </Card>
@@ -159,76 +165,232 @@ export default function Progreso() {
         ) : null}
 
         {/* Fidelidad a la iglesia */}
-        <SectionTitle>{tx('Mi fidelidad a la iglesia')}</SectionTitle>
+        <SectionTitle>{tx('Fidelidad a la iglesia')}</SectionTitle>
         <Card style={{ gap: 10 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Text style={{ fontSize: 34, fontWeight: '800', color: !faith.of ? colors.muted : faith.pct >= 75 ? colors.green : faith.pct >= 50 ? colors.amber : colors.red }}>{faith.pct}%</Text>
             <Text style={{ flex: 1, fontSize: 13, color: colors.muted, fontWeight: '600' }}>
-              {faith.of ? tx('Viniste {a} de {b} semanas', { a: faith.came, b: faith.of }) : tx('Cuando vengas a la iglesia, acá vas a ver tu fidelidad')}
+              {faith.of ? tx('Vino {a} de las últimas {b} semanas', { a: faith.came, b: faith.of }) : tx('Cuando venga a la iglesia, acá se ve su fidelidad')}
             </Text>
           </View>
-          <Bars data={att.map((w) => ({ v: Math.min(w.n, 3), label: w.week }))} max={3} color={colors.green} today={today} />
+          <Bars data={att.slice(-26).map((w) => ({ v: Math.min(w.n, 3), label: w.week }))} max={3} color={colors.green} />
           <Text style={styles.note}>{tx('Cada barra es una semana (últimos 6 meses). Más alta = más reuniones.')}</Text>
         </Card>
 
-        {/* Pasos */}
-        {g?.contact ? (
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Step icon="heart" title={tx('Salvo')} date={g.contact.saved_on} />
-            <Step icon="droplet" title={tx('Bautizado')} date={g.contact.baptized_on} />
-            <Step icon="users" title={tx('Miembro')} date={g.contact.member_since} />
-          </View>
-        ) : null}
-
-        {/* Reconocimientos */}
-        <SectionTitle>{tx('Reconocimientos ({a} de {b})', { a: earned, b: recs.length })}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {recs.map((r) => (
-            <View key={r.id} style={[styles.badge, !r.earned && styles.badgeLocked]}>
-              <View style={[styles.badgeIcon, { backgroundColor: r.earned ? '#FFF3C4' : colors.bgSoft }]}>
-                <Feather name={r.earned ? (r.icon as Icon) : 'lock'} size={22} color={r.earned ? '#9A6B00' : colors.muted} />
-              </View>
-              <Text style={{ fontSize: 12, fontWeight: '800', textAlign: 'center', color: r.earned ? colors.text : colors.muted }} numberOfLines={2}>{r.title}</Text>
-              <Text style={{ fontSize: 10, fontWeight: '600', textAlign: 'center', color: colors.muted }} numberOfLines={2}>{r.hint}</Text>
-              {!r.earned && r.goal > 1 ? (
-                <View style={{ alignSelf: 'stretch', gap: 3 }}>
-                  <View style={styles.miniTrack}><View style={[styles.miniFill, { width: `${Math.round((r.progress / r.goal) * 100)}%` }]} /></View>
-                  <Text style={{ fontSize: 10, fontWeight: '700', textAlign: 'center', color: colors.muted }}>{r.progress} / {r.goal}</Text>
-                </View>
-              ) : null}
-            </View>
-          ))}
-        </View>
-
-        <Card style={{ padding: 0 }}>
-          {GROWTH_LEVELS.map((l, i) => {
-            const done = points >= l.min;
-            const here = lvl.current.n === l.n;
-            return (
-              <View key={l.n} style={[styles.level, i === GROWTH_LEVELS.length - 1 && { borderBottomWidth: 0 }, here && { backgroundColor: '#F3F8F4' }]}>
-                {done ? <Feather name="check" size={20} color={colors.green} /> : <View style={styles.circle} />}
-                <Text style={{ flex: 1, fontSize: 14, fontWeight: here ? '800' : '700', color: done ? colors.text : colors.muted }}>{l.n} · {l.name}</Text>
-                <Text style={{ fontSize: 12, fontWeight: '600', color: here ? colors.greenText : colors.muted }}>{here ? tx('acá estás') : tx('{n} puntos', { n: l.min })}</Text>
-              </View>
-            );
-          })}
-        </Card>
         <View style={{ alignItems: 'center', gap: 4, paddingHorizontal: 8 }}>
-          <Text style={{ fontSize: 13, fontStyle: 'italic', color: colors.muted, textAlign: 'center', lineHeight: 19 }}>{tx('Antes bien, creced en la gracia y el conocimiento de nuestro Señor y Salvador Jesucristo')}</Text>
+          <Text style={styles.verse}>{tx('Antes bien, creced en la gracia y el conocimiento de nuestro Señor y Salvador Jesucristo')}</Text>
           <Text style={{ fontSize: 12, fontWeight: '700', color: colors.green }}>{tx('2 Pedro 3:18')}</Text>
         </View>
+        </>
+        ) : null}
 
-        {pathOk('/mapa') ? <Evangelismo p={p} /> : null}
+        {/* La Gran Comisión */}
+        {mission && tab === 'mision' ? (
+          <>
+            <Hero ladder={mission} color={colors.amber} icon="map" topName={tx('Gran Comisión cumplida')} self={self} onOpen={setOpen} />
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Streak icon="zap" tone="amber" title={tx('Salidas')} cur={ev!.streak_weeks} best={null} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
+              <Streak icon="home" tone="green" title={tx('Trajiste')} cur={ev!.came} best={null} unit={(n) => pl(n, tx('persona a la iglesia'), tx('personas a la iglesia'))} />
+            </View>
+            <SectionTitle>{tx('Etapas de la Gran Comisión')}</SectionTitle>
+            <LadderView ladder={mission} color={colors.amber} onOpen={setOpen} />
+            <SectionTitle>{tx('El camino, del primer paso al fruto')}</SectionTitle>
+            <Funnel steps={[
+              { label: tx('Salidas'), v: ev!.sessions, icon: 'map' },
+              { label: tx('Presentaciones del evangelio'), v: ev!.presentations, icon: 'message-circle' },
+              { label: tx('Personas alcanzadas'), v: ev!.reached, icon: 'user-plus' },
+              { label: tx('Vinieron a la iglesia'), v: ev!.came, icon: 'home' },
+              { label: tx('Se bautizaron'), v: ev!.baptized, icon: 'droplet' },
+              ...(oneTotal > 0 ? [
+                { label: tx('Discipulaste'), v: g.disciples?.done ?? 0, icon: 'user-check' as Icon },
+                { label: tx('Tus discípulos que discipulan'), v: g.disciples?.multiplying ?? 0, icon: 'git-branch' as Icon },
+              ] : []),
+            ]} />
+            <View style={{ alignItems: 'center', gap: 4, paddingHorizontal: 8 }}>
+              <Text style={styles.verse}>{tx('Lo que has oído de mí ante muchos testigos, esto encarga a hombres fieles que sean idóneos para enseñar también a otros.')}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.amber }}>{tx('2 Timoteo 2:2')}</Text>
+            </View>
+          </>
+        ) : null}
       </Screen>
+
+      <GoalSheet goal={open} self={self} onClose={() => setOpen(null)} />
     </View>
   );
 }
 
-function Streak({ icon, tone, title, cur, best, unit, onPress }: { icon: Icon; tone: 'violet' | 'green' | 'amber'; title: string; cur: number; best: number | null; unit: (n: number) => string; onPress?: () => void }) {
+function Hero({ ladder, color, icon, topName, self, onOpen }: { ladder: Ladder; color: string; icon: Icon; topName: string; self: boolean; onOpen: (g: Goal) => void }) {
+  const nx = nextGoal(ladder);
+  const total = ladder.stages.length;
+  const done = ladder.current >= total;
+  const stage = done ? null : ladder.stages[ladder.current];
+  const got = stage ? stage.goals.filter((x) => x.earned).length : 0;
+  const pct = stage ? Math.round((got / stage.goals.length) * 100) : 100;
+  return (
+    <View style={[styles.hero, { backgroundColor: color }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <View style={styles.heroIcon}>
+          {done ? <Feather name={icon} size={28} color="#FFFFFF" /> : <Text style={{ color: '#FFFFFF', fontSize: 26, fontWeight: '800' }}>{ladder.current + 1}</Text>}
+        </View>
+        <View style={{ flex: 1, gap: 3 }}>
+          <Text style={styles.heroKicker}>{done ? tx('Todas las etapas') : tx('Nivel {n} de {total}', { n: ladder.current + 1, total: total + 1 })}</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 24, fontWeight: '800', letterSpacing: -0.4 }}>{stage ? stage.name : topName}</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600', opacity: 0.9 }}>{stage ? stage.hint : tx('¡Completaste todas las etapas! Seguí firme.')}</Text>
+        </View>
+      </View>
+      {stage ? (
+        <View style={{ gap: 6 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
+            <Text style={styles.heroSmall}>{tx('Para subir de nivel')}</Text>
+            <Text style={styles.heroSmall}>{tx('{a} de {b} logros', { a: got, b: stage.goals.length })}</Text>
+          </View>
+          <View style={styles.heroTrack}><View style={[styles.heroFill, { width: `${pct}%` }]} /></View>
+        </View>
+      ) : null}
+      {nx ? (
+        <Pressable onPress={() => onOpen(nx)} accessibilityRole="button" style={styles.nextGoal}>
+          <Feather name={nx.icon as Icon} size={18} color={color} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 11, fontWeight: '800', color: colors.muted }}>{tx('PRÓXIMO LOGRO')}</Text>
+            <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }} numberOfLines={1}>{nx.title}</Text>
+          </View>
+          <Text style={{ fontSize: 13, fontWeight: '800', color }}>
+            {nx.goal > 1 ? (self ? tx('Te faltan {n}', { n: nx.goal - nx.progress }) : tx('Le faltan {n}', { n: nx.goal - nx.progress })) : tx('Pendiente')}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function LadderView({ ladder, color, onOpen }: { ladder: Ladder; color: string; onOpen: (g: Goal) => void }) {
+  const { stages, current } = ladder;
+  const next = stages[current + 1];
+  const hidden = Math.max(0, stages.length - current - 2);
+  return (
+    <View style={{ gap: 8 }}>
+      {stages.slice(0, current).map((s) => (
+        <Card key={s.n} style={{ gap: 8, paddingVertical: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Feather name="check-circle" size={18} color={color} />
+            <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Etapa {n} · {name}', { n: s.n, name: s.name })}</Text>
+            <Text style={{ fontSize: 12, fontWeight: '800', color }}>{tx('Completa')}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            {s.goals.map((x) => (
+              <Pressable key={x.id} onPress={() => onOpen(x)} accessibilityRole="button" accessibilityLabel={x.title} style={styles.smallBadge}>
+                <Feather name={x.icon as Icon} size={18} color={GOLD} />
+              </Pressable>
+            ))}
+          </View>
+        </Card>
+      ))}
+
+      {stages[current] ? (
+        <Card style={{ gap: 10, borderColor: color, borderWidth: 2 }}>
+          <View style={{ gap: 2 }}>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('Etapa {n} · {name}', { n: stages[current].n, name: stages[current].name })}</Text>
+            <Text style={styles.note}>{tx('Completá estos logros para desbloquear la etapa siguiente. Tocá uno para ver qué cuenta.')}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {stages[current].goals.map((x) => <Badge key={x.id} goal={x} onPress={() => onOpen(x)} />)}
+          </View>
+        </Card>
+      ) : null}
+
+      {next ? (
+        <View style={styles.locked}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Feather name="lock" size={16} color={colors.muted} />
+            <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: colors.muted }}>{tx('Etapa {n} · {name}', { n: next.n, name: next.name })}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {next.goals.map((x) => <View key={x.id} style={[styles.smallBadge, { backgroundColor: colors.bgSoft }]}><Text style={{ fontSize: 16, fontWeight: '800', color: colors.input }}>?</Text></View>)}
+          </View>
+          <Text style={styles.note}>{tx('{k} logros nuevos se desbloquean cuando completes la etapa {n}.', { k: next.goals.length, n: stages[current].n })}</Text>
+        </View>
+      ) : null}
+      {hidden > 0 ? (
+        <Text style={[styles.note, { textAlign: 'center' }]}>{tx('Y {n} {etapas} más por descubrir…', { n: hidden, etapas: pl(hidden, tx('etapa'), tx('etapas')) })}</Text>
+      ) : null}
+    </View>
+  );
+}
+
+function Funnel({ steps }: { steps: { label: string; v: number; icon: Icon }[] }) {
+  const max = Math.max(1, ...steps.map((x) => x.v));
+  return (
+    <Card style={{ gap: 8 }}>
+      {steps.map((x) => (
+        <View key={x.label} style={{ gap: 4 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Feather name={x.icon} size={14} color={colors.amberText} />
+            <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.label }} numberOfLines={1}>{x.label}</Text>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{x.v}</Text>
+          </View>
+          <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.bgSoft, overflow: 'hidden' }}>
+            <View style={{ width: `${x.v > 0 ? Math.max(3, Math.round((x.v / max) * 100)) : 0}%`, height: '100%', borderRadius: 4, backgroundColor: colors.amber }} />
+          </View>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+function Badge({ goal, onPress }: { goal: Goal; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={goal.title} style={[styles.badge, !goal.earned && styles.badgeLocked]}>
+      <View style={[styles.badgeIcon, { backgroundColor: goal.earned ? GOLD_SOFT : colors.bgSoft }]}>
+        <Feather name={goal.icon as Icon} size={22} color={goal.earned ? GOLD : colors.muted} />
+      </View>
+      <Text style={{ fontSize: 12, fontWeight: '800', textAlign: 'center', color: goal.earned ? colors.text : colors.label }} numberOfLines={2}>{goal.title}</Text>
+      {goal.earned ? (
+        <Text style={{ fontSize: 11, fontWeight: '800', color: GOLD }}>{tx('¡Logrado!')}</Text>
+      ) : goal.goal > 1 ? (
+        <View style={{ alignSelf: 'stretch', gap: 3 }}>
+          <View style={styles.miniTrack}><View style={[styles.miniFill, { width: `${Math.round((goal.progress / goal.goal) * 100)}%` }]} /></View>
+          <Text style={{ fontSize: 10, fontWeight: '700', textAlign: 'center', color: colors.muted }}>{goal.progress} / {goal.goal}</Text>
+        </View>
+      ) : (
+        <Text style={{ fontSize: 11, fontWeight: '700', color: colors.muted }}>{tx('Pendiente')}</Text>
+      )}
+    </Pressable>
+  );
+}
+
+function GoalSheet({ goal, self, onClose }: { goal: Goal | null; self: boolean; onClose: () => void }) {
+  if (!goal) return null;
+  const left = goal.goal - goal.progress;
+  return (
+    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+        <Pressable onPress={() => undefined} style={styles.sheet}>
+          <View style={[styles.sheetIcon, { backgroundColor: goal.earned ? GOLD_SOFT : colors.bgSoft }]}>
+            <Feather name={goal.icon as Icon} size={34} color={goal.earned ? GOLD : colors.muted} />
+          </View>
+          <Text style={{ fontSize: 20, fontWeight: '800', color: colors.text, textAlign: 'center' }}>{goal.title}</Text>
+          <Text style={{ fontSize: 14, color: colors.label, lineHeight: 20, textAlign: 'center' }}>{goal.detail}</Text>
+          {goal.goal > 1 ? (
+            <View style={{ alignSelf: 'stretch', gap: 4 }}>
+              <View style={[styles.miniTrack, { height: 10, borderRadius: 5 }]}><View style={[styles.miniFill, { width: `${Math.round((goal.progress / goal.goal) * 100)}%`, borderRadius: 5 }]} /></View>
+              <Text style={{ fontSize: 12, fontWeight: '700', textAlign: 'center', color: colors.muted }}>{goal.progress} / {goal.goal}</Text>
+            </View>
+          ) : null}
+          <Text style={{ fontSize: 14, fontWeight: '800', color: goal.earned ? GOLD : colors.muted, textAlign: 'center' }}>
+            {goal.earned ? tx('¡Logrado!') : goal.goal > 1 ? (self ? tx('Te faltan {n}', { n: left }) : tx('Le faltan {n}', { n: left })) : tx('Pendiente')}
+          </Text>
+          <Button title={tx('Cerrar')} variant="outline" onPress={onClose} style={{ alignSelf: 'stretch' }} />
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+function Streak({ icon, tone, title, cur, best, unit }: { icon: Icon; tone: 'violet' | 'green' | 'amber'; title: string; cur: number; best: number | null; unit: (n: number) => string }) {
   const bg = tone === 'violet' ? colors.violetSoft : tone === 'green' ? colors.greenSoft : colors.amberSoft;
   const fg = tone === 'violet' ? colors.violetText : tone === 'green' ? colors.greenText : colors.amberText;
   return (
-    <View style={[styles.streak, { backgroundColor: bg }]} onTouchEnd={onPress}>
+    <View style={[styles.streak, { backgroundColor: bg }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         <Feather name={icon} size={14} color={fg} />
         <Text style={{ fontSize: 12, fontWeight: '800', color: fg, flexShrink: 1 }} numberOfLines={1}>{title}</Text>
@@ -243,22 +405,21 @@ function Streak({ icon, tone, title, cur, best, unit, onPress }: { icon: Icon; t
   );
 }
 
-function Bars({ data, max, color, today }: { data: { v: number; label: string }[]; max: number; color: string; today: string }) {
+function Bars({ data, max, color }: { data: { v: number; label: string }[]; max: number; color: string }) {
   const H = 72;
   return (
     <View style={{ gap: 4 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 3, height: H }}>
-        {data.map((d, i) => {
-          const current = i === data.length - 1;
+        {data.map((d) => {
           const h = d.v > 0 ? Math.max(6, Math.round((d.v / max) * H)) : 3;
-          return <View key={d.label} style={{ flex: 1, height: h, borderRadius: 3, backgroundColor: d.v > 0 ? color : colors.border, opacity: current && d.label <= today ? 0.6 : 1 }} />;
+          return <View key={d.label} style={{ flex: 1, height: h, borderRadius: 3, backgroundColor: d.v > 0 ? color : colors.border }} />;
         })}
       </View>
       <View style={{ flexDirection: 'row', gap: 3 }}>
         {data.map((d, i) => {
           const m = Number(d.label.slice(5, 7)) - 1;
           const prev = i > 0 ? Number(data[i - 1].label.slice(5, 7)) - 1 : -1;
-          return <Text key={d.label} style={{ flex: 1, fontSize: 9, color: colors.muted, fontWeight: '600', overflow: 'visible' }} numberOfLines={1}>{m !== prev ? MONTHS[m] : ''}</Text>;
+          return <Text key={d.label} style={{ flex: 1, fontSize: 9, color: colors.muted, fontWeight: '600' }} numberOfLines={1}>{m !== prev ? MONTHS[m] : ''}</Text>;
         })}
       </View>
     </View>
@@ -276,7 +437,7 @@ function PlanBar({ done, total, expected }: { done: number; total: number; expec
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
         <Text style={styles.note}>{tx('{a} de {b} lecturas', { a: done, b: total })}</Text>
-        <Text style={styles.note}>{tx('Celeste = donde deberías ir hoy')}</Text>
+        <Text style={styles.note}>{tx('Celeste = donde debería ir hoy')}</Text>
       </View>
     </View>
   );
@@ -303,123 +464,28 @@ function Classes({ title, done, total, marks, color }: { title: string; done: nu
   );
 }
 
-function Step({ icon, title, date }: { icon: Icon; title: string; date: string | null }) {
-  const ok = !!date;
-  return (
-    <View style={[styles.step, ok ? { backgroundColor: colors.greenSoft, borderColor: colors.greenSoft } : null]}>
-      <Feather name={ok ? icon : 'circle'} size={18} color={ok ? colors.greenText : colors.muted} />
-      <Text style={{ fontSize: 12, fontWeight: '800', color: ok ? colors.greenText : colors.muted }}>{title}</Text>
-      <Text style={{ fontSize: 10, fontWeight: '600', color: ok ? colors.greenText : colors.muted }} numberOfLines={1}>{ok ? `${date!.slice(8, 10)}/${date!.slice(5, 7)}/${date!.slice(0, 4)}` : tx('Todavía no')}</Text>
-    </View>
-  );
-}
-
-function Evangelismo({ p }: { p: Progress }) {
-  const { current, next } = levelFor(p.sessions);
-  const base = current?.sessions ?? 0;
-  const pct = next ? Math.min(100, Math.round(((p.sessions - base) / (next.sessions - base)) * 100)) : 100;
-  const badges = badgesFor(p);
-
-  return (
-    <>
-      <SectionTitle>{tx('Ganar almas')}</SectionTitle>
-        <View style={[styles.hero, { backgroundColor: colors.amber }]}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <View style={styles.heroIcon}>
-              <Feather name="feather" size={32} color="#FFFFFF" />
-            </View>
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', opacity: 0.85 }}>{current ? tx('Nivel {n}', { n: current.n }) : tx('Todavía sin nivel')}</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 24, fontWeight: '800', letterSpacing: -0.4 }}>{current?.name ?? tx('Tu primera salida te espera')}</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600', opacity: 0.9 }}>
-                {p.streak_weeks > 0 ? tx('{streak_weeks} {pl} saliendo', { streak_weeks: p.streak_weeks, pl: p.streak_weeks === 1 ? tx('semana seguida') : tx('semanas seguidas') }) : tx('Salí esta semana para empezar tu racha')}
-              </Text>
-            </View>
-          </View>
-          {next ? (
-            <View style={{ gap: 6 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>{tx('Rumbo a {name}', { name: next.name })}</Text>
-                <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>{tx('{sessions} de {sessions2} salidas', { sessions: p.sessions, sessions2: next.sessions })}</Text>
-              </View>
-              <View style={{ height: 10, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' }}>
-                <View style={{ width: `${pct}%`, height: '100%', borderRadius: 5, backgroundColor: '#FFFFFF' }} />
-              </View>
-            </View>
-          ) : null}
-        </View>
-
-        <SectionTitle>{tx('Mis números desde que empecé')}</SectionTitle>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Stat value={p.sessions} label={tx('Salidas')} />
-          <Stat value={p.presentations} label={tx('Presentaciones del evangelio')} />
-        </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Stat value={p.promises} label={tx('Prometieron venir a la iglesia')} />
-          <Stat value={p.came} label={tx('Vinieron a la iglesia')} tone="green" />
-        </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Stat value={p.discipleship} label={tx('Discipulado')} />
-          <Stat value={p.baptisms} label={tx('Bautismos')} />
-          <Stat value={`${p.km}`} label={tx('km')} />
-          <Stat value={Math.round(p.minutes / 60)} label={tx('Horas')} />
-        </View>
-
-        <SectionTitle>{tx('Insignias de evangelismo')}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {badges.map((b) => (
-            <View key={b.id} style={[styles.badge, !b.earned && styles.badgeLocked]}>
-              <View style={[styles.badgeIcon, { backgroundColor: b.earned ? colors.greenSoft : colors.bgSoft }]}>
-                <Feather name={b.earned ? (b.icon as React.ComponentProps<typeof Feather>['name']) : 'lock'} size={22} color={b.earned ? colors.greenText : colors.muted} />
-              </View>
-              <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: b.earned ? colors.text : colors.muted }}>
-                {b.title}{b.progress ? ` · ${b.progress}` : ''}
-              </Text>
-            </View>
-          ))}
-        </View>
-
-        <SectionTitle>{tx('Niveles de evangelismo')}</SectionTitle>
-        <Card style={{ padding: 0 }}>
-          {LEVELS.map((l, i) => {
-            const done = p.sessions >= l.sessions;
-            const here = current?.n === l.n;
-            return (
-              <View key={l.n} style={[styles.level, i === LEVELS.length - 1 && { borderBottomWidth: 0 }, here && { backgroundColor: '#F3F8F4' }]}>
-                {done ? <Feather name="check" size={20} color={colors.green} /> : <View style={styles.circle} />}
-                <Text style={{ flex: 1, fontSize: 14, fontWeight: here ? '800' : '700', color: done ? colors.text : colors.muted }}>{l.n} · {l.name}</Text>
-                <Text style={{ fontSize: 12, fontWeight: '600', color: here ? colors.greenText : colors.muted }}>{here ? tx('{verse} · acá estás', { verse: l.verse }) : l.verse}</Text>
-              </View>
-            );
-          })}
-        </Card>
-
-        <View style={{ alignItems: 'center', gap: 4, paddingHorizontal: 8 }}>
-          <Text style={{ fontSize: 13, fontStyle: 'italic', color: colors.muted, textAlign: 'center', lineHeight: 19 }}>{tx('No nos cansemos, pues, de hacer el bien; porque a su tiempo segaremos, si no desmayamos')}</Text>
-          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.green }}>{tx('Gálatas 6:9')}</Text>
-        </View>
-    </>
-  );
-}
-
 const styles = themed(() => StyleSheet.create({
-  hero: { gap: 12, padding: 16, borderRadius: 16, backgroundColor: colors.green },
+  hero: { gap: 12, padding: 16, borderRadius: 16 },
+  heroIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   heroKicker: { color: '#FFFFFF', fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', opacity: 0.85 },
   heroSmall: { color: '#FFFFFF', fontSize: 12, fontWeight: '700', flexShrink: 1 },
   heroTrack: { height: 10, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' },
   heroFill: { height: '100%', borderRadius: 5, backgroundColor: '#FFFFFF' },
+  viewing: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: colors.blueSoft },
   cardTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
   note: { fontSize: 12, fontWeight: '600', color: colors.muted, lineHeight: 17, flexShrink: 1 },
+  verse: { fontSize: 13, fontStyle: 'italic', color: colors.muted, textAlign: 'center', lineHeight: 19 },
   streak: { flex: 1, minWidth: 0, gap: 2, padding: 12, borderRadius: 14 },
   serve: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12 },
   dot: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: colors.input, alignItems: 'center', justifyContent: 'center' },
-  step: { flex: 1, minWidth: 0, alignItems: 'center', gap: 4, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
-  miniTrack: { height: 5, borderRadius: 3, backgroundColor: colors.bgSoft, overflow: 'hidden' },
-  miniFill: { height: '100%', borderRadius: 3, backgroundColor: '#D9A400' },
-  heroIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
-  badge: { width: '31.6%', alignItems: 'center', gap: 6, padding: 12, paddingHorizontal: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
+  badge: { width: '48%', flexGrow: 0, alignItems: 'center', gap: 6, padding: 12, paddingHorizontal: 8, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
   badgeLocked: { borderStyle: 'dashed', borderColor: colors.input },
-  badgeIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  level: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
-  circle: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.input },
+  badgeIcon: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  smallBadge: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: GOLD_SOFT },
+  locked: { gap: 8, padding: 14, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.input, backgroundColor: colors.bgPage },
+  miniTrack: { height: 5, borderRadius: 3, backgroundColor: colors.bgSoft, overflow: 'hidden' },
+  miniFill: { height: '100%', borderRadius: 3, backgroundColor: GOLD_BAR },
+  nextGoal: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: '#FFFFFF' },
+  sheet: { width: '100%', maxWidth: 380, alignItems: 'center', gap: 12, padding: 22, borderRadius: 20, backgroundColor: colors.bg },
+  sheetIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
 }));
