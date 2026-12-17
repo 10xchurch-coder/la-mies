@@ -103,7 +103,7 @@ export default function Progreso() {
           ) : null}
           <Streak icon="home" tone="green" title={tx('Iglesia')} cur={attStreak.current} best={attStreak.best} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
           {pathOk('/mapa') ? (
-            <Streak icon="map" tone="amber" title={tx('Evangelismo')} cur={p.streak_weeks} best={null} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
+            <Streak icon="map" tone="amber" title={tx('Salidas')} cur={p.streak_weeks} best={null} unit={(n) => pl(n, tx('semana seguida'), tx('semanas seguidas'))} />
           ) : null}
         </View>
         {pathOk('/devocional') && g?.reading?.length ? (
@@ -231,13 +231,13 @@ function Streak({ icon, tone, title, cur, best, unit, onPress }: { icon: Icon; t
     <View style={[styles.streak, { backgroundColor: bg }]} onTouchEnd={onPress}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         <Feather name={icon} size={14} color={fg} />
-        <Text style={{ fontSize: 12, fontWeight: '800', color: fg }} numberOfLines={1}>{title}</Text>
+        <Text style={{ fontSize: 12, fontWeight: '800', color: fg, flexShrink: 1 }} numberOfLines={1}>{title}</Text>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
         <Text style={{ fontSize: 28, fontWeight: '800', color: fg }}>{cur}</Text>
         {cur > 0 ? <Feather name="zap" size={14} color={fg} /> : null}
       </View>
-      <Text style={{ fontSize: 11, fontWeight: '700', color: fg }} numberOfLines={1}>{unit(cur)}</Text>
+      <Text style={{ fontSize: 11, fontWeight: '700', color: fg, lineHeight: 14 }} numberOfLines={2}>{unit(cur)}</Text>
       {best !== null ? <Text style={{ fontSize: 11, fontWeight: '600', color: fg, opacity: 0.8 }} numberOfLines={1}>{tx('Mejor: {n}', { n: best })}</Text> : null}
     </View>
   );
@@ -417,7 +417,7 @@ const styles = themed(() => StyleSheet.create({
   miniTrack: { height: 5, borderRadius: 3, backgroundColor: colors.bgSoft, overflow: 'hidden' },
   miniFill: { height: '100%', borderRadius: 3, backgroundColor: '#D9A400' },
   heroIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
-  badge: { width: '31%', flexGrow: 1, alignItems: 'center', gap: 6, padding: 12, paddingHorizontal: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
+  badge: { width: '31.6%', alignItems: 'center', gap: 6, padding: 12, paddingHorizontal: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
   badgeLocked: { borderStyle: 'dashed', borderColor: colors.input },
   badgeIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   level: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
