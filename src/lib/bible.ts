@@ -37,6 +37,11 @@ export const VERSIONS: BibleVersion[] = [
 
 export const DEFAULT_VERSION: BibleVersionId = 'rv1909';
 
+/** Versiones que se están preparando: se muestran como "Próximamente" (no se pueden elegir todavía). */
+export const COMING_VERSIONS: { id: string; name: string; short: string }[] = [
+  { id: 'rv1960', name: 'Reina-Valera 1960', short: 'RV1960' },
+];
+
 // ---- Lo que permite la iglesia (ver lib/bibleChurch). La app lo carga al entrar y cada vez que el pastor lo cambia. ----
 let churchBible: BibleChurchConfig = OPEN_BIBLE;
 /** Guarda qué versiones permite la iglesia de esta persona. Con null vuelve a "todas". */

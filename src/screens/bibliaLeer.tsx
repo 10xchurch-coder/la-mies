@@ -17,7 +17,7 @@ import { BibleRefsSheet } from '@/components/BibleRefsSheet';
 import { BibleWordsSheet, wordsTitle } from '@/components/BibleWordsSheet';
 import { Button } from '@/components/ui';
 import { myBiblePlan, type BiblePlanRow } from '@/lib/api';
-import { OT_COUNT, allowedVersions, bookName, bookNameIn, chapterDays, chapterKey, chapterText, chaptersIn, neighbor, shareVerses, verseLink, versionOf } from '@/lib/bible';
+import { COMING_VERSIONS, OT_COUNT, allowedVersions, bookName, bookNameIn, chapterDays, chapterKey, chapterText, chaptersIn, neighbor, shareVerses, verseLink, versionOf } from '@/lib/bible';
 import { BOOKS } from '@/lib/biblePlan';
 import { alignVerses, compareColumns, compareNotice, compareVersion, COMPARE_WIDE } from '@/lib/bibleCompare';
 import { loadBibleFont } from '@/lib/bibleFonts';
@@ -312,7 +312,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           style={{ paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: look.dark ? '#FFFFFF14' : '#00000008', flexShrink: 1 }}>
           <Text numberOfLines={1} style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{(single ? bookNameIn(version, book) : `${bookNameIn(version, book)} ${chapter}`).toUpperCase()}</Text>
         </Pressable>
-        <Pressable onPress={() => (allowedVersions().length > 1 ? setVersionsOpen(true) : undefined)} accessibilityRole="button" accessibilityLabel={tx('Versión: {name}', { name: version.name })}
+        <Pressable onPress={() => (allowedVersions().length > 1 || COMING_VERSIONS.length ? setVersionsOpen(true) : undefined)} accessibilityRole="button" accessibilityLabel={tx('Versión: {name}', { name: version.name })}
           style={{ paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: look.dark ? '#FFFFFF14' : '#00000008' }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{second ? `${version.short} + ${second.short}` : version.short}</Text>
         </Pressable>
@@ -508,6 +508,14 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                 <Text style={{ flex: 1, fontSize: 17, fontWeight: v.id === version.id ? '800' : '500', color: colors.text }}>{v.name}</Text>
                 {v.id === version.id ? <Feather name="check" size={20} color={colors.text} /> : null}
               </Pressable>
+            ))}
+            {COMING_VERSIONS.map((v) => (
+              <View key={v.id} accessibilityLabel={tx('{name}: próximamente', { name: v.name })} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, gap: 10 }}>
+                <Text style={{ flex: 1, fontSize: 17, fontWeight: '500', color: colors.muted }}>{v.name}</Text>
+                <View style={{ paddingVertical: 4, paddingHorizontal: 10, borderRadius: 999, backgroundColor: colors.amberSoft }}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente')}</Text>
+                </View>
+              </View>
             ))}
           </View>
         </Pressable>
