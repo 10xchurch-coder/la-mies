@@ -86,7 +86,7 @@ function DeckCardView({ c, width, height, now, first, onPress }: { c: DeckCard; 
           <View style={{ alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: c.kind === 'announcement' ? '#F4B400' : 'rgba(255,255,255,0.92)' }}>
             <Text style={{ fontSize: 11, fontWeight: '800', color: c.kind === 'announcement' ? '#3A2A00' : colors.greenText, letterSpacing: 0.5, textTransform: 'uppercase' }}>{tag}</Text>
           </View>
-          <Text numberOfLines={2} style={{ fontSize: 26, lineHeight: 31, fontWeight: '800', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 } }}>{c.title}</Text>
+          <Text numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.8} style={{ fontSize: 26, lineHeight: 31, fontWeight: '800', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 } }}>{c.title}</Text>
           {c.kind !== 'custom' ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Feather name="calendar" size={15} color="#FFFFFF" />
