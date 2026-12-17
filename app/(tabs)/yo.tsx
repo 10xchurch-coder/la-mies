@@ -123,7 +123,7 @@ export default function Yo() {
           {pathOk('/notas') ? <RowLink title={tx('Mis notas')} subtitle={tx('Tus apuntes de los estudios')} icon="edit-3" onPress={() => router.push('/notas' as never)} /> : null}
           {certId && pathOk('/certificado') ? <RowLink title={tx('Mi certificado de bautismo')} subtitle={tx('Verlo, guardarlo o imprimirlo')} icon="droplet" onPress={() => router.push(`/certificado/${certId}` as never)} /> : null}
           {pathOk('/salidas') ? <RowLink title={tx('Mis salidas')} subtitle={tx('Ver, arreglar o terminar una salida')} icon="clock" onPress={() => router.push('/salidas')} /> : null}
-          {pathOk('/contacto/nuevo') ? <RowLink title={tx('Anotar a alguien que conocí')} subtitle={tx('Le hablaste de Cristo o lo invitaste a la iglesia')} icon="user-plus" onPress={() => router.push('/contacto/nuevo' as never)} /> : null}
+          {pathOk('/contacto/nuevo') ? <RowLink title={tx('Le prediqué o invité a alguien')} subtitle={tx('Anotalo para que tenga seguimiento')} icon="user-plus" onPress={() => router.push('/contacto/nuevo' as never)} /> : null}
           {pathOk('/seguimiento') ? <RowLink title={tx('Mis contactos para seguir')} subtitle={tx('Promesas, visitas y mensajes')} icon="user-check" onPress={() => router.push('/seguimiento')} /> : null}
           {pathOk('/zonas') ? <RowLink title={tx('Zonas')} subtitle={tx('Barrios asignados y cuánto falta')} icon="hexagon" onPress={() => router.push('/zonas')} /> : null}
           {pathOk('/directorio') ? <RowLink title={tx('Directorio')} subtitle={tx('Elegí si aparecés')} icon="users" onPress={() => router.push('/directorio')} /> : null}

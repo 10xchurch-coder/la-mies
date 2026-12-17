@@ -85,7 +85,7 @@ export default function NuevoContacto() {
           // Solo "en su casa" deja un punto en el mapa.
           lat: atHome ? Number(p.lat) : null,
           lng: atHome ? Number(p.lng) : null,
-          address_hint: atHome && p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : !atHome && hasSpot && p.roadName ? tx('Lo conocí en la calle ({road})', { road: p.roadName }) : null,
+          address_hint: atHome && p.roadName ? `${p.roadName}${p.sideName ? tx(' · vereda {sideName}', { sideName: p.sideName }) : ''}` : !atHome && hasSpot && p.roadName ? tx('En la calle ({road})', { road: p.roadName }) : null,
           address: address.trim() || null,
           road_id: atHome && p.road ? Number(p.road) : null,
           side: atHome ? (p.side === '1' ? 1 : p.side === '-1' ? -1 : null) : null,
@@ -134,12 +134,12 @@ export default function NuevoContacto() {
       <Screen style={{ gap: 14 }}>
         {hasSpot ? (
           <View style={{ gap: 6 }}>
-            <Text style={styles.label}>{tx('¿Dónde lo conociste?')}</Text>
+            <Text style={styles.label}>{tx('¿Dónde le hablaste?')}</Text>
             <Segmented options={[{ value: 'casa', label: tx('En su casa') }, { value: 'calle', label: tx('En la calle') }]} value={where} onChange={setWhere} />
             <Text style={{ fontSize: 12, color: colors.muted }}>{where === 'casa' ? tx('Queda un punto en el mapa, en esta casa.') : tx('No queda ningún punto en el mapa. Cuenta igual como contacto de la salida.')}</Text>
           </View>
         ) : (
-          <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 18 }}>{tx('Para alguien que conociste en el día a día: en el trabajo, en la calle, en el colectivo. Cuenta como contacto de la iglesia.')}</Text>
+          <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 18 }}>{tx('¿Le predicaste el evangelio a alguien o lo invitaste a la iglesia? Anotalo acá: en el trabajo, en la calle, en el colectivo. Cuenta como contacto de la iglesia.')}</Text>
         )}
         <Field label={tx('Nombre')} value={name} onChangeText={setName} autoCapitalize="words" autoFocus />
 
