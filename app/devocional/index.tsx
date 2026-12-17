@@ -834,7 +834,7 @@ function StreakSheet({ visible, streak, onClose, onBoard }: { visible: boolean; 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
           <View style={styles.flame}><Feather name="zap" size={26} color={streak?.current ? '#FFF' : colors.muted} /></View>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 24, fontWeight: '800', color: colors.text }}>{streak?.current ?? 0} {streak?.current === 1 ? tx('día') : tx('días')} {tx('seguidos')}</Text>
+            <Text style={{ fontSize: 24, fontWeight: '800', color: colors.text }}>{streak?.current ?? 0} {streak?.current === 1 ? tx('día seguido') : tx('días seguidos')}</Text>
             <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Mejor racha: {best} · Total leídos: {total}', { best: streak?.best ?? 0, total: streak?.total ?? 0 })}</Text>
           </View>
         </View>
