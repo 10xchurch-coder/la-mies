@@ -1,7 +1,7 @@
 // Para los chicos: los libros de Abi y Tito, el libro para colorear, el material de la clase y la presentación.
 // Se muestran solo las tapas, chiquitas, de a tres por fila. Al tocar una tapa se abre el libro con sus descargas.
 // Todo gratis. Se abre el PDF en el navegador del teléfono, donde se puede guardar, imprimir o compartir.
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Linking, Modal, Platform, Pressable, ScrollView, Share, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
@@ -10,6 +10,8 @@ import { Header, Screen } from '@/components/Screen';
 import { Card, SectionTitle } from '@/components/ui';
 import { KIDS_PAGE, KIDS_TRAILER, KIND_ICON, kidsBooks, readyFirst, wixImage, type KidsBook, type KidsDownload } from '@/lib/kidsBooks';
 import { donatePage, kidsQuarters, kidsUpcoming, upcomingCover, upcomingPage, type KidsQuarter, type KidsUpcoming } from '@/lib/kidsSeries';
+import { KidsReader } from '@/components/KidsReader';
+import { kidsPagesIndex, type KidsPagesIndex } from '@/lib/kidsPages';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -73,7 +75,7 @@ function Cover({ b, onPress }: { b: KidsBook; onPress: () => void }) {
 }
 
 /** El libro abierto: tapa, de qué se trata y cada parte para descargar. */
-function BookSheet({ b, onClose }: { b: KidsBook | null; onClose: () => void }) {
+function BookSheet({ b, onClose, onRead }: { b: KidsBook | null; onClose: () => void; /** Solo si el libro ya se puede leer adentro de la app. */ onRead?: () => void }) {
   const insets = useSafeAreaInsets();
   const family = b?.downloads.filter((d) => d.forWho === 'familia') ?? [];
   const teacher = b?.downloads.filter((d) => d.forWho === 'maestro') ?? [];
@@ -97,6 +99,7 @@ function BookSheet({ b, onClose }: { b: KidsBook | null; onClose: () => void }) 
             </View>
             {b.ready ? (
               <>
+                {onRead ? <ActionButton solid icon="book-open" label={tx('Leer el libro acá')} onPress={onRead} /> : null}
                 {family.length ? (
                   <>
                     <SectionTitle>{tx('Para leer y pintar en casa')}</SectionTitle>
@@ -235,6 +238,12 @@ export default function Chicos() {
   const books = useMemo(() => readyFirst(kidsBooks()), []);
   const [openBook, setOpenBook] = useState<KidsBook | null>(null);
   const [openUpcoming, setOpenUpcoming] = useState<KidsUpcoming | null>(null);
+  const [reading, setReading] = useState<KidsBook | null>(null);
+  // Qué libros ya tienen sus páginas listas para leer adentro de la app. Los demás se abren como siempre, con sus descargas.
+  const [pagesIdx, setPagesIdx] = useState<KidsPagesIndex>({});
+  useEffect(() => { let live = true; kidsPagesIndex().then((i) => { if (live) setPagesIdx(i); }); return () => { live = false; }; }, []);
+  const canRead = (b: KidsBook | null) => !!b && b.ready && (pagesIdx[b.id]?.pages ?? 0) > 0;
+  const anyReadable = books.some(canRead);
   const quarters = useMemo(() => kidsQuarters(), []);
   const upcoming = useMemo(() => kidsUpcoming(), []);
   return (
@@ -242,10 +251,12 @@ export default function Chicos() {
       <Header title={tx('Para los chicos')} subtitle={tx('Libros y material gratis para la familia y la clase')} back />
       <Screen>
         <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>
-          {tx('Todo es gratis. Tocá una tapa para ver el libro y bajar cada parte.')}
+          {anyReadable
+            ? tx('Todo es gratis. Tocá una tapa para leer el libro acá mismo. Adentro tenés el botón para descargarlo y el material.')
+            : tx('Todo es gratis. Tocá una tapa para ver el libro y bajar cada parte.')}
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14 }}>
-          {books.map((b) => <Cover key={b.id} b={b} onPress={() => setOpenBook(b)} />)}
+          {books.map((b) => <Cover key={b.id} b={b} onPress={() => (canRead(b) ? setReading(b) : setOpenBook(b))} />)}
           {/* Relleno para que la última fila no quede separada a los costados. */}
           {Array.from({ length: (3 - (books.length % 3)) % 3 }).map((_, i) => <View key={`r${i}`} style={{ width: '31%' }} />)}
         </View>
@@ -291,7 +302,13 @@ export default function Chicos() {
         </Card>
         <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Una producción de Iglesia Bautista Victoria')}</Text>
       </Screen>
-      <BookSheet b={openBook} onClose={() => setOpenBook(null)} />
+      <KidsReader
+        book={reading}
+        onClose={() => setReading(null)}
+        onMaterial={() => { const b = reading; setReading(null); setOpenBook(b); }}
+        onDownload={() => { const pdf = reading?.downloads.find((d) => d.kind === 'libro'); if (pdf) open(pdf.url); }}
+      />
+      <BookSheet b={openBook} onClose={() => setOpenBook(null)} onRead={canRead(openBook) ? () => { const b = openBook; setOpenBook(null); setReading(b); } : undefined} />
       <UpcomingSheet b={openUpcoming} onClose={() => setOpenUpcoming(null)} />
     </View>
   );
