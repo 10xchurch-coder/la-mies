@@ -369,6 +369,13 @@ export async function ministryMembers(ministryId?: string): Promise<MinistryMemb
   return ok(await q) ?? [];
 }
 /** Integrantes de un ministerio por ficha, con nombre y foto (incluye a los que no tienen la app). */
+/** Nombres de los líderes de cada ministerio (líder principal y colíderes), por id de ministerio. */
+export async function ministryLeaderNames(): Promise<Record<string, string>> {
+  const rows = (ok(await supabase.rpc('ministry_leader_names')) ?? []) as { ministry_id: string; names: string | null }[];
+  const out: Record<string, string[]> = {};
+  for (const r of rows) for (const n of (r.names ?? '').split(', ').filter(Boolean)) (out[r.ministry_id] ??= []).includes(n) || out[r.ministry_id].push(n);
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join(', ')]));
+}
 export async function ministryPeople(ministryId: string): Promise<MinistryPerson[]> {
   return ok(await supabase.rpc('ministry_people_list', { p_ministry: ministryId })) ?? [];
 }

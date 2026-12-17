@@ -46,12 +46,13 @@ export default function MinisterioDetalle() {
 
   const load = useCallback(async () => {
     try {
-      const [ms, mm, p, cr] = await Promise.all([listMinistries(), ministryMembers(id), listProfiles(), ministryPeople(id)]);
+      // Lo que hace falta para mostrar la pantalla primero; los nombres de todos llegan después.
+      ministryMessages(id).then(setMsgs).catch(() => setMsgs([]));
+      listProfiles().then(setPeople).catch(() => undefined);
+      const [ms, mm, cr] = await Promise.all([listMinistries(), ministryMembers(id), ministryPeople(id)]);
       setM(ms.find((x) => x.id === id) ?? null);
       setMembers(mm);
-      setPeople(p);
       setCrew(cr);
-      ministryMessages(id).then(setMsgs).catch(() => setMsgs([]));
       listDuties(id, isoDate(new Date())).then(setDuties).catch(() => setDuties([]));
       listPeople().then(setContacts).catch(() => undefined);
     } catch {
@@ -81,7 +82,10 @@ export default function MinisterioDetalle() {
 
   const isLeader = !!m && (isStaff || m.leader_id === profile?.id || members.some((x) => x.profile_id === profile?.id && x.is_leader));
   const isMember = members.some((x) => x.profile_id === profile?.id) || isLeader;
-  const nameOf = (uid: string | null) => people.find((p) => p.id === uid)?.display_name ?? tx('Alguien');
+  const nameOf = (uid: string | null) => people.find((p) => p.id === uid)?.display_name ?? crew.find((c) => c.profile_id === uid)?.name ?? tx('Alguien');
+  // Líderes: el principal y los colíderes marcados en "Gente" (los mismos que llevan la etiqueta Líder).
+  const leaderNames = [...new Set(crew.filter((c) => c.is_leader).map((c) => c.name.split(' ')[0])
+    .concat(m?.leader_id && !crew.some((c) => c.profile_id === m.leader_id) && people.some((p) => p.id === m.leader_id) ? [nameOf(m.leader_id).split(' ')[0]] : []))].join(', ');
   const tips = useMemo(() => msgs.filter((x) => x.kind === 'recommendation'), [msgs]);
   const chat = useMemo(() => msgs.filter((x) => x.kind !== 'recommendation'), [msgs]);
   // Reacciones: mantené apretado un mensaje y elegí una carita.
@@ -155,7 +159,7 @@ export default function MinisterioDetalle() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={0}>
-      <Header title={m.name} subtitle={tx('{n} {pl} · líder: {v1}', { n: crew.length, pl: crew.length === 1 ? tx('integrante') : tx('integrantes'), v1: m.leader_id ? nameOf(m.leader_id) : tx('sin asignar') })} back />
+      <Header title={m.name} subtitle={tx('{n} {pl} · líder: {v1}', { n: crew.length, pl: crew.length === 1 ? tx('integrante') : tx('integrantes'), v1: leaderNames || tx('sin asignar') })} back />
       <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
         <Segmented options={[{ value: 'chat', label: tx('Chat') }, { value: 'duties', label: tx('Turnos') }, { value: 'tips', label: tx('Consejos') }, { value: 'people', label: tx('Gente') }]} value={tab} onChange={setTab} />
       </View>

@@ -5,10 +5,10 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Card, Empty, Tag } from '@/components/ui';
-import { listMinistries, listProfiles, ministryMembers, ministryPeopleRows } from '@/lib/api';
+import { listMinistries, ministryLeaderNames, ministryMembers, ministryPeopleRows } from '@/lib/api';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
-import type { Ministry, MinistryMember, Profile, MinistryPersonRow } from '@/types';
+import type { Ministry, MinistryMember, MinistryPersonRow } from '@/types';
 import { tx } from '@/lib/i18n';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
@@ -18,15 +18,15 @@ export default function Ministerios() {
   const { profile, isLeader } = useAuth();
   const [rows, setRows] = useState<Ministry[] | null>(null);
   const [members, setMembers] = useState<MinistryMember[]>([]);
-  const [people, setPeople] = useState<Profile[]>([]);
+  const [leaders, setLeaders] = useState<Record<string, string>>({});
   const [crewRows, setCrewRows] = useState<MinistryPersonRow[]>([]);
 
   useFocusEffect(
     useCallback(() => {
-      Promise.all([listMinistries(), ministryMembers(), listProfiles(), ministryPeopleRows()]).then(([m, mm, p, mp]) => {
+      ministryLeaderNames().then(setLeaders).catch(() => undefined);
+      Promise.all([listMinistries(), ministryMembers(), ministryPeopleRows()]).then(([m, mm, mp]) => {
         setRows(m);
         setMembers(mm);
-        setPeople(p);
         setCrewRows(mp);
       }).catch(() => setRows([]));
     }, []),
@@ -43,7 +43,7 @@ export default function Ministerios() {
         {sorted.map((m) => {
           const mine = isMine(m);
           const count = crewRows.filter((x) => x.ministry_id === m.id).length;
-          const leader = people.find((p) => p.id === m.leader_id)?.display_name;
+          const leader = leaders[m.id];
           return (
             <Pressable key={m.id} onPress={() => router.push({ pathname: '/ministerio/[id]', params: { id: m.id } })} accessibilityRole="button">
               <Card style={[{ flexDirection: 'row', alignItems: 'center', gap: 12 }, mine && { borderColor: colors.green, borderWidth: 2, backgroundColor: colors.greenSoft }]}>
