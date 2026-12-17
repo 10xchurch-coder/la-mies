@@ -71,7 +71,7 @@ export default function Dar() {
                 <Text style={{ fontSize: 28, fontWeight: '900', color: colors.text }}>$</Text>
                 <TextInput value={amountText} onChangeText={(v) => setAmount(v.replace(/\D/g, '').slice(0, 9))} keyboardType="number-pad" placeholder="0" placeholderTextColor={colors.muted}
                   returnKeyType="done" onSubmitEditing={() => Keyboard.dismiss()} accessibilityLabel={tx('Monto')}
-                  style={{ flex: 1, height: 56, borderRadius: 12, borderWidth: 1, borderColor: colors.input, paddingHorizontal: 14, fontSize: 28, fontWeight: '900', color: colors.text }} />
+                  style={{ flex: 1, minWidth: 0, height: 56, borderRadius: 12, borderWidth: 1, borderColor: colors.input, paddingHorizontal: 14, fontSize: 28, fontWeight: '900', color: colors.text }} />
                 {amount ? (
                   <Pressable onPress={() => copy('monto', amount)} accessibilityRole="button" style={{ height: 44, paddingHorizontal: 12, borderRadius: 999, backgroundColor: copied === 'monto' ? colors.green : colors.greenSoft, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Feather name={copied === 'monto' ? 'check' : 'copy'} size={16} color={copied === 'monto' ? '#FFF' : colors.greenText} />
