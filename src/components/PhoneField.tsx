@@ -37,7 +37,7 @@ export function PhoneField({ label = tx('Celular'), hint, value, onChangeText, r
         {hint ? <Text style={{ color: colors.muted, fontWeight: '500' }}> {hint}</Text> : null}
       </Text>
       <View style={[s.box, showProblem && { borderColor: colors.red }]}>
-        {!foreign ? <Text style={s.prefix}>+54 9</Text> : null}
+        {!foreign ? <Text style={s.prefix} numberOfLines={1}>+54 9</Text> : null}
         <TextInput
           placeholderTextColor="#8B918C"
           keyboardType="phone-pad"
@@ -61,6 +61,6 @@ export function PhoneField({ label = tx('Celular'), hint, value, onChangeText, r
 const st = themed(() => StyleSheet.create({
   label: { fontSize: 13, fontWeight: '600', color: colors.label },
   box: { height: 50, flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: colors.input, borderRadius: radius.input, backgroundColor: colors.bg, paddingLeft: 14 },
-  prefix: { fontSize: 16, fontWeight: '700', color: colors.muted, marginRight: 8 },
-  input: { flex: 1, height: '100%', fontSize: 16, color: colors.text, paddingRight: 14 },
+  prefix: { fontSize: 16, fontWeight: '700', color: colors.muted, marginRight: 8, flexShrink: 0 },
+  input: { flex: 1, minWidth: 0, height: '100%', fontSize: 16, color: colors.text, paddingRight: 14 },
 }));
