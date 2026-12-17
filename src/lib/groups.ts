@@ -26,6 +26,10 @@ function ok<T>(r: { data: T | null; error: { message: string } | null }): T {
 }
 
 export const myGroups = async () => (ok(await supabase.rpc('my_groups')) ?? []) as GroupRow[];
+export type ChurchGroup = { id: string; name: string; members: number; description: string | null; last_body: string | null; last_kind: string | null;
+  last_name: string | null; last_at: string; inside: boolean; auto: boolean; only_admins: boolean };
+/** Todos los grupos de la iglesia (solo el pastor: permiso admin.permisos). */
+export const churchAllGroups = async () => (ok(await supabase.rpc('church_all_groups')) ?? []) as ChurchGroup[];
 export const groupMembers = async (id: string) => (ok(await supabase.rpc('group_members', { p_group: id })) ?? []) as GroupMember[];
 export const groupCreate = async (name: string, people: string[], template: GroupTemplate | null) =>
   ok(await supabase.rpc('group_create', { p_name: name, p_people: people, p_template: template })) as string;
