@@ -8,14 +8,15 @@ import { PickerModal } from '@/components/Picker';
 import { Button, Card, Field, Loading, RowLink } from '@/components/ui';
 import { classSchedule, classTeachers, listMaterials, listMembers, listProfiles, saveSchedule } from '@/lib/api';
 import { errorMessage } from '@/lib/supabase';
-import { fmtDateShort } from '@/lib/format';
+import { fmtDateShort, isoDate } from '@/lib/format';
 import { colors } from '@/theme';
 import type { ClassTeacher, Contact, Material, Profile } from '@/types';
 import { tx } from '@/lib/i18n';
 
 export default function Turno() {
   const router = useRouter();
-  const { id, date } = useLocalSearchParams<{ id: string; date: string }>();
+  const { id, date: d0 } = useLocalSearchParams<{ id: string; date: string }>();
+  const date = d0 || isoDate(new Date()); // sin fecha en la dirección: hoy (antes la pantalla se rompía)
   const [loaded, setLoaded] = useState(false);
   const [members, setMembers] = useState<Contact[]>([]);
   const [people, setPeople] = useState<Profile[]>([]);

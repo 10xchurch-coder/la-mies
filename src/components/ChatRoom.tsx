@@ -19,7 +19,7 @@ import { Ticks } from '@/components/Ticks';
 import { ReactionChips } from '@/components/ReactionChips';
 import { REACTIONS, myReaction, useReactions } from '@/lib/reactions';
 import {
-  chatDelete, chatList, chatMarkRead, chatMyPrivacy, chatReceipts, chatSend, chatSendAttachment, chatSendLocation, chatTable, pollResults, roomKey, ticksFor, votePoll,
+  chatDelete, chatList, chatMarkRead, chatMyPrivacy, chatReceipts, chatSend, chatSendAttachment, chatPresencePrivate, chatSendLocation, chatTable, pollResults, presenceTopic, roomKey, ticksFor, votePoll,
   type ChatMessage, type ChatPrivacy, type ChatRoomKind, type PollOption, type Receipt, type RoomRef,
 } from '@/lib/chat';
 import { currentPlace, startLiveShare, stopLiveShare } from '@/lib/chatLive';
@@ -27,6 +27,8 @@ import { downloadUrl, pickChatDocument, pickChatImage, signedUrl, uploadChatVoic
 import { VoiceBubble, VoiceRecorder, isVoice, voiceAvailable } from '@/components/ChatVoice';
 import { moderate, useHidden } from '@/lib/moderation';
 import { errorMessage, supabase, uniqueChannel } from '@/lib/supabase';
+import { isDemoNow } from '@/lib/demo';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 import { fmtRelativeDay, fmtTime } from '@/lib/format';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { useAuth } from '@/store/auth';
@@ -93,7 +95,6 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
   const presenceRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const lastTyping = useRef(0);
   const myId = profile?.id ?? '';
-  const [, force] = useState(0);
   const rxReload = useRef<() => void>(() => undefined);
   // Reacciones: mantené apretado un mensaje y elegí una carita.
   const ids = useMemo(() => (rows ?? []).map((m) => m.id), [rows]);
@@ -151,38 +152,56 @@ export function ChatRoom({ room, ministryId = null, canAnnounce = false, empty, 
       .channel(uniqueChannel(`chat-${key}`))
       .on('postgres_changes', { event: '*', schema: 'public', table: chatTable(room), ...filter }, () => load())
       .subscribe();
-    // Por si se corta el tiempo real (señal mala en la calle), se revisa cada tanto. Los votos y las tildes se ven por acá.
-    const id = setInterval(load, room === 'church' ? 12000 : 20000);
-    const rid = setInterval(loadReceipts, 9000);
     return () => {
-      clearInterval(id);
-      clearInterval(rid);
       supabase.removeChannel(ch);
     };
   }, [room, ministryId, key, load, loadReceipts]);
   useRefreshOnResume(() => { load(); loadReceipts(); });
+  // Por si se corta el tiempo real (señal mala en la calle), se revisa cada tanto, pero solo con el chat a la vista.
+  // Los votos y las tildes se ven por acá.
+  useFocusedInterval(load, room === 'church' ? 12000 : 20000);
+  useFocusedInterval(loadReceipts, 9000);
 
   // Quién está en línea y quién está escribiendo (si apagaste el "en línea", no aparecés pero sí ves a los demás).
   useEffect(() => {
-    if (readOnly || !myId) return;
-    const ch = supabase.channel(`presence-${key}`, { config: { presence: { key: myId } } });
-    presenceRef.current = ch;
-    ch.on('presence', { event: 'sync' }, () => {
-      const st = ch.presenceState() as Record<string, { name?: string }[]>;
-      const next: Record<string, string> = {};
-      for (const [uid, metas] of Object.entries(st)) if (uid !== myId && metas[0]) next[uid] = metas[0].name ?? tx('Alguien');
-      setOnline(next);
-    }).on('broadcast', { event: 'typing' }, ({ payload }) => {
-      const p = payload as { id?: string; name?: string };
-      if (p?.id && p.id !== myId) setTyping((t) => ({ ...t, [p.id as string]: { name: p.name ?? tx('Alguien'), at: Date.now() } }));
-    }).on('broadcast', { event: 'react' }, ({ payload }) => {
-      if ((payload as { id?: string })?.id !== myId) rxReload.current();
-    }).subscribe((status) => {
-      if (status === 'SUBSCRIBED' && privacy.show_online) ch.track({ name: profile?.display_name ?? tx('Alguien') }).catch(() => undefined);
-    });
-    const t = setInterval(() => { setTyping((x) => { const n = Object.fromEntries(Object.entries(x).filter(([, v]) => Date.now() - v.at < 4500)); return Object.keys(n).length === Object.keys(x).length ? x : n; }); force((v) => v + 1); }, 2000);
-    return () => { clearInterval(t); presenceRef.current = null; supabase.removeChannel(ch); };
-  }, [key, myId, readOnly, privacy.show_online, profile?.display_name]);
+    const churchId = church?.id;
+    if (readOnly || !myId || !churchId || isDemoNow()) return;
+    let closed = false;
+    let ch: ReturnType<typeof supabase.channel> | null = null;
+    (async () => {
+      const isPrivate = await chatPresencePrivate(churchId);
+      // Canal privado: la base revisa que la sala sea de mi iglesia y que yo esté en ella.
+      if (isPrivate) { try { await supabase.realtime.setAuth(); } catch { /* sigue con la sesión que ya tenga */ } }
+      if (closed) return;
+      ch = supabase.channel(presenceTopic(churchId, ref, isPrivate), { config: { private: isPrivate, presence: { key: myId } } });
+      presenceRef.current = ch;
+      const mine = ch;
+      mine.on('presence', { event: 'sync' }, () => {
+        const st = mine.presenceState() as Record<string, { name?: string }[]>;
+        const next: Record<string, string> = {};
+        for (const [uid, metas] of Object.entries(st)) if (uid !== myId && metas[0]) next[uid] = metas[0].name ?? tx('Alguien');
+        setOnline(next);
+      }).on('broadcast', { event: 'typing' }, ({ payload }) => {
+        const p = payload as { id?: string; name?: string };
+        if (p?.id && p.id !== myId) setTyping((t) => ({ ...t, [p.id as string]: { name: p.name ?? tx('Alguien'), at: Date.now() } }));
+      }).on('broadcast', { event: 'react' }, ({ payload }) => {
+        if ((payload as { id?: string })?.id !== myId) rxReload.current();
+      }).subscribe((status) => {
+        if (status === 'SUBSCRIBED' && privacy.show_online) mine.track({ name: profile?.display_name ?? tx('Alguien') }).catch(() => undefined);
+      });
+    })().catch(() => undefined);
+    // "Escribiendo…" se borra solo a los pocos segundos. Solo se vuelve a dibujar si alguien dejó de escribir.
+    const t = setInterval(() => {
+      setTyping((x) => { const n = Object.fromEntries(Object.entries(x).filter(([, v]) => Date.now() - v.at < 4500)); return Object.keys(n).length === Object.keys(x).length ? x : n; });
+    }, 1500);
+    return () => {
+      closed = true;
+      clearInterval(t);
+      presenceRef.current = null;
+      setOnline({});
+      if (ch) supabase.removeChannel(ch);
+    };
+  }, [key, ref, myId, readOnly, church?.id, privacy.show_online, profile?.display_name]);
 
   const onType = (v: string) => {
     setText(v);

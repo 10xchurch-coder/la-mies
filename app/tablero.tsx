@@ -11,6 +11,7 @@ import { useAuth } from '@/store/auth';
 import { colors, themed } from '@/theme';
 import type { ScoreRow, TeamTotals } from '@/types';
 import { tx } from '@/lib/i18n';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 
 type Period = 'day' | 'week' | 'month';
 
@@ -30,11 +31,8 @@ export default function Tablero() {
     }
   }, [period]);
 
-  useEffect(() => {
-    load();
-    const id = setInterval(load, 30000);
-    return () => clearInterval(id);
-  }, [load]);
+  useEffect(() => { load(); }, [load]);
+  useFocusedInterval(load, 30000);
 
   const groups = useMemo(() => {
     const m = new Map<string, number>();

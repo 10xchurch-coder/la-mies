@@ -18,6 +18,7 @@ import { useOuting } from '@/store/outing';
 import { colors, themed } from '@/theme';
 import type { CoverageRow } from '@/types';
 import { tx } from '@/lib/i18n';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 
 export default function Salida() {
   const router = useRouter();
@@ -80,11 +81,8 @@ export default function Salida() {
     }
   }, [session?.user.id]);
 
-  useEffect(() => {
-    loadTeam();
-    const id = setInterval(loadTeam, 20000);
-    return () => clearInterval(id);
-  }, [loadTeam]);
+  useEffect(() => { loadTeam(); }, [loadTeam]);
+  useFocusedInterval(loadTeam, 20000);
 
   const myTrail = useMemo(() => [{ id: 'me', points: outing.points.map((p) => ({ lat: p.lat, lng: p.lng })) }], [outing.points]);
   const me: LiveMember[] = last && session ? [{ user_id: session.user.id, display_name: 'Vos', lat: last.lat, lng: last.lng, me: true }] : [];

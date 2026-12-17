@@ -21,7 +21,8 @@ const DOW: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fr
 export default function AsistenciaClase() {
   const { id, date: d0 } = useLocalSearchParams<{ id: string; date: string }>();
   const [k, setK] = useState<ClassRow | null>(null);
-  const [date, setDate] = useState(d0);
+  // Sin fecha en la dirección (un enlace viejo o escrito a mano): hoy. Antes la pantalla se rompía.
+  const [date, setDate] = useState(d0 || isoDate(new Date()));
   const [students, setStudents] = useState<Contact[] | null>(null);
   const [att, setAtt] = useState<Record<string, ClassAttendance>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -57,7 +58,7 @@ export default function AsistenciaClase() {
       const d = addDays(new Date(), -i);
       if (dows.includes(d.getDay())) out.push(isoDate(d));
     }
-    return out.length ? out : [d0];
+    return out.length ? out : [d0 || isoDate(new Date())];
   }, [k, d0]);
 
   const save = async (c: Contact, present: boolean, note: string) => {

@@ -14,6 +14,7 @@ import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { useAuth } from '@/store/auth';
 import { colors, themed } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 
 type Route = {
   group_id: string; name: string; can_drive: boolean; run_id: string | null; driver_name: string | null; mine: boolean | null;
@@ -73,12 +74,9 @@ export function BusLive() {
     });
   }, []);
 
-  useEffect(() => {
-    load();
-    const a = setInterval(load, 10000); // el colectivo se mueve: se actualiza cada 10 segundos
-    const b = setInterval(() => setNow(Date.now()), 15000);
-    return () => { clearInterval(a); clearInterval(b); };
-  }, [load]);
+  useEffect(() => { load(); }, [load]);
+  useFocusedInterval(load, 10000); // el colectivo se mueve: se actualiza cada 10 segundos (con la pantalla a la vista)
+  useFocusedInterval(() => setNow(Date.now()), 15000);
   useRefreshOnResume(load);
 
   // Si este teléfono tenía el colectivo prendido pero la salida ya se cerró en otro lado, se apaga.

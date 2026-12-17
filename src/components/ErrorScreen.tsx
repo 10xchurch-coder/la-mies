@@ -3,6 +3,7 @@
 import React from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 import { Feather } from '@expo/vector-icons';
 import { colors, themed } from '../theme';
 import { Button } from './ui';
@@ -54,6 +55,16 @@ function reloadForNewVersion(): boolean {
   return true;
 }
 
+/** Salir de una pantalla que se rompe cada vez: se vuelve a abrir la app en Inicio. */
+function goHome(retry: () => void) {
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    const base = (Constants.expoConfig?.experiments as { baseUrl?: string } | undefined)?.baseUrl ?? '';
+    window.location.assign(`${base}/`);
+    return;
+  }
+  Updates.reloadAsync().catch(retry); // si no se puede reabrir, al menos se reintenta
+}
+
 export class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
   state: State = { error: null };
   static getDerivedStateFromError(error: Error): State {
@@ -81,8 +92,9 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
       <View style={styles.wrap}>
         <Feather name="alert-triangle" size={40} color={colors.amberText} />
         <Text style={styles.title}>{tx('Algo salió mal')}</Text>
-        <Text style={styles.text}>{tx('La app tuvo un error. Ya quedó anotado para que lo arreglemos. Tocá "Reintentar"; si vuelve a pasar, cerrá la app y abrila de nuevo.')}</Text>
+        <Text style={styles.text}>{tx('La app tuvo un error. Ya quedó anotado para que lo arreglemos. Tocá "Reintentar"; si vuelve a pasar, tocá "Volver al inicio".')}</Text>
         <Button title={tx('Reintentar')} onPress={() => this.setState({ error: null })} />
+        <Button title={tx('Volver al inicio')} icon="home" variant="outline" onPress={() => goHome(() => this.setState({ error: null }))} />
         <ScrollView style={styles.box}>
           <Text selectable style={styles.mono}>{e.message}</Text>
         </ScrollView>

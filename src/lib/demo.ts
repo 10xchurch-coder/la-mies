@@ -113,6 +113,8 @@ export function installDemo(): void {
   const baseOpen = L.openURL.bind(Linking);
   const explain = () => Alert.alert(tx(DEMO_TITLE), tx('Acá se abriría WhatsApp, el teléfono o el correo con el mensaje listo. En la demostración no se manda nada: las personas son inventadas.'));
   L.openURL = async (url: string) => {
+    // Un enlace que cargó una iglesia (video, material, pago) abre una dirección; nunca corre código.
+    if (/^\s*(javascript|data|vbscript):/i.test(String(url))) return false;
     if (demoOn && isOutboundContactUrl(url)) { explain(); return true; }
     return baseOpen(url);
   };

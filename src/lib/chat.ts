@@ -23,6 +23,20 @@ const TABLE: Record<ChatRoomKind, string> = { church: 'church_chat_messages', ou
 export const chatTable = (room: ChatRoomKind) => TABLE[room];
 export const roomKey = (r: RoomRef) => (r.room === 'ministry' || r.room === 'group' ? `${r.room}:${r.ministryId}` : r.room);
 
+// "En línea" y "escribiendo…": un canal privado por iglesia y por sala. La base revisa que la sala sea mía
+// (reglas de la migración 0133). Antes el canal de "Toda la iglesia" se llamaba igual en todas las iglesias.
+let presenceMode: 'private' | 'public' | null = null;
+/** ¿La base ya tiene las reglas del canal privado? Mientras no estén, se usa el canal común, con el id de la iglesia en el nombre. */
+export async function chatPresencePrivate(churchId: string): Promise<boolean> {
+  if (presenceMode) return presenceMode === 'private';
+  const { error } = await supabase.rpc('chat_topic_ok', { p_topic: `chat:${churchId}:church` });
+  if (!error) { presenceMode = 'private'; return true; }
+  if (error.code === 'PGRST202' || /could not find the function/i.test(error.message ?? '')) { presenceMode = 'public'; return false; }
+  return true; // sin señal u otro error: se intenta el privado y no se guarda la respuesta
+}
+export const presenceTopic = (churchId: string, r: RoomRef, isPrivate: boolean) =>
+  (isPrivate ? `chat:${churchId}:${roomKey(r)}` : `presence-${churchId}-${roomKey(r)}`);
+
 /** Mensajes del más nuevo al más viejo. */
 export async function chatList(r: RoomRef, before?: string | null): Promise<ChatMessage[]> {
   const { data, error } = r.room === 'group'

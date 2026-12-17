@@ -13,11 +13,18 @@ type Feed = { id: string; church_id: string; url: string; skip_words: string };
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const words = (s: string | null | undefined) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
+// Solo calendarios de internet: nunca una dirección de adentro de una red (este programa corre en un servidor).
+const PRIVATE_HOST = /^(localhost$|.*\.local$|.*\.internal$|.*\.localhost$|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[)/i;
+
 async function download(url: string): Promise<string> {
   const u = url.trim().replace(/^webcal:\/\//i, 'https://');
   if (!/^https:\/\//i.test(u)) throw new Error('El enlace tiene que empezar con https:// o webcal://');
+  let host = '';
+  try { host = new URL(u).hostname; } catch { throw new Error('Ese enlace no es una dirección válida.'); }
+  if (!host.includes('.') || PRIVATE_HOST.test(host)) throw new Error('Ese enlace no es de un calendario público.');
   const r = await fetch(u, { headers: { 'User-Agent': 'LaMies/1.0 (calendario de la iglesia)', Accept: 'text/calendar, */*' }, redirect: 'follow' });
   if (!r.ok) throw new Error(`El calendario respondió ${r.status}. Revisá que el enlace sea público.`);
+  if (Number(r.headers.get('content-length') ?? 0) > 6_000_000) throw new Error('El calendario es demasiado grande.');
   const text = await r.text();
   if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error('Ese enlace no es un calendario (.ics).');
   if (text.length > 6_000_000) throw new Error('El calendario es demasiado grande.');
@@ -145,6 +152,9 @@ Deno.serve(async (req) => {
   const user = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
   const { data: allowed } = await user.rpc('has_perm', { p_perm: 'cal.editar' });
   if (!allowed) return json({ error: 'sin_permiso' }, 403);
+  // La iglesia de ejemplo no trae calendarios de afuera (a la demostración entra cualquiera).
+  const { data: demo } = await user.rpc('is_demo_user');
+  if (demo) return json({ error: 'sin_permiso' }, 403);
 
   if (body.preview) {
     try {

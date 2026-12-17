@@ -20,6 +20,7 @@ import { useAuth } from '@/store/auth';
 import { colors, themed } from '@/theme';
 import type { Group } from '@/types';
 import { tx } from '@/lib/i18n';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 
 // Si la ruta todavía no tiene ningún lugar marcado, el mapa arranca en Posadas.
 const START = { latitude: -27.3671, longitude: -55.896, latitudeDelta: 0.06, longitudeDelta: 0.06 };
@@ -66,11 +67,7 @@ export default function ColectivoParadas() {
 
   // Con el colectivo en camino, la lista se actualiza sola.
   const isLive = !!live?.run_id;
-  useEffect(() => {
-    if (!isLive) return;
-    const i = setInterval(load, 10000);
-    return () => clearInterval(i);
-  }, [isLive, load]);
+  useFocusedInterval(load, 10000, isLive);
 
   const list = stops ?? [];
   const withPlace = list.filter((s) => s.lat != null && s.lng != null);

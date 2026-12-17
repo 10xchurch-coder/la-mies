@@ -153,7 +153,7 @@ export function DeskPage({ title, subtitle, actions, children, scroll = true }: 
         <Text style={styles.pageTitle}>{title}</Text>
         {subtitle ? <Text style={styles.pageSub}>{subtitle}</Text> : null}
       </View>
-      {actions ? <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>{actions}</View> : null}
+      {actions ? <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexWrap: 'wrap', maxWidth: '100%', flexShrink: 1 }}>{actions}</View> : null}
     </View>
   );
   if (!scroll) return <View style={styles.page}>{head}<View style={{ flex: 1, minHeight: 0, paddingHorizontal: 28, paddingBottom: 20 }}>{children}</View></View>;
@@ -192,7 +192,7 @@ export function DeskButton({ label, icon, onPress, primary, disabled }: { label:
     <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress}
       style={(s) => [styles.btn, primary && { backgroundColor: colors.green, borderColor: colors.green }, (s as { hovered?: boolean }).hovered && { opacity: 0.85 }, disabled && { opacity: 0.4 }]}>
       {icon ? <Feather name={icon} size={15} color={primary ? '#FFFFFF' : colors.text} /> : null}
-      <Text style={{ fontSize: 13, fontWeight: '700', color: primary ? '#FFFFFF' : colors.text }}>{label}</Text>
+      <Text numberOfLines={1} style={{ fontSize: 13, fontWeight: '700', color: primary ? '#FFFFFF' : colors.text, flexShrink: 1 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -224,5 +224,5 @@ const styles = themed(() => StyleSheet.create({
   panelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   panelTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
   panelHint: { fontSize: 12, color: colors.muted, marginTop: 1 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: TOUCH ? 44 : 36, paddingHorizontal: TOUCH ? 14 : 12, borderRadius: 9, borderWidth: 1, borderColor: colors.input, backgroundColor: colors.bg },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: TOUCH ? 44 : 36, paddingHorizontal: TOUCH ? 14 : 12, borderRadius: 9, borderWidth: 1, borderColor: colors.input, backgroundColor: colors.bg, maxWidth: '100%' },
 }));

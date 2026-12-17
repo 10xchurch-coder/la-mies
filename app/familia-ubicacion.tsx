@@ -21,6 +21,7 @@ import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { useAuth } from '@/store/auth';
 import { colors, themed } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { useFocusedInterval } from '@/lib/useFocusedInterval';
 
 const VIA_LABEL = { familia: 'Familia', pastor: 'Pastor', persona: 'Elegido por vos' } as const;
 const PLACE_NAMES = ['Casa', 'Iglesia', 'Trabajo', 'Escuela', 'Otro'] as const;
@@ -57,12 +58,9 @@ export default function FamiliaUbicacion() {
     locVisible().then(setPeople).catch(() => setPeople((p) => p ?? []));
   }, []);
 
-  useEffect(() => {
-    load();
-    const a = setInterval(load, 30_000); // la gente se mueve: se actualiza sola cada medio minuto
-    const b = setInterval(() => setNow(Date.now()), 20_000);
-    return () => { clearInterval(a); clearInterval(b); };
-  }, [load]);
+  useEffect(() => { load(); }, [load]);
+  useFocusedInterval(load, 30_000); // la gente se mueve: se actualiza sola cada medio minuto (con la pantalla a la vista)
+  useFocusedInterval(() => setNow(Date.now()), 20_000);
   useRefreshOnResume(load);
 
   useEffect(() => { if (ayuda) setSelected(ayuda); }, [ayuda]);

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { tx } from '@/lib/i18n';
 
 export const mapAvailable = true;
 export type Region = { latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number };
@@ -168,6 +169,8 @@ export function Marker({ coordinate, pinColor = '#B3261E', title, description, z
   // Siempre la última versión de cada función, aunque el marcador no se vuelva a crear.
   const drag = useRef({ onDrag, onDragEnd });
   drag.current = { onDrag, onDragEnd };
+  const callout = useRef(onCalloutPress);
+  callout.current = onCalloutPress;
 
   useEffect(() => {
     if (!map) return;
@@ -190,12 +193,24 @@ export function Marker({ coordinate, pinColor = '#B3261E', title, description, z
       const c = L.circleMarker([coordinate.latitude, coordinate.longitude], { radius: 9, color: '#FFFFFF', weight: 2, fillColor: pinColor, fillOpacity: 1 }).addTo(map);
       layer.current = c;
       if (title) {
-        const html = `<b>${title}</b>${description ? `<br>${description}` : ''}${onCalloutPress ? '<br><span style="color:#1F6B45;font-weight:700;cursor:pointer">Ver ficha</span>' : ''}`;
-        const popup = c.bindPopup(html);
-        popup.on('popupopen', (e) => {
-          const node = (e as L.PopupEvent).popup.getElement();
-          node?.querySelector('span')?.addEventListener('click', () => onCalloutPress?.());
-        });
+        // Se arma con nodos y texto (no con HTML): un nombre con "<" no puede meter código en la página.
+        const box = document.createElement('div');
+        const strong = document.createElement('b');
+        strong.textContent = title;
+        box.appendChild(strong);
+        if (description) {
+          box.appendChild(document.createElement('br'));
+          box.appendChild(document.createTextNode(description));
+        }
+        if (onCalloutPress) {
+          box.appendChild(document.createElement('br'));
+          const more = document.createElement('span');
+          more.textContent = tx('Ver ficha');
+          more.style.cssText = 'color:#1F6B45;font-weight:700;cursor:pointer';
+          more.addEventListener('click', () => callout.current?.());
+          box.appendChild(more);
+        }
+        c.bindPopup(box);
       }
       c.on('click', () => onPress?.());
     }

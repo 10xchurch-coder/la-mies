@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Linking,
-  ActivityIndicator, Alert, AppState, FlatList, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, Animated, AppState, Easing, FlatList, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   useWindowDimensions,
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -125,7 +125,9 @@ export default function Devocional() {
 
   // Tiempo de lectura: el versículo de hoy tiene que quedar abierto unos segundos (según lo largo que sea)
   // con la app en primer plano. Recién ahí se anota el día en la racha.
-  const [readPct, setReadPct] = useState(0);
+  // La barrita avanza sola (animación): la pantalla no se vuelve a dibujar mientras tanto.
+  const readAnim = useRef(new Animated.Value(0)).current;
+  const [readRetry, setReadRetry] = useState(0);
   const [justRead, setJustRead] = useState(false);
   const [focused, setFocused] = useState(true);
   const [active, setActive] = useState(true);
@@ -137,19 +139,18 @@ export default function Devocional() {
   const needsRead = !!item && date === today && item.on_date === today && !!streak && !streak.read_today;
   useEffect(() => {
     if (!needsRead || !focused || !active || !item) return;
-    const total = readSeconds(item.verse) * 1000;
-    const start = Date.now();
-    setReadPct(0);
-    const t = setInterval(() => {
-      const p = Math.min(1, (Date.now() - start) / total);
-      setReadPct(p);
-      if (p >= 1) {
-        clearInterval(t);
-        markReading().then((s) => { setStreak(s); setJustRead(true); setTimeout(() => setJustRead(false), 4000); }).catch(() => undefined);
-      }
-    }, 200);
-    return () => clearInterval(t);
-  }, [needsRead, focused, active, item?.id]);
+    let retry: ReturnType<typeof setTimeout> | null = null;
+    readAnim.setValue(0);
+    const run = Animated.timing(readAnim, { toValue: 1, duration: readSeconds(item.verse) * 1000, easing: Easing.linear, useNativeDriver: false });
+    run.start(({ finished }) => {
+      if (!finished) return; // salió de la pantalla o minimizó la app: al volver empieza de nuevo
+      markReading()
+        .then((s) => { setStreak(s); setJustRead(true); setTimeout(() => setJustRead(false), 4000); })
+        // Sin señal: se vuelve a intentar en un rato (si no, la barrita quedaba llena para siempre).
+        .catch(() => { retry = setTimeout(() => setReadRetry((n) => n + 1), 6000); });
+    });
+    return () => { run.stop(); if (retry) clearTimeout(retry); };
+  }, [needsRead, focused, active, item?.id, readRetry, readAnim]);
 
   useFocusEffect(
     useCallback(() => {
@@ -465,7 +466,7 @@ export default function Devocional() {
             <View style={styles.readPill} accessibilityLabel={tx('Leé el versículo con calma: en unos segundos cuenta para tu racha')}>
               <Feather name="book-open" size={13} color="#FFF" />
               <View style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.3)', overflow: 'hidden' }}>
-                <View style={{ width: `${Math.round(readPct * 100)}%`, height: '100%', backgroundColor: '#FFD54A' }} />
+                <Animated.View style={{ width: readAnim.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }), height: '100%', backgroundColor: '#FFD54A' }} />
               </View>
               <Text style={{ color: '#FFF', fontSize: 12, fontWeight: '700' }}>{tx('Leyendo…')}</Text>
             </View>

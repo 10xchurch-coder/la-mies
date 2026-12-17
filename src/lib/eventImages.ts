@@ -18,7 +18,7 @@ export const EVENT_IMAGES: { key: string; label: string; id: string }[] = [
   { key: 'oracion', get label() { return tx('Oración'); }, id: 'photo-1437603568260-1950d3ca6eab' },
   { key: 'estudio', get label() { return tx('Estudio bíblico'); }, id: 'photo-1509021436665-8f07dbf5bf1d' },
   { key: 'musica', get label() { return tx('Música'); }, id: 'photo-1525201548942-d8732f6617a0' },
-  { key: 'evangelismo', get label() { return tx('Evangelismo'); }, id: 'photo-1627927518258-b67557570840' },
+  { key: 'evangelismo', get label() { return tx('Evangelismo'); }, id: 'photo-1600721860729-d90ff446f6fa' }, // trigo al sol: "la mies es mucha" (antes eran casas de Estados Unidos)
   { key: 'conferencia', get label() { return tx('Conferencia'); }, id: 'photo-1540575467063-178a50c2df87' },
   { key: 'campamento', get label() { return tx('Campamento'); }, id: 'photo-1504280390367-361c6d9f38f4' },
   { key: 'aniversario', get label() { return tx('Aniversario'); }, id: 'photo-1530103862676-de8c9debad1d' },

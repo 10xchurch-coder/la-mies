@@ -80,6 +80,9 @@ native changes (new native module, permission or plugin), and then build both st
   `can_see_class`, `can_teach_class`, `finance_level`). Change the rule there, not only the screen.
   Test a rule as a real user inside `begin; … rollback;` with
   `set_config('request.jwt.claims', …)` + `set local role authenticated`.
+- **In a policy, wrap what does not depend on the row:** `(select auth.uid())`, `(select public.current_church_id())`,
+  `(select public.has_perm('…'))`. Bare calls run once per row and made the People list take 270 ms (migration 0135 fixed all 238).
+- Any table with `contact_id` + `church_id` gets the trigger `zzz_same_church_contact` (0133): the person must be of that church.
 - Edge function `supabase/functions/leer-recibo` reads receipt and bank photos; it needs the
   secret `ANTHROPIC_API_KEY` (and optional `RECEIPT_MODEL`). When it fails it now logs
   `leer-recibo: la IA respondió <status> <detail>` in the function logs.
@@ -125,4 +128,10 @@ native changes (new native module, permission or plugin), and then build both st
   Staff only (is_staff) for now. Tools act with the user's own token, so row-level security applies.
 - Evangelism (Dec 14, migration 0126): contacts can be added "en la calle" (no map pin) or outside an outing
   ("Anotar a alguien que conocí"); `invited` on contacts and contact_visits; weekly report counts `invited`.
+- Full audit (Dec 17, migrations 0133–0135): cross-church guards; a profile's `title` only by the pastor/admin (`profiles_guard`);
+  chat "online / typing" moved to a private Realtime channel `chat:<church>:<room>` checked by `chat_topic_ok()`;
+  "Mi progreso" counts only people the user has a visit with; the demo church can't call `leer-recibo` or `sincronizar-calendario`.
+- Polling goes through `useFocusedInterval` (`src/lib/useFocusedInterval.ts`): it runs only while the screen is on view. Don't add a bare
+  `setInterval` that asks the server. The Iglesia tab asks for the slow things at most every 20 seconds.
+- The error screen has "Volver al inicio" (reopens the app at home) next to "Reintentar".
 - More notes for each area are in `docs/` (Spanish).

@@ -13,8 +13,8 @@ const TAB_TONE: Partial<Record<TabKey, Tone>> = { mapa: 'teal', biblia: 'blue', 
 import { featureOfPath, featureOn } from '@/lib/features';
 import { useAuth } from '@/store/auth';
 import { unreadLabel, useChatUnread } from '@/lib/chatUnread';
-import { claimMorningVerse } from '@/lib/morningVerse';
-import { readingStreak } from '@/lib/api';
+import { markMorningVerseShown, morningVerseShown } from '@/lib/morningVerse';
+import { dailyFor, readingStreak } from '@/lib/api';
 import { isDemoNow } from '@/lib/demo';
 
 /** La primera vez que se abre la app cada día: el versículo del día a pantalla completa. */
@@ -27,10 +27,18 @@ function useMorningVerse(on: boolean) {
       if (busy) return;
       busy = true;
       try {
-        const s = await readingStreak().catch(() => null);
-        if (s?.read_today) return;            // ya leyó hoy (en este u otro teléfono)
-        if (!(await claimMorningVerse())) return;
-        router.push({ pathname: '/devocional', params: { al_abrir: '1' } } as never);
+        if (await morningVerseShown()) return;   // hoy ya se mostró en este teléfono: no se le pregunta nada a la base
+        const s = await readingStreak();         // sin señal no se abre: se prueba de nuevo al volver a la app
+        if (!s.read_today) {
+          const today = await dailyFor(null);
+          if (!today) return;                    // hoy no hay versículo cargado
+          await markMorningVerseShown();
+          router.push({ pathname: '/devocional', params: { al_abrir: '1' } } as never);
+          return;
+        }
+        await markMorningVerseShown();           // ya lo leyó hoy (en este u otro teléfono)
+      } catch {
+        /* sin señal: queda para la próxima vez que se abra */
       } finally {
         busy = false;
       }

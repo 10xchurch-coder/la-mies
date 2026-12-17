@@ -1,7 +1,7 @@
 // La iglesia: la pantalla con la que abre la app. Saludo según la hora, el versículo del día,
 // los anuncios, lo que me toca esta semana y los accesos, en grupos: para vos, liderazgo y administración.
 import { canPresent, hasRole } from '@/lib/perms';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { socialLinks } from '@/lib/social';
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
@@ -107,18 +107,40 @@ export default function Iglesia() {
     }
   };
 
+  // Al mirar la pantalla se pide de nuevo lo que cambia seguido (racha, mensajes nuevos, en vivo, colectivo, avisos).
+  // Lo demás (versículo, ministerios, clases, cumpleaños…) se pide como mucho cada 20 segundos: saltar de pestaña
+  // en pestaña ya no vuelve a pedir todo cada vez. Si cambió el día, se pide todo igual.
+  const lastFull = useRef({ at: 0, key: '' });
+  const dailyDate = useRef<string | null>(null);
   const refresh = useCallback(() => {
-    // "Esta semana te toca": solo hasta el domingo de esta semana (antes mostraba las próximas 3 semanas).
+    readingStreak().then((r) => setStreak(r.current)).catch(() => undefined);
+    if (dailyDate.current) dailySocial(dailyDate.current).then(setSocial).catch(() => undefined);
+    myBiblePlan().then(setBiblePlan).catch(() => undefined);
+    liveState().then((st) => setLive(st?.live_video_id ? { id: st.live_video_id, title: st.live_title } : null)).catch(() => undefined);
+    if (seesLiveOutings) teamLive().then((rows) => setOutNow(rows.length)).catch(() => undefined);
+    pastorUnread().then(setPmUnread).catch(() => undefined);
+    dmUnread().then(setDmNew).catch(() => undefined);
+    supabase.rpc('bus_live_routes').then(({ data }) => {
+      const rows = (data ?? []) as { name: string; run_id: string | null }[];
+      setBus({ routes: rows.length, live: rows.find((r) => r.run_id)?.name ?? null });
+    });
+    // Anuncios de las últimas dos semanas, arriba de todo.
+    listAnnouncements().then((a) => setNews(a.filter((x) => Date.now() - new Date(x.created_at).getTime() < 14 * 86400000).slice(0, 3))).catch(() => undefined);
+
     const hoy = new Date();
+    const key = `${isoDate(hoy)}|${profile?.id ?? ''}`; // otro día u otra cuenta: se pide todo
+    if (lastFull.current.key === key && Date.now() - lastFull.current.at < 20_000) return;
+    lastFull.current = { at: Date.now(), key };
+    // "Esta semana te toca": solo hasta el domingo de esta semana (antes mostraba las próximas 3 semanas).
     const domingo = isoDate(addDays(hoy, (7 - hoy.getDay()) % 7));
     myUpcoming(7).then((rows) => setUpcoming(rows.filter((r) => r.on_date <= domingo))).catch(() => undefined);
     prayerUrgentToday().then(setUrgent).catch(() => setUrgent([]));
     dailyFor(null).then((d) => {
       setDaily(d);
-      if (d) dailySocial(d.on_date).then(setSocial).catch(() => undefined);
-      myBiblePlan().then(setBiblePlan).catch(() => undefined);
+      const first = dailyDate.current !== (d?.on_date ?? null);
+      dailyDate.current = d?.on_date ?? null;
+      if (d && first) dailySocial(d.on_date).then(setSocial).catch(() => undefined);
     }).catch(() => undefined);
-    readingStreak().then((r) => setStreak(r.current)).catch(() => undefined);
     // El sábado (o cualquier día antes de una prédica ya cargada) se ve el título del mensaje de mañana.
     supabase.from('sermons').select('id, title, passage, preacher').eq('preached_on', isoDate(addDays(new Date(), 1))).limit(1).maybeSingle()
       .then(({ data }) => setTomorrow((data as typeof tomorrow) ?? null));
@@ -129,8 +151,6 @@ export default function Iglesia() {
       setMyMinistries(ms.filter((m) => m.leader_id === profile?.id || mm.some((x) => x.ministry_id === m.id && x.profile_id === profile?.id)));
     }).catch(() => undefined);
     listClasses().then((k) => { setHasClasses(k.some((c) => (c.kind ?? 'escuela') === 'escuela')); setHasGroups(k.some((c) => c.kind === 'grupo')); }).catch(() => undefined);
-    liveState().then((st) => setLive(st?.live_video_id ? { id: st.live_video_id, title: st.live_title } : null)).catch(() => undefined);
-    // Anuncios de las últimas dos semanas, arriba de todo.
     supabase.rpc('today_birthdays').then(({ data }) => setBdays((data ?? []) as typeof bdays));
     supabase.rpc('my_birthdate').then(async ({ data, error }) => {
       if (error || data) return setAskBday(false);
@@ -138,14 +158,6 @@ export default function Iglesia() {
       try { skipped = await AsyncStorage.getItem('lamies.bday.skip'); } catch { /* sin almacenamiento */ }
       setAskBday(!skipped);
     });
-    if (seesLiveOutings) teamLive().then((rows) => setOutNow(rows.length)).catch(() => undefined);
-    pastorUnread().then(setPmUnread).catch(() => undefined);
-    dmUnread().then(setDmNew).catch(() => undefined);
-    supabase.rpc('bus_live_routes').then(({ data }) => {
-      const rows = (data ?? []) as { name: string; run_id: string | null }[];
-      setBus({ routes: rows.length, live: rows.find((r) => r.run_id)?.name ?? null });
-    });
-    listAnnouncements().then((a) => setNews(a.filter((x) => Date.now() - new Date(x.created_at).getTime() < 14 * 86400000).slice(0, 3))).catch(() => undefined);
   }, [profile?.id, seesLiveOutings]);
   useFocusEffect(refresh);
   // Si la app quedó abierta de un día para el otro (o en otra pestaña del navegador), se actualiza sola.

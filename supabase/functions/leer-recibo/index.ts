@@ -14,6 +14,9 @@ Deno.serve(async (req) => {
   const user = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } });
   const { data: level } = await user.rpc('finance_level');
   if (!level || Number(level) < 2) return json({ error: 'sin_permiso' }, 403);
+  // La iglesia de ejemplo no lee recibos: cada lectura cuesta plata y a la demostración entra cualquiera.
+  const { data: demo } = await user.rpc('is_demo_user');
+  if (demo) return json({ error: 'demo' }, 403);
 
   const body = await req.json().catch(() => ({}));
   const path = String(body.path ?? '');
@@ -26,6 +29,7 @@ Deno.serve(async (req) => {
   const { data: file, error } = await admin.storage.from('finance').download(path);
   if (error || !file) return json({ error: 'archivo' }, 404);
   const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes.length > 8_000_000) return json({ error: 'archivo', detalle: 'muy_grande' }, 413);
   let bin = '';
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   const b64 = btoa(bin);

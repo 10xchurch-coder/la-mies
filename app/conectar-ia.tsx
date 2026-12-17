@@ -68,7 +68,7 @@ export default function ConectarIA() {
 
             <SectionTitle>{tx('1. Copiá este enlace')}</SectionTitle>
             <Pressable onPress={copy} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 14, borderWidth: 1.5, borderColor: colors.input, backgroundColor: colors.bgPage }}>
-              <Text selectable style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.text }}>{MCP_URL}</Text>
+              <Text selectable style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: '700', color: colors.text }}>{MCP_URL}</Text>
               <Feather name={copied ? 'check' : 'copy'} size={18} color={copied ? colors.green : colors.muted} />
             </Pressable>
 

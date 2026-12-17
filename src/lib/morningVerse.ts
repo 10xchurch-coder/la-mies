@@ -5,14 +5,16 @@ import { isoDate } from './format';
 
 const KEY = 'lamies.versiculoAlAbrir';
 
-/** true si hoy todavía no se mostró (y lo marca como mostrado). */
-export async function claimMorningVerse(): Promise<boolean> {
-  const today = isoDate(new Date());
+/** ¿Hoy ya se mostró en este teléfono? (No pregunta nada a la base.) */
+export async function morningVerseShown(): Promise<boolean> {
   try {
-    if ((await AsyncStorage.getItem(KEY)) === today) return false;
-    await AsyncStorage.setItem(KEY, today);
-    return true;
+    return (await AsyncStorage.getItem(KEY)) === isoDate(new Date());
   } catch {
-    return false;
+    return true; // sin dónde guardarlo, mejor no abrirlo en cada vuelta a la app
   }
+}
+
+/** Anota que hoy ya se mostró. */
+export async function markMorningVerseShown(): Promise<void> {
+  try { await AsyncStorage.setItem(KEY, isoDate(new Date())); } catch { /* sin almacenamiento */ }
 }
