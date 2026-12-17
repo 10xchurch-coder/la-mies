@@ -652,6 +652,13 @@ function ShareSheet({ visible, item, onVerse, onPhrase, onDevo, onThree, threeFi
                 <Feather name="chevron-right" size={18} color={colors.gray} />
               </Pressable>
             ))}
+            {/* WhatsApp sube los estados en "calidad estándar" si no se toca HD: la imagen queda borrosa. */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6, padding: 12, borderRadius: 12, backgroundColor: colors.amberSoft }}>
+              <Text style={{ fontSize: 12, fontWeight: '900', color: colors.amberText, borderWidth: 1.5, borderColor: colors.amberText, borderRadius: 4, paddingHorizontal: 4 }}>HD</Text>
+              <Text style={{ flex: 1, fontSize: 13, color: colors.amberText, fontWeight: '600', lineHeight: 18 }}>
+                {tx('Para tu estado de WhatsApp: antes de publicar, tocá "HD" arriba. Si no, WhatsApp la achica y se ve borrosa.')}
+              </Text>
+            </View>
           </>
         )}
       </View>

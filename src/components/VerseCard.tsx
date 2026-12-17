@@ -1,7 +1,7 @@
 // La tarjeta del versículo del día, al estilo de la app de la Biblia: una foto de fondo distinta cada día,
 // arriba "Versículo del día" chiquito y la cita, después el versículo y abajo la frase.
 // Sirve en la pestaña Iglesia (compacta) y a pantalla completa en el devocional (para compartir como imagen).
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -17,6 +17,14 @@ export type CardHandle = React.ComponentRef<typeof View>;
 import { BACKGROUNDS } from '../lib/backgroundColors';
 import { tx } from '@/lib/i18n';
 import { bibleOf } from '../lib/dailyVerse';
+import { VERSE_FONT, VERSE_FONT_BOLD, loadShareFonts } from '../lib/shareFonts';
+
+/** La misma letra que la imagen que se comparte (Lora, con serifa). Hasta que carga, la del teléfono. */
+function useVerseFonts(): boolean {
+  const [ok, setOk] = useState(false);
+  useEffect(() => { let live = true; loadShareFonts().then((v) => { if (live) setOk(v); }); return () => { live = false; }; }, []);
+  return ok;
+}
 export { BACKGROUNDS };
 export const BACKGROUND_NAMES = Object.keys(BACKGROUNDS);
 
@@ -53,6 +61,10 @@ export const VerseCard = forwardRef<CardHandle, {
 }>(function VerseCard({ item, church, style, compact, big, lines, hideMessage, width, height }, ref) {
   const long = item.verse.length > 220;
   const veryLong = item.verse.length > 380;
+  const fonts = useVerseFonts();
+  // Con letra propia no se pide negrita aparte: cada archivo ya trae su grosor.
+  const refFont = fonts ? { fontFamily: VERSE_FONT_BOLD, fontWeight: 'normal' as const } : null;
+  const verseFont = fonts ? { fontFamily: VERSE_FONT, fontWeight: 'normal' as const } : null;
   return (
     <View ref={ref} collapsable={false} style={[compact ? styles.compact : styles.full, style]}>
       <DayBackground background={item.background} date={item.on_date} width={width ?? (compact ? 540 : 540)} height={height ?? (compact ? 340 : 960)} />
@@ -61,11 +73,11 @@ export const VerseCard = forwardRef<CardHandle, {
           <Feather name="sun" size={compact ? 11 : 13} color="rgba(255,255,255,0.85)" />
           <Text style={[styles.label, compact && { fontSize: 10 }]}>{tx('Versículo del día')}</Text>
         </View>
-        <Text style={[styles.ref, compact && { fontSize: 17 }]}>{item.reference}</Text>
+        <Text style={[styles.ref, refFont, compact && { fontSize: 17 }]}>{item.reference}</Text>
       </View>
       <View style={{ flex: 1, justifyContent: 'center', paddingVertical: compact ? 8 : 18, gap: compact ? 8 : 18 }}>
         <Text
-          style={[styles.verse, compact && { fontSize: big ? 20 : 16, lineHeight: big ? 28 : 23 }, !compact && long && { fontSize: 21, lineHeight: 30 }, !compact && veryLong && { fontSize: 18, lineHeight: 26 }]}
+          style={[styles.verse, verseFont, compact && { fontSize: big ? 20 : 16, lineHeight: big ? 28 : 23 }, !compact && long && { fontSize: 21, lineHeight: 30 }, !compact && veryLong && { fontSize: 18, lineHeight: 26 }]}
           numberOfLines={lines ?? (compact ? (big ? 8 : 5) : undefined)}
         >
           {item.verse}
