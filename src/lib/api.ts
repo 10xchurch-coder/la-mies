@@ -52,6 +52,11 @@ export async function myProgress() {
   return ok(await supabase.rpc('my_progress'));
 }
 
+/** Mi crecimiento: discipulado, clase de miembros, asistencia y lectura por semana (solo lo mío). */
+export async function myGrowth(): Promise<import('./growth').GrowthData | null> {
+  return (ok(await supabase.rpc('my_growth')) as import('./growth').GrowthData | null) ?? null;
+}
+
 export async function churchReport(from: Date, to: Date): Promise<ChurchReport | null> {
   return ok(await supabase.rpc('church_report', { p_from: from.toISOString(), p_to: to.toISOString() }));
 }
