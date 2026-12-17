@@ -13,7 +13,7 @@ import {
   sendMinistryMessage, setMinistryPersonLeader,
 } from '@/lib/api';
 import { supabase, errorMessage, uniqueChannel } from '@/lib/supabase';
-import { fmtDateShort, fmtRelativeDay, fmtTime, isoDate } from '@/lib/format';
+import { fmtDateShort, fmtRelativeDay, fmtTime, isoDate, shortName } from '@/lib/format';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
 import type { Contact, Duty, Ministry, MinistryMember, MinistryMessage, MinistryPerson, Profile } from '@/types';
@@ -84,8 +84,8 @@ export default function MinisterioDetalle() {
   const isMember = members.some((x) => x.profile_id === profile?.id) || isLeader;
   const nameOf = (uid: string | null) => people.find((p) => p.id === uid)?.display_name ?? crew.find((c) => c.profile_id === uid)?.name ?? tx('Alguien');
   // Líderes: el principal y los colíderes marcados en "Gente" (los mismos que llevan la etiqueta Líder).
-  const leaderNames = [...new Set(crew.filter((c) => c.is_leader).map((c) => c.name.split(' ')[0])
-    .concat(m?.leader_id && !crew.some((c) => c.profile_id === m.leader_id) && people.some((p) => p.id === m.leader_id) ? [nameOf(m.leader_id).split(' ')[0]] : []))].join(', ');
+  const leaderNames = [...new Set(crew.filter((c) => c.is_leader).map((c) => shortName(c.name))
+    .concat(m?.leader_id && !crew.some((c) => c.profile_id === m.leader_id) && people.some((p) => p.id === m.leader_id) ? [shortName(nameOf(m.leader_id))] : []))].join(', ');
   const tips = useMemo(() => msgs.filter((x) => x.kind === 'recommendation'), [msgs]);
   const chat = useMemo(() => msgs.filter((x) => x.kind !== 'recommendation'), [msgs]);
   // Reacciones: mantené apretado un mensaje y elegí una carita.

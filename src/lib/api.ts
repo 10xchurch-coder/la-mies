@@ -1,4 +1,5 @@
 // Llamadas a la base, con tipos. Si algo falla, lanza un Error con mensaje legible.
+import { shortName } from './format';
 import { badgeSoon } from './notifPrefs';
 import type { PlanId } from './biblePlan';
 import { localizeDaily } from './dailyVerse';
@@ -378,7 +379,10 @@ export async function ministryMembers(ministryId?: string): Promise<MinistryMemb
 export async function ministryLeaderNames(): Promise<Record<string, string>> {
   const rows = (ok(await supabase.rpc('ministry_leader_names')) ?? []) as { ministry_id: string; names: string | null }[];
   const out: Record<string, string[]> = {};
-  for (const r of rows) for (const n of (r.names ?? '').split(', ').filter(Boolean)) (out[r.ministry_id] ??= []).includes(n) || out[r.ministry_id].push(n);
+  for (const r of rows) for (const full of (r.names ?? '').split('|')) {
+    const n = shortName(full);
+    if (n) (out[r.ministry_id] ??= []).includes(n) || out[r.ministry_id].push(n);
+  }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join(', ')]));
 }
 export async function ministryPeople(ministryId: string): Promise<MinistryPerson[]> {

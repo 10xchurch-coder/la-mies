@@ -39,3 +39,10 @@ test('reconocimientos con progreso', () => {
   assert.equal(by.one.earned, true);
   assert.equal(by.course.progress, 2);
 });
+
+import { shortName } from '../src/lib/format';
+test('nombre corto con título', () => {
+  assert.equal(shortName('Pastor Pablo Gómez'), 'Pastor Pablo');
+  assert.equal(shortName('Berenice George'), 'Berenice');
+  assert.equal(shortName('  '), '');
+});

@@ -292,3 +292,11 @@ export function maskDateAR(next: string, prev = ''): string {
   }
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
 }
+
+const TITLES = new Set(['pastor', 'pastora', 'pr', 'pr.', 'ps', 'ps.', 'hno', 'hno.', 'hna', 'hna.', 'hermano', 'hermana', 'diacono', 'diácono', 'misionero', 'misionera', 'evangelista']);
+/** Nombre corto para mostrar: el primer nombre, pero con el título si lo tiene ("Pastor Pablo", no "Pastor"). */
+export function shortName(full: string | null | undefined): string {
+  const w = (full ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return '';
+  return w.length > 1 && TITLES.has(w[0].toLowerCase()) ? `${w[0]} ${w[1]}` : w[0];
+}
