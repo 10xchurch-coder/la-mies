@@ -1,6 +1,6 @@
 // Lo que va y viene de la base para: orden del culto, oraciones respondidas, lección de cada clase,
 // versículos de memoria, caja de preguntas y la lista de mis apuntes de prédicas.
-import { supabase } from './supabase';
+import { supabase, localUser } from './supabase';
 import { cleanItems, type PlanItem, type ServicePlan } from './servicePlan';
 import type { MemoryVerse, VerseDone } from './verses';
 import { tx } from './i18n';
@@ -110,14 +110,14 @@ export async function questionsList(): Promise<QuestionRow[]> {
 export async function askQuestion(body: string, anonymous: boolean): Promise<void> {
   let user_id: string | null = null;
   if (!anonymous) {
-    const { data } = await supabase.auth.getUser();
+    const { data } = await localUser();
     user_id = data.user?.id ?? null;
     if (!user_id) throw new Error(tx('Sin sesión'));
   }
   ok(await supabase.from('bible_questions').insert({ body, user_id }));
 }
 export async function answerQuestion(id: string, answered: boolean, answer: string | null): Promise<void> {
-  const { data } = await supabase.auth.getUser();
+  const { data } = await localUser();
   ok(await supabase.from('bible_questions').update(
     answered ? { status: 'answered', answer, answered_by: data.user?.id ?? null, answered_at: new Date().toISOString() } : { status: 'new', answered_at: null },
   ).eq('id', id));
@@ -129,7 +129,7 @@ export async function removeQuestion(id: string): Promise<void> {
 // ---------- Mis apuntes de prédicas ----------
 export type MySermonNote = { sermon_id: string; answers: string[]; notes: string | null; updated_at: string; title: string; preached_on: string | null; preacher: string | null; notes_outline: string | null };
 export async function mySermonNotesList(): Promise<MySermonNote[]> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const r = await supabase.from('sermon_notes').select('sermon_id, answers, notes, updated_at, sermons(title, preached_on, preacher, notes_outline)')
     .eq('user_id', u.user?.id ?? '').order('updated_at', { ascending: false }).limit(300);
   if (r.error) throw r.error;

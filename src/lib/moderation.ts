@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { showActions } from '@/components/ActionSheet';
-import { supabase, errorMessage } from './supabase';
+import { supabase, errorMessage, localUser } from './supabase';
 import { tx } from './i18n';
 
 export type ReportKind = 'comment' | 'prayer' | 'ministry_message' | 'announcement' | 'church_chat' | 'outing_chat' | 'group_message';
@@ -11,7 +11,7 @@ export type ReportKind = 'comment' | 'prayer' | 'ministry_message' | 'announceme
 const REASONS = ['Ofensivo o irrespetuoso', 'Contenido inapropiado', 'Información privada de otra persona', 'Spam o engaño', 'Otro motivo'];
 
 async function report(kind: ReportKind, targetId: string, authorId: string | null, excerpt: string, reason: string) {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const church = (await supabase.from('profiles').select('church_id').eq('id', u.user?.id ?? '').maybeSingle()).data?.church_id;
   const { error } = await supabase.from('content_reports').insert({ church_id: church, kind, target_id: targetId, author_id: authorId, excerpt: excerpt.slice(0, 300), reason });
   if (error) throw error;

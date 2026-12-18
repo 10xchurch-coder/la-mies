@@ -1,6 +1,6 @@
 // Lo que la persona marca en su Biblia: resaltados de color, notas y versículos guardados.
 // Va por libro, capítulo y versículo (no por versión): se ve igual en cualquier versión.
-import { supabase } from './supabase';
+import { supabase, localUser } from './supabase';
 import { tx } from './i18n';
 
 export type BibleMark = { book: number; chapter: number; verse: number; color: string | null; note: string | null; saved: boolean; underline?: boolean; updated_at?: string };
@@ -23,7 +23,7 @@ export async function setMarks(book: number, chapter: number, current: Record<nu
     if (m.note != null && !m.note.trim()) m.note = null;
     if (!m.color && !m.note && !m.saved) { del.push(verse); delete next[verse]; } else { up.push(m); next[verse] = m; }
   }
-  const { data } = await supabase.auth.getUser();
+  const { data } = await localUser();
   const me = data.user?.id;
   if (!me) throw new Error(tx('Sin sesión'));
   if (up.length) {

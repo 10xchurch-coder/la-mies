@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Platform, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { socialLinks } from '@/lib/social';
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { cameFromTab } from '@/lib/navTrail';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -129,7 +130,8 @@ export default function Iglesia() {
 
     const hoy = new Date();
     const key = `${isoDate(hoy)}|${profile?.id ?? ''}`; // otro día u otra cuenta: se pide todo
-    if (lastFull.current.key === key && Date.now() - lastFull.current.at < 20_000) return;
+    // Solo se saltea al saltar de pestaña en pestaña: si se vuelve de una pantalla (donde se pudo cambiar algo), se pide todo.
+    if (cameFromTab('/iglesia') && lastFull.current.key === key && Date.now() - lastFull.current.at < 20_000) return;
     lastFull.current = { at: Date.now(), key };
     // "Esta semana te toca": solo hasta el domingo de esta semana (antes mostraba las próximas 3 semanas).
     const domingo = isoDate(addDays(hoy, (7 - hoy.getDay()) % 7));

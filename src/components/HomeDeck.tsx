@@ -10,6 +10,7 @@ import { Feather } from '@expo/vector-icons';
 import { EventImage } from '@/components/EventImage';
 import { listCancellations, listEvents, listServices } from '@/lib/api';
 import { announcementCards, cheer, customCards, isoLocal, weekCard, type DeckCard, type HomeCardRow } from '@/lib/homeDeck';
+import { cameFromTab } from '@/lib/navTrail';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/store/auth';
 import { guessImageKey } from '@/lib/eventImages';
@@ -125,10 +126,16 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
   const fresh = () => { dragRef.current = new Animated.Value(0); };
 
   // Se arma con el calendario; se vuelve a armar al volver a la pantalla (por si ya pasó una actividad).
+  const lastLoad = useRef({ at: 0, day: '' });
   const load = useCallback(() => {
     const t = new Date();
     setNow(t);
     if (!events) { setCards([]); return; }
+    // Saltar de pestaña en pestaña no vuelve a pedir el calendario (como mucho cada 20 segundos).
+    // Si se vuelve de una pantalla abierta encima (donde se pudo cambiar una tarjeta o un evento), sí se pide.
+    const day = isoLocal(t);
+    if (cameFromTab('/iglesia') && lastLoad.current.day === day && t.getTime() - lastLoad.current.at < 20_000) return;
+    lastLoad.current = { at: t.getTime(), day };
     // Las tarjetas propias de la iglesia (si todavía no existe la tabla, no pasa nada).
     const own = supabase.from('home_cards').select('id, title, body, image_key, photo_path, event_id, starts_on, ends_on, sort_order, active')
       .then(({ data }) => (data ?? []) as HomeCardRow[], () => [] as HomeCardRow[]);

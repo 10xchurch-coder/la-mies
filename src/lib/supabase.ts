@@ -45,6 +45,18 @@ if (Platform.OS !== 'web') {
   });
 }
 
+/** Quién soy, sin ir al servidor: sale de la sesión guardada en el teléfono.
+ *  `auth.getUser()` le pregunta al servidor cada vez (unos 300 ms antes de cada lectura, y sin señal falla).
+ *  La base igual revisa quién soy en cada pedido; esto es solo para saber mi id. Misma forma que `getUser()`. */
+export async function localUser(): Promise<{ data: { user: { id: string } | null } }> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return { data: { user: data.session?.user ? { id: data.session.user.id } : null } };
+  } catch {
+    return { data: { user: null } };
+  }
+}
+
 /** Mensaje legible para mostrar en pantalla. */
 export function errorMessage(e: unknown): string {
   if (!e) return tx('Error desconocido');

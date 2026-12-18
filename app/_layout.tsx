@@ -10,6 +10,7 @@ import { ActionSheetHost } from '@/components/ActionSheet';
 import { RulesGate } from '@/components/RulesGate';
 import { syncPlanReminders } from '@/lib/planReminder';
 import { Stack, usePathname, useRootNavigationState, useRouter, useSegments, type Href } from 'expo-router';
+import { notePath } from '@/lib/navTrail';
 import { featureInfo, featureOfPath, pathOn } from '@/lib/features';
 import { setChurchBible } from '@/lib/bible';
 import { setDailyVerseWritten } from '@/lib/dailyVerse';
@@ -169,6 +170,7 @@ function Gate() {
   const { loading, session, realPerms: perms, church, can, profile } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  notePath(pathname); // de dónde se viene: las pestañas lo usan para no pedir todo de nuevo al saltar de una a otra
   // La Biblia que permite la iglesia: se deja lista antes de dibujar cualquier pantalla.
   setChurchBible(church?.bible ?? null);
   setDailyVerseWritten(church?.daily_verse_written);

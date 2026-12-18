@@ -5,7 +5,7 @@ import type { PlanId } from './biblePlan';
 import { localizeDaily } from './dailyVerse';
 import type { PanelDetail } from './outings';
 import type { FollowContext } from './followWhy';
-import { supabase, errorMessage } from './supabase';
+import { supabase, errorMessage, localUser } from './supabase';
 import type { Bbox } from './geo';
 import type { FamilyMember, FamilyRole } from './families';
 import type {
@@ -131,7 +131,7 @@ export async function listGroups(): Promise<Group[]> {
 }
 
 export async function mySessions(): Promise<Session[]> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) return [];
   return ok(await supabase.from('sessions').select('*').eq('user_id', u.user.id).order('started_at', { ascending: false }).limit(60)) ?? [];
 }
@@ -153,7 +153,7 @@ export async function getTraining(id: string): Promise<TrainingItem | null> {
 }
 
 export async function updateProfile(patch: Partial<Profile>): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) throw new Error(tx('No hay sesión'));
   ok(await supabase.from('profiles').update(patch).eq('id', u.user.id));
 }
@@ -646,7 +646,7 @@ export async function rsvpRows(): Promise<{ event_id: string; occurs_on: string;
   return ok(await supabase.from('event_rsvps').select('event_id, occurs_on, user_id').limit(5000)) ?? [];
 }
 export async function setRsvp(eventId: string, on: string, going: boolean): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (going) ok(await supabase.from('event_rsvps').upsert({ event_id: eventId, occurs_on: on, user_id: u.user?.id }, { onConflict: 'event_id,user_id,occurs_on' }));
   else ok(await supabase.from('event_rsvps').delete().eq('event_id', eventId).eq('occurs_on', on).eq('user_id', u.user?.id ?? ''));
 }
@@ -656,7 +656,7 @@ export async function prayerList(): Promise<PrayerRow[]> {
   return ok(await supabase.rpc('prayer_list')) ?? [];
 }
 export async function addPrayer(body: string, visibility: PrayerRow['visibility'], people: string[], anonymous: boolean, category: 'salud' | 'salvacion' | 'otro' = 'otro', urgent = false): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   // "Urgente": el día lo pone la base (el de la iglesia); acá solo se marca.
   const row: Record<string, unknown> = { body, visibility, people, anonymous, user_id: u.user?.id, category };
   if (urgent && visibility === 'church') row.urgent_on = new Date().toISOString().slice(0, 10);
@@ -668,7 +668,7 @@ export async function prayerUrgentToday(): Promise<UrgentPrayer[]> {
   return ok(await supabase.rpc('prayer_urgent_today')) ?? [];
 }
 export async function setPrayed(id: string, prayed: boolean): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (prayed) ok(await supabase.from('prayer_prayed').upsert({ request_id: id, user_id: u.user?.id }, { onConflict: 'request_id,user_id' }));
   else ok(await supabase.from('prayer_prayed').delete().eq('request_id', id).eq('user_id', u.user?.id ?? ''));
 }
@@ -684,7 +684,7 @@ export async function listAnnouncements(): Promise<Announcement[]> {
   return ok(await supabase.from('announcements').select('*').order('created_at', { ascending: false }).limit(100)) ?? [];
 }
 export async function sendAnnouncement(a: Pick<Announcement, 'title' | 'body' | 'audience'> & { ministry_id?: string | null; group_id?: string | null }): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   ok(await supabase.from('announcements').insert({ ...a, author_id: u.user?.id }));
 }
 export async function deleteAnnouncement(id: string): Promise<void> {
@@ -693,11 +693,11 @@ export async function deleteAnnouncement(id: string): Promise<void> {
 
 // Apuntes de la prédica
 export async function mySermonNotes(sermonId: string): Promise<{ answers: string[]; notes: string | null } | null> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   return ok(await supabase.from('sermon_notes').select('answers, notes').eq('sermon_id', sermonId).eq('user_id', u.user?.id ?? '').maybeSingle()) as { answers: string[]; notes: string | null } | null;
 }
 export async function saveSermonNotes(sermonId: string, answers: string[], notes: string | null): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   ok(await supabase.from('sermon_notes').upsert({ sermon_id: sermonId, user_id: u.user?.id, answers, notes, updated_at: new Date().toISOString() }, { onConflict: 'sermon_id,user_id' }));
 }
 
@@ -706,7 +706,7 @@ export async function suggestionsList(): Promise<SuggestionRow[]> {
   return ok(await supabase.rpc('suggestions_list')) ?? [];
 }
 export async function addSuggestion(body: string, anonymous: boolean): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   ok(await supabase.from('suggestions').insert({ body, anonymous, user_id: u.user?.id }));
 }
 /** Borra una sugerencia (el pastor o la secretaría, o quien la escribió). */
@@ -780,7 +780,7 @@ export async function directoryList(): Promise<DirectoryRow[]> {
   return ok(await supabase.rpc('directory_list')) ?? [];
 }
 export async function setDirectoryVisible(visible: boolean): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   ok(await supabase.from('profiles').update({ directory_visible: visible }).eq('id', u.user?.id ?? ''));
 }
 export async function setProfileTitle(profileId: string, title: string): Promise<void> {
@@ -891,7 +891,7 @@ export async function finCategories(): Promise<import('@/types').FinCategory[]> 
   return ok(await supabase.from('fin_categories').select('*').eq('active', true).order('sort_order')) ?? [];
 }
 export async function addFinCategory(name: string, direction: 'in' | 'out'): Promise<import('@/types').FinCategory> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const church = (await supabase.from('profiles').select('church_id').eq('id', u.user?.id ?? '').maybeSingle()).data?.church_id;
   return ok(await supabase.from('fin_categories').insert({ church_id: church, name, direction, sort_order: 80 }).select('*').single()) as import('@/types').FinCategory;
 }
@@ -910,7 +910,7 @@ export async function finEntry(id: string): Promise<import('@/types').FinEntry |
   return r ? num(r, ['amount']) : null;
 }
 export async function saveFinEntry(e: Partial<import('@/types').FinEntry> & Pick<import('@/types').FinEntry, 'on_date' | 'kind' | 'fund_id' | 'amount'>): Promise<string> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const church = (await supabase.from('profiles').select('church_id').eq('id', u.user?.id ?? '').maybeSingle()).data?.church_id;
   const row = {
     on_date: e.on_date, kind: e.kind, fund_id: e.fund_id, to_fund_id: e.kind === 'transfer' ? e.to_fund_id : null,
@@ -940,7 +940,7 @@ export async function finMonthsWithFiles(): Promise<{ month: string; n: number }
   return [...m.entries()].map(([month, n]) => ({ month, n })).sort((a, b) => b.month.localeCompare(a.month));
 }
 export async function addFinAttachment(a: { entry_id: string | null; month: string; path: string; kind: 'receipt' | 'bank_screen' | 'other'; file_name?: string | null; note?: string | null }): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const church = (await supabase.from('profiles').select('church_id').eq('id', u.user?.id ?? '').maybeSingle()).data?.church_id;
   ok(await supabase.from('fin_attachments').insert({ ...a, church_id: church }));
 }
@@ -1003,7 +1003,7 @@ export async function finRecurring(): Promise<FinRecurring[]> {
 export async function saveFinRecurring(r: Partial<FinRecurring> & { from_fund_id: string; to_fund_id: string; amount: number; day: number }): Promise<void> {
   const row = { from_fund_id: r.from_fund_id, to_fund_id: r.to_fund_id, amount: r.amount, day: r.day, description: r.description ?? null, active: r.active ?? true };
   if (r.id) { ok(await supabase.from('fin_recurring').update(row).eq('id', r.id)); return; }
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   const church = (await supabase.from('profiles').select('church_id').eq('id', u.user?.id ?? '').maybeSingle()).data?.church_id;
   ok(await supabase.from('fin_recurring').insert({ ...row, church_id: church }));
 }
@@ -1034,33 +1034,33 @@ export async function liveNotes(video: string): Promise<string> {
   return (data as { body: string } | null)?.body ?? '';
 }
 export async function saveLiveNotes(video: string, body: string): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   ok(await supabase.from('live_notes').upsert({ user_id: u.user?.id, video_id: video, body, updated_at: new Date().toISOString() }, { onConflict: 'user_id,video_id' }));
 }
 
 // ---------- Plan de lectura de la Biblia (uno por persona) ----------
 export type BiblePlanRow = { plan: PlanId; started_on: string; done: number[] };
 export async function myBiblePlan(): Promise<BiblePlanRow | null> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) return null;
   const { data, error } = await supabase.from('bible_plans').select('plan, started_on, done').eq('profile_id', u.user.id).maybeSingle();
   if (error) throw error;
   return (data as BiblePlanRow | null) ?? null;
 }
 export async function startBiblePlan(plan: PlanId, startedOn: string): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) throw new Error(tx('Tenés que entrar con tu cuenta.'));
   ok(await supabase.from('bible_plans').upsert({ profile_id: u.user.id, plan, started_on: startedOn, done: [], updated_at: new Date().toISOString() }, { onConflict: 'profile_id' }));
   import('./planReminder').then((m) => m.syncPlanReminders({ plan, started_on: startedOn, done: [] })).catch(() => undefined);
 }
 export async function saveBiblePlanDone(done: number[]): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) return;
   ok(await supabase.from('bible_plans').update({ done: [...new Set(done)].sort((a, b) => a - b), updated_at: new Date().toISOString() }).eq('profile_id', u.user.id));
   import('./planReminder').then((m) => m.syncPlanReminders()).catch(() => undefined);
 }
 export async function stopBiblePlan(): Promise<void> {
-  const { data: u } = await supabase.auth.getUser();
+  const { data: u } = await localUser();
   if (!u.user) return;
   ok(await supabase.from('bible_plans').delete().eq('profile_id', u.user.id));
   import('./planReminder').then((m) => m.syncPlanReminders(null)).catch(() => undefined);
