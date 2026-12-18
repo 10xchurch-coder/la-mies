@@ -331,7 +331,7 @@ export default function Ninos() {
               {nfcBuilt ? <Button title={tx('Leer el chip del adulto')} icon="radio" variant="outline" onPress={chip} /> : null}
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                 <TextInput value={outCode} onChangeText={(v) => setOutCode(v.replace(/\D/g, '').slice(0, 4))} placeholder={tx('Código')} placeholderTextColor={colors.muted} keyboardType="number-pad" accessibilityLabel={tx('Código del adulto')} onSubmitEditing={byCode}
-                  style={{ flex: 1, height: 52, borderRadius: 12, borderWidth: 1, borderColor: colors.input, paddingHorizontal: 16, fontSize: 24, fontWeight: '800', letterSpacing: 6, color: colors.text }} />
+                  style={{ flex: 1, minWidth: 0, height: 52, borderRadius: 12, borderWidth: 1, borderColor: colors.input, paddingHorizontal: 16, fontSize: 24, fontWeight: '800', letterSpacing: 6, color: colors.text }} />
                 <Button title={tx('Comparar')} icon="check" onPress={byCode} loading={busy} />
               </View>
               <Button title={tx('Cancelar')} variant="ghost" small onPress={() => { setPicking(null); setScan(false); }} />
