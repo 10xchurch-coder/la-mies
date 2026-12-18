@@ -218,8 +218,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<AuthState>(
     () => {
       const asMember = viewAsMember && canSwitchView;
-      // Mirando como miembro: sin rol especial, sin permisos sueltos y sin rol de finanzas.
-      const shownProfile = asMember && profile ? { ...profile, role: 'member', extra_roles: [], finance_role: null } as Profile : profile;
+      // Mirando como miembro: sin rol especial, sin permisos sueltos, sin rol de finanzas y sin ser de la red de iglesias.
+      const shownProfile = asMember && profile ? { ...profile, role: 'member', extra_roles: [], finance_role: null, is_network_admin: false } as Profile : profile;
       const perms = asMember ? permsOf(shownProfile) : realPerms;
       return {
         loading,

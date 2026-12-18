@@ -3,7 +3,7 @@ import React, { useCallback, useState } from 'react';
 import { Alert, Pressable, Switch, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Header, Screen } from '@/components/Screen';
-import { Card, Loading, SectionTitle, Tag } from '@/components/ui';
+import { Card, Empty, Loading, SectionTitle, Tag } from '@/components/ui';
 import { getProfile } from '@/lib/api';
 import { PERM_GROUPS, isTopRole, roleLabel, type Perm } from '@/lib/perms';
 import { errorMessage, supabase } from '@/lib/supabase';
@@ -20,9 +20,12 @@ export default function Permisos() {
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState<string | null>(null);
 
+  const [missing, setMissing] = useState(false);
+
   const load = useCallback(() => {
-    if (!id) return;
-    getProfile(id).then(setP).catch(() => undefined);
+    // Sin persona (enlace roto) o si ya no está: se avisa. Antes quedaba la ruedita para siempre, sin botón para volver.
+    if (!id) { setMissing(true); return; }
+    getProfile(id).then((x) => { if (x) { setP(x); setMissing(false); } else setMissing(true); }).catch(() => setMissing(true));
     supabase.rpc('church_permissions').then(({ data }) => {
       const row = ((data ?? []) as { profile_id: string; perms: string[]; overrides: Record<string, boolean> }[]).find((r) => r.profile_id === id);
       setPerms(row?.perms ?? []);
@@ -31,7 +34,9 @@ export default function Permisos() {
   }, [id]);
   useFocusEffect(load);
 
-  if (!p) return <Loading />;
+  if (!p) return missing
+    ? <View style={{ flex: 1, backgroundColor: colors.bg }}><Header title={tx('Permisos')} back /><Empty icon="user-x" title={tx('No se encontró.')} /></View>
+    : <Loading />;
   const locked = !isAdmin || (isTopRole(p.role) && !isTopRole(me?.role));
   const base = permsOf({ ...p });
 

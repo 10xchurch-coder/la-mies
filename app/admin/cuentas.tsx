@@ -7,6 +7,7 @@ import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Empty, Loading, Tag } from '@/components/ui';
 import { accountsOverview, setAccountDisabled } from '@/lib/api';
+import { isNewAccount, NEW_ACCOUNT_DAYS } from '@/lib/accounts';
 import { ROLE_LABEL, fmtRelativeDay } from '@/lib/format';
 import { WEB_URL } from '@/lib/share';
 import { supabase, errorMessage } from '@/lib/supabase';
@@ -58,6 +59,7 @@ export default function Cuentas() {
   const s = norm(q.trim());
   const shown = rows.filter((r) => !s || norm(r.display_name).includes(s) || norm(r.email).includes(s));
   const with2fa = rows.filter((r) => r.has_mfa).length;
+  const fresh = rows.filter((r) => isNewAccount(r) && r.id !== profile?.id).length;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -73,6 +75,16 @@ export default function Cuentas() {
             {tx('Si alguien no puede entrar: mandale el correo para cambiar la contraseña. Si perdió el teléfono con la app de autenticación, pedile que entre con el correo nuevo y ahí la vuelva a activar; si no puede, avisá a La Mies.{pl}', { pl: isAdmin ? tx(' Desactivar una cuenta la deja sin acceso al instante (por ejemplo, un teléfono robado).') : '' })}
           </Text>
         </Card>
+        {fresh && isAdmin ? (
+          <Card style={{ flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: colors.greenSoft, borderColor: colors.greenSoft }}>
+            <Feather name="user-plus" size={20} color={colors.greenText} />
+            <Text style={{ flex: 1, fontSize: 13, color: colors.text, lineHeight: 18 }}>
+              {fresh === 1
+                ? tx('1 cuenta nueva en los últimos {d} días. Está arriba de todo. Cualquiera que tenga el código de la iglesia puede entrar: si no la conocés, tocá "Desactivar".', { d: NEW_ACCOUNT_DAYS })
+                : tx('{n} cuentas nuevas en los últimos {d} días. Están arriba de todo. Cualquiera que tenga el código de la iglesia puede entrar: si no conocés a alguien, tocá "Desactivar".', { n: fresh, d: NEW_ACCOUNT_DAYS })}
+            </Text>
+          </Card>
+        ) : null}
         {!shown.length ? (
           <Empty icon="users" title={tx('No hay cuentas')} />
         ) : (
@@ -86,6 +98,7 @@ export default function Cuentas() {
                 <Tag text={ROLE_LABEL[r.role]} tone={r.role === 'admin' ? 'green' : r.role === 'secretary' || r.role === 'captain' ? 'blue' : 'gray'} />
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                {isNewAccount(r) && r.joined_at ? <Tag text={tx('Cuenta nueva · {cuando}', { cuando: fmtRelativeDay(r.joined_at) })} tone="blue" /> : null}
                 <Tag text={r.has_mfa ? tx('Dos pasos: sí') : tx('Dos pasos: no')} tone={r.has_mfa ? 'green' : 'amber'} />
                 {r.disabled_at ? <Tag text={tx('Desactivada')} tone="red" /> : null}
                 {r.deletion_requested_at ? <Tag text={tx('Pidió eliminar su cuenta {fmtRelativeDay}', { fmtRelativeDay: fmtRelativeDay(r.deletion_requested_at) })} tone="red" /> : null}

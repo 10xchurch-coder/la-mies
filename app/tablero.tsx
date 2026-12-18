@@ -95,7 +95,9 @@ export default function Tablero() {
                     {r.display_name} {r.user_id === session?.user.id ? <Text style={{ color: colors.muted, fontWeight: '500' }}>{tx('(vos)')}</Text> : null}
                   </Text>
                   <Text style={{ fontSize: 12, color: colors.muted }}>
-                    {tx('{presentations} con el evangelio · {promises} promesas', { presentations: r.presentations, promises: r.promises })}
+                    {r.came > 0
+                      ? tx('{presentations} con el evangelio · {promises} promesas · {came} vinieron a la iglesia', { presentations: r.presentations, promises: r.promises, came: r.came })
+                      : tx('{presentations} con el evangelio · {promises} promesas', { presentations: r.presentations, promises: r.promises })}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{r.points}</Text>
@@ -106,7 +108,7 @@ export default function Tablero() {
           )}
         </Card>
         <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center', lineHeight: 17 }}>
-          {tx('Puntos: presentación {presentation} · promesa {promise} · vino a la iglesia {came}. Las cuadras caminadas no suman. Bautismos y discipulado se cuentan pero no dan puntos.', { presentation: POINTS.presentation, promise: POINTS.promise, came: POINTS.came })}
+          {tx('Puntos: presentación {presentation} · promesa {promise} · vino a la iglesia {came}. "Vino a la iglesia" es alguien con quien hablaste (lo anotaste) y que después vino. Las cuadras caminadas no suman. Bautismos y discipulado se cuentan pero no dan puntos.', { presentation: POINTS.presentation, promise: POINTS.promise, came: POINTS.came })}
         </Text>
       </Screen>
     </View>

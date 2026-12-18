@@ -23,7 +23,9 @@ export default function Verso() {
   const member = !!session && !!profile?.church_id;
 
   useEffect(() => {
-    if (loading || !member || !place) return;
+    if (loading || !member) return;
+    // Enlace roto (sin libro o con uno que no existe): a la Biblia. Antes quedaba una pantalla en blanco, sin forma de salir.
+    if (!place) { router.replace('/biblia' as never); return; }
     router.replace({ pathname: '/biblia/leer', params: { libro: String(place.book), cap: String(place.chapter), ...(verse ? { ver: String(verse) } : {}), ...(p.v ? { v: p.v } : {}) } } as never);
   }, [loading, member, place, verse, p.v, router]);
 

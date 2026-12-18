@@ -6,6 +6,7 @@ import { localizeDaily } from './dailyVerse';
 import type { PanelDetail } from './outings';
 import type { FollowContext } from './followWhy';
 import { supabase, errorMessage, localUser } from './supabase';
+import { sortAccounts } from './accounts';
 import type { Bbox } from './geo';
 import type { FamilyMember, FamilyRole } from './families';
 import type {
@@ -534,16 +535,17 @@ export async function readingBoard(): Promise<ReadingBoardRow[]> {
 }
 
 export async function accountsOverview(): Promise<AccountRow[]> {
-  const [rows, reqs] = await Promise.all([
+  const [rows, reqs, joined] = await Promise.all([
     supabase.rpc('accounts_overview'),
     supabase.rpc('account_deletion_requests'),
+    // Cuándo entró cada uno: para mostrar arriba las cuentas nuevas (cualquiera que tenga el código de la iglesia puede entrar).
+    supabase.from('profiles').select('id, created_at'),
   ]);
   const list = (ok(rows) ?? []) as AccountRow[];
   // Si la función de pedidos todavía no existe en la base, se sigue sin ese dato.
   const pending = new Map(((reqs.data ?? []) as { id: string; deletion_requested_at: string }[]).map((r) => [r.id, r.deletion_requested_at]));
-  return list
-    .map((r) => ({ ...r, deletion_requested_at: pending.get(r.id) ?? null }))
-    .sort((a, b) => (b.deletion_requested_at ? 1 : 0) - (a.deletion_requested_at ? 1 : 0));
+  const since = new Map(((joined.data ?? []) as { id: string; created_at: string }[]).map((r) => [r.id, r.created_at]));
+  return sortAccounts(list.map((r) => ({ ...r, deletion_requested_at: pending.get(r.id) ?? null, joined_at: since.get(r.id) ?? null })));
 }
 
 export async function setAccountDisabled(userId: string, disabled: boolean): Promise<void> {

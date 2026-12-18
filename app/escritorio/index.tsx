@@ -117,7 +117,6 @@ export default function DeskHome() {
   const absent3 = (absences ?? []).filter((a) => (a.weeks_missed ?? 1) >= 3);
   const absentRest = (absences ?? []).filter((a) => (a.weeks_missed ?? 1) < 3);
   const absentShown = [...absent3, ...absentRest].slice(0, 7);
-  const overdue = tasks.filter((t) => t.overdue).length;
 
   const twoCols = width >= 1250;
   const kpiBasis = width >= 900 ? '23%' : '46%';
@@ -249,17 +248,25 @@ export default function DeskHome() {
           <Panel title={tx('Para atender')}>
             {on('seguimiento') ? (() => {
               // Por persona y por su paso más urgente (igual que en "Para seguir").
-              const by = new Map<string, string[]>();
-              for (const t of tasks) by.set(t.contact_id, [...(by.get(t.contact_id) ?? []), t.kind]);
-              const n = (pick: (k: string[]) => boolean) => [...by.values()].filter(pick).length;
+              // "Con atraso" se cuenta en cada renglón, por persona. (Antes el total de TODOS los recordatorios atrasados
+              // salía pegado al primer renglón: "15 vinieron por primera vez · 39 atrasadas", y no se entendía.)
+              const by = new Map<string, { kinds: string[]; late: boolean }>();
+              for (const t of tasks) {
+                const x = by.get(t.contact_id) ?? { kinds: [], late: false };
+                x.kinds.push(t.kind);
+                if (t.overdue) x.late = true;
+                by.set(t.contact_id, x);
+              }
+              const n = (pick: (k: string[]) => boolean) => { const rows = [...by.values()].filter((x) => pick(x.kinds)); return { n: rows.length, late: rows.filter((x) => x.late).length }; };
               const first = n((k) => k.includes('call'));
               const again = n((k) => !k.includes('call') && k.includes('write2'));
               const visit = n((k) => !k.includes('call') && !k.includes('write2'));
+              const late = (x: { late: number }) => (x.late ? tx('{n} con atraso', { n: x.late }) : undefined);
               return (
                 <>
-                  <Todo icon="user-plus" n={first} text={tx('vinieron por primera vez: mandarles la bienvenida')} extra={overdue ? tx('{overdue} atrasadas', { overdue }) : undefined} onPress={() => router.push('/seguimiento')} />
-                  {again ? <Todo icon="repeat" n={again} text={tx('volvieron otra semana: escribirles y coordinar visita')} onPress={() => router.push('/seguimiento')} /> : null}
-                  {visit ? <Todo icon="home" n={visit} text={tx('para visitar en su casa')} onPress={() => router.push('/seguimiento')} /> : null}
+                  <Todo icon="user-plus" n={first.n} text={tx('vinieron por primera vez: mandarles la bienvenida')} extra={late(first)} onPress={() => router.push('/seguimiento')} />
+                  {again.n ? <Todo icon="repeat" n={again.n} text={tx('volvieron otra semana: escribirles y coordinar visita')} extra={late(again)} onPress={() => router.push('/seguimiento')} /> : null}
+                  {visit.n ? <Todo icon="home" n={visit.n} text={tx('para visitar en su casa')} extra={late(visit)} onPress={() => router.push('/seguimiento')} /> : null}
                 </>
               );
             })() : null}

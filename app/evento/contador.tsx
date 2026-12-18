@@ -35,8 +35,10 @@ export default function Contador() {
     return () => clearInterval(t);
   }, [tick]));
 
-  if (ev === undefined || (live === undefined && !late)) return <Loading />;
+  // Primero se mira si el evento existe: si lo borraron (o el enlace está roto), antes quedaba la ruedita para siempre.
+  if (ev === undefined) return <Loading />;
   if (!ev) return <View style={{ flex: 1, backgroundColor: colors.bg }}><Header title={tx('Contador en vivo')} back /><Empty icon="calendar" title={tx('Este evento ya no está')} /></View>;
+  if (live === undefined && !late) return <Loading />;
   if (live === null) return <View style={{ flex: 1, backgroundColor: colors.bg }}><Header title={tx('Contador en vivo')} back /><Empty icon="lock" title={tx('Sin permiso para ver la puerta')} text={tx('Lo ven los que atienden la puerta y los organizadores del evento.')} /></View>;
 
   const big = width >= 700;

@@ -57,7 +57,7 @@ export function greeting(d = new Date()): string {
 
 export default function Iglesia() {
   const router = useRouter();
-  const { profile, church, isStaff, isLeader, financeLevel, can, perms } = useAuth();
+  const { profile, church, isStaff, isLeader, financeLevel, can, perms, viewAsMember } = useAuth();
   const centralRole = useCentralRole();
   const extras = useChurchExtras();
   const [live, setLive] = useState<{ id: string; title: string | null } | null>(null);
@@ -276,7 +276,7 @@ export default function Iglesia() {
         { icon: 'flag', label: tx('Primeros pasos'), to: '/admin/alta' as Href, show: extras.is_new && can('admin.iglesia') },
         { icon: 'life-buoy', label: tx('Pedir ayuda a La Mies'), to: '/admin/ayuda' as Href, show: can('admin.iglesia') || can('admin.permisos') },
         { icon: 'globe', label: tx('Iglesias de la red'), to: '/admin/red' as Href, show: !!profile?.is_network_admin },
-        { icon: 'grid', label: tx('La Mies Central'), to: '/central' as Href, show: !!centralRole },
+        { icon: 'grid', label: tx('La Mies Central'), to: '/central' as Href, show: !!centralRole && !viewAsMember },
       ],
     },
   ];
@@ -298,6 +298,11 @@ export default function Iglesia() {
   const moveGroup = (title: string, dir: -1 | 1) => setMenu({ ...menu, groups: moved(groupTitles, title, dir) });
   const isClosed = (title: string) => !edit && title !== FAV && (menu.fold[title] ?? !!meta.get(title)?.closed);
   const toggleFold = (title: string) => setMenu({ ...menu, fold: { ...menu.fold, [title]: !isClosed(title) } });
+  // Los ejemplos del buscador salen de lo que ESTA persona puede abrir (antes decía "asistencia, finanzas, sorteos" a todos,
+  // y un hermano sin esos botones buscaba "finanzas" y no encontraba nada). Una palabra corta de cada uno de los dos primeros grupos.
+  const examples = gated.map((g) => g.tiles.filter((t) => t.show && !/\s/.test(t.label)).map((t) => t.label.toLowerCase()).sort((x, y) => x.length - y.length)[0])
+    .filter(Boolean).slice(0, 2);
+  const searchHint = examples.length === 2 ? tx('Buscar en la app: {a}, {b}…', { a: examples[0], b: examples[1] }) : tx('Buscar en la app');
   const q = norm(find.trim());
   const found = q ? gated.flatMap((g) => g.tiles).filter((t) => t.show && norm(t.label).includes(q)) : [];
   const renderTile = (t: Tile, title: string, ti: number, count: number) => {
@@ -340,7 +345,7 @@ export default function Iglesia() {
       ) : (
         <View style={styles.search}>
           <Feather name="search" size={18} color={colors.muted} />
-          <TextInput value={find} onChangeText={setFind} placeholder={tx('Buscar en la app: asistencia, finanzas, sorteos…')} placeholderTextColor={colors.muted}
+          <TextInput value={find} onChangeText={setFind} placeholder={searchHint} placeholderTextColor={colors.muted}
             accessibilityLabel={tx('Buscar en la app')} autoCorrect={false} returnKeyType="search" style={styles.searchInput} />
           {find ? <Pressable onPress={() => setFind('')} hitSlop={10} accessibilityLabel={tx('Borrar la búsqueda')}><Feather name="x" size={18} color={colors.muted} /></Pressable> : null}
         </View>
