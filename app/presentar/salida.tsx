@@ -61,6 +61,14 @@ export default function Salida() {
     return () => { link.close(); linkRef.current = null; };
   }, [churchId]);
 
+  // Si el operador la mandó a otra pantalla (se abre ocupándola toda), probamos pantalla completa sola.
+  // El navegador puede no dejar sin un toque: en ese caso queda el botón "Pantalla completa" y la tecla F.
+  useEffect(() => {
+    if (!isWeb || !window.opener || document.fullscreenElement) return;
+    if (window.outerWidth < window.screen.availWidth - 40) return;
+    try { document.documentElement.requestFullscreen?.().catch(() => undefined); } catch { /* el navegador no deja */ }
+  }, []);
+
   // En la tablet o el teléfono, que la pantalla no se apague sola en medio del culto.
   useEffect(() => keepScreenOn('lamies-salida'), []);
 

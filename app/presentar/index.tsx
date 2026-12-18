@@ -35,16 +35,65 @@ type IconName = React.ComponentProps<typeof Feather>['name'];
 const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
 const LIVE_RED = '#D93025';
 
-/** Abre la pantalla de salida: en la computadora, en otra ventana para llevar al proyector. */
-function openOutput(which: 'salida' | 'escenario' = 'salida') {
-  if (isWeb) {
-    // La app en la web vive dentro de una carpeta (/la-mies): hay que sumarla a la dirección.
-    const base = (process.env.EXPO_BASE_URL ?? '').replace(/\/$/, '');
-    const w = window.open(`${base}/presentar/${which}`, `lamies-${which}`, 'popup=yes,width=1280,height=720');
-    if (!w) Alert.alert(tx('El navegador no dejó abrir la ventana'), tx('Permití las ventanas emergentes para esta página y probá de nuevo.'));
+let toldManual = false; // el aviso de "llevala a mano" se muestra una sola vez por sesión
+type ScreenInfo = { label?: string; isPrimary?: boolean; availLeft: number; availTop: number; availWidth: number; availHeight: number; width: number; height: number };
+
+/** Abre la ventana. Con `scr`, la abre ya puesta en esa pantalla (proyector, tele) y ocupándola toda. */
+function openWindow(which: 'salida' | 'escenario', scr: ScreenInfo | null, waited: boolean) {
+  // La app en la web vive dentro de una carpeta (/la-mies): hay que sumarla a la dirección.
+  const base = (process.env.EXPO_BASE_URL ?? '').replace(/\/$/, '');
+  const feat = scr
+    ? `popup=yes,fullscreen=yes,left=${scr.availLeft},top=${scr.availTop},width=${scr.availWidth},height=${scr.availHeight}`
+    : 'popup=yes,width=1280,height=720';
+  const w = window.open(`${base}/presentar/${which}`, `lamies-${which}`, feat);
+  if (!w) {
+    // Si recién se pidió el permiso de pantallas, el navegador pide tocar otra vez.
+    if (waited) Alert.alert(tx('Tocá el botón otra vez'), tx('Ya tenemos permiso para ver tus pantallas. Tocá de nuevo y la ventana se abre en la pantalla que elijas.'));
+    else Alert.alert(tx('El navegador no dejó abrir la ventana'), tx('Permití las ventanas emergentes para esta página y probá de nuevo.'));
     return;
   }
-  router.push(`/presentar/${which}` as Href);
+  // Si la ventana ya estaba abierta, la mueve a la pantalla elegida.
+  if (scr) { try { w.moveTo(scr.availLeft, scr.availTop); w.resizeTo(scr.availWidth, scr.availHeight); w.focus(); } catch { /* el navegador no deja */ } }
+}
+
+/** Abre la pantalla de salida: en la computadora, en otra ventana. Si hay más pantallas conectadas (proyector, teles), pregunta en cuál. */
+async function openOutput(which: 'salida' | 'escenario' = 'salida') {
+  if (!isWeb) { router.push(`/presentar/${which}` as Href); return; }
+  const getScreens = (window as unknown as { getScreenDetails?: () => Promise<{ screens: ScreenInfo[]; currentScreen: ScreenInfo }> }).getScreenDetails;
+  if (!getScreens) {
+    // Safari y Firefox no dejan elegir la pantalla: se abre la ventana y se lleva a mano.
+    openWindow(which, null, false);
+    const many = (window.screen as Screen & { isExtended?: boolean }).isExtended;
+    const safari = /^((?!chrome|android|crios|edg).)*safari/i.test(navigator.userAgent);
+    if ((many || safari) && !toldManual) { toldManual = true; Alert.alert(tx('Para mandarla a otra pantalla'), tx('Este navegador no deja elegir la pantalla. Abrí La Mies en Google Chrome y te va a preguntar en cuál pantalla mostrarla. Si no, llevá la ventana a mano: en la Mac, menú Ventana → "Mover a" y el nombre de la pantalla.')); }
+    return;
+  }
+  const t0 = Date.now();
+  let details: { screens: ScreenInfo[]; currentScreen: ScreenInfo } | null = null;
+  try { details = await getScreens.call(window); } catch { details = null; }
+  const waited = Date.now() - t0 > 1500;
+  if (!details) {
+    openWindow(which, null, waited);
+    Alert.alert(tx('No tenemos permiso para ver tus pantallas'), tx('Por eso la ventana se abre en esta misma pantalla. Para elegir el proyector o la tele, tocá el candado al lado de la dirección, permití "Administración de ventanas" y probá de nuevo.'));
+    return;
+  }
+  const others = details.screens.filter((x) => x !== details!.currentScreen);
+  if (!others.length) {
+    openWindow(which, null, waited);
+    Alert.alert(tx('No encontré otra pantalla'), tx('La computadora ve una sola pantalla. Revisá el cable del proyector o la tele y que las pantallas estén en modo "extendido", no "duplicado". Mientras tanto, la ventana se abrió acá.'));
+    return;
+  }
+  if (others.length === 1) { openWindow(which, others[0], waited); return; }
+  const name = (x: ScreenInfo, i: number) => `${x.label || tx('Pantalla {n}', { n: i + 1 })} (${x.width}×${x.height})`;
+  Alert.alert(
+    which === 'salida' ? tx('¿En cuál pantalla va la salida?') : tx('¿En cuál pantalla va la vista de escenario?'),
+    tx('Elegí la pantalla. La ventana se abre ahí y la ocupa toda.'),
+    [
+      ...others.map((x, i) => ({ text: name(x, i), onPress: () => openWindow(which, x, false) })),
+      { text: tx('En esta misma pantalla'), onPress: () => openWindow(which, null, false) },
+      { text: tx('Cancelar'), style: 'cancel' as const },
+    ],
+  );
 }
 
 export default function Presentar() {
