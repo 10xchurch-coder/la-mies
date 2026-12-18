@@ -57,6 +57,8 @@ export default function Panel() {
   const [detail, setDetail] = useState<PanelDetail | null>(null);
   // Qué lista está abierta: la de un número de arriba (sin user) o la de un hermano.
   const [open, setOpen] = useState<{ metric: PanelMetric; user?: string } | null>(null);
+  // La tabla de hermanos muestra solo a los que hicieron algo en el período; el resto queda a un toque.
+  const [showIdle, setShowIdle] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -115,6 +117,9 @@ export default function Panel() {
     return by;
   }, [detail]);
   const ranked = useMemo(() => rankMembers(report?.members ?? [], contactsBy), [report, contactsBy]);
+  const activeMembers = useMemo(() => ranked.filter((m) => m.sessions + m.contacts + m.presentations + m.promises > 0), [ranked]);
+  const idleCount = ranked.length - activeMembers.length;
+  const shownMembers = showIdle ? ranked : activeMembers;
   const toggle = (metric: PanelMetric, user?: string) => setOpen((o) => (o && o.metric === metric && o.user === user ? null : { metric, user }));
   const isOpen = (metric: PanelMetric) => !!open && !open.user && open.metric === metric;
   const list = (metric: PanelMetric, user?: string) => (
@@ -203,7 +208,8 @@ export default function Panel() {
                 <Text style={styles.th}>{tx('Promesas')}</Text>
                 <Text style={[styles.th, { textAlign: 'right' }]}>{tx('Última')}</Text>
               </View>
-              {ranked.map((m, i) => {
+              {!shownMembers.length ? <Text style={{ padding: 14, color: colors.muted, fontSize: 13 }}>{tx('Nadie salió ni anotó contactos en este período.')}</Text> : null}
+              {shownMembers.map((m, i) => {
                 const num = (metric: PanelMetric, n: number) => {
                   const on = !!open && open.user === m.user_id && open.metric === metric;
                   return (
@@ -213,7 +219,7 @@ export default function Panel() {
                   );
                 };
                 return (
-                  <View key={m.user_id} style={[{ borderBottomWidth: 1, borderBottomColor: colors.border }, i === ranked.length - 1 && { borderBottomWidth: 0 }]}>
+                  <View key={m.user_id} style={[{ borderBottomWidth: 1, borderBottomColor: colors.border }, i === shownMembers.length - 1 && !idleCount && { borderBottomWidth: 0 }]}>
                     <View style={[styles.tr, { borderBottomWidth: 0 }]}>
                       <Pressable style={{ flex: 1.6 }} accessibilityRole="button" onPress={() => profile.role === 'admin' && router.push({ pathname: '/admin/miembro', params: { id: m.user_id } })}>
                         <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }} numberOfLines={1}>{m.display_name}</Text>
@@ -228,6 +234,14 @@ export default function Panel() {
                   </View>
                 );
               })}
+              {idleCount ? (
+                <Pressable accessibilityRole="button" onPress={() => setShowIdle((v) => !v)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 12 }}>
+                  <Feather name={showIdle ? 'chevron-up' : 'chevron-down'} size={16} color={colors.green} />
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: colors.green }}>
+                    {showIdle ? tx('Mostrar solo a los que tuvieron actividad') : tx('Ver a los demás ({n} sin actividad en este período)', { n: idleCount })}
+                  </Text>
+                </Pressable>
+              ) : null}
             </Card>
 
             <SectionTitle>{tx('Salidas')}</SectionTitle>
