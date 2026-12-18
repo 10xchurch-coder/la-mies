@@ -34,6 +34,13 @@ Bible, sermons, events, chat, reports. Expo SDK 58 + expo-router + Supabase.
 - Evangelism counts: several people going out at the same time = one "salida". A "contacto"
   is anyone talked to and entered in the app (the biggest number). The church does **not**
   track "decisions" or "saved".
+- **One definition in every report** (weekly_report, church_progress, pipeline_report, team_totals, scoreboard,
+  growth_of; migrations 0134 and 0137): "contactos" = people with a row in `contact_visits` in the period
+  (never "cards created": the secretary types the members' cards). "Vino a la iglesia" for a person = someone
+  that person talked to (a visit of theirs) who attended after that day, counted once. Never give credit by
+  `contacts.created_by`. What was loaded when the church started (`baseline`) is not "new".
+- Attendance %: "times they could come" starts at the card's date or their first attendance, whichever is first
+  (0136), so it never passes 100.
 - Phone numbers are Argentine: `+54 9` prefilled, formatted while typing, rejected if a digit is missing.
 - Follow-up messages use **WhatsApp buttons with the text already written**, never call buttons.
 - The live demo church (id `de300000-0000-4000-8000-000000000001`, opened at `/demo`) is
@@ -131,6 +138,11 @@ native changes (new native module, permission or plugin), and then build both st
 - Full audit (Dec 17, migrations 0133–0135): cross-church guards; a profile's `title` only by the pastor/admin (`profiles_guard`);
   chat "online / typing" moved to a private Realtime channel `chat:<church>:<room>` checked by `chat_topic_ok()`;
   "Mi progreso" counts only people the user has a visit with; the demo church can't call `leer-recibo` or `sincronizar-calendario`.
+- Second pass (Dec 18, migrations 0136–0138): attendance % fixed; evangelism board, "Contactos" and the monthly
+  path use the definitions above; weekly report "faltaron" per class = enrolled who did not come that week.
+  Cuentas shows new accounts (14 days) first. To know "who am I" use `localUser()` (`src/lib/supabase.ts`), not
+  `supabase.auth.getUser()` (that one goes to the server every time). The Iglesia tab and its cards skip the slow
+  requests when coming from another tab (`src/lib/navTrail.ts`), never when coming back from a screen.
 - Polling goes through `useFocusedInterval` (`src/lib/useFocusedInterval.ts`): it runs only while the screen is on view. Don't add a bare
   `setInterval` that asks the server. The Iglesia tab asks for the slow things at most every 20 seconds.
 - The error screen has "Volver al inicio" (reopens the app at home) next to "Reintentar".
