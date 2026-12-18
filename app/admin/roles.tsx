@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, SectionTitle } from '@/components/ui';
 import { listProfiles, setChurchRecipients, setFinanceRole } from '@/lib/api';
-import { FIN_ROLES, ROLES, hasRole, isTopRole, roleLabel, rolesLabel, type RoleKey } from '@/lib/perms';
+import { FIN_ROLES, PERM_GROUPS, ROLES, hasRole, isTopRole, roleLabel, rolesLabel, type Perm, type RoleKey } from '@/lib/perms';
 import { useRouter } from 'expo-router';
 import { errorMessage, supabase } from '@/lib/supabase';
 import { useAuth } from '@/store/auth';
@@ -21,10 +21,12 @@ type ChurchRole = Exclude<RoleKey, 'member'>;
 type FinRole = 'treasurer' | 'secretary' | 'viewer';
 const CHURCH_ROLES = ROLES.filter((r) => r.key !== 'member');
 
-function Picker({ visible, title, people, onPick, onClose }: { visible: boolean; title: string; people: Profile[]; onPick: (p: Profile) => void; onClose: () => void }) {
+function Picker({ visible, title, people, onPick, onPickMany, onClose }: { visible: boolean; title: string; people: Profile[]; onPick: (p: Profile) => void; onPickMany?: (ps: Profile[]) => void; onClose: () => void }) {
   const insets = useSafeAreaInsets();
   const kb = useKeyboardHeight();
   const [q, setQ] = useState('');
+  const [sel, setSel] = useState<string[]>([]);
+  React.useEffect(() => { if (!visible) { setSel([]); setQ(''); } }, [visible]);
   const n = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const shown = people.filter((p) => n(p.display_name).includes(n(q.trim())));
   return (
@@ -41,12 +43,20 @@ function Picker({ visible, title, people, onPick, onClose }: { visible: boolean;
         </View>
         <ScrollView keyboardShouldPersistTaps="handled">
           {shown.map((p) => (
-            <Pressable key={p.id} onPress={() => onPick(p)} accessibilityRole="button" style={{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-              <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }}>{p.display_name}</Text>
+            <Pressable key={p.id} onPress={() => (onPickMany ? setSel((v) => (v.includes(p.id) ? v.filter((x) => x !== p.id) : [...v, p.id])) : onPick(p))} accessibilityRole="button"
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+              {onPickMany ? <Feather name={sel.includes(p.id) ? 'check-square' : 'square'} size={20} color={sel.includes(p.id) ? colors.green : colors.muted} /> : null}
+              <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.text }}>{p.display_name}</Text>
             </Pressable>
           ))}
           {!shown.length ? <Text style={{ color: colors.muted, padding: 12 }}>{tx('Nadie con ese nombre. Solo aparecen los que ya tienen cuenta en la app.')}</Text> : null}
         </ScrollView>
+        {onPickMany ? (
+          <View style={{ paddingTop: 10 }}>
+            <Button title={sel.length ? tx('Agregar ({n})', { n: sel.length }) : tx('Elegí a una o varias personas')} disabled={!sel.length}
+              onPress={() => onPickMany(people.filter((p) => sel.includes(p.id)))} />
+          </View>
+        ) : null}
       </View>
     </Modal>
   );
@@ -108,10 +118,16 @@ export default function Roles() {
   const [absence, setAbsence] = useState<string[]>(church?.absence_recipients ?? []);
   const [report, setReport] = useState<string[]>(church?.report_recipients ?? []);
   const [busy, setBusy] = useState(false);
-  const [picking, setPicking] = useState<{ kind: 'church'; role: ChurchRole; label: string } | { kind: 'fin'; role: FinRole; label: string } | null>(null);
+  const [picking, setPicking] = useState<{ kind: 'church'; role: ChurchRole; label: string } | { kind: 'fin'; role: FinRole; label: string } | { kind: 'perm'; perm: Perm; label: string } | null>(null);
+  // Permisos sueltos: quién tiene cada permiso (por su rol o dado aparte) y un buscador para la lista de personas.
+  const [permRows, setPermRows] = useState<{ profile_id: string; perms: string[]; overrides: Record<string, boolean> }[]>([]);
+  const [extraPerms, setExtraPerms] = useState<Perm[]>([]);
+  const [choosingPerm, setChoosingPerm] = useState(false);
+  const [find, setFind] = useState('');
 
   const load = useCallback(() => {
     listProfiles().then(setPeople).catch(() => undefined);
+    supabase.rpc('church_permissions').then(({ data }) => setPermRows((data ?? []) as { profile_id: string; perms: string[]; overrides: Record<string, boolean> }[]));
   }, []);
   useFocusEffect(load);
 
@@ -133,10 +149,26 @@ export default function Roles() {
     if (p.id === profile?.id) refreshProfile();
   };
 
+  const allPerms = useMemo(() => PERM_GROUPS.flatMap((g) => g.perms), []);
+  const grantedApart = (k: Perm) => people.filter((p) => permRows.find((r) => r.profile_id === p.id)?.overrides?.[k] === true);
+  // Siempre se muestra el Modo presentación; los demás permisos aparecen si alguien los tiene dados aparte (o si se eligió uno recién).
+  const permCards = useMemo(() => allPerms.filter((x) => x.key === 'presentar.usar' || extraPerms.includes(x.key) || permRows.some((r) => r.overrides?.[x.key] === true)), [allPerms, extraPerms, permRows]);
+  const setPerm = async (ps: Profile[], k: Perm, state: 'grant' | 'default') => {
+    for (const p of ps) {
+      const { error } = await supabase.rpc('set_permission', { p_profile: p.id, p_perm: k, p_state: state });
+      if (error) { Alert.alert(tx('No se pudo'), errorMessage(error)); break; }
+    }
+    load();
+    if (ps.some((p) => p.id === profile?.id)) refreshProfile();
+  };
+  const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const listed = find.trim() ? people.filter((p) => norm(p.display_name).includes(norm(find.trim()))) : people;
+
   const pick = (p: Profile) => {
     const pk = picking;
     setPicking(null);
     if (!pk) return;
+    if (pk.kind === 'perm') { setPerm([p], pk.perm, 'grant'); return; }
     if (pk.kind === 'church') {
       if (isTopRole(p.role) && !iAmTop) {
         Alert.alert(tx('{display_name} es {roleLabel}', { display_name: p.display_name, roleLabel: roleLabel(p.role).toLowerCase() }), tx('Solo otro pastor o administrador de la app lo puede cambiar.'));
@@ -194,12 +226,31 @@ export default function Roles() {
             onAdd={() => setPicking({ kind: 'fin', role: r.key, label: r.label })}
             onRemove={(p) => setFin(p, null)} />
         ))}
+        <SectionTitle>{tx('Dar un permiso a varias personas')}</SectionTitle>
+        <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17, marginTop: -8 }}>
+          {tx('Para dar una sola cosa sin dar un rol. Por ejemplo: quién puede manejar el Modo presentación. Tocá Agregar y elegí a una o varias personas.')}
+        </Text>
+        {permCards.map((x) => (
+          <RoleCard key={x.key} label={x.label}
+            hint={tx('Además de los que ya lo tienen por su rol ({n}).', { n: permRows.filter((r) => r.perms.includes(x.key) && r.overrides?.[x.key] !== true).length })}
+            people={grantedApart(x.key)} canEdit={isAdmin}
+            onAdd={() => setPicking({ kind: 'perm', perm: x.key, label: x.label })}
+            onRemove={(p) => setPerm([p], x.key, 'default')} />
+        ))}
+        {isAdmin ? <Button title={tx('Dar otro permiso')} variant="outline" icon="plus" onPress={() => setChoosingPerm(true)} /> : null}
+
         <SectionTitle>{tx('Permisos por persona')}</SectionTitle>
         <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17, marginTop: -8 }}>
           {tx('Cada rol trae sus permisos, pero a cualquiera le podés dar o sacar uno suelto. Por ejemplo: que alguien sin rol pueda editar el calendario, o que una secretaría no vea finanzas.')}
         </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 44, borderRadius: 12, backgroundColor: colors.bgSoft, paddingHorizontal: 12 }}>
+          <Feather name="search" size={16} color={colors.muted} />
+          <TextInput value={find} onChangeText={setFind} placeholder={tx('Buscar a alguien por su nombre')} placeholderTextColor={colors.muted} style={{ flex: 1, fontSize: 16, color: colors.text }} autoCorrect={false} />
+          {find ? <Pressable onPress={() => setFind('')} hitSlop={10} accessibilityLabel={tx('Borrar')}><Feather name="x" size={18} color={colors.muted} /></Pressable> : null}
+        </View>
+        {!listed.length ? <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Nadie con ese nombre. Solo aparecen los que ya tienen cuenta en la app.')}</Text> : null}
         <Card style={{ padding: 0 }}>
-          {people.map((p, i) => (
+          {listed.map((p, i) => (
             <Pressable key={p.id} onPress={() => router.push({ pathname: '/admin/permisos', params: { id: p.id } })} accessibilityRole="button"
               style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
               <View style={{ flex: 1 }}>
@@ -217,8 +268,33 @@ export default function Roles() {
         {isAdmin ? <Button title={tx('Guardar avisos')} onPress={saveRecipients} loading={busy} /> : null}
       </Screen>
       <Picker visible={!!picking} title={picking ? tx('Agregar a {label}', { label: picking.label }) : ''}
-        people={people.filter((p) => (picking?.kind === 'church' ? !hasRole(p, picking.role) : p.finance_role !== picking?.role))}
-        onPick={pick} onClose={() => setPicking(null)} />
+        people={people.filter((p) => (picking?.kind === 'church' ? !hasRole(p, picking.role) : picking?.kind === 'perm' ? !(permRows.find((r) => r.profile_id === p.id)?.perms ?? []).includes(picking.perm) : p.finance_role !== picking?.role))}
+        onPick={pick}
+        onPickMany={picking?.kind === 'perm' ? (ps) => { const pk = picking; setPicking(null); setPerm(ps, pk.perm, 'grant'); } : undefined}
+        onClose={() => setPicking(null)} />
+      <Modal visible={choosingPerm} transparent animationType="slide" onRequestClose={() => setChoosingPerm(false)}>
+        <Pressable onPress={() => setChoosingPerm(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' }} />
+        <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 16, height: '75%' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+            <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: colors.text }}>{tx('¿Qué permiso querés dar?')}</Text>
+            <Pressable onPress={() => setChoosingPerm(false)} hitSlop={10} accessibilityLabel={tx('Cerrar')}><Feather name="x" size={20} color={colors.text} /></Pressable>
+          </View>
+          <ScrollView>
+            {PERM_GROUPS.map((g) => (
+              <View key={g.title}>
+                <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted, marginTop: 12, marginBottom: 2 }}>{g.title}</Text>
+                {g.perms.map((x) => (
+                  <Pressable key={x.key} accessibilityRole="button" style={{ paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: colors.border }}
+                    onPress={() => { setChoosingPerm(false); setExtraPerms((v) => (v.includes(x.key) ? v : [...v, x.key])); setPicking({ kind: 'perm', perm: x.key, label: x.label }); }}>
+                    <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }}>{x.label}</Text>
+                    {x.hint ? <Text style={{ fontSize: 12, color: colors.muted }}>{x.hint}</Text> : null}
+                  </Pressable>
+                ))}
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }
