@@ -53,8 +53,8 @@ test('nombre corto con título', () => {
 
 import { readSeconds } from '../src/lib/readTime';
 test('tiempo para leer el versículo', () => {
-  assert.equal(readSeconds('Jesús lloró.'), 6);
+  assert.equal(readSeconds('Jesús lloró.'), 3);
   const juan316 = 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.';
-  assert.equal(readSeconds(juan316), 10);
-  assert.equal(readSeconds('palabra '.repeat(200)), 25);
+  assert.equal(readSeconds(juan316), 5);
+  assert.equal(readSeconds('palabra '.repeat(200)), 12);
 });

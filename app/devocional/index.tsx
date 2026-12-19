@@ -125,7 +125,7 @@ export default function Devocional() {
 
   // Tiempo de lectura: el versículo de hoy tiene que quedar abierto unos segundos (según lo largo que sea)
   // con la app en primer plano. Recién ahí se anota el día en la racha.
-  // La barrita avanza sola (animación): la pantalla no se vuelve a dibujar mientras tanto.
+  // El tiempo lo lleva una animación que no se ve (sin barrita, Dic 2026): la pantalla no se vuelve a dibujar mientras tanto.
   const readAnim = useRef(new Animated.Value(0)).current;
   const [readRetry, setReadRetry] = useState(0);
   const [justRead, setJustRead] = useState(false);
@@ -465,9 +465,6 @@ export default function Devocional() {
           {needsRead ? (
             <View style={styles.readPill} accessibilityLabel={tx('Leé el versículo con calma: en unos segundos cuenta para tu racha')}>
               <Feather name="book-open" size={13} color="#FFF" />
-              <View style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.3)', overflow: 'hidden' }}>
-                <Animated.View style={{ width: readAnim.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }), height: '100%', backgroundColor: '#FFD54A' }} />
-              </View>
               <Text style={{ color: '#FFF', fontSize: 12, fontWeight: '700' }}>{tx('Leyendo…')}</Text>
             </View>
           ) : justRead ? (
@@ -925,7 +922,7 @@ const styles = themed(() => StyleSheet.create({
   seg: { height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.35)' },
   segOn: { backgroundColor: '#FFFFFF' },
   roundBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.3)' },
-  readPill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center', minWidth: 190, maxWidth: 320, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.45)' },
+  readPill: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center', maxWidth: 320, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.45)' },
   streakChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 34, paddingHorizontal: 12, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.35)' },
   bottomBar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', justifyContent: 'space-around', paddingTop: 10, paddingHorizontal: 8 },
   action: { alignItems: 'center', gap: 4, minWidth: 70, paddingVertical: 4 },
