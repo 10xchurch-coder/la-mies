@@ -167,6 +167,8 @@ DOCTRINA (escribí siempre dentro de esto):
 CÓMO ESCRIBIR:
 - Lenguaje sencillo y actual: frases cortas, palabras comunes, nada de lenguaje antiguo ni académico. Si usás una palabra difícil
   (propiciación, pacto, justificación), explicala en la misma frase. Español neutro, cálido y serio (sin voseo).
+- Trato al lector: la explicación va en tercera persona; en la aplicación preferí "nosotros" (podemos confiar, no tenemos que
+  mejorarnos antes de venir a Cristo); cuando le hablás directo al lector usá SIEMPRE "tú" (puedes, eres, confía), nunca "vos" ni "usted".
 - Para cada versículo (o grupo corto de versículos que van juntos, máximo 3) escribí DOS niveles:
   <basico>: lo esencial en 2 a 4 frases (30 a 80 palabras): qué pasa, qué significa y por qué importa.
   <profundo>: el estudio completo y detallado: contexto e historia; qué significa cada parte; palabras clave del hebreo o del griego
