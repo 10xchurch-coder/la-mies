@@ -144,7 +144,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   // Los colores de lectura: el fondo elegido, o los de la app si quedó en "Automático".
   const wide = width >= NOTES_SIDE_WIDTH;
   const pagesOn = twoPages && wide && !!next;
-  const sideOpen = notesSide && wide && fOn('biblia_marcas') && !pagesOn;
+  // En la tablet o la compu, las notas van al costado; en el celular, abajo (la Biblia arriba y la hoja abajo).
+  const sideOpen = notesSide && fOn('biblia_marcas') && !pagesOn;
   /** Cómo se ve la pantalla: una página, dos páginas (este capítulo y el siguiente), dos versiones o la Biblia con notas al lado. */
   const mode: 'una' | 'paginas' | 'versiones' | 'notas' = pagesOn ? 'paginas' : sideOpen ? 'notas' : second ? 'versiones' : 'una';
   const setMode = (m: typeof mode, opts?: { left?: boolean; version?: string }) => {
@@ -417,7 +418,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     </Pressable>
   );
   const notesPanel = (
-    <View style={{ width: width >= 1100 ? '46%' : '50%', paddingBottom: embedded ? 0 : insets.bottom }}>
+    <View style={wide ? { width: width >= 1100 ? '46%' : '50%', paddingBottom: embedded ? 0 : insets.bottom } : { height: '52%', borderTopWidth: 1, borderTopColor: look.line, paddingBottom: embedded ? 0 : insets.bottom }}>
       <BibleNotesPanel key={`${book}-${chapter}`} book={book} chapter={chapter} title={`${bookNameIn(version, book)} ${chapter}`} look={look} left={notesLeft} onClose={() => setNotesSide(false)} />
     </View>
   );
@@ -450,8 +451,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         {headBtn('type', tx('Letra'), tx('Letra, tamaño y fondo'), () => setMenu(true))}
         {headBtn('grid', tx('Más'), tx('Más herramientas de la Biblia'), () => setToolsOpen(true))}
       </View>
-      <View style={{ flex: 1, flexDirection: 'row' }}>
-      {sideOpen && notesLeft ? notesPanel : null}
+      <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
+      {sideOpen && notesLeft && wide ? notesPanel : null}
       <View style={{ flex: 1 }}>
       <ScrollView ref={scrollRef} key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
         onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); tryJump(); }}
@@ -604,7 +605,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           </ScrollView>
         </View>
       ) : null}
-      {sideOpen && !notesLeft ? notesPanel : null}
+      {sideOpen && (!notesLeft || !wide) ? notesPanel : null}
       </View>
 
       {/* La lista de libros: se toca el libro y después el capítulo */}
@@ -858,7 +859,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {viewCard('una', tx('Una página'), tx('El capítulo solo, a pantalla completa.'), ['b'], true)}
               {viewCard('paginas', tx('Dos páginas'), tx('Como un libro abierto: este capítulo y el siguiente.'), ['b', 'b2'], wide && !!next)}
               {allowedVersions().length > 1 ? viewCard('versiones', tx('Dos versiones'), tx('El mismo capítulo en dos Biblias, versículo por versículo.'), ['b', 'v'], true) : null}
-              {fOn('biblia_marcas') ? viewCard('notas', tx('Biblia y notas'), tx('Escribí a mano o con teclado al lado del capítulo.'), notesLeft ? ['n', 'b'] : ['b', 'n'], wide) : null}
+              {fOn('biblia_marcas') ? viewCard('notas', tx('Biblia y notas'), wide ? tx('Escribí a mano o con teclado al lado del capítulo.') : tx('La Biblia arriba y tu hoja de notas abajo: con el teclado o con el dedo.'), notesLeft ? ['n', 'b'] : ['b', 'n'], true) : null}
             </View>
             {mode === 'versiones' && second ? (
               <View style={{ gap: 8, paddingTop: 4 }}>

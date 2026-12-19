@@ -18,7 +18,7 @@ type Tab = 'notas' | 'resaltados' | 'guardados' | 'hojas';
 const TABS: { id: Tab; label: string; icon: React.ComponentProps<typeof Feather>['name']; empty: string }[] = [
   { id: 'notas', get label() { return tx('Notas'); }, icon: 'edit-3', get empty() { return tx('Tocá un versículo y elegí “Nota” para escribir lo que querés recordar.'); } },
   { id: 'resaltados', get label() { return tx('Resaltados'); }, icon: 'droplet', get empty() { return tx('Tocá un versículo y elegí un color para resaltarlo.'); } },
-  { id: 'hojas', get label() { return tx('Hojas'); }, icon: 'file-text', get empty() { return tx('En una tablet, tocá “Notas” arriba de la Biblia para escribir a mano o con teclado al lado del capítulo.'); } },
+  { id: 'hojas', get label() { return tx('Hojas'); }, icon: 'file-text', get empty() { return tx('En la Biblia, tocá “Vista” → “Biblia y notas” para escribir a mano o con teclado junto al capítulo.'); } },
   { id: 'guardados', get label() { return tx('Guardados'); }, icon: 'star', get empty() { return tx('Tocá un versículo y elegí “Guardar” para tenerlo siempre a mano.'); } },
 ];
 
