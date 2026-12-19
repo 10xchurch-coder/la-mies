@@ -1,0 +1,67 @@
+# Lotes de IA: traduce los comentarios y diccionarios de la Biblia y escribe el comentario de La Mies (scripts/ia/lotes.py).
+# Corre solo cada 30 minutos mientras haya trabajo, y también a mano (Actions → "Lotes de IA" → Run workflow).
+# Usa la clave de Anthropic de la iglesia a través de la función lote-ia de Supabase; nunca gasta más que el tope.
+name: Lotes de IA
+
+on:
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Solo estos trabajos (jfb,mh,gill,lamies,strong-g,strong-h,easton) — vacío = todos"
+        default: ""
+      ids:
+        description: "Solo partes que empiezan así (prueba) — vacío = todas"
+        default: ""
+      tope:
+        description: "Tope de gasto en dólares"
+        default: "720"
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lotes-ia
+  cancel-in-progress: false
+
+jobs:
+  lotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Hay trabajo?
+        id: hay
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f ia/estado.json ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
+          if [ -f ia/PAUSA ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
+      - name: Instalar psql
+        if: steps.hay.outputs.no != '1'
+        run: command -v psql || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+      - name: Correr los lotes
+        if: steps.hay.outputs.no != '1'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          LOTE_URL: https://kntylzdronpglqqgroqv.supabase.co/functions/v1/lote-ia
+          SUPABASE_PUBLISHABLE: sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c
+          TOPE_USD: ${{ inputs.tope || vars.LOTES_TOPE || '720' }}
+        run: |
+          URL=$(printf '%s' "$DB_URL" | tr -d ' \n\r' | sed -E 's#:\[YOUR-PASSWORD\]@#@#; s#^(postgres(ql)?://[^:/@]+):.*@#\1@#')
+          export LOTE_TOKEN=$(psql "$URL" -tAq -c "select token from public.ia_lote_token limit 1")
+          echo "::add-mask::$LOTE_TOKEN"
+          python3 scripts/ia/lotes.py --solo "${{ inputs.solo }}" --ids "${{ inputs.ids }}"
+      - name: Guardar
+        if: steps.hay.outputs.no != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Lotes de IA"
+          git config user.email "lotes@users.noreply.github.com"
+          git add ia public/comentarios/es public/diccionario 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
+          git commit -qm "Lotes de IA: $(python3 -c "import json;e=json.load(open('ia/estado.json'));print('gastado US\$'+str(e['gastado_usd']))")"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          if git log -1 --name-only --format= | grep -q '^public/'; then gh workflow run web.yml --ref main || true; fi
