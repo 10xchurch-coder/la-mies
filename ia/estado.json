@@ -1,5 +1,54 @@
 {
- "lotes": [],
+ "lotes": [
+  {
+   "id": "msgbatch_01MYLrYwV6uFGjqQQ7JZhXaF",
+   "trabajo": "jfb",
+   "estado": "enviado",
+   "pedidos": 2,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_01TucAYgdh8ebvrCUH4bdfTX",
+   "trabajo": "strong-g",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_014NhyTZsqz3Uz4fK2iA2snw",
+   "trabajo": "easton",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_01Kefkt9Vi8QojZ6R7x8vs5D",
+   "trabajo": "mh",
+   "estado": "enviado",
+   "pedidos": 15,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_013oKnckduPA8EWzA8TSR4kJ",
+   "trabajo": "gill",
+   "estado": "enviado",
+   "pedidos": 14,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_017ziUAx8jguNLTKhd4sM3xv",
+   "trabajo": "lamies",
+   "estado": "enviado",
+   "pedidos": 3,
+   "costo_est": 0,
+   "enviado": "2026-12-19 03:57"
+  }
+ ],
  "gastado_usd": 0.0,
  "tokens_in": 0,
  "tokens_out": 0,

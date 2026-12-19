@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "Lotes de IA"
           git config user.email "lotes@users.noreply.github.com"
-          git add ia public/comentarios/es public/diccionario 2>/dev/null || true
+          for d in ia public/comentarios/es public/diccionario; do [ -e "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
           git commit -qm "Lotes de IA: $(python3 -c "import json;e=json.load(open('ia/estado.json'));print('gastado US\$'+str(e['gastado_usd']))")"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
