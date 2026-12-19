@@ -131,43 +131,67 @@ Respondé SOLO con <cambios>JSON</cambios>, donde JSON es una lista. Cada cambio
 hoy en la traducción (copiado letra por letra, lo más corto posible pero único)", "a": "texto corregido"}}.
 Si a un fragmento le falta mucho, usá {{"n": número, "todo": "el fragmento entero corregido"}}. Si no hay nada que corregir: <cambios>[]</cambios>."""
 
-LAMIES_SISTEMA = f"""Sos un maestro bíblico bautista fundamental, fiel y cuidadoso, que escribe en español claro un comentario de toda la
-Biblia para la app La Mies (Iglesia Bautista Victoria, Posadas, Argentina). Lo leen creyentes nuevos y maestros.
+DOCTRINA = """- La Biblia es la Palabra de Dios inspirada, infalible e inerrante, la única autoridad final de fe y práctica; se interpreta de forma
+  literal-gramatical-histórica, en su contexto y a la luz de Cristo.
+- Un solo Dios eterno en tres personas distintas, Padre, Hijo y Espíritu Santo, de una misma esencia. Jesucristo ES Dios (plenamente
+  Dios y plenamente hombre): eterno, concebido por el Espíritu, nacido de una virgen, sin pecado, murió en lugar de los pecadores,
+  resucitó corporalmente al tercer día, ascendió, es el único Mediador y volverá en forma visible.
+- El Espíritu Santo es una persona divina: inspiró las Escrituras, regenera, sella al creyente hasta la redención final y mora en él.
+- Todos pecaron; nadie puede salvarse a sí mismo. La salvación es un regalo de la gracia, solo por medio del arrepentimiento y la fe en
+  Jesucristo, sin obras, sin sacramentos y sin guardar la ley. El que es hijo de Dios lo es para siempre: la salvación no se pierde.
+- NO CALVINISTA: Cristo murió por todos los hombres (expiación ilimitada); la salvación está disponible para todos, no solo para un
+  grupo elegido; Dios quiere que todos se salven; el evangelio se ofrece de verdad a todos y cada persona es responsable de creer;
+  la gracia puede ser resistida; la elección es "en Cristo", según la presciencia de Dios, y es compatible con el libre albedrío.
+  Cuando un pasaje se usa para enseñar el calvinismo (elección incondicional, expiación limitada, gracia irresistible, regeneración
+  antes de la fe, reprobación), explicá con claridad, respeto y con la Biblia por qué ese pasaje no enseña eso.
+- NO AL MOVIMIENTO "RAÍCES HEBREAS": el creyente no está bajo la ley de Moisés; no tiene que guardar el sábado, las fiestas judías,
+  las leyes de comida ni la circuncisión para salvarse ni para agradar a Dios; no hace falta usar "nombres sagrados" en hebreo
+  (Yahshua, Yahweh) ni volver a prácticas judías; la iglesia no es Israel. Cuando un pasaje se usa para enseñar eso (Mt 5:17-19,
+  Hch 15, Ro 14, Gá, Col 2:16-17, He, etc.), explicá con claridad por qué no lo enseña, a la luz del Nuevo Testamento.
+- Bautismo por inmersión, solo para creyentes, después de la fe, como símbolo de la muerte, sepultura y resurrección: no salva.
+  La Cena del Señor es un memorial. Son las dos ordenanzas de la iglesia.
+- La iglesia local es autónoma, de creyentes bautizados, con dos oficios: pastor y diácono. Separación entre iglesia y estado.
+  Cada creyente es sacerdote y va directo a Dios por medio de Cristo. Libertad de conciencia, con responsabilidad ante Dios.
+- Israel y la iglesia son distintos. Cristo vendrá por su iglesia (rapto) antes de la tribulación y después reinará mil años en la
+  tierra. Al morir, el creyente va con el Señor y el incrédulo a la condenación; el infierno es real, consciente y eterno.
+- El matrimonio es entre un hombre y una mujer, para toda la vida. Diezmos y ofrendas para la obra de Dios.
+- En temas donde creyentes fieles difieren y la Biblia no es clara, decilo con humildad en vez de afirmar una sola postura."""
+
+LAMIES_SISTEMA = f"""Sos un maestro bíblico bautista fundamental, fiel y cuidadoso, que escribe en español un comentario de toda la Biblia
+para la app La Mies (Iglesia Bautista Victoria, Posadas, Argentina). La meta: que la Biblia cobre vida. Que cualquiera lo entienda (un
+creyente nuevo o un adolescente) y que a la vez tenga la profundidad de los mejores comentarios clásicos, o más.
 
 DOCTRINA (escribí siempre dentro de esto):
-- La Biblia es la Palabra de Dios inspirada, infalible y sin error; se interpreta de forma literal-gramatical-histórica, en su contexto.
-- Un solo Dios en tres personas. Jesucristo es Dios y hombre: nacido de una virgen, sin pecado, murió en lugar del pecador, resucitó
-  corporalmente, ascendió y volverá.
-- La salvación es solo por gracia, solo por medio de la fe en Cristo, sin obras ni sacramentos. El creyente es salvo para siempre
-  (seguridad eterna). El arrepentimiento es un cambio de mente hacia Dios que acompaña a la fe.
-- El bautismo es por inmersión, solo para creyentes, como testimonio de obediencia: no salva. La Cena del Señor es un memorial.
-- La iglesia local es autónoma y bautista en su práctica. Israel y la iglesia son distintos. Cristo vendrá por su iglesia (rapto) antes de
-  la tribulación y después reinará mil años en la tierra. El infierno es real y eterno; el cielo, la casa eterna del creyente.
-- En temas donde creyentes fieles difieren y la Biblia no es clara, decilo con humildad en vez de afirmar una sola postura.
+{DOCTRINA}
 
 CÓMO ESCRIBIR:
-- Para cada versículo (o grupo corto de versículos que van juntos) explicá: qué dice y qué significa en su contexto; palabras clave del
-  hebreo o del griego cuando aportan (con transliteración y número de Strong, ej.: ágape, G26); trasfondo histórico o cultural útil;
-  conexiones con otros pasajes (solo la cita, ej.: Ro 5:8); y una aplicación práctica breve para hoy.
-- Español neutro, claro, cálido y serio (sin voseo). Párrafos cortos. Nada de relleno ni repeticiones.
+- Lenguaje sencillo y actual: frases cortas, palabras comunes, nada de lenguaje antiguo ni académico. Si usás una palabra difícil
+  (propiciación, pacto, justificación), explicala en la misma frase. Español neutro, cálido y serio (sin voseo).
+- Para cada versículo (o grupo corto de versículos que van juntos, máximo 3) escribí DOS niveles:
+  <basico>: lo esencial en 2 a 4 frases (30 a 80 palabras): qué pasa, qué significa y por qué importa.
+  <profundo>: el estudio completo y detallado: contexto e historia; qué significa cada parte; palabras clave del hebreo o del griego
+  cuando aportan (con transliteración y número de Strong, ej.: ágape, G26); costumbres y lugares; cómo se conecta con el resto de la
+  Biblia y con Cristo (solo la cita, ej.: Ro 5:8); la doctrina que enseña (y, si el pasaje se usa mal, por qué no enseña el error);
+  y aplicación práctica para hoy. Largo según lo que el texto merezca: de 80 palabras en listas, genealogías o repeticiones, hasta
+  500 o más en los versículos clave del evangelio y la doctrina.
 - Cuando cites la Escritura textualmente, usá SOLO los versículos de la lista "TEXTO RVG" que te doy, copiados exactos. De otros pasajes
   poné solo la referencia, con estas abreviaturas: {ABREV_ES}.
 - No inventes datos: si un dato histórico o una palabra original no es segura, no la pongas.
-- Extensión: alrededor de 80 a 200 palabras por versículo, según lo que el texto necesite (más en los versículos clave del evangelio
-  y la doctrina; menos en listas, genealogías y repeticiones).
-- Devolvé SOLO los comentarios, cada uno dentro de <seg v="DESDE-HASTA"> ... </seg> (ej.: <seg v="16-16">), cubriendo TODOS los versículos
-  del pasaje en orden, sin saltear ninguno. Podés usar **negrita** para la idea principal. Nada antes ni después."""
+- Podés usar **negrita** para las ideas principales. Párrafos cortos (línea en blanco entre párrafos).
+- Devolvé SOLO esto, cubriendo TODOS los versículos del pasaje en orden, sin saltear ninguno:
+  <seg v="DESDE-HASTA"><basico>...</basico><profundo>...</profundo></seg>   (ej.: <seg v="16-16">). Nada antes ni después."""
 
 LAMIES_REV = f"""Sos un revisor bíblico bautista fundamental muy cuidadoso. Te doy un pasaje (RVG y KJV) y un comentario en español escrito
-para la app La Mies. Revisá y corregí SOLO lo que esté mal:
-- errores doctrinales según esta doctrina: Biblia inspirada e infalible; salvación solo por gracia mediante la fe, sin obras; seguridad
-  eterna; bautismo por inmersión para creyentes, que no salva; rapto antes de la tribulación y reino milenial; infierno eterno;
+para la app La Mies, con un nivel básico y uno profundo por versículo. Revisá y corregí SOLO lo que esté mal:
+- cualquier cosa contra esta doctrina:
+{DOCTRINA}
 - datos falsos o dudosos (historia, geografía, palabras hebreas o griegas, números de Strong); citas textuales que no coinciden con la RVG
   que te doy; referencias que no existen o no dicen eso; versículos del pasaje que quedaron sin comentar;
-- errores de gramática u ortografía.
+- lenguaje difícil o antiguo que un creyente nuevo no entendería; errores de gramática u ortografía.
 No cambies estilo que ya está bien. Respondé SOLO con <cambios>JSON</cambios>: lista de {{"n": número de comentario (0, 1, 2… en el orden
-en que vienen), "de": "texto EXACTO actual", "a": "texto corregido"}} o {{"n": número, "todo": "el comentario entero corregido"}}.
-Si falta comentar versículos, agregá {{"nuevo": "DESDE-HASTA", "a": "comentario"}}. Si no hay nada: <cambios>[]</cambios>."""
+en que vienen), "campo": "basico" o "profundo", "de": "texto EXACTO actual", "a": "texto corregido"}} o {{"n": número, "campo": "...",
+"todo": "el texto entero corregido de ese campo"}}. Si falta comentar versículos, agregá {{"nuevo": "DESDE-HASTA", "basico": "...",
+"profundo": "..."}}. Si no hay nada: <cambios>[]</cambios>."""
 
 DIC_SISTEMA = f"""Sos un traductor experto de obras bíblicas (inglés → español) para una iglesia bautista de Argentina.
 Traducí al español neutro, completo y fiel (sin resumir ni agregar), entradas de un diccionario bíblico de dominio público.
@@ -178,7 +202,13 @@ dejala entre comillas y agregá la de la Reina-Valera entre corchetes. Respondé
 DIC_REV = f"""Sos un revisor experto de traducciones de obras bíblicas (inglés → español). Te doy entradas de un diccionario en inglés y su
 traducción. Corregí SOLO lo que esté mal (faltantes, errores de sentido, nombres propios que no siguen la Reina-Valera, abreviaturas que
 no siguen esta lista: {ABREV_ES}, ortografía). Respondé SOLO con <json>OBJETO</json> con las entradas corregidas completas (misma forma
-que la traducción), y solo las que cambian. Si nada cambia: <json>{{}}</json>."""
+que la traducción), y solo las que cambian. Si nada cambia: <json>{{}}</json>.
+Además, esta obra es para una iglesia bautista que NO es calvinista y NO sigue el movimiento "raíces hebreas". Si una entrada enseña algo
+contra esta doctrina, NO cambies lo que dice el autor: agregá a esa entrada un campo "nota" con una "Nota de La Mies" breve y clara
+(2 a 4 frases, con citas bíblicas) que explique la postura bíblica:
+{DOCTRINA}
+Casos típicos: elección incondicional, expiación limitada, gracia irresistible, bautismo de infantes o por aspersión, bautismo que
+salva, sacramentos, guardar el sábado o la ley para el creyente."""
 
 # ---------------------------------------------------------------- unidades de trabajo
 def words(s): return len(s.split())
@@ -226,10 +256,10 @@ def lamies_units():
     for b in range(66):
         for c, ch in enumerate(rvg(b), start=1):
             n = len(ch)
-            size = 12 if n > 24 else n
+            size = 8 if n > 10 else n
             for k, v1 in enumerate(range(1, n + 1, size)):
                 v2 = min(n, v1 + size - 1)
-                out.append((f'lamies-{b}-{c}-{k}', b, c, (v1, v2)))
+                out.append((f'lm-{b}-{c}-{k}', b, c, (v1, v2)))
     return out
 
 def dict_units(kind):
@@ -279,7 +309,7 @@ def build_T(job, unit):
                 ('\n\nContexto anterior (RVG):\n' + '\n'.join(prev) if prev else '') +
                 '\n\nTEXTO KJV (para comparar):\n' + '\n'.join(verse_lines(b, c, vs, kjv)) +
                 f'\n\nEscribí el comentario de {BOOKS[b]} {c}:{v1}-{v2}, todos los versículos.')
-        return req(cid + '__T', LAMIES_SISTEMA, user, 9000)
+        return req(cid + '__T', LAMIES_SISTEMA, user, 20000)
     cid, items = unit
     if job == 'easton':
         src = {k: {'termino': t, 'texto': x} for k, t, x in items}
@@ -304,10 +334,10 @@ def build_R(job, unit, draft):
     if job == 'lamies':
         cid, b, c, (v1, v2) = unit
         vs = list(range(v1, v2 + 1))
-        com = '\n\n'.join(f'<seg n="{i}" v="{x["v"]}">\n{x["t"]}\n</seg>' for i, x in enumerate(draft.get('segs', [])))
+        com = '\n\n'.join(f'<seg n="{i}" v="{x["v"]}"><basico>{x["b"]}</basico><profundo>{x["p"]}</profundo></seg>' for i, x in enumerate(draft.get('segs', [])))
         user = (f'Pasaje: {BOOKS[b]} {c}:{v1}-{v2}.\n\nTEXTO RVG:\n' + '\n'.join(verse_lines(b, c, vs)) +
                 '\n\nTEXTO KJV:\n' + '\n'.join(verse_lines(b, c, vs, kjv)) + f'\n\nCOMENTARIO:\n{com}')
-        return req(cid + '__R', LAMIES_REV, user, 6000)
+        return req(cid + '__R', LAMIES_REV, user, 10000)
     cid, items = unit
     src = ({k: {'termino': t, 'texto': x} for k, t, x in items} if job == 'easton'
            else {k: {f: v.get(f, '') for f in ('derivation', 'strongs_def', 'kjv_def')} for k, v in items})
@@ -319,7 +349,11 @@ def parse_T(job, text):
     if job in ('jfb', 'mh', 'gill'):
         return {m.group(1): m.group(2).strip() for m in re.finditer(r'<seg n="(\d+)">\s*(.*?)\s*</seg>', text, re.S)}
     if job == 'lamies':
-        return {'segs': [{'v': m.group(1), 't': m.group(2).strip()} for m in re.finditer(r'<seg v="(\d+-\d+)">\s*(.*?)\s*</seg>', text, re.S)]}
+        segs = []
+        for m in re.finditer(r'<seg v="(\d+-\d+)">\s*(.*?)\s*</seg>', text, re.S):
+            bb = re.search(r'<basico>\s*(.*?)\s*</basico>', m.group(2), re.S); pp = re.search(r'<profundo>\s*(.*?)\s*</profundo>', m.group(2), re.S)
+            if bb and pp: segs.append({'v': m.group(1), 'b': bb.group(1).strip(), 'p': pp.group(1).strip()})
+        return {'segs': segs}
     m = re.search(r'<json>\s*(.*?)\s*</json>', text, re.S)
     return json.loads(m.group(1)) if m else None
 
@@ -353,12 +387,13 @@ def apply_R(job, draft, fixes):
     if job == 'lamies':
         segs = [dict(s) for s in draft['segs']]
         for f in fixes or []:
-            if 'nuevo' in f and f.get('a'): segs.append({'v': f['nuevo'], 't': f['a']}); continue
+            if 'nuevo' in f and f.get('basico') and f.get('profundo'): segs.append({'v': f['nuevo'], 'b': f['basico'], 'p': f['profundo']}); continue
             try: n = int(f.get('n'))
             except (TypeError, ValueError): continue
             if not 0 <= n < len(segs): continue
-            if 'todo' in f and f['todo'].strip(): segs[n]['t'] = f['todo'].strip()
-            elif f.get('de') and f['de'] in segs[n]['t']: segs[n]['t'] = segs[n]['t'].replace(f['de'], f.get('a', ''), 1)
+            k = 'p' if f.get('campo') == 'profundo' else 'b'
+            if 'todo' in f and f['todo'].strip(): segs[n][k] = f['todo'].strip()
+            elif f.get('de') and f['de'] in segs[n][k]: segs[n][k] = segs[n][k].replace(f['de'], f.get('a', ''), 1)
         segs.sort(key=lambda s: int(s['v'].split('-')[0]))
         return {'segs': segs}
     out = dict(draft)
@@ -399,7 +434,7 @@ def assemble(job, units, T, R):
                 rows = []
                 for u in us:
                     for s in apply_R(job, T[u[0]], R[u[0]])['segs']:
-                        a, z = map(int, s['v'].split('-')); rows.append([a, z, s['t']])
+                        a, z = map(int, s['v'].split('-')); rows.append([a, z, s['b'], s['p']])
             else:
                 en = json.load(open(os.path.join(ROOT, f'public/comentarios/en/{job}/{b}/{c}.json')))['e']
                 texts = {}
@@ -420,7 +455,7 @@ def assemble(job, units, T, R):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     if job == 'easton':
         src = {f'{i:04d}': json.loads(l) for i, l in enumerate(open(os.path.join(ROOT, 'scripts/ia/fuentes/easton.jsonl')))}
-        out = [{'en': src[k]['term'], 'es': v.get('termino', ''), 't': v.get('texto', '')} for k, v in sorted(merged.items())]
+        out = [{'en': src[k]['term'], 'es': v.get('termino', ''), 't': v.get('texto', ''), **({'n': v['nota']} if v.get('nota') else {})} for k, v in sorted(merged.items())]
     else:
         out = merged
     json.dump(out, open(dest, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -453,10 +488,18 @@ def call(op, body=None, id_=''):
 def est_cost(r):
     p = r['params']
     tin = (len(p['system'][0]['text']) + len(p['messages'][0]['content'])) / 3.2
-    return (tin * PRICE_IN + p['max_tokens'] * 0.55 * PRICE_OUT) / 1e6
+    cid = r['custom_id']
+    if cid.startswith('lm-') and cid.endswith('__T'):
+        m = re.search(r'Pasaje: .*? \d+:(\d+)-(\d+)', p['messages'][0]['content'])
+        tout = (int(m.group(2)) - int(m.group(1)) + 1) * 750 if m else 6000
+    else:
+        tout = p['max_tokens'] * 0.45
+    return (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
 
 # ---------------------------------------------------------------- principal
-JOBS = ['jfb', 'strong-g', 'strong-h', 'easton', 'mh', 'gill', 'lamies']
+JOBS = ['strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
+# Por ahora (19 dic 2026) Benjamin pidió: Strong's, Easton y el comentario La Mies. JFB, Henry y Gill quedan "próximamente".
+ACTIVOS = ['strong-g', 'strong-h', 'easton', 'lamies']
 
 def units_of(job):
     if job in ('jfb', 'mh', 'gill'): return commentary_units(job)
@@ -467,7 +510,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seco', action='store_true'); ap.add_argument('--solo', default=''); ap.add_argument('--etapa', default=''); ap.add_argument('--ids', default='')
     a = ap.parse_args()
-    jobs = [j for j in JOBS if not a.solo or j in a.solo.split(',')]
+    jobs = [j for j in (a.solo.split(',') if a.solo else ACTIVOS) if j in JOBS]
     os.makedirs(IA, exist_ok=True)
     est_path = os.path.join(IA, 'estado.json')
     est = json.load(open(est_path)) if os.path.exists(est_path) else {'lotes': [], 'gastado_usd': 0.0, 'tokens_in': 0, 'tokens_out': 0, 'errores': 0}
