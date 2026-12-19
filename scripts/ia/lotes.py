@@ -199,12 +199,12 @@ DIC_SISTEMA = f"""Sos un traductor experto de obras bíblicas (inglés → espa�
 Traducí al español neutro, completo y fiel (sin resumir ni agregar), entradas de un diccionario bíblico de dominio público.
 Reglas: los nombres propios bíblicos van como en la Reina-Valera (Aaron → Aarón, Jehoshaphat → Josafat); las palabras hebreas y griegas
 quedan como están; las citas bíblicas con estas abreviaturas: {ABREV_ES}; si el texto habla de una palabra inglesa de la King James,
-dejala entre comillas y agregá la de la Reina-Valera entre corchetes. Respondé SOLO con <json>OBJETO</json> como te pido abajo."""
+dejala entre comillas y agregá la de la Reina-Valera entre corchetes. Respondé SOLO en el formato que te pido abajo."""
 
 DIC_REV = f"""Sos un revisor experto de traducciones de obras bíblicas (inglés → español). Te doy entradas de un diccionario en inglés y su
 traducción. Corregí SOLO lo que esté mal (faltantes, errores de sentido, nombres propios que no siguen la Reina-Valera, abreviaturas que
-no siguen esta lista: {ABREV_ES}, ortografía). Respondé SOLO con <json>OBJETO</json> con las entradas corregidas completas (misma forma
-que la traducción), y solo las que cambian. Si nada cambia: <json>{{}}</json>.
+no siguen esta lista: {ABREV_ES}, ortografía). Respondé SOLO en el formato que te pido abajo, con las entradas corregidas completas
+y solo las que cambian.
 Además, esta obra es para una iglesia bautista que NO es calvinista y NO sigue el movimiento "raíces hebreas". Si una entrada enseña algo
 contra esta doctrina, NO cambies lo que dice el autor: agregá a esa entrada un campo "nota" con una "Nota de La Mies" breve y clara
 (2 a 4 frases, con citas bíblicas) que explique la postura bíblica:
@@ -346,8 +346,8 @@ def build_T(job, unit):
         return req(cid + '__T', AYU_SISTEMA, json.dumps(ayudas_src(items), ensure_ascii=False), 8000)
     if job == 'easton':
         src = {k: {'termino': t, 'texto': x} for k, t, x in items}
-        user = ('Entradas del Diccionario Bíblico de Easton (1897). Devolvé <json>{"ID": {"termino": "nombre en español", '
-                '"texto": "traducción completa"}, ...}</json> con TODAS las entradas.\n\n' + json.dumps(src, ensure_ascii=False))
+        user = ('Entradas del Diccionario Bíblico de Easton (1897). Devolvé TODAS las entradas, cada una así (sin JSON):\n'
+                '<e id="ID"><termino>nombre en español</termino><texto>traducción completa</texto></e>\n\n' + json.dumps(src, ensure_ascii=False))
         mx = min(16000, int(sum(words(x) for _, _, x in items) * 2.6) + 1500)
         return req(cid + '__T', DIC_SISTEMA, user, mx)
     src = {k: {f: v.get(f, '') for f in ('lemma', 'derivation', 'strongs_def', 'kjv_def')} for k, v in items}
@@ -378,7 +378,14 @@ def build_R(job, unit, draft):
         return req(cid + '__R', AYU_REV, json.dumps(both, ensure_ascii=False), 4000)
     src = ({k: {'termino': t, 'texto': x} for k, t, x in items} if job == 'easton'
            else {k: {f: v.get(f, '') for f in ('derivation', 'strongs_def', 'kjv_def')} for k, v in items})
-    user = 'INGLÉS:\n' + json.dumps(src, ensure_ascii=False) + '\n\nTRADUCCIÓN:\n' + json.dumps(draft, ensure_ascii=False)
+    if job == 'easton':
+        user = ('INGLÉS:\n' + json.dumps(src, ensure_ascii=False) + '\n\nTRADUCCIÓN:\n' + json.dumps(draft, ensure_ascii=False) +
+                '\n\nFormato de respuesta (sin JSON), solo las entradas que cambian o llevan nota:\n'
+                '<e id="ID"><termino>...</termino><texto>texto completo corregido</texto><nota>solo si hace falta</nota></e>\n'
+                'Si nada cambia, respondé <ninguno/>.')
+        return req(cid + '__R', DIC_REV, user, 12000)
+    user = ('INGLÉS:\n' + json.dumps(src, ensure_ascii=False) + '\n\nTRADUCCIÓN:\n' + json.dumps(draft, ensure_ascii=False) +
+            '\n\nRespondé SOLO con <json>OBJETO</json> (misma forma que la traducción) con las que cambian; si nada cambia: <json>{}</json>.')
     return req(cid + '__R', DIC_REV, user, 8000)
 
 # ---------------------------------------------------------------- leer respuestas
@@ -391,10 +398,22 @@ def parse_T(job, text):
             bb = re.search(r'<basico>\s*(.*?)\s*</basico>', m.group(2), re.S); pp = re.search(r'<profundo>\s*(.*?)\s*</profundo>', m.group(2), re.S)
             if bb and pp: segs.append({'v': m.group(1), 'b': bb.group(1).strip(), 'p': pp.group(1).strip()})
         return {'segs': segs}
+    if job == 'easton': return parse_tags(text)
     m = re.search(r'<json>\s*(.*?)\s*</json>', text, re.S)
     return json.loads(m.group(1)) if m else None
 
+def parse_tags(text):
+    out = {}
+    for m in re.finditer(r'<e id="([^"]+)">(.*?)</e>', text, re.S):
+        e = {}
+        for k in ('termino', 'texto', 'nota'):
+            mm = re.search(rf'<{k}>\s*(.*?)\s*</{k}>', m.group(2), re.S)
+            if mm and mm.group(1).strip(): e[k] = mm.group(1).strip()
+        out[m.group(1)] = e
+    return out
+
 def parse_R(job, text):
+    if job == 'easton': return parse_tags(text) if ('<e ' in text or '<ninguno' in text) else None
     tag = 'cambios' if job in ('jfb', 'mh', 'gill', 'lamies') else 'json'
     m = re.search(rf'<{tag}>\s*(.*?)\s*</{tag}>', text, re.S)
     return json.loads(m.group(1)) if m else None
@@ -485,6 +504,17 @@ def assemble(job, units, T, R):
             json.dump({'e': rows}, open(dest, 'w'), ensure_ascii=False, separators=(',', ':'))
             changed += 1
         return changed
+    if job == 'ayudas':
+        # Los nombres se publican apenas están traducidos; la revisión, cuando llega, los corrige.
+        if not all(u[0] in T for u in units): return 0
+        merged = {}
+        for u in units: merged.update(apply_R(job, T[u[0]], R.get(u[0], {})))
+        dest = os.path.join(ROOT, 'public/ayudas/nombres-es.json')
+        old = open(dest).read() if os.path.exists(dest) else ''
+        new = json.dumps(merged, ensure_ascii=False, separators=(',', ':'))
+        if new == old: return 0
+        open(dest, 'w').write(new)
+        return 1
     if not all(u[0] in R for u in units): return 0
     merged = {}
     for u in units: merged.update(apply_R(job, T[u[0]], R[u[0]]))
@@ -576,6 +606,14 @@ def main():
                 fails = est.setdefault('fallas', {})
                 def fail():
                     est['errores'] += 1; fails[r['custom_id']] = fails.get(r['custom_id'], 0) + 1
+                    try:  # guardar el final de la respuesta para ver por qué falló
+                        os.makedirs(os.path.join(IA, 'fallas'), exist_ok=True)
+                        m_ = res.get('message') or {}
+                        tx_ = ''.join(c.get('text', '') for c in m_.get('content', []) if c.get('type') == 'text')
+                        open(os.path.join(IA, 'fallas', r['custom_id'] + '.txt'), 'w').write(
+                            f"tipo={res.get('type')} stop={m_.get('stop_reason')} error={res.get('error')}\n\n{tx_[:1500]}\n...\n{tx_[-1500:]}")
+                    except Exception:
+                        pass
                 if res.get('type') != 'succeeded': fail(); continue
                 msg = res['message']; u = msg.get('usage', {})
                 tin = u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) * 1.25 + u.get('cache_read_input_tokens', 0) * 0.1
