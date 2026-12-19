@@ -270,7 +270,7 @@ def build_T(job, unit):
         user = (f'Comentario de {name}, {BOOKS[b]} capítulo {c}.\n\nTEXTO RVG:\n{comm_bible_context(b, c, segs)}\n\n'
                 f'FRAGMENTOS A TRADUCIR:\n{body}')
         mx = min(16000, int(sum(words(s[2]) for s in segs) * 2.6) + 1500)
-        return req(cid + '|T', TRAD_SISTEMA, user, mx)
+        return req(cid + '__T', TRAD_SISTEMA, user, mx)
     if job == 'lamies':
         cid, b, c, (v1, v2) = unit
         vs = list(range(v1, v2 + 1))
@@ -279,20 +279,20 @@ def build_T(job, unit):
                 ('\n\nContexto anterior (RVG):\n' + '\n'.join(prev) if prev else '') +
                 '\n\nTEXTO KJV (para comparar):\n' + '\n'.join(verse_lines(b, c, vs, kjv)) +
                 f'\n\nEscribí el comentario de {BOOKS[b]} {c}:{v1}-{v2}, todos los versículos.')
-        return req(cid + '|T', LAMIES_SISTEMA, user, 9000)
+        return req(cid + '__T', LAMIES_SISTEMA, user, 9000)
     cid, items = unit
     if job == 'easton':
         src = {k: {'termino': t, 'texto': x} for k, t, x in items}
         user = ('Entradas del Diccionario Bíblico de Easton (1897). Devolvé <json>{"ID": {"termino": "nombre en español", '
                 '"texto": "traducción completa"}, ...}</json> con TODAS las entradas.\n\n' + json.dumps(src, ensure_ascii=False))
         mx = min(16000, int(sum(words(x) for _, _, x in items) * 2.6) + 1500)
-        return req(cid + '|T', DIC_SISTEMA, user, mx)
+        return req(cid + '__T', DIC_SISTEMA, user, mx)
     src = {k: {f: v.get(f, '') for f in ('lemma', 'derivation', 'strongs_def', 'kjv_def')} for k, v in items}
     user = ('Entradas del diccionario de Strong (1890/1894). Para cada número devolvé <json>{"NÚMERO": {"def": "strongs_def en español", '
             '"deriv": "derivation en español (dejá los números como H1234 o G1234 y las palabras originales)", "kjv": "kjv_def en '
             'español: las formas en que se traduce en la Biblia, traducidas"}, ...}</json> con TODOS los números.\n\n' +
             json.dumps(src, ensure_ascii=False))
-    return req(cid + '|T', DIC_SISTEMA, user, 12000)
+    return req(cid + '__T', DIC_SISTEMA, user, 12000)
 
 def build_R(job, unit, draft):
     if job in ('jfb', 'mh', 'gill'):
@@ -300,19 +300,19 @@ def build_R(job, unit, draft):
         en = '\n\n'.join(f'<seg n="{i}">\n{s[2]}\n</seg>' for i, s in enumerate(segs))
         es = '\n\n'.join(f'<seg n="{i}">\n{draft.get(str(i), "")}\n</seg>' for i in range(len(segs)))
         user = f'{BOOKS[b]} {c}.\n\nTEXTO RVG:\n{comm_bible_context(b, c, segs)}\n\nINGLÉS:\n{en}\n\nTRADUCCIÓN:\n{es}'
-        return req(cid + '|R', REV_SISTEMA, user, 6000)
+        return req(cid + '__R', REV_SISTEMA, user, 6000)
     if job == 'lamies':
         cid, b, c, (v1, v2) = unit
         vs = list(range(v1, v2 + 1))
         com = '\n\n'.join(f'<seg n="{i}" v="{x["v"]}">\n{x["t"]}\n</seg>' for i, x in enumerate(draft.get('segs', [])))
         user = (f'Pasaje: {BOOKS[b]} {c}:{v1}-{v2}.\n\nTEXTO RVG:\n' + '\n'.join(verse_lines(b, c, vs)) +
                 '\n\nTEXTO KJV:\n' + '\n'.join(verse_lines(b, c, vs, kjv)) + f'\n\nCOMENTARIO:\n{com}')
-        return req(cid + '|R', LAMIES_REV, user, 6000)
+        return req(cid + '__R', LAMIES_REV, user, 6000)
     cid, items = unit
     src = ({k: {'termino': t, 'texto': x} for k, t, x in items} if job == 'easton'
            else {k: {f: v.get(f, '') for f in ('derivation', 'strongs_def', 'kjv_def')} for k, v in items})
     user = 'INGLÉS:\n' + json.dumps(src, ensure_ascii=False) + '\n\nTRADUCCIÓN:\n' + json.dumps(draft, ensure_ascii=False)
-    return req(cid + '|R', DIC_REV, user, 8000)
+    return req(cid + '__R', DIC_REV, user, 8000)
 
 # ---------------------------------------------------------------- leer respuestas
 def parse_T(job, text):
@@ -484,7 +484,7 @@ def main():
             units = {u[0]: u for u in units_of(lote['trabajo'])}
             for line in raw.splitlines():
                 if not line.strip(): continue
-                r = json.loads(line); cid, stage = r['custom_id'].split('|')
+                r = json.loads(line); cid, stage = r['custom_id'].rsplit('__', 1)
                 job = lote['trabajo']
                 res = r.get('result', {})
                 if res.get('type') != 'succeeded': est['errores'] += 1; continue
@@ -519,9 +519,9 @@ def main():
         for u in units:
             cid = u[0]
             if a.ids and not any(cid.startswith(x) for x in a.ids.split(',')): continue
-            if cid not in T and f'{cid}|T' not in inflight and a.etapa in ('', 'T'):
+            if cid not in T and f'{cid}__T' not in inflight and a.etapa in ('', 'T'):
                 pend.append((job, build_T(job, u)))
-            elif cid in T and cid not in R and f'{cid}|R' not in inflight and a.etapa in ('', 'R'):
+            elif cid in T and cid not in R and f'{cid}__R' not in inflight and a.etapa in ('', 'R'):
                 pend.append((job, build_R(job, u, T[cid])))
         print(f'{job}: {len(units)} partes · hechas T {len(T)} · R {len(R)}')
     print(f'armados {armados} · por mandar {len(pend)} · gastado ${est["gastado_usd"]} de ${TOPE_USD}')
@@ -546,9 +546,9 @@ def main():
         print(f'  lote {bid}: {len(reqs)} pedidos de {job_batch[0][0]} ≈ ${c:.2f}')
     total_pend = 0.0
     # Primero las revisiones (terminan trabajos ya empezados); a cada traducción nueva se le reserva lo que costará revisarla.
-    pend.sort(key=lambda x: (0 if x[1]['custom_id'].endswith('|R') else 1, JOBS.index(x[0])))
+    pend.sort(key=lambda x: (0 if x[1]['custom_id'].endswith('__R') else 1, JOBS.index(x[0])))
     for job, r in pend:
-        c = est_cost(r) * (1.0 if r['custom_id'].endswith('|R') else 1.4); total_pend += c
+        c = est_cost(r) * (1.0 if r['custom_id'].endswith('__R') else 1.4); total_pend += c
         if c > room: continue
         b = len(json.dumps(r, ensure_ascii=False).encode())
         if batch and (batch[0][0] != job or size + b > MAX_LOTE_BYTES or len(batch) >= MAX_LOTE_REQ):
