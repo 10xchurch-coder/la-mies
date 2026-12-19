@@ -48,7 +48,7 @@ for p in places:
     if not rr: continue
     pidx[p['id']] = len(lugares)
     lugares.append({'en': f.get('kjvName') or f['displayTitle'], 'la': lat, 'lo': lon,
-                    't': (f.get('featureType') or '').lower(), 'n': len(rr), 'r': [pack(x) for x in rr[:60]]})
+                    't': (f.get('featureType') or '').lower(), 'n': len(rr), 'b': sorted({x[0] for x in rr}), 'r': [pack(x) for x in rr[:60]]})
 
 # ---- personas
 people = load('people')

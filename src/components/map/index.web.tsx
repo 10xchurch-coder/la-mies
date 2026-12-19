@@ -44,10 +44,13 @@ const TILES = {
   // "Simple": el mismo mapa de calles, pero en gris suave (sin clave de API).
   simple: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap', maxZoom: 19, className: 'lamies-simple' },
   satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, Maxar, Earthstar Geographics', maxZoom: 19 },
+  // Relieve sin nombres modernos (para los mapas bíblicos).
+  terrain: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, USGS, NOAA', maxZoom: 13 },
 };
 
 function tileKind(p: MapViewProps): keyof typeof TILES {
   if (p.mapType === 'satellite' || p.mapType === 'hybrid') return 'satellite';
+  if (p.mapType === 'terrain') return 'terrain';
   if (p.mapType === 'mutedStandard' || (p.customMapStyle && p.customMapStyle.length)) return 'simple';
   return 'standard';
 }
