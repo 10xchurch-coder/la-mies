@@ -901,7 +901,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
               {fOn('biblia_buscar') ? toolTile('search', tx('Buscar'), tx('Una palabra, una frase o una cita.'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
               {fOn('biblia_buscar') ? toolTile('list', tx('Concordancia'), tx('Todos los versículos con una palabra.'), () => router.push({ pathname: '/biblia/concordancia', params: { v: version.id } })) : null}
-              {fOn('biblia_comentarios') ? toolTile('book-open', tx('Comentarios'), tx('Matthew Henry, JFB y John Gill sobre este capítulo.'), () => setCommentOpen('capitulo')) : null}
+              {fOn('biblia_comentarios') ? toolTile('book-open', tx('Comentarios'), tx('La Mies, Matthew Henry, JFB y John Gill sobre este capítulo.'), () => setCommentOpen('capitulo')) : null}
+              {fOn('biblia_comentarios') ? toolTile('book', tx('Diccionario bíblico'), tx('Personas, lugares y palabras de la Biblia (Easton).'), () => router.push('/biblia/diccionario')) : null}
               {fOn('biblia_marcas') ? toolTile('bookmark', tx('Mis notas y resaltados'), tx('Todo lo que marcaste y escribiste.'), () => router.push('/biblia/marcas')) : null}
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}

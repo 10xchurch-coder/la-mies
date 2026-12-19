@@ -1,6 +1,6 @@
 // Comentarios del versículo (o del capítulo): pestañas por autor y el texto con párrafos.
-// En inglés (King James) se ven en inglés. En las Biblias en español, el autor ya traducido sale en español;
-// los que todavía no, se ven en inglés con un aviso.
+// En las Biblias en español: primero "La Mies" (lo básico y, al tocar, el estudio a fondo); Henry, JFB y Gill dicen
+// "próximamente en español" y se pueden leer en inglés mientras tanto. En la King James: Henry, JFB y Gill en inglés.
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,32 +11,56 @@ import { tx } from '@/lib/i18n';
 
 type Props = { visible: boolean; onClose: () => void; english: boolean; bookName: string; book: number; chapter: number; verses: number[] };
 
+function Paras({ text, size = 17 }: { text: string; size?: number }) {
+  return (
+    <>
+      {paragraphs(text).map((p, j) => (
+        <Text key={j} selectable style={{ fontSize: size, lineHeight: Math.round(size * 1.6), color: colors.text }}>
+          {p.map((s, k) => <Text key={k} style={s.bold ? { fontWeight: '800' } : null}>{s.t}</Text>)}
+        </Text>
+      ))}
+    </>
+  );
+}
+
 export function BibleCommentarySheet({ visible, onClose, english, bookName, book, chapter, verses }: Props) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const [author, setAuthor] = useState<CommentaryId>('mh');
+  const list = COMMENTARIES.filter((c) => !(english && c.spanishOnly));
+  const [author, setAuthor] = useState<CommentaryId>(english ? 'mh' : 'lamies');
   const [rows, setRows] = useState<CommentaryEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [whole, setWhole] = useState(false);
-  const spanish = !english && SPANISH_READY.includes(author);
-  const lang = spanish ? 'es' : 'en';
+  const [deep, setDeep] = useState(false);
+  const [readEnglish, setReadEnglish] = useState(false);
+  const soon = !english && !SPANISH_READY.includes(author);
+  const lang = english || (soon && readEnglish) ? 'en' : 'es';
   const vkey = verses.join(',');
   useEffect(() => { setWhole(false); }, [vkey, book, chapter]);
+  useEffect(() => { setAuthor(english ? 'mh' : 'lamies'); }, [english]);
+  useEffect(() => { setReadEnglish(false); }, [author]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || (soon && !readEnglish)) return;
     let alive = true;
     setRows(null); setFailed(false);
     loadCommentary(author, lang, book, chapter)
       .then((r) => alive && setRows(r))
       .catch(() => alive && setFailed(true));
     return () => { alive = false; };
-  }, [visible, author, lang, book, chapter]);
+  }, [visible, author, lang, book, chapter, soon, readEnglish]);
 
   const shown = rows ? entriesFor(rows, whole ? [] : verses) : [];
   const range = verses.length ? (Math.min(...verses) === Math.max(...verses) ? `:${verses[0]}` : `:${Math.min(...verses)}-${Math.max(...verses)}`) : '';
   const meta = COMMENTARIES.find((c) => c.id === author)!;
   const label = (a: number, b: number) => (a === 0 ? tx('Introducción') : a === b || !b ? `${bookName} ${chapter}:${a}` : `${bookName} ${chapter}:${a}-${b}`);
+  const twoLevels = author === 'lamies';
+  const chip = (on: boolean, t: string, go: () => void) => (
+    <Pressable key={t} onPress={go} accessibilityRole="button" accessibilityState={{ selected: on }}
+      style={{ paddingVertical: 7, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: on ? colors.blue : colors.border, backgroundColor: on ? colors.blueSoft : colors.bg }}>
+      <Text style={{ fontSize: 13, fontWeight: '700', color: on ? colors.blueText : colors.text }}>{t}</Text>
+    </Pressable>
+  );
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
@@ -49,46 +73,62 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={24} color={colors.muted} /></Pressable>
           </View>
           <View style={{ flexDirection: 'row', padding: 3, borderRadius: 12, backgroundColor: colors.border }}>
-            {COMMENTARIES.map((c) => (
-              <Pressable key={c.id} onPress={() => setAuthor(c.id)} accessibilityRole="tab" accessibilityState={{ selected: author === c.id }}
-                style={{ flex: 1, paddingVertical: 8, borderRadius: 10, alignItems: 'center', backgroundColor: author === c.id ? colors.bg : 'transparent' }}>
-                <Text style={{ fontSize: 14, fontWeight: author === c.id ? '800' : '600', color: colors.text }} numberOfLines={1}>{width >= 600 ? c.name : c.short}</Text>
-              </Pressable>
-            ))}
+            {list.map((c) => {
+              const later = !english && !SPANISH_READY.includes(c.id);
+              return (
+                <Pressable key={c.id} onPress={() => setAuthor(c.id)} accessibilityRole="tab" accessibilityState={{ selected: author === c.id }}
+                  style={{ flex: 1, paddingVertical: 7, borderRadius: 10, alignItems: 'center', backgroundColor: author === c.id ? colors.bg : 'transparent' }}>
+                  <Text style={{ fontSize: 14, fontWeight: author === c.id ? '800' : '600', color: colors.text }} numberOfLines={1}>{width >= 700 ? c.name : c.short}</Text>
+                  {later ? <Text style={{ fontSize: 10, fontWeight: '700', color: colors.amberText }}>{tx('Próximamente')}</Text> : null}
+                </Pressable>
+              );
+            })}
           </View>
-          <Text style={{ fontSize: 13, color: colors.muted }}>{`${meta.name} (${meta.years}). ${meta.about()}`}</Text>
-          {!english && !spanish ? (
-            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: colors.amberSoft, borderRadius: 10, padding: 10 }}>
-              <Feather name="globe" size={16} color={colors.amberText} />
-              <Text style={{ flex: 1, fontSize: 13, color: colors.amberText }}>{tx('Este comentario todavía está en inglés. La traducción al español está en camino.')}</Text>
-            </View>
-          ) : null}
+          <Text style={{ fontSize: 13, color: colors.muted }}>{author === 'lamies' ? meta.about() : `${meta.name} (${meta.years}). ${meta.about()}`}</Text>
         </View>
         <ScrollView contentContainerStyle={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 12, paddingBottom: insets.bottom + 24, gap: 18 }}>
-          {verses.length ? (
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {[{ on: !whole, t: tx('Estos versículos'), go: () => setWhole(false) }, { on: whole, t: tx('Todo el capítulo'), go: () => setWhole(true) }].map((o) => (
-                <Pressable key={o.t} onPress={o.go} accessibilityRole="button" accessibilityState={{ selected: o.on }}
-                  style={{ paddingVertical: 7, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: o.on ? colors.blue : colors.border, backgroundColor: o.on ? colors.blueSoft : colors.bg }}>
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: o.on ? colors.blueText : colors.text }}>{o.t}</Text>
-                </Pressable>
-              ))}
+          {soon && !readEnglish ? (
+            <View style={{ gap: 12, alignItems: 'flex-start', backgroundColor: colors.amberSoft, borderRadius: 14, padding: 16 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente en español')}</Text>
+              <Text style={{ fontSize: 15, color: colors.amberText, lineHeight: 21 }}>{tx('Estamos traduciendo el comentario de {name}. Mientras tanto, podés leerlo en inglés.', { name: meta.name })}</Text>
+              <Pressable onPress={() => setReadEnglish(true)} accessibilityRole="button"
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, backgroundColor: colors.bg }}>
+                <Feather name="globe" size={16} color={colors.text} />
+                <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Leer en inglés')}</Text>
+              </Pressable>
             </View>
-          ) : null}
-          {failed ? <Text style={{ fontSize: 15, color: colors.red }}>{tx('No se pudo abrir el comentario. Revisá la conexión.')}</Text>
-            : !rows ? <ActivityIndicator style={{ marginTop: 30 }} />
-            : !shown.length ? <Text style={{ fontSize: 15, color: colors.muted }}>{tx('Este autor no tiene un comentario aparte para estos versículos. Tocá "Todo el capítulo" para ver lo que escribió del capítulo.')}</Text>
-            : shown.map(([a, b, t], i) => (
-              <View key={`${a}-${b}-${i}`} style={{ gap: 8 }}>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.blueText }}>{label(a, b).toUpperCase()}</Text>
-                {paragraphs(t).map((p, j) => (
-                  <Text key={j} selectable style={{ fontSize: 17, lineHeight: 27, color: colors.text }}>
-                    {p.map((s, k) => <Text key={k} style={s.bold ? { fontWeight: '800' } : null}>{s.t}</Text>)}
-                  </Text>
+          ) : (
+            <>
+              {verses.length || twoLevels ? (
+                <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+                  {verses.length ? [chip(!whole, tx('Estos versículos'), () => setWhole(false)), chip(whole, tx('Todo el capítulo'), () => setWhole(true))] : null}
+                  {twoLevels ? [chip(!deep, tx('Lo básico'), () => setDeep(false)), chip(deep, tx('Estudio a fondo'), () => setDeep(true))] : null}
+                </View>
+              ) : null}
+              {failed ? <Text style={{ fontSize: 15, color: colors.red }}>{tx('No se pudo abrir el comentario. Revisá la conexión.')}</Text>
+                : !rows ? <ActivityIndicator style={{ marginTop: 30 }} />
+                : !rows.length && author === 'lamies' ? (
+                  <View style={{ gap: 8, backgroundColor: colors.blueSoft, borderRadius: 14, padding: 16 }}>
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: colors.blueText }}>{tx('Se está escribiendo')}</Text>
+                    <Text style={{ fontSize: 15, color: colors.blueText, lineHeight: 21 }}>{tx('El comentario de este capítulo todavía no está listo. Va a aparecer acá en cuanto se termine.')}</Text>
+                  </View>
+                )
+                : !shown.length ? <Text style={{ fontSize: 15, color: colors.muted }}>{tx('Este autor no tiene un comentario aparte para estos versículos. Tocá "Todo el capítulo" para ver lo que escribió del capítulo.')}</Text>
+                : shown.map((r, i) => (
+                  <View key={`${r[0]}-${r[1]}-${i}`} style={{ gap: 8 }}>
+                    <Text style={{ fontSize: 13, fontWeight: '800', color: colors.blueText }}>{label(r[0], r[1]).toUpperCase()}</Text>
+                    <Paras text={r[2]} />
+                    {r.length > 3 && deep ? (
+                      <View style={{ gap: 8, borderLeftWidth: 3, borderLeftColor: colors.blue, paddingLeft: 12, marginTop: 2 }}>
+                        <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('ESTUDIO A FONDO')}</Text>
+                        <Paras text={r[3] as string} />
+                      </View>
+                    ) : null}
+                  </View>
                 ))}
-              </View>
-            ))}
-          <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{tx('Obra de dominio público.')}</Text>
+              <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{author === 'lamies' ? tx('Comentario La Mies · Iglesia Bautista Victoria.') : tx('Obra de dominio público.')}</Text>
+            </>
+          )}
         </ScrollView>
       </View>
     </Modal>
