@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1028"><termino>Diamante</termino><texto>(1.) Una gema preciosa (heb. yahalom', en alusión a su dureza), por lo demás desconocida; era la sexta, es decir, la tercera de la segunda hilera, en el pectoral del sumo sacerdote, y tenía grabado el nombre de Neftalí (Éx 28:18; 39:11; R.V. en el margen: "sardonyx" [sardónice]).
+
+(2.) Una piedra preciosa (heb. shamir', punta aguda) mencionada en Jer 17:1. Por su dureza se usaba para cortar y perforar otros minerales. Se traduce "adamant" [diamante] (véase) en Ez 3:9 y Zac 7:12. Es la más dura y valiosa de las piedras preciosas.</texto></e>
+
+<e id="1029"><termino>Diana</termino><texto>Así la llamaban los romanos; los griegos la llamaban Artemisa. Era la "gran" diosa adorada entre las naciones paganas bajo diversas variantes. Su templo más famoso era el de Éfeso. Estaba construido fuera de las murallas de la ciudad y era una de las siete maravillas del mundo antiguo. "En total fue obra de 220 años; construido de mármol reluciente; de 342 pies de largo por 164 pies de ancho; sostenido por un bosque de columnas, cada una de 56 pies de alto; un museo sagrado de obras maestras de escultura y pintura. En el centro, oculta por cortinas, dentro de un suntuoso santuario, se encontraba la antiquísima imagen de la diosa, de madera o ébano, que según se decía había caído del cielo. Detrás del santuario había un tesoro donde, como en el banco más seguro de Asia, naciones y reyes guardaban sus cosas más preciosas. El templo, tal como lo vio Sa
+...
+como era la costumbre general en Oriente (Lc 14:12).</texto></e>
+
+<e id="1037"><termino>Dinaba</termino><texto>Guarida de ladrones; ciudad edomita, capital del rey Bela (Gn 36:32). Probablemente es la moderna Dibdiba, un poco al noreste de Petra.</texto></e>
+
+<e id="1038"><termino>Dionisio</termino><texto>El areopagita, uno de los convertidos de Pablo en Atenas (Hch 17:34).</texto></e>
+
+<e id="1039"><termino>Diótrefes</termino><texto>Alimentado por Júpiter; reprendido por Juan por su orgullo (3 Jn 1:9). Era un judaizante que hablaba contra Juan y sus colaboradores "con palabras malignas" (7).</texto></e>
+
+<e id="1040"><termino>Discípulo</termino><texto>Un alumno; a veces se aplica a los seguidores de Juan el Bautista (Mt 9:14) y de los fariseos (22:16), pero principalmente a los seguidores de Cristo. Un discípulo de Cristo es aquel que (1) cree su doctrina, (2) descansa en su sacrificio, (3) se impregna de su espíritu y (4) imita su ejemplo (Mt 10:24; Lc 14:26, 27, 33; Jn 6:69).</texto></e>
+
+<e id="1041"><termino>Plato</termino><texto>Para comer en él (2 R 21:13). Judas metió la mano con un "sop" [bocado] o trozo de pan en el mismo plato que nuestro Señor, indicando así una intimidad amistosa (Mt 26:23). El "lordly dish" [tazón de nobles] de Jue 5:25 era probablemente la copa poco profunda para beber, por lo general de bronce. En Jue 6:38 la misma palabra hebrea se traduce "bowl" [tazón].
+
+Los platos del tabernáculo estaban hechos de oro puro (Éx 25:29; 37:16).</texto></e>
+
+<

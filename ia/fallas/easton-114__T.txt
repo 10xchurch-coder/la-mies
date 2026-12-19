@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1311"><termino>Ayuno</termino><texto>El único ayuno exigido por la ley de Moisés era el del gran Día de la Expiación (véase), Lv 23:26-32. Se lo llama «el ayuno» (Hch 27:9).
+
+La única otra mención de un ayuno periódico en el Antiguo Testamento está en Zac 7:1-7; 8:19, de donde se desprende que durante su cautiverio los judíos observaban cuatro ayunos anuales.
+
+(1.) El ayuno del cuarto mes, que se guardaba el diecisiete de Tamuz, aniversario de la toma de Jerusalén por los caldeos; también para conmemorar el incidente registrado en Éx 32:19. (Compárese Jer 52:6, 7.)
+
+(2.) El ayuno del quinto mes, que se guardaba el nueve de Ab (compárese Nm 14:27), para conmemorar el incendio de la ciudad y del templo (Jer 52:12, 13).
+
+(3.) El ayuno del séptimo mes, que se guardaba el tres de Tisri (compárese 2 R 25), aniversario del asesinato de Gedalías (Jer 41:1, 2).
+
+(4.) El ayuno del décimo mes (compárese Jer 52:4; Ez 33:21; 2 R 25:1), para conmemorar el comienzo del sitio de la ciudad santa por Nabucodonosor.
+
+Además de estos, estaba el ayuno establecido por Ester (4:16).
+
+A veces se celebraban ayunos públicos nacionales a causa del pecado o para implorar el favor divino. (1.) 1 S 7:6; (2.) 2 Cr 20:3; (3.) Jer 36:6-10; (4.) Neh 9:1.
+
+También había ayunos locales. (1.) Jue 20:26; (2.) 2 S 1:12; (3.) 1 S 31:13; (4.) 1 R 21:9-12; (5.) Esd 8:21-23; (6.) Jon 3:5-9.
+
+Hay muchos ejemplos de ayuno privado ocasional (1 S 1:7; 20:34; 2 S 3:35; 12:16; 1 R 21:27; Esd 10:6; Neh 1:4; Dn 10:2, 3
+...
+ «seno», o los brazos extendidos), una medida de seis pies (Hch 27:28). Gr. orguia (de orego, «extiendo»), la distancia entre los extremos de ambos brazos completamente extendidos.</texto></e>
+
+<e id="1315"><termino>Animal engordado</termino><texto>(1.) Animal cebado para el matadero (2 S 6:13; Is 11:6; Ez 39:18. Compárese Mt 22:4, donde la palabra usada en el original, sitistos, significa literalmente «alimentado con grano»; es decir, estabulado, gordo). (2.) Sal 66:15 (Heb. meah, que significa «meduloso», «gordo», una especie de oveja). (3.) 1 S 15:9 (Heb. mishneh, que significa «el segundo», y por lo tanto probablemente «ganado de segunda calidad», o corderos de la segunda parición, es decir, corderos otoñales, y por eso de menor valor).</texto></e>
+
+<e id="1316"><termino>Temor de Jehová, el</termino><texto>En el Antiguo Testamento se usa como designación de la verdadera piedad (Pr 1:7; Job 28:28; Sal 19:9). Es un temor unido al amor y a la esperanza, y por lo tanto no es un pavor servil, sino más bien una reverencia filial. (Compárese Dt 32:6; Os 11:1; Is 1:2; 63:16; 64:8.) A Dios se lo llama «el temor de Isaac» (Gn 31:42, 53), es decir, el Dios a quien Isaac temía.
+
+En el Nuevo Testamento también se ordena un temor santo como preventivo contra la negligencia en la religión y como incentivo al arrepentimiento (Mt 10:28; 2 Co 5:11; 7:1; Fil 2:12; Ef 5:21; He 12:28, 29).</texto></e>
+
+<e id="1317"><termino>Banquete</termino><texto>Como muestra de hospitalidad (Gn 19:3; 2 S 3

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2319"><termino>Suerte / Lot</termino><texto>(Heb. goral, una «piedrecita»), pequeña piedra que se usaba para echar suertes (Nm 33:54; Jon 1:7). Los hebreos siempre recurrían a la suerte en estricta referencia a la intervención de Dios y como método para averiguar la voluntad divina (Pr 16:33), y en casos graves de duda (Est 3:7). Así, la suerte se usó en la división de la tierra de Canaán entre las diversas tribus (Nm 26:55; 34:13), en el descubrimiento de Acán (Jos 7:14, 18), en la elección de Saúl como rey (1 S 10:20, 21), en la distribución de los oficios sacerdotales del servicio del templo (1 Cr 24:3, 5, 19; Lc 1:9) y sobre los dos machos cabríos en la fiesta de la Expiación (Lv 16:8). Matías, que «fue contado con los once» (Hch 1:24-26), fue elegido por suerte.
+
+Esta palabra también denota una porción o una heredad (Jos 15:1; Sal 125:3; Is 17:4), y un destino, según lo asigna Dios (Sal 16:5; Dn 12:13).
+
+Lot (heb. lot), cubierta; velo. Hijo de Harán y sobrino de Abraham (Gn 11:27). Al morir su padre, quedó a cargo de su abuelo Taré (v. 31), después de cuya muerte acompañó a su tío Abraham a Canaán (12:5), de allí a Egipto (v. 10) y de nuevo a Canaán (13:1). Después de esto se separó de él y se estableció en Sodoma (13:5-13). Allí su alma justa era «vexed» [afligida] de día en día (2 P 2:7), y tuvo sobrados motivos para lamentar esta decisión. No muchos años después de la separación fue llevado cautivo por Quedorlaomer y fue rescatado por Abraham (Gn 14). Finalment
+...
+su Señor lo mantuviera a distancia, o al menos no lo invitara a acercarse, como en el anhelo apasionado de su corazón deseaba ahora hacerlo. Por eso deja a un lado esa palabra y pone en su lugar su propio y más fuerte "te amo" (gr. philo). Por segunda vez hace lo mismo. Y ahora ha vencido; porque cuando el Señor le pregunta por tercera vez si lo ama, lo hace con la palabra que es la única que satisface a Pedro ("¿Me amas?", gr. phileis), la única que reclama de él ese apego y afecto personal del que, en verdad, sabe que su corazón está lleno».
+
+En 1 Co 13 el apóstol expone la excelencia del amor, que es como se traduce en la Versión Revisada la palabra «charity» [amor] de ese pasaje.</texto></e>
+
+<e id="2322"><termino>Libios</termino><texto>«Lubims» [libios]: los habitantes de una tierra sedienta o abrasada; los libios, nación africana tributaria de Egipto (2 Cr 12:3; 16:8). Su territorio estaba aparentemente cerca de Egipto. Probablemente eran los Lehabim, descendientes de Mizraim.</texto></e>
+
+<e id="2323"><termino>Lucas</termino><texto>Amigo y compañero de Pablo durante su encarcelamiento en Roma; Lucas (véase), el médico amado (Flm 1:24; Col 4:14).</texto></e>
+
+<e id="2324"><termino>Lucifer</termino><texto>«Lucifer» [Lucero]: estrella brillante, título dado al rey de Babilonia (Is 14:12) para denotar su gloria.</texto></e>
+
+<e id="2325"><termino>Lucio</termino><texto>De Cirene, maestro cristiano en Antioquía (Hch 13:1), y pariente de Pablo (Ro 16:21). Su nombre es latino,

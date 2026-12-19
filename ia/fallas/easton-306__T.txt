@@ -1,0 +1,11 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3698"><termino>Lenguas, don de</termino><texto>Concedido el día de Pentecostés (Hch 2:4), en cumplimiento de una promesa que Cristo había hecho a sus discípulos (Mr 16:17). Qué fue realmente este don ha sido objeto de mucha discusión. Algunos han sostenido que fue meramente una señal exterior de la presencia del Espíritu Santo entre los discípulos, que simbolizaba sus múltiples dones y mostraba que la salvación había de extenderse a todas las naciones. Pero las palabras de Lucas (Hch 2:9) muestran claramente que los diversos pueblos que estaban en Jerusalén en tiempo de Pentecostés realmente oyeron que se les hablaba en su propia lengua particular, la que conocían de manera natural (comp. Jl 2:28, 29).
+
+Entre los dones del Espíritu, el apóstol enumera en 1 Co 12:10–14:30 "diversos géneros de lenguas" y la "interpretación de lenguas". Este "don" fue una manifestación del Espíritu diferente de la de Pentecostés, aunque se le asemejaba en muchos detalles. Las lenguas habían de ser "por señal... a los incrédulos".</texto></e>
+<e id="3699"><termino>Diente</termino><texto>Uno de los casos en que debía aplicarse
+...
+<e id="3698"><termino>Lenguas, don de</termino><texto>Concedido el día de Pentecostés (Hch 2:4), en cumplimiento de una promesa que Cristo había hecho a sus discípulos (Mr 16:17). Qué fue realmente este don ha sido objeto de mucha discusión. Algunos han sostenido que fue meramente una señal exterior de la presencia del Espíritu Santo entre los discípulos, que simbolizaba sus múltiples dones y mostraba que la salvación había de extenderse a todas las naciones. Pero las palabras de Lucas (Hch 2:9) muestran claramente que los diversos pueblos que estaban en Jerusalén en tiempo de Pentecostés realmente oyeron que se les hablaba en su propia lengua particular, la que conocían de manera natural (comp. Jl 2:28, 29).
+
+Entre los dones del Espíritu, el apóstol enumera en 1 Co 12:10–14:30 "diversos géneros de lenguas" y la "interpretación de lenguas". Este "don" fue una manifestación del Espíritu diferente de la de Pentecostés, aunque se le asemejaba en muchos detalles. Las lenguas habían de ser "por señal... a los incrédulos".</texto></e>
+<e id="3699"><termino>Diente</termino><texto>Uno de los casos en que debía aplicarse

@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1644"><termino>Arnés</termino><texto>(1.) Heb. asar, "atar"; de ahí, la acción de uncir los animales a un carro (1 S 6:7, 10; Jer 46:4, etc.).
+
+(2.) Palabra del inglés antiguo para "armadura"; heb. neshek (2 Cr 9:24).
+
+(3.) Heb. shiryan, una cota de malla (1 R 22:34; 2 Cr 18:33; traducida "breastplate" [coraza] en Is 59:17).
+
+(4.) Los hijos de Israel salieron de Egipto "harnessed" [armados] (Éx 13:18), es decir, de manera ordenada y como para hacer frente a un enemigo. La palabra así traducida probablemente deriva del hebreo hamesh (es decir, "cinco"), y puede indicar que subieron en cinco divisiones, a saber: la vanguardia, el centro, las dos alas y la retaguardia.</texto></e>
+
+<e id="1645"><termino>Harod</termino><texto>Palpitación. Fuente junto a la cual acamparon Gedeón y su ejército en la mañana del día en que enfrentaron y derrotaron a los madianitas (Jue 7). Estaba al sur del collado de More. La actual Ain Jalud ("Fuente de Goliat"), al sur de Jezreel y casi frente a Sunem, es probablemente la fuente a la que aquí se hace referencia (7:4, 5).</texto></e>
+
+<e id="1646"><termino>Harodita</termino><texto>Epíteto aplicado a dos de los valientes de David (2 S 23:25). (Comp. 1 Cr 11:27.)</texto></e>
+
+<e id="1647"><termino>Haroset de los gentiles</termino><texto>(Jue 4:2) o de las naciones, ciudad cercana a Hazor, en Galilea de los gentiles, o Alta Galilea, en el norte de Palestina. Fue aquí donde se reunió el gran ejército de Jabín antes de salir al gran campo de bata
+...
+scua y terminaba con Pentecostés, durando así siete semanas (Éx 23:16). La siega era una época de gozo (Sal 126:1-6; Is 9:3). Esta palabra se usa en sentido figurado en Mt 9:37; 13:30; Lc 10:2; Jn 4:35. (Véase [260]AGRICULTURA.)</texto></e>
+
+<e id="1656"><termino>Hasadías</termino><texto>Favorecido por Jehová, uno de los hijos de Pedaías (1 Cr 3:20), de la línea real de David.</texto></e>
+
+<e id="1657"><termino>Asenúa</termino><texto>Erizado u odiado, un benjamita (1 Cr 9:7).</texto></e>
+
+<e id="1658"><termino>Hasabías</termino><texto>Considerado por Jehová. (1.) Levita merarita (1 Cr 6:45; 9:14). (2.) Un hijo de Jedutún (25:3, 19). (3.) Hijo de Kemuel (26:30). (4.) Uno de los principales de los levitas (2 Cr 35:9). (5.) Un levita (Neh 11:22). (6.) Uno de los principales sacerdotes en tiempos de Esdras (Esd 8:24). (7.) Un jefe de los levitas (Neh 12:24). (8.) Esd 8:19. (9.) Neh 3:17.</texto></e>
+
+<e id="1659"><termino>Hasabnías</termino><texto>(1.) Neh 3:10. (2.) Uno de los levitas que Esdras designó para explicar la ley al pueblo (Neh 9:5).</texto></e>
+
+<e id="1660"><termino>Hasbadana</termino><texto>Consideración al juzgar; estuvo a la izquierda de Esdras cuando este leyó la ley (Neh 8:4).</texto></e>
+
+<e id="1661"><termino>Hasmona</termino><texto>Gordura, el trigésimo lugar de parada de los israelitas durante su peregrinación por el desierto, no lejos del monte de Hor (Nm 33:29, 30).</texto></e>
+
+<e id="1662"><termino>Hasub</termino><texto>Inteligente. (1.) Un levita de la

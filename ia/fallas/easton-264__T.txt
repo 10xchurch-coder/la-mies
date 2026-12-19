@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3127"><termino>Rodas</termino><texto>Una rosa. Isla situada al sur del extremo occidental de Asia Menor, entre Cos y Pátara, de unas 46 millas de largo y 18 de ancho. Aquí probablemente desembarcó el apóstol en su viaje de Grecia a Siria (Hch 21:1), al regresar de su tercer viaje misionero.</texto></e>
+
+<e id="3128"><termino>Ribla</termino><texto>Fértil. Antigua ciudad en la frontera norte de Palestina, a 35 millas al noreste de Baalbek y a 10 o 12 al sur del lago de Homs, en la ribera oriental del Orontes, en una llanura amplia y fértil. Aquí estableció Nabucodonosor su cuartel general en su campaña contra Jerusalén, y aquí también fijó Necao su campamento después de haber derrotado al ejército de Josías en Meguido (2 R 23:29-35; 25:6, 20, 21; Jer 39:5; 52:10). Estaba sobre la gran ruta de caravanas que iba de Palestina a Carquemis, junto al Éufrates. Se la describe (Nm 34:11) como situada "al lado oriental de Aín". En esa posición, a unas 10 millas de distancia, se encuentra un lugar que todavía se llama el Ain, es decir, "la fuente". (Véase [534]JERUSALÉN.)</texto></e>
+
+<e id="3129"><termino>Enigma</termino><texto>(Heb. hodah). El ejemplo más antiguo y, en sentido estricto, el único de un enigma es el que propuso Sansón (Jue 14:12-18). La profecía en forma de parábola de Ez 17:2-18 se llama allí "riddle" [figura]. Sin embargo, era más bien una alegoría. La palabra "darkly" [oscuramente] en 1 Co 13:12 es la traducción del griego enigma; al margen: "en enigma".</texto
+...
+rriente], pero no necesariamente una corriente perenne (Ez 6:3; 31:12; 32:6; 34:13).
+
+(2.) Heb. nahal, en invierno un "torrente", en verano un "uadi" o valle (Gn 32:23; Dt 2:24; 3:16; Is 30:28; Lm 2:18; Ez 47:9).
+
+Estos torrentes invernales a veces descienden con gran rapidez y con fuerza devastadora. Un distinguido viajero describe así su experiencia al respecto: "Estaba acampado en el Uadi Feiran, cerca de la base del Jebel Serbal, cuando se desató sobre nosotros una tremenda tormenta eléctrica. Después de poco más de una hora de lluvia, el agua subió tan rápidamente en el uadi, antes seco, que tuve que correr para salvar mi vida, y con gran dificultad logré salvar mi carpa y mis pertenencias; mis botas, que no tuve tiempo de recoger, fueron arrastradas por el agua. En menos de dos horas, un uadi seco del desierto, de más de 300 yardas de ancho, se convirtió en un torrente espumoso de 8 a 10 pies de profundidad, que rugía y descendía arrasando y llevándose todo lo que encontraba: masas enmarañadas de tamariscos, cientos de hermosas palmeras, decenas de ovejas y cabras, camellos y burros, e incluso hombres, mujeres y niños, porque todo un campamento de árabes fue arrastrado unas pocas millas más arriba de donde yo estaba. La tormenta comenzó a las cinco de la tarde; a las nueve y media las aguas bajaban rápidamente, y era evidente que la inundación había agotado su fuerza." (Comp. Mt 7:27; Lc 6:49.)
+
+(3.) Nahar, un "río" continuo y caudaloso, una corriente perenne, como el J

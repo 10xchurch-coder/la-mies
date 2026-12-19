@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2850"><termino>Sala</termino><texto>(del francés parler, "hablar") significa "sala de audiencias", pero ese no es el sentido de la palabra hebrea así traducida. Corresponde a lo que los turcos llaman un quiosco, como en Jue 3:20 (la "summer parlour" [sala de verano]), o, como al margen de la Versión Revisada, "la cámara alta de refresco". Era una habitación pequeña construida sobre la azotea de la casa, con ventanas abiertas para recibir la brisa, y con una puerta que comunicaba con el exterior, por la cual podían entrar las personas que pedían audiencia. Mientras Eglón descansaba en una sala así, Aod, con el pretexto de traerle un mensaje de Dios, fue admitido a su presencia y le hundió alevosamente el puñal en el cuerpo (vv. 21, 22).
+
+Las "inner parlours" [cámaras] de 1 Cr 28:11 eran las habitaciones o cámaras pequeñas que Salomón edificó alrededor de dos lados y un extremo del templo (1 R 6:5), los "aposentos"; o tal vez eran, como algunos piensan, el pórtico y el lugar santo.
+
+En 1 S 9:22 la Versión Revisada dice "cámara de huéspedes", una cámara en el lugar alto usada especialmente para los banquetes de los sacrificios.</texto></e>
+
+<e id="2851"><termino>Parmasta</termino><texto>De puño fuerte. Hijo de Amán, muerto en Susa (Est 9:9).</texto></e>
+
+<e id="2852"><termino>Pármenas</termino><texto>Constante. Uno de los siete "diáconos" (Hch 6:5).</texto></e>
+
+<e id="2853"><termino>Parsandata</termino><texto>Intérprete de la ley. El mayor de los hijos de Amán, muerto en
+...
+as anuales de los judíos. Se celebraba en memoria de cuando el Señor pasó de largo las casas de los israelitas (Éx 12:13), cuando fueron destruidos los primogénitos de todos los egipcios. Se la llama también la "fiesta de los panes sin levadura" (Éx 23:15; Mr 14:1; Hch 12:3), porque durante su celebración no se debía comer pan leudado, ni siquiera tenerlo en la casa (Éx 12:15). Más tarde la palabra pasó a designar el cordero que se sacrificaba en la fiesta (Mr 14:12-14; 1 Co 5:7).
+
+En Éx 12 y 13 se da un relato detallado de la institución de esta fiesta. Posteriormente fue incorporada a la ley ceremonial (Lv 23:4-8) como una de las grandes fiestas de la nación. En tiempos posteriores parece que hubo muchos cambios en cuanto a la manera de celebrarla, en comparación con su primera celebración (comp. Dt 16:2, 5, 6; 2 Cr 30:16; Lv 23:10-14; Nm 9:10, 11; 28:16-24). Además, se introdujeron el uso del vino (Lc 22:17, 20), de una salsa con las hierbas amargas (Jn 13:26) y el servicio de alabanza.
+
+Entre el Éxodo y la entrada en Canaán se registra una sola celebración de esta fiesta, a saber, la mencionada en Nm 9:5. (Véase [459]JOSÍAS.) Era ante todo una ordenanza conmemorativa, que recordaba a los hijos de Israel su liberación de Egipto; pero era también, sin duda, un tipo de la gran liberación obrada por el Mesías para todo su pueblo de la condena de muerte a causa del pecado, y de la esclavitud del pecado mismo, una esclavitud peor que la de Egipto (1 Co 5:7; Jn 1:29; 19:32-36; 1

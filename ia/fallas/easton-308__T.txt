@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3736"><termino>Tiro</termino><texto>Roca. Actualmente es-Sur. Antigua ciudad fenicia situada a unas 23 millas en línea recta al norte de Acre, y a 20 al sur de Sidón. Sidón era la ciudad fenicia más antigua, pero Tiro tuvo una historia más larga e ilustre. El comercio del mundo entero se reunía en los almacenes de Tiro. «Los mercaderes tirios fueron los primeros que se aventuraron a navegar por las aguas del Mediterráneo; y fundaron sus colonias en las costas e islas vecinas del mar Egeo, en Grecia, en la costa norte de África, en Cartago y otros lugares, en Sicilia y Córcega, en España en Tartessos, y aun más allá de las columnas de Hércules, en Gadeira (Cádiz)» (Driver, Isaías). En tiempos de David se estableció una alianza amistosa entre los hebreos y los tirios, quienes por largo tiempo fueron gobernados por sus propios reyes nativos (2 S 5:11; 1 R 5:1; 2 Cr 2:3).
+
+Tiro constaba de dos partes distintas: una fortaleza rocosa en tierra firme, llamada «Tiro la Antigua», y la ciudad, edificada sobre una pequeña isla rocosa a una distancia de aproximadamente media milla de la costa. Era un lugar de gran fortaleza. Fue sitiada durante cinco años por Salmanasar, a quien ayudaban los fenicios de tierra firme, y durante trece años por Nabucodonosor (586-573 a.C.), al parecer sin éxito. Más tarde cayó en poder de Alejandro Magno tras un sitio de siete meses, pero siguió conservando gran parte de su importancia comercial hasta la era cristiana. Se la menciona en Mt 11:21 y Hc
+...
+elevaba hasta una altura de unos 50 pies, «de modo que esta sección del muro presentaría originalmente a la vista una masa de mampostería formidable, difícilmente superada por ninguna otra obra de muralla en el mundo».</texto></e>
+
+<e id="3738"><termino>Ucal</termino><texto>Nombre de una persona a quien van dirigidas las palabras de Agur (Pr 30:1).</texto></e>
+
+<e id="3739"><termino>Ulai</termino><texto>El Euleo de los griegos; río de Susiana. Probablemente era el brazo oriental del Choasper (Kerkhan), que se dividía en dos brazos unas 20 millas antes de llegar a la ciudad de Susa. Por eso Daniel (8:2, 16) habla de estar «entre las riberas del Ulai», es decir, entre los dos cauces del río dividido.</texto></e>
+
+<e id="3740"><termino>Uma</termino><texto>Vecindad. Ciudad de Aser (Jos 19:30).</texto></e>
+
+<e id="3741"><termino>Unción</termino><texto>«Unction» [unción] (1 Jn 2:20, 27; en la Revised Version inglesa, «anointing» [unción]). Los reyes, los profetas y los sacerdotes eran ungidos en señal de que recibían la gracia divina. Todos los creyentes son, en un sentido secundario, lo que Cristo fue en un sentido primario: «el ungido del Señor».</texto></e>
+
+<e id="3742"><termino>Unicornio</termino><texto>«Unicorn» [búfalo]. Se lo describe como un animal de gran ferocidad y fuerza (Nm 23:22, en la Revised Version inglesa, «wild ox» [buey salvaje], al margen, «ox-antelope» [buey antílope]; 24:8; Is 34:7, en la Revised Version inglesa, «wild oxen» [bueyes salvajes]), e indomable (

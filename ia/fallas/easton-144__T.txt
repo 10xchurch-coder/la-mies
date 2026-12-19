@@ -1,0 +1,29 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1714"><termino>Heredero</termino><texto>Bajo los patriarcas, los bienes de un padre se dividían entre los hijos de sus esposas legítimas (Gn 21:10; 24:36; 25:5), y el hijo mayor recibía una porción más grande que los demás. La ley mosaica estableció normas específicas acerca de la transmisión de los bienes raíces, que se dan en detalle en Dt 21:17; Nm 27:8; 36:6; 27:9-11. La sucesión de los bienes era un asunto de derecho y no de favor. Cristo es el "heredero de todo" (He 1:2; Col 1:15). Los creyentes son herederos "de la promesa", "de la justicia", "del reino", "del mundo", "de Dios", "coherederos" con Cristo (Gá 3:29; He 6:17; 11:7; Stg 2:5; Ro 4:13; 8:17).</texto></e>
+
+<e id="1715"><termino>Hela</termino><texto>Herrumbre (1 Cr 4:5, 7), una de las esposas de Asur.</texto></e>
+
+<e id="1716"><termino>Helam</termino><texto>Lugar de abundancia, un lugar al este del Jordán y al oeste del Éufrates, donde David obtuvo una gran victoria sobre el ejército sirio (2 S 10:16), que estaba bajo el mando de Sobac. Algunos lo identifican con Alamatta, cerca de Nicephorium.</texto></e>
+
+<e id="1717"><termino>Helba</termino><texto>Gordura, una ciudad de la tribu de Aser (Jue 1:31), en la llanura de Fenicia.</texto></e>
+
+<e id="1718"><termino>Helbón</termino><texto>Gordo; es decir, "fértil" (solo en Ez 27:18), un lugar desde donde se llevaba vino al gran mercado de Tiro. Por lo general se lo ha identificado con la moderna Alepo, llamada Haleb por los árabes nativos, pero es más probabl
+...
+", "del mundo", "de Dios", "coherederos" con Cristo (Gá 3:29; He 6:17; 11:7; Stg 2:5; Ro 4:13; 8:17).</texto></e>
+
+<e id="1715"><termino>Hela</termino><texto>Herrumbre (1 Cr 4:5, 7), una de las esposas de Asur.</texto></e>
+
+<e id="1716"><termino>Helam</termino><texto>Lugar de abundancia, un lugar al este del Jordán y al oeste del Éufrates, donde David obtuvo una gran victoria sobre el ejército sirio (2 S 10:16), que estaba bajo el mando de Sobac. Algunos lo identifican con Alamatta, cerca de Nicephorium.</texto></e>
+
+<e id="1717"><termino>Helba</termino><texto>Gordura, una ciudad de la tribu de Aser (Jue 1:31), en la llanura de Fenicia.</texto></e>
+
+<e id="1718"><termino>Helbón</termino><texto>Gordo; es decir, "fértil" (solo en Ez 27:18), un lugar desde donde se llevaba vino al gran mercado de Tiro. Por lo general se lo ha identificado con la moderna Alepo, llamada Haleb por los árabes nativos, pero es más probable que se encuentre en una de las aldeas del uadi Helbón, célebre por sus uvas, en la ladera oriental del Antilíbano, al norte del río Barada (Abana).</texto></e>
+
+<e id="1719"><termino>Heldai</termino><texto>Mundano. (1.) 1 Cr 27:15; llamado también Heleb (2 S 23:29); uno de los capitanes de David.
+
+(2.) Zac 6:10, uno que regresó de Babilonia.</texto></e>
+
+<e id="1720"><termino>Heleb</termino><texto>Gordura, uno de los guerreros de David (2 S 23:29).</texto></e>
+
+<e id="1721"><termino>Heled</termino><texto>Este mundo (1 Cr 11:30); llamado Heleb (2 S 23:29).</texto></

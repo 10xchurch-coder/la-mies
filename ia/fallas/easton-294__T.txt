@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3548"><termino>Siríaco</termino><texto>«Syriac» [arameo] (2 R 18:26; Esd 4:7; Dn 2:4), traducido más correctamente como «arameo», término que abarca tanto la lengua siríaca como la caldea. En el Nuevo Testamento hay varias palabras siríacas, como «Eloi, Eloi, ¿lama sabactani?» (Mr 15:34; Mt 27:46 da la forma hebrea, «Elí, Elí»), «Raca» (Mt 5:22), «Efata» (Mr 7:34) y «Maranata» (1 Co 16:22).
+
+A comienzos del siglo II se hizo una versión siríaca del Antiguo Testamento que contiene todos los libros canónicos junto con algunos libros apócrifos. Se llama la Peshitto, es decir, traducción simple y no paráfrasis, y es por lo tanto la primera traducción cristiana del Antiguo Testamento. Se tradujo directamente del original y no de la versión de los LXX. Por la misma época también se tradujo el Nuevo Testamento del griego al siríaco. Llama la atención que esta versión no contiene la Segunda ni la Tercera Epístola de Juan, 2 Pedro, Judas ni el Apocalipsis. Sin embargo, estos libros se tradujeron posteriormente y se incorporaron a la versión. (Véase [614]VERSIÓN.)</texto></e>
+
+<e id="3549"><termino>Sirofenicia</termino><texto>«Griega, y sirofenicia de nación» (Mr 7:26), es decir, una gentil nacida en la parte fenicia de Siria. (Véase [615]FENICIA.)
+
+Cuando nuestro Señor se retiró a la región limítrofe de Tiro y Sidón (Mt 15:21), una mujer sirofenicia se le acercó y le rogó con insistencia por su hija, que estaba gravemente atormentada por un demonio. Su fe en él fue duramente pro
+...
+e resistió la prueba, y su petición le fue concedida por gracia, a causa de la grandeza de su fe (28).</texto></e>
+
+<e id="3550"><termino>Taanac</termino><texto>Lugar arenoso. Antigua ciudad real de los cananeos, en el límite sudoeste de la llanura de Esdraelón, a 4 millas al sur de Meguido. Su rey fue vencido por Josué (Jos 12:21). Fue asignada a los levitas de la familia de Coat (Jos 17:11-18; 21:25). Se la menciona en el cántico de Débora (Jue 5:19). Se la identifica con la pequeña aldea moderna de Ta'annuk.</texto></e>
+
+<e id="3551"><termino>Taanat-silo</termino><texto>Acceso a Silo. Lugar en el límite de Efraín (Jos 16:6), probablemente la moderna T'ana, una ruina a 7 millas al sudeste de Siquem, sobre la loma al este de la llanura de Mukhnah.</texto></e>
+
+<e id="3552"><termino>Tabaot</termino><texto>Impresiones; anillos. «Los hijos de» Tabaot volvieron del cautiverio (Esd 2:43).</texto></e>
+
+<e id="3553"><termino>Tabat</termino><texto>Famoso. Ciudad de la tribu de Efraín (Jue 7:22), al sur de Bet-seán, cerca del Jordán.</texto></e>
+
+<e id="3554"><termino>Tabeel</termino><texto>Bondad de Dios. Padre de un hombre al que los reyes de Siria y de Samaria intentaron en vano sentar en el trono de Acaz (Is 7:6).</texto></e>
+
+<e id="3555"><termino>Tabeel</termino><texto>Gobernador persa de Samaria que se unió a otros en el intento de impedir la reconstrucción de Jerusalén (Esd 4:7).</texto></e>
+
+<e id="3556"><termino>Tabera</termino><texto>Incendio. Lugar en el desierto de Parán

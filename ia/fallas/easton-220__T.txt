@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2666"><termino>Neftalí, Tribu de</termino><texto>Sobre esta tribu pronunció Jacob la bendición patriarcal: "Neftalí, cierva suelta, que pronunciará dichos hermosos" (Gn 49:21). Con ello se quería presentar, mediante imágenes poéticas, el carácter y la historia futuros de la tribu.
+
+En el tiempo del Éxodo, esta tribu contaba con 53.400 varones adultos (Nm 1:43), pero al final de la peregrinación eran solo 45.400 (26:48-50). Junto con Dan y Aser formaban "el campamento de Dan", bajo una bandera común (2:25-31), y durante la marcha ocupaban un lugar al lado norte del tabernáculo.
+
+La posesión asignada a esta tribu se describe en Jos 19:32-39. Se encontraba en el ángulo nororiental de la tierra, limitada al este por el Jordán y los lagos de Merom y de Galilea, y al norte se extendía hasta muy adentro de Celesiria, el valle entre las dos cordilleras del Líbano. Abarcaba una variedad de paisajes ricos y hermosos, de suelos y de climas mayor que la que le tocó en suerte a cualquier otra tribu. El territorio de Neftalí se extendía por unas 800 millas cuadradas, el doble que el de Isacar. La región alrededor de Cedes, una de sus ciudades, se llamaba originalmente Galil, nombre que más tarde se dio a toda la división norte de Canaán. Un gran número de extranjeros se estableció aquí entre las montañas, y por eso se la llamó "Galilea de los gentiles" (véase), Mt 4:15, 16. La porción sur de Neftalí ha sido llamada el "Jardín de Palestina". Era de una fertilidad sin igual. Fue el es
+...
+S 5:14), cuyo nombre aparece en la genealogía de María, la madre de nuestro Señor (Lc 3:31).
+
+(3.) Esd 8:16.</texto></e>
+
+<e id="2671"><termino>Natanael</termino><texto>Dado o don de Dios; uno de los discípulos de nuestro Señor, "de Caná de Galilea" (Jn 21:2). Era "un verdadero israelita, en quien no hay engaño" (1:47, 48). Su nombre aparece solamente en el Evangelio de Juan, quien en su lista de los discípulos nunca menciona a Bartolomé, con quien, por consiguiente, se lo ha identificado. Fue uno de aquellos a quienes el Señor se mostró vivo después de su resurrección, junto al mar de Tiberias.</texto></e>
+
+<e id="2672"><termino>Natividad de Cristo</termino><texto>El nacimiento de nuestro Señor tuvo lugar en el tiempo y en el lugar predichos por los profetas (Gn 49:10; Is 7:14; Jer 31:15; Mi 5:2; Hag 2:6-9; Dn 9:24, 25). José y María fueron guiados providencialmente a subir a Belén en ese tiempo, y allí nació Cristo (Mt 2:1, 6; Lc 2:1, 7). Sin embargo, el año, el mes o el día exactos de su nacimiento no pueden determinarse ahora con exactitud. Sabemos, no obstante, que ocurrió en "el cumplimiento del tiempo" (Gá 4:4), es decir, en el momento más oportuno de la historia del mundo. Los cronólogos coinciden hoy en general en que el año 4 antes de la era cristiana fue el año de la natividad de Cristo y que, por consiguiente, él tenía unos cuatro años en el año 1 d. C.</texto></e>
+
+<e id="2673"><termino>"Naughty figs" [Higos muy malos]</termino><texto>(Jer 24:2). "Los higos malos

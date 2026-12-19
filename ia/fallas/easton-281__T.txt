@@ -1,0 +1,49 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3338"><termino>Sem</termino><texto>Nombre; renombre. Es el primero que se menciona de los hijos de Noé (Gn 5:32; 6:10). Probablemente era el mayor de los hijos de Noé. Las palabras "brother of Japheth the elder" [hermano mayor de Jafet] de Gn 10:21 se traducen más correctamente "the elder brother of Japheth" ("el hermano mayor de Jafet"), como en la Revised Version. Por lo general, el nombre de Sem aparece primero en la lista de los hijos de Noé. Él y su mujer se salvaron en el arca (7:13). Noé predijo su preeminencia sobre Canaán (9:23-27). Murió a la edad de seiscientos años y, según la cronología habitual, fue contemporáneo de Abraham durante muchos años. De él descendió la nación israelita (Gn 11:10-26; 1 Cr 1:24-27).</texto></e>
+
+<e id="3339"><termino>Sema</termino><texto>Rumor. (1.) Un rubenita (1 Cr 5:8).
+
+(2.) Un benjamita (1 Cr 8:13).
+
+(3.) Uno de los que estuvieron junto a Esdras cuando leyó la ley (Neh 8:4).
+
+(4.) Una ciudad del sur de Judá (Jos 15:26); la misma que Seba (v. 5).</texto></e>
+
+<e id="3340"><termino>Semaa</termino><texto>Rumor. Benjamita cuyos hijos "vinieron a David en Siclag" (1 Cr 12:3).</texto></e>
+
+<e id="3341"><termino>Semaías</termino><texto>A quien Jehová oyó. (1.) Profeta del reinado de Roboam (1 R 12:22-24).
+
+(2.) Neh 3:29.
+
+(3.) Un simeonita (1 Cr 4:37).
+
+(4.) Un sacerdote (Neh 12:42).
+
+(5.) Un levita (1 Cr 9:16).
+
+(6.) 1 Cr 9:14; Neh 11:15.
+
+(7.) Levita del tiempo de David que, junto con doscientos de sus hermanos, participó en el t
+...
+demás reyes para sacudirse el yugo de Quedorlaomer. Después de haber sido reconquistado por este, fue rescatado por Abraham (Gn 14:2).</texto></e>
+
+<e id="3344"><termino>Seminit</termino><texto>Ocho; octava. Término musical que se supone que designa la nota más grave que cantan las voces masculinas (1 Cr 15:21; Sal 6; 12, título).</texto></e>
+
+<e id="3345"><termino>Semiramot</termino><texto>Nombre altísimo. (1.) Levita del reinado de Josafat (2 Cr 17:8).
+
+(2.) Levita del tiempo de David (1 Cr 15:18, 20).</texto></e>
+
+<e id="3346"><termino>Semuel</termino><texto>Oído por Dios. (1.) Hijo de Amiud. Representó a Simeón en la repartición de la tierra (Nm 34:20).
+
+(2.) Forma usada en lugar de "Samuel" (1 Cr 6:33, R.V.).
+
+(3.) Príncipe de la tribu de Isacar (1 Cr 7:2).</texto></e>
+
+<e id="3347"><termino>Sen</termino><texto>Diente. Probablemente alguna roca o peñasco prominente en forma de diente (1 S 7:12); lugar entre el cual y Mizpa Samuel erigió su "Eben-ezer". En hebreo la palabra lleva antepuesto el artículo: "el Sen". Se desconoce su ubicación.</texto></e>
+
+<e id="3348"><termino>Senir</termino><texto>=Senir (Dt 3:9; Cnt 4:8), nombre que los sidonios daban al monte Hermón (véase).</texto></e>
+
+<e id="3349"><termino>Seol</termino><texto>(Heb., "el mundo que todo lo reclama" = gr. Hades, "la región desconocida"), el mundo invisible de las almas de los difuntos. (Véase [579]INFIERNO.)</texto></e>
+
+<e id="3350"><termino>Sefam</termino><texto>Lugar sin árboles. Nm 34:10, 11: "De Sef

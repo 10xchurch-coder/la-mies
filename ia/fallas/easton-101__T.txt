@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1192"><termino>Embalsamamiento</termino><texto>Proceso para conservar un cuerpo por medio de sustancias aromáticas (Gn 50:2, 3, 26). Los egipcios practicaron este arte desde los tiempos más antiguos y allí alcanzó gran perfección. Esta costumbre probablemente se originó en la creencia en la futura reunión del alma con el cuerpo. El proceso se volvió cada vez más complejo, y alcanzó tal perfección que cuerpos embalsamados hace miles de años se conservan hasta el día de hoy en las innumerables momias que se han descubierto en Egipto.
+
+El embalsamamiento de Jacob y de José se hizo según la costumbre egipcia, que los judíos siguieron en parte (2 Cr 16:14), como en el caso del rey Asa y de nuestro Señor (Jn 19:39, 40; Lc 23:56; 24:1). (Véase [181]FARAÓN.)</texto></e>
+
+<e id="1193"><termino>Bordar</termino><texto>Los judíos conocían el arte del bordado (Éx 26:36; 35:35; 38:23; Jue 5:30; Sal 45:14). La habilidad de las mujeres en este arte se vio en la confección de las vestiduras sacerdotales del sumo sacerdote (Éx 28). Parece que este arte llegó a ser hereditario en ciertas familias (1 Cr 4:21). Los asirios también eran famosos por sus vestiduras bordadas (Ez 27:24).</texto></e>
+
+<e id="1194"><termino>Esmeralda</termino><texto>Heb. nophek (Éx 28:18; 39:11); es decir, la "piedra resplandeciente", probablemente el carbunclo, una piedra preciosa del pectoral del sumo sacerdote. Se menciona (Ap 21:19) como uno de los cimientos de la Nueva Jerusalén. El nombre que recibe esta pi
+...
+y Asa y de nuestro Señor (Jn 19:39, 40; Lc 23:56; 24:1). (Véase [181]FARAÓN.)</texto></e>
+
+<e id="1193"><termino>Bordar</termino><texto>Los judíos conocían el arte del bordado (Éx 26:36; 35:35; 38:23; Jue 5:30; Sal 45:14). La habilidad de las mujeres en este arte se vio en la confección de las vestiduras sacerdotales del sumo sacerdote (Éx 28). Parece que este arte llegó a ser hereditario en ciertas familias (1 Cr 4:21). Los asirios también eran famosos por sus vestiduras bordadas (Ez 27:24).</texto></e>
+
+<e id="1194"><termino>Esmeralda</termino><texto>Heb. nophek (Éx 28:18; 39:11); es decir, la "piedra resplandeciente", probablemente el carbunclo, una piedra preciosa del pectoral del sumo sacerdote. Se menciona (Ap 21:19) como uno de los cimientos de la Nueva Jerusalén. El nombre que recibe esta piedra en el griego del Nuevo Testamento es smaragdos, que significa "carbón encendido".</texto></e>
+
+<e id="1195"><termino>"Emerod" [tumores]</termino><texto>Véase [182]HEMORROIDES.</texto></e>
+
+<e id="1196"><termino>Emitas</termino><texto>Terrores; tribu guerrera de gigantes que fueron derrotados por Quedorlaomer y sus aliados en la llanura de Quiriataim. En tiempos de Abraham ocupaban el territorio al este del Jordán, que luego fue la tierra de los moabitas (Gn 14:5; Dt 2:10). Al igual que los anaceos, se los contaba entre los refaítas, y fueron conquistados por los moabitas, quienes les dieron el nombre de emitas, es decir, "hombres terribles" (Dt 2:11). Los amonitas los llamaban

@@ -1,0 +1,39 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3303"><termino>Salisa, Tierra de</termino><texto>Probablemente la región de Baal-salisa (2 R 4:42), situada a unas 12 millas al norte de Lida (1 S 9:4).</texto></e>
+
+<e id="3304"><termino>Salequet, La puerta de</termino><texto>Es decir, "la puerta del desecho", por lo que se supone que era la puerta de los desperdicios. Era una de las puertas de la casa de Jehová, "by the causeway of the going up" [junto al camino de la subida], es decir, la calzada que subía desde el valle del Tiropeón, o valle de los queseros (1 Cr 26:16).</texto></e>
+
+<e id="3305"><termino>Salum</termino><texto>Retribución. (1.) Hijo de Jabes; no se sabe nada más de él. "Conspiró contra Zacarías, y lo hirió en presencia del pueblo, y lo mató, y reinó en su lugar" (2 R 15:10). Reinó solamente "un mes de días en Samaria" (15:13, margen). Manahem se levantó contra Salum, le dio muerte (2 R 15:14, 15, 17) y reinó en su lugar.
+
+(2.) Guarda de las vestiduras del templo en el reinado de Josías (2 R 22:14).
+
+(3.) Uno de los descendientes de Judá (1 Cr 2:40, 41).
+
+(4.) Un descendiente de Simeón (1 Cr 4:25).
+
+(5.) Uno de la línea de los sumos sacerdotes (1 Cr 6:13).
+
+(6.) 1 Cr 7:13.
+
+(7.) Un portero en el reinado de David (1 Cr 9:17).
+
+(8.) Un portero levita (1 Cr 9:19, 31; Jer 35:4).
+
+(9.) Un jefe efraimita (2 Cr 28:12).
+
+(10.) El tío del profeta Jeremías (Jer 32:7).
+
+(11.) Hijo del rey Josías (1 Cr 3:15; Jer 22:11), que fue elegido para suceder a su padre en el trono, aunque era dos años menor que su herman
+...
+ pagar un tributo anual. Sin embargo, poco después Oseas se rebeló contra su conquistador asirio. Salmanasar marchó de nuevo contra Samaria, la cual, después de un sitio de tres años, fue tomada (2 R 17:3-5; 18:9) por Sargón (véase). Mientras tanto había estallado una revolución en Asiria, y Salmanasar fue depuesto. Sargón usurpó el trono vacante. Schrader piensa que probablemente este sea el nombre de un rey de Moab mencionado en una inscripción de Tiglat-pileser como Salamanu.</texto></e>
+
+<e id="3307"><termino>Samgar</termino><texto>Los filisteos de la llanura costera habían hecho incursiones en la región montañosa de los hebreos con el propósito de saquearla, cuando uno de este nombre, hijo de Anat, de quien no se sabe nada más, encabezó un levantamiento con el propósito de librar la tierra de esta opresión. Rechazó la invasión, matando a 600 hombres con un "ox goad" [aguijada de bueyes] (véase). La aguijada era un instrumento temible, de punta afilada, que a veces medía diez pies de largo. Probablemente fue contemporáneo por un tiempo de Débora y Barac (Jue 3:31; 5:6).</texto></e>
+
+<e id="3308"><termino>Samir</termino><texto>Espina aguda. (1.) Uno de los hijos de Micaía (1 Cr 24:24).
+
+(2.) Una ciudad en las montañas de Judá (Jos 15:48); probablemente Somerah, 2 1/2 millas al noroeste de Debir.
+
+(3.) El lugar de residencia de Tola, uno de los jueces, en el monte de Efraín (Jue 10:1, 2).</texto></e>
+
+<e id="3309"><termino>Sama</termino><texto>Desierto. (1.) Uno de los "duk

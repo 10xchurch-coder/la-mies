@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2621"><termino>Murmuración</termino><texto>La de los hebreos en el desierto provocó el desagrado de Dios, que solo fue apartado por la ferviente oración de Moisés (Nm 11:33, 34; 12; 14:27, 30, 31; 16:3; 21:4-6; Sal 106:25). Pablo la prohíbe (1 Co 10:10).</texto></e>
+
+<e id="2622"><termino>Plaga (del ganado)</termino><texto>Heb. deber, "destrucción", una "gran mortandad", la quinta plaga que cayó sobre los egipcios (Éx 9:3) ["murrain" (KJV); [plaga gravísima] (RV)]. Fue alguna enfermedad que produjo la muerte repentina y generalizada del ganado. Se limitó al ganado de los egipcios que estaba en el campo (9:6).</texto></e>
+
+<e id="2623"><termino>Musi</termino><texto>Que se retira; el segundo de los dos hijos de Merari (Éx 6:19; Nm 3:20). Sus hijos fueron llamados musitas (Nm 3:33; 26:58).</texto></e>
+
+<e id="2624"><termino>Música</termino><texto>Jubal fue el inventor de los instrumentos musicales (Gn 4:21). Los hebreos eran muy dados al cultivo de la música. Toda su historia y su literatura ofrecen abundantes pruebas de ello. Después del Diluvio, la primera mención de la música aparece en el relato del encuentro de Labán con Jacob (Gn 31:27). Después de su triunfal paso del mar Rojo, Moisés y los hijos de Israel entonaron su cántico de liberación (Éx 15).
+
+Pero el período de Samuel, David y Salomón fue la edad de oro de la música hebrea, como lo fue también de la poesía hebrea. La música se cultivó entonces sistemáticamente por primera vez. Era una parte esencial de la f
+...
+e la R.V., "triángulos o instrumentos de tres cuerdas").
+
+Las palabras de Ec 2:8, "musical instruments, and that of all sorts" [toda clase de instrumentos de música] en la Authorized Version, son en la Revised Version "muchísimas concubinas".</texto></e>
+
+<e id="2627"><termino>Mostaza</termino><texto>Planta del género sinapis, planta con vainas, de aspecto arbustivo, que crece silvestre y también se cultiva en huertas. Sus pequeñas semillas redondas eran emblema de cualquier objeto pequeño e insignificante. No se menciona en el Antiguo Testamento; y en cada uno de los tres casos en que aparece en el Nuevo Testamento (Mt 13:31, 32; Mr 4:31, 32; Lc 13:18, 19) se habla de ella solamente con referencia a la pequeñez de su semilla. La mostaza común de Palestina es la Sinapis nigra. Esta hierba de huerta a veces alcanza una altura considerable, de modo que se habla de ella como de "un árbol" en comparación con las hortalizas.</texto></e>
+
+<e id="2628"><termino>Mut-labén</termino><texto>Aparece solamente en el título del Salmo 9. Algunos interpretan las palabras con el significado de "sobre la muerte de Labén", una persona desconocida. Otros traducen la palabra como "sobre la muerte del hijo"; es decir, de Absalón (2 S 18:33). Otros, a su vez, han tomado la palabra como el nombre de un instrumento musical, o como el nombre de una melodía con la que se cantaba el salmo.</texto></e>
+
+<e id="2629"><termino>Bozal</termino><texto>En Oriente el grano se trilla generalmente extendiendo las

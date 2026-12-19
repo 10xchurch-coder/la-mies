@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3147"><termino>Roca</termino><texto>(Heb. tsur), empleada en el Antiguo Testamento como símbolo de Dios (1 S 2:2; 2 S 22:3; Is 17:10; Sal 28:1; 31:2, 3; 89:26; 95:1), y también en el Nuevo Testamento (Mt 16:18; Ro 9:33; 1 Co 10:4). En Dn 2:45 la forma caldea de la palabra hebrea se traduce "mountain" [monte]. Debería traducirse "rock" [roca], como en Hab 1:12 en la Versión Revisada. La "roca" de la cual se corta allí la piedra significa el origen divino de Cristo. (Véase [536]PIEDRA).</texto></e>
+
+<e id="3148"><termino>Corzo</termino><texto>(Heb. tsebi), propiamente la gacela (ár. ghazal). Su consumo estaba permitido (Dt 14:5; comp. Dt 12:15, 22; 15:22; 1 R 4:23), y se destacaba por su velocidad, su belleza y la gracia de su forma (2 S 2:18; 1 Cr 12:8; Cnt 2:9; 7:3; 8:14).
+
+La gacela (Gazella dorcas) se encuentra en gran número en Palestina. "Entre las colinas grises de Galilea sigue siendo 'el corzo sobre los montes de Beter', y he visto una pequeña manada de gacelas pastando en el monte de los Olivos, muy cerca de la misma Jerusalén" (Tristram).
+
+La palabra hebrea (ayyalah) que en Pr 5:19 se traduce así (R.V., "doe" [cierva]) es propiamente la "cabra montés hembra", la cabra de montaña, el íbice. (Véase 1 S 24:2; Sal 104:18; Job 39:1).</texto></e>
+
+<e id="3149"><termino>Rogelim</termino><texto>Bataneros. Ciudad de Galaad, residencia de Barzilai galaadita (2 S 17:27; 19:31), probablemente cerca de Mahanaim.</texto></e>
+
+<e id="3150"><termino>Rollo</termino><texto>La f
+...
+a las noticias de aquel gran día y fueron instrumentos en la fundación de la iglesia allí. Pablo fue llevado prisionero a esta ciudad, donde permaneció dos años (Hch 28:30, 31) "in his own hired house" [en una casa alquilada]. Mientras estuvo allí, Pablo escribió sus epístolas a los Filipenses, a los Efesios, a los Colosenses, a Filemón y probablemente también a los Hebreos. Durante esos años tuvo como compañeros a Lucas y Aristarco (Hch 27:2), Timoteo (Fil 1:1; Col 1:1), Tíquico (Ef 6:21), Epafrodito (Fil 4:18) y Juan Marcos (Col 4:10). (Véase [538]PABLO).
+
+Debajo de esta ciudad hay extensas galerías llamadas "catacumbas", que se usaron desde aproximadamente el tiempo de los apóstoles (una de las inscripciones halladas en ellas lleva la fecha del año 71 d.C.) durante unos trescientos años como lugares de refugio en tiempos de persecución, y también de culto y de sepultura. En las catacumbas se han encontrado unas cuatro mil inscripciones. Estas ofrecen una visión interesante de la historia de la iglesia en Roma hasta el tiempo de Constantino.</texto></e>
+
+<e id="3154"><termino>Rosa</termino><texto>Muchas variedades de la rosa propiamente dicha son autóctonas de Siria. La famosa rosa de Damasco es blanca, pero también hay rosas rojas y amarillas. En Cnt 2:1 e Is 35:1, la palabra hebrea habatstseleth (que se encuentra solo en estos pasajes), traducida "rose" [rosa] (R.V. marg., "autumn crocus" [azafrán de otoño]), según algunos significa la adelfa; según otros, el narciso de a

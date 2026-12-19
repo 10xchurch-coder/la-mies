@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2331"><termino>Lucas, Evangelio según</termino><texto>Fue escrito por Lucas. Él no afirma haber sido testigo ocular del ministerio de nuestro Señor, sino haber acudido a las mejores fuentes de información a su alcance y haber escrito un relato ordenado de los hechos (Lc 1:1-4). Los autores de los tres primeros Evangelios, los sinópticos, escribieron de manera independiente unos de otros. Cada uno escribió su relato independiente bajo la guía del Espíritu Santo.
+
+Cada escritor tiene algunas cosas, tanto en contenido como en estilo, que le son propias; sin embargo, los tres tienen mucho en común. El Evangelio de Lucas ha sido llamado "el Evangelio de las naciones, lleno de misericordia y esperanza, asegurado al mundo por el amor de un Salvador sufriente"; "el Evangelio de la vida santa"; "el Evangelio para los griegos; el Evangelio del futuro; el Evangelio del cristianismo progresivo, de la universalidad y gratuidad del evangelio; el Evangelio histórico; el Evangelio de Jesús como el buen Médico y el Salvador de la humanidad"; el "Evangelio de la paternidad de Dios y de la hermandad de los hombres"; "el Evangelio de la mujer"; "el Evangelio del marginado, del samaritano, del publicano, de la ramera y del pródigo"; "el Evangelio de la tolerancia". La característica principal de este Evangelio, como observa Farrar (Cambridge Bible, Lucas, Introd.), se expresa acertadamente en el lema: "El cual anduvo haciendo bienes y sanando a todos los oprimidos por el diablo" (Hch 10:38
+...
+o></e>
+
+<e id="2338"><termino>Lidia</termino><texto>(1.) Ez 30:5 (heb. Lud), provincia en el oeste de Asia Menor, que tomó su nombre del cuarto hijo de Sem (Gn 10:22). Limitaba al este con la Frigia Mayor y al oeste con Jonia y el mar Egeo.
+
+(2.) Una mujer de Tiatira, "seller of purple" [vendedora de púrpura], que vivía en Filipos (Hch 16:14, 15). No era judía sino prosélita. El Señor abrió su corazón mientras oía el evangelio de labios de Pablo (16:13). Así llegó a ser la primera persona en Europa que abrazó el cristianismo. Era, al parecer, una persona de considerable riqueza, pues podía dar hospedaje a Pablo y a sus compañeros. (Véase [368]TIATIRA.)</texto></e>
+
+<e id="2339"><termino>Lisanias</termino><texto>Tetrarca de Abilinia (Lc 3:1), en la ladera oriental del Antilíbano, cerca de la ciudad de Damasco.</texto></e>
+
+<e id="2340"><termino>Lisias, Claudio</termino><texto>El tribuno (quiliarca) que comandaba las tropas romanas en Jerusalén y que envió a Pablo bajo custodia al procurador Félix en Cesarea (Hch 21:31-38; 22:24-30). Su carta a su superior es un interesante ejemplo de la correspondencia militar romana (23:26-30). Obtuvo su ciudadanía romana mediante compra y, por lo tanto, probablemente era griego. (Véase [369]CLAUDIO.)</texto></e>
+
+<e id="2341"><termino>Listra</termino><texto>Ciudad de Licaonia, en Asia Menor, situada en una región agreste y entre una población ruda. Aquí predicó Pablo el evangelio después de haber sido expulsado de Iconio por la persecución (

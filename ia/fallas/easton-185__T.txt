@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2216"><termino>Llamar (a la puerta)</termino><texto>"Aunque los orientales son muy celosos de su intimidad, nunca llaman a la puerta cuando están por entrar en la habitación de uno, sino que entran sin aviso ni ceremonia. Es casi imposible enseñarle a un sirviente árabe a llamar a la puerta. Anuncian su llegada en la puerta exterior, ya sea llamando en voz alta o golpeando. Quedarse de pie y llamar en voz alta es una forma muy común y respetuosa. Así, Moisés mandó que quien tuviera una prenda se quedara afuera y llamara al dueño para que saliera (Dt 24:10). Con esto se buscaba evitar la intrusión violenta de acreedores crueles. Pedro se quedó llamando a la puerta exterior (Hch 12:13, 16), y los tres hombres que Cornelio envió a Jope preguntaron por la casa y llegaron a la puerta (10:17, 18). La idea es que la protección de la intimidad debe ubicarse en la entrada."
+
+Llamar a la puerta se usa como señal de insistencia (Mt 7:7, 8; Lc 13:25) y de la venida de Cristo (Lc 12:36; Ap 3:20).</texto></e>
+<e id="2217"><termino>"Knop" [manzana]</termino><texto>Algún ornamento arquitectónico. (1.) Heb. kaphtor (Éx 25:31-36). Aparece en la descripción del candelero. Era un abultamiento ornamental debajo de las copas del candelero, probablemente una imitación del fruto del almendro.
+
+(2.) Heb. peka'im, que aparece solo en 1 R 6:18 y 7:24 [calabazas silvestres; bolas como calabazas]. Era un ornamento parecido a una calabaza pequeña o a un huevo, que estaba en el revestimiento de cedr
+...
+ (Lv 2:5).</texto></e>
+<e id="2223"><termino>Coré</termino><texto>Perdiz. (1.) Un levita coreíta, guardián del templo, hijo de Asaf. Fue padre de Salum y de Meselemías, porteros del templo (1 Cr 9:19; 26:1).
+
+(2.) Un portero levita de la puerta oriental del templo (2 Cr 31:14).
+
+(3.) En 1 Cr 26:19 la palabra debería ser "coreítas", como en la Versión Revisada.</texto></e>
+<e id="2224"><termino>"Korhites" [coreítas]</termino><texto>Familia levítica que descendía de Coré (Éx 6:24; 1 Cr 12:6; 26:1; 2 Cr 20:19).</texto></e>
+<e id="2225"><termino>Cos</termino><texto>Espina. (1.) Un descendiente de Judá. 1 Cr 4:8, "Coz" [Cos]; en la Versión Revisada, "Hakkoz".
+
+(2.) Un sacerdote, jefe de la séptima división de los sacerdotes (Esd 2:61; Neh 3:4, 21; 7:63). En 1 Cr 24:10 la palabra lleva prefijado el artículo, y se lo toma como parte del nombre "Hakkoz" [Cos].</texto></e>
+<e id="2226"><termino>Labán</termino><texto>Blanco. (1.) El hijo de Betuel, quien era hijo de Nacor, hermano de Abraham. Vivía en Harán, en Mesopotamia. Su hermana Rebeca fue la esposa de Isaac (Gn 24). Jacob, uno de los hijos de este matrimonio, huyó a la casa de Labán, con cuyas hijas Lea y Raquel (cap. 29) terminó casándose. (Véase [345]JACOB.)
+
+(2.) Una ciudad del desierto de Arabia que estaba en la ruta de los israelitas (Dt 1:1). Probablemente es la misma que Libna (Nm 33:20).</texto></e>
+<e id="2227"><termino>Laquis</termino><texto>Inexpugnable. Era una ciudad real cananea en la Sefela, la llanura marítima de

@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1233"><termino>Efrata</termino><texto>Fructífera. (1.) La segunda esposa de Caleb hijo de Hezrón, madre de Hur y abuela de Caleb, quien fue uno de los enviados a reconocer la tierra (1 Cr 2:19, 50).
+
+(2.) El nombre antiguo de Belén de Judá (Gn 35:16, 19; 48:7). En Rt 1:2 se la llama "Belén de Judá", pero a sus habitantes se los llama "efrateos"; en Mi 5:2, "Belén Efrata"; en Mt 2:6, "Belén, de la tierra de Judá". En Sal 132:6 se la menciona como el lugar donde David pasó su juventud y donde oyó hablar mucho del arca, aunque nunca la vio hasta que la encontró mucho tiempo después en Quiriat-jearim, es decir, la "ciudad del bosque" o el "pueblo del bosque" (1 S 7:1; comp. 2 S 6:3, 4).</texto></e>
+
+<e id="1234"><termino>Efrateo</termino><texto>Ciudadano de Efrata, el nombre antiguo de Belén (Rt 1:2; 1 S 17:12), o Belén de Judá.</texto></e>
+
+<e id="1235"><termino>Efrón</termino><texto>Semejante a un cervatillo. (1.) Hijo de Zohar heteo, dueño del campo y la cueva de Macpela (véase), que Abraham compró por cuatrocientos siclos de plata (Gn 23:8-17; 25:9; 49:29, 30).
+
+(2.) Una cadena montañosa que constituía uno de los puntos de referencia del límite norte de la tribu de Judá (Jos 15:9), probablemente la cadena del lado oeste del Wadi Beit-Hanina.</texto></e>
+
+<e id="1236"><termino>Epicúreos</termino><texto>Seguidores de Epicuro (que murió en Atenas en el año 270 a. C.), o adherentes de la filosofía epicúrea (Hch 17:18). Esta filosofía era un sistema de ateísmo y enseñaba a 
+...
+esinado por dos de sus hijos, quienes, después de tener en su poder Nínive durante cuarenta y dos días, se vieron obligados a huir a Erimenas de Ararat, o Armenia. Su hermano Esar-hadón, que había estado ocupado en una campaña contra Armenia, condujo su ejército contra ellos. Fueron completamente derrotados en una batalla librada en abril del año 680 a. C., cerca de Malatiyeh, y al mes siguiente Esar-hadón fue coronado en Nínive. Restauró Babilonia, conquistó Egipto y recibió tributo de Manasés de Judá. Murió en octubre del año 668 a. C., mientras marchaba a sofocar una rebelión egipcia, y lo sucedió su hijo Assur-bani-pal, cuyo hermano menor fue nombrado virrey de Babilonia.</texto></e>
+
+<e id="1242"><termino>Esaú</termino><texto>Velludo; el hijo mellizo primogénito de Rebeca (Gn 25:25). También se le dio el nombre de Edom, "rojo", por su conducta en relación con el "pottage" [guiso] rojo de lentejas por el cual vendió su primogenitura (30, 31). Las circunstancias relacionadas con su nacimiento presagiaban la enemistad que después existió entre los dos hermanos mellizos y las naciones que fundaron (25:22, 23, 26). Con el correr del tiempo, Jacob, siguiendo su inclinación natural, llegó a ser pastor; mientras que Esaú, un "hijo del desierto", se dedicó a la vida peligrosa y fatigosa de cazador. En cierta ocasión, al volver de la caza, apremiado por el hambre, Esaú vendió su primogenitura a su hermano Jacob, quien de ese modo obtuvo la bendición del pacto (Gn 27:28, 29, 36; He

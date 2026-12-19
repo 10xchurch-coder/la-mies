@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0537"><termino>Besor</termino><texto>Frío. Barranco o arroyo en el extremo suroeste de Judá, donde 200 de los hombres de David se quedaron atrás porque estaban cansados, mientras los otros 400 perseguían a los amalecitas (1 S 30:9, 10, 21). Probablemente sea el Wadyes Sheriah, al sur de Gaza.</texto></e>
+
+<e id="0538"><termino>Bestead [fatigados]</termino><texto>"Bestead" [fatigados] es la traducción, en Is 8:21 (único pasaje donde aparece), de una palabra hebrea que significa oprimir, o estar en circunstancias de penuria.</texto></e>
+
+<e id="0539"><termino>Beta</termino><texto>Confianza. Ciudad perteneciente a Hadad-ezer, rey de Soba, de la cual David tomó mucho botín de bronce (2 S 8:8). En 1 Cr 18:8 se la llama Tibhat.</texto></e>
+
+<e id="0540"><termino>Bet</termino><texto>Aparece con frecuencia como designación de una casa o lugar de morada, en compuestos como las palabras que siguen inmediatamente:</texto></e>
+
+<e id="0541"><termino>Betábara</termino><texto>Casa del vado. Lugar en la orilla oriental del Jordán, donde Juan bautizaba (Jn 1:28). Puede ser idéntico a Bet-bara, el antiguo vado del Jordán del cual se apoderaron los hombres de Efraín (Jue 7:24). La Revised Version dice "Betania al otro lado del Jordán". Era el gran vado, y todavía lleva el nombre de "el vado", Makhadhet Abarah, "el vado del cruce", a unas 25 millas de Nazaret. (Véase [61]BET-BARA.)</texto></e>
+
+<e id="0542"><termino>Bet-anat</termino><texto>Casa de respuesta. Una de las ciudades fortific
+...
+iguos. Parece haber sido el nombre de un lugar al oriente del Jordán.
+
+(2.) Aldea situada en la ladera sudeste del monte de los Olivos (Mr 11:1), unas 2 millas al este de Jerusalén, en el camino a Jericó. Tomó su nombre de la cantidad de palmeras que crecían allí. Era la residencia de Lázaro y sus hermanas. Se la menciona con frecuencia en relación con sucesos memorables de la vida de nuestro Señor (Mt 21:17; 26:6; Mr 11:11, 12; 14:3; Lc 24:50; Jn 11:1; 12:1). Hoy se la conoce con el nombre de el-Azariyeh, es decir, "lugar de Lázaro", o simplemente Lazariyeh. Vista a la distancia, la aldea ha sido descrita como "notablemente hermosa, la perfección del retiro y el reposo, del recogimiento y de una paz encantadora". Hoy es una aldea pobre, que alberga unas veinte familias.</texto></e>
+
+<e id="0545"><termino>Bet-arabá</termino><texto>Casa del desierto. Una de las seis ciudades de Judá, situada en el valle hundido del Jordán y del mar Muerto (Jos 18:22). En Jos 15:61 se dice que estaba "en el desierto". Más tarde fue incluida entre las ciudades de Benjamín. Se la llama Arabá (Jos 18:18).</texto></e>
+
+<e id="0546"><termino>Bet-aram</termino><texto>Casa de la altura, es decir, "casa del monte". Una de las ciudades de Gad, 3 millas al este del Jordán, frente a Jericó (Jos 13:27). Probablemente sea la misma que Bet-arán en Nm 32:36. El rey Herodes la llamó Julias, o Livias, por Livia, la esposa de Augusto. Hoy se llama Beit-haran.</texto></e>
+
+<e id="0547"><termino>Bet-arbel</termino

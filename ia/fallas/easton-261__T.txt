@@ -1,0 +1,29 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3093"><termino>Roboam</termino><texto>Él ensancha al pueblo; sucesor de Salomón en el trono y, según parece, su único hijo. Era hijo de Naama, "la amonita", alguna princesa amonita muy conocida (1 R 14:21; 2 Cr 12:13). Tenía cuarenta y un años cuando subió al trono, y reinó diecisiete años (a.C. 975-958). Aunque fue reconocido de inmediato como el heredero legítimo del trono, había un deseo muy marcado de modificar el carácter del gobierno. La carga de impuestos a la que el pueblo había estado sometido durante el reinado de Salomón era muy opresiva; por eso el pueblo se reunió en Siquem y exigió al rey que aliviara sus cargas. Él fue a encontrarse con ellos en Siquem y escuchó sus pedidos de alivio (1 R 12:4). Al cabo de tres días, después de consultar a una generación más joven de cortesanos que se había criado con él, en lugar de seguir el consejo de los ancianos, respondió al pueblo con altivez (6-15). "Y no oyó el rey al pueblo; porque era designio de Jehová" (comp. 11:31). Esto precipitó rápidamente una crisis. Se oyó el terrible clamor (comp. 2 S 20:1):
+
+"¿Qué parte tenemos nosotros con David? No tenemos heredad en el hijo de Isaí. ¡Israel, a tus tiendas! ¡Provee ahora en tu casa, David!" (1 R 12:16).
+
+Y entonces, de inmediato, el reino quedó partido en dos. Roboam, consternado, intentó hacer concesiones, pero ya era demasiado tarde (18). Solo la tribu de Judá, la propia tribu de Roboam, le permaneció fiel. Benjamín fue contado junto con Judá, y estas dos tribus 
+...
+mino>Rehobot</termino><texto>Lugares amplios. (1.) Un pozo en Gerar cavado por Isaac (Gn 26:22), que se supone estaba en el Wady er-Ruheibeh, a unas 20 millas al sur de Beerseba.
+
+(2.) Una antigua ciudad junto al Éufrates (Gn 36:37; 1 Cr 1:48), "Rehobot junto al río".
+
+(3.) Mencionada entre las ciudades de Asur (Gn 10:11). Sin embargo, probablemente las palabras "rehoboth'ir" deben traducirse, como en la Vulgata y en el margen de la Versión Autorizada (A.V.), "las calles de la ciudad", o más bien "la plaza pública de la ciudad", es decir, de Nínive.</texto></e>
+
+<e id="3095"><termino>Rehum</termino><texto>Misericordioso. (1.) Uno de "los hijos de la provincia" que regresaron del cautiverio (Esd 2:2); el mismo que "Nehum" (Neh 7:7).
+
+(2.) El "chancellor" [canciller] de Artajerjes, que procuró incitarlo contra los judíos (Esd 4:8-24) e impedir la reconstrucción de los muros y del templo de Jerusalén.
+
+(3.) Un levita (Neh 3:17).
+
+(4.) Neh 10:25.
+
+(5.) Un sacerdote (Neh 12:3).</texto></e>
+
+<e id="3096"><termino>Rei</termino><texto>Amistoso; uno que se mantuvo verdaderamente leal al rey David (1 R 1:8) cuando Adonías se rebeló.</texto></e>
+
+<e id="3097"><termino>Riñones</termino><texto>Los riñones, considerados la sede de los deseos y los afectos; se usa metafóricamente por "corazón". Los "reins" [riñones] y el "heart" [corazón] se mencionan a menudo juntos, para denotar toda la constitución moral del hombre (Sal 7:9; 16:7; 26:2; 139:13; Jer 17:10, etc.).</texto></e>
+
+<e id="3098"

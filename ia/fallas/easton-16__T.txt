@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0191"><termino>Amasa</termino><texto>Carga. (1.) Hijo de Abigail, hermana del rey David (1 Cr 2:17; 2 S 17:25). David lo nombró jefe del ejército en lugar de su primo Joab (2 S 19:13), quien más tarde lo mató a traición por considerarlo un rival peligroso (2 S 20:4-12).
+
+(2.) Hijo de Hadlai y jefe de Efraín (2 Cr 28:12) durante el reinado de Acaz.</texto></e>
+
+<e id="0192"><termino>Amasai</termino><texto>Gravoso. (1.) Levita, hijo de Elcana, de los antepasados de Samuel (1 Cr 6:25, 35).
+
+(2.) Jefe de un grupo de hombres que se unieron a David en la "fortaleza", probablemente la de Adulam (1 Cr 12:18).
+
+(3.) Uno de los sacerdotes designados para ir delante del arca tocando trompetas cuando se la trasladó de la casa de Obed-edom (1 Cr 15:24).
+
+(4.) Padre de un levita, uno de los dos coatitas que tuvieron una parte destacada, a instancias de Ezequías, en la purificación del templo (2 Cr 29:12).</texto></e>
+
+<e id="0193"><termino>Amasai</termino><texto>Hijo de Azareel, designado por Nehemías para residir en Jerusalén y hacer la obra del templo (Neh 11:13).</texto></e>
+
+<e id="0194"><termino>Amasías</termino><texto>Carga de (es decir, "sostenido por") Jehová, "hijo de Zicri, el cual se había ofrecido voluntariamente a Jehová", capitán de millares bajo Josafat (2 Cr 17:16; comp. Jue 5:9).</texto></e>
+
+<e id="0195"><termino>Amasías</termino><texto>Fortalecido por Jehová. (1.) Levita, hijo de Hilcías, de los descendientes de Etán el merarita (1 Cr 6:45).
+
+(2.) Hijo y sucesor d
+...
+a dar el pésame a un rey joven por la muerte de su padre (2 S 10:2) y para felicitar a un rey por su ascenso al trono (1 R 5:1).
+
+Hacer daño a un embajador era insultar al rey que lo había enviado (2 S 10:5).</texto></e>
+
+<e id="0197"><termino>Ámbar</termino><texto>(Ez 1:4, 27; 8:2; "amber" [bronce refulgente]. Heb., hashmal, traducido por la LXX. elektron, y por la Vulgata electrum), metal compuesto de plata y oro. Algunos traducen la palabra por "bronce pulido", otros por "fine brass" [bronce bruñido], como en Ap 1:15; 2:18. Probablemente era la aleación que hoy se llama electro. Sin embargo, la palabra no tiene relación alguna con lo que hoy se llama ámbar, que es una sustancia gomosa, considerada perteneciente al reino mineral aunque de origen vegetal: una resina fósil.</texto></e>
+
+<e id="0198"><termino>Emboscada</termino><texto>Josué, en la toma de Hai, se puso en emboscada, y así engañó a los habitantes de tal modo que obtuvo una victoria fácil (Jos 8:4-26). Siquem fue tomada de esta manera (Jue 9:30-45. Comp. Jer 51:12).</texto></e>
+
+<e id="0199"><termino>Amén</termino><texto>Esta palabra hebrea significa firme, y de ahí también fiel (Ap 3:14). En Is 65:16, la Versión Autorizada dice "the God of truth" [el Dios de verdad], que en hebreo es "el Dios del Amén". Nuestro Salvador la usa con frecuencia para dar énfasis a sus palabras, y allí se traduce "verily" [de cierto]. A veces, aunque solo en el Evangelio de Juan, se repite: "Verily, verily" [De cierto, de cierto]. Se

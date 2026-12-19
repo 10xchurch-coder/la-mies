@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0334"><termino>Asdot-pisga</termino><texto>(Dt 3:17; Jos 12:3; 13:20) en la Versión Autorizada, pero en la Versión Revisada se traduce "slopes of Pisgah" ("laderas del Pisga"). En Dt 4:49 la Versión Autorizada lo traduce "springs of Pisgah" [las laderas del Pisga]. En Jos 10:40 y 12:8, la Versión Autorizada traduce el nombre Asdot como "springs" [laderas], y la Versión Revisada como "slopes" ("laderas"). Se lo ha identificado con los manantiales al pie del monte Nebo, llamados hoy Ayun Musa.</texto></e>
+
+<e id="0335"><termino>Aser</termino><texto>Feliz. Octavo hijo de Jacob; su madre fue Zilpa, la sierva de Lea (Gn 30:13). De la tribu que fundó no se registra nada, aparte de que ocupa un lugar en la lista de las tribus (35:26; 46:17; Éx 1:4, etc.). Durante los treinta y ocho años de peregrinación, su número aumentó un veintinueve por ciento. Durante la marcha por el desierto, esta tribu se ubicaba entre Dan y Neftalí (Nm 2:27). Los límites de la heredad que se le dio, que incluía algunas de las tierras más fértiles de Palestina, y los nombres de sus ciudades están registrados en Jos 19:24-31 y Jue 1:31, 32. Aser y Simeón fueron las únicas tribus al oeste del Jordán que no dieron a la nación ningún héroe ni juez. La profetisa Ana era de esta tribu (Lc 2:36).</texto></e>
+
+<e id="0336"><termino>Asera</termino><texto>En plural, Asherim. Así figura en la Versión Revisada, en lugar de "grove" [imagen de Asera] y "groves" [imágenes de Asera] de la Versión Autorizada. Era el n
+...
+sus ramas, toscamente tallado en forma de imagen y plantado en el suelo. Las Escrituras aluden con frecuencia a estos símbolos religiosos ("groves" [imágenes de Asera]) (Éx 34:13; Jue 6:25; 2 R 23:6; 1 R 16:33, etc.). A veces estas imágenes también se hacían de plata o de piedra tallada (2 R 21:7; "la imagen tallada de Asera", V.R.). (Véase [32]BOSQUE [1]).</texto></e>
+
+<e id="0337"><termino>Cenizas</termino><texto>Las cenizas de una vaca alazana quemada entera (Nm 19:5), rociadas sobre los inmundos, los purificaban ceremonialmente (He 9:13).
+
+Cubrirse la cabeza de ceniza era señal de aborrecimiento de uno mismo y de humillación (2 S 13:19; Est 4:3; Jer 6:26, etc.).
+
+Alimentarse de ceniza (Is 44:20) significa buscar algo que resultará vano e insatisfactorio; por eso denota la naturaleza insatisfactoria del culto a los ídolos. (Compárese Os 12:1).</texto></e>
+
+<e id="0338"><termino>Ascalón</termino><texto>=Askelon=Ascalon. Era una de las cinco ciudades de los filisteos (Jos 13:3; 1 S 6:17). Estaba en la costa del Mediterráneo, a 12 millas al norte de Gaza. Se la menciona en una inscripción de Karnak, en Egipto, como tomada por el rey Ramsés II, el opresor de los hebreos. En tiempos de los jueces (Jue 1:18) pasó a poder de la tribu de Judá; pero poco después la recuperaron los filisteos (2 S 1:20), que no fueron desalojados definitivamente hasta la época de Alejandro Magno. Sansón descendió a este lugar desde Timnat, mató a treinta hombres y tomó sus despojos. Los profetas pred

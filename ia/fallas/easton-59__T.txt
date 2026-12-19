@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0759"><termino>Caldeos</termino><texto>O «Chaldeans» [caldeos], los habitantes del país cuya capital era Babilonia. Se los llamó así hasta la época del cautiverio (2 R 25; Is 13:19; 23:13). A partir de entonces, especialmente en el libro de Daniel (Dn 5:30; 9:1), el nombre comenzó a usarse para referirse en particular a una clase de hombres doctos, contados junto con los magos y los astrónomos. Estos hombres cultivaban la antigua lengua cusita de los habitantes originales de la tierra, porque tenían unas «letras» y una «lengua» (Dn 1:4) propias. La lengua común del país se había asimilado para ese entonces al dialecto semítico, sobre todo por la influencia de los asirios, y era la que se usaba para todos los fines civiles. Los caldeos eran la clase docta y se ocupaban de la ciencia y de la religión. Esta religión consistía, como la de los antiguos árabes y sirios, en la adoración de los cuerpos celestes. En los muros de los palacios asirios hay representaciones de esta clase sacerdotal de magos y adivinos.</texto></e>
+
+<e id="0760"><termino>Aposento</termino><texto>La «chamber on the wall» [pequeño aposento de paredes] que la sunamita preparó para el profeta Eliseo (2 R 4:10) era una cámara alta construida sobre el pórtico, al otro lado del vestíbulo, hacia la calle. Este era el «guest chamber» [aposento], donde se preparaban los banquetes (Mr 14:14). Había también «chambers within chambers» [de aposento en aposento] (1 R 22:25; 2 R 9:2). La expresión «entrar en el apo
+...
+ia (gr. sungkuria) descendió el sacerdote, es decir, por la conjunción de dos hechos que, en la providencia de Dios, ya habían sido constituidos como un par. En el resultado, coincidieron según el plan del Diseñador omnisciente. Esta es la verdadera teoría del gobierno divino». Compárese el encuentro de Felipe con el etíope (Hch 8:26, 27). En el imperio de Dios no existe la «casualidad». «Casualidad» no es más que otra palabra para nuestra falta de conocimiento sobre la manera en que un acontecimiento se combina con otro (1 S 6:9; Ec 9:11).</texto></e>
+
+<e id="0767"><termino>Canciller</termino><texto>Uno que tiene autoridad judicial; literalmente, un «señor del juicio». Es un título que se daba al gobernador persa de Samaria (Esd 4:8, 9, 17).</texto></e>
+
+<e id="0768"><termino>Mudas de vestidos</termino><texto>Se contaban entre los tesoros de los hombres ricos (Gn 45:22; Jue 14:12, 13; 2 R 5:22, 23).</texto></e>
+
+<e id="0769"><termino>Cauce</termino><texto>(1.) El lecho del mar o de un río (Sal 18:15; Is 8:7).
+
+(2.) El «chanelbone» [hueso] (Job 31:22, margen), propiamente «tubo» o «caña», es un término antiguo para la clavícula.</texto></e>
+
+<e id="0770"><termino>Santuario</termino><texto>«Chapel» [santuario], un lugar santo o santuario. Aparece solamente en Am 7:13, donde uno de los sacerdotes de los ídolos llama a Bet-el «the king's chapel» [santuario del rey].</texto></e>
+
+<e id="0771"><termino>Capitel</termino><texto>La cabeza ornamental o remate de una columna. Se traduc

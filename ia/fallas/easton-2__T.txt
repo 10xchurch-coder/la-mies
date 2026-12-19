@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0028"><termino>Abiezer</termino><texto>Padre de ayuda; es decir, "que ayuda". (1.) El segundo de los tres hijos de Hamolequet, hermana de Galaad. Era nieto de Manasés (1 Cr 7:18). De su familia procedía Gedeón (Jos 17:2; comp. Jue 6:34; 8:2). También se lo llamó Jezer (Nm 26:30).
+
+(2.) Uno de los treinta valientes de David (2 S 23:27; comp. 1 Cr 27:12).
+
+(3.) El príncipe de la tribu de Dan en el tiempo del Éxodo (Nm 1:12).</texto></e>
+
+<e id="0029"><termino>Abiel</termino><texto>Padre (es decir, "poseedor") de Dios = "piadoso". (1.) Hijo de Zeror y padre de Ner, que fue el abuelo de Saúl (1 S 14:51; 1 Cr 8:33; 9:39). En 1 S 9:1 se lo llama el "padre" de Cis, lo que probablemente significa su abuelo. (2.) Un arbatita, uno de los valientes de David (1 Cr 11:32); llamado también Abi-albón (2 S 23:31).</texto></e>
+
+<e id="0030"><termino>Abiezerita</termino><texto>Padre de ayuda; descendiente de Abiezer (Jue 6:11, 24; 8:32).</texto></e>
+
+<e id="0031"><termino>Abigail</termino><texto>Padre (es decir, "director") de la danza, o "del gozo". (1.) Hermana de David y esposa de Jeter ismaelita (1 Cr 2:16, 17). Fue la madre de Amasa (2 S 17:25).
+
+(2.) La esposa del grosero Nabal, que vivía en la región de Carmel (1 S 25:3). Demostró gran prudencia y un manejo delicado de la situación en un momento crítico de la vida de su esposo. Era "de buen entendimiento y de hermosa apariencia". Después de la muerte de Nabal llegó a ser esposa de David (1 S 25:14-42), y fue su compañera en todas
+...
+e su hermano, como juez en Beerseba, cargo para el cual lo había designado su padre, provocó el descontento popular y finalmente llevó al pueblo a exigir una forma de gobierno monárquica.
+
+(4.) Descendiente de Eleazar, hijo de Aarón, jefe de uno de los veinticuatro turnos en que David dividió el sacerdocio (1 Cr 24:10). El turno de Abías fue uno de los que no regresaron del cautiverio (Esd 2:36-39; Neh 7:39-42; 12:1).
+
+(5.) El hijo de Roboam, a quien sucedió en el trono de Judá (1 Cr 3:10). También se lo llama Abiam (1 R 14:31; 15:1-8). Comenzó su reinado de tres años (2 Cr 12:16; 13:1, 2) con un enérgico pero infructuoso intento de hacer volver a las diez tribus a su lealtad. Su discurso a "Jeroboam y todo Israel", antes de enfrentarlos en batalla, merece especial atención (2 Cr 13:5-12). Fue una batalla muy sangrienta, en la que no menos de 500.000 hombres del ejército de Israel perecieron en el campo. Se dice de él que anduvo "en todos los pecados de su padre" (1 R 15:3; 2 Cr 11:20-22). En 1 R 15:2 se dice que "el nombre de su madre fue Maaca hija de Abisalom"; pero en 2 Cr 13:2 leemos: "el nombre de su madre fue Micaías hija de Uriel de Gabaa". La explicación es que Maaca es simplemente una variante del nombre Micaías, y que Abisalom es probablemente el mismo que Absalón, hijo de David. Es probable que "Uriel de Gabaa" se casara con Tamar, hija de Absalón (2 S 14:27), y que de ella tuviera a Maaca. La palabra "daughter" [hija] en 1 R 15:2 significará entonces, como ocurre

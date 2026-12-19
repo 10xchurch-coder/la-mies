@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0974"><termino>Darío</termino><texto>El que posee o sostiene. Nombre de varios reyes persas. (1.) Darío de Media (Dn 11:1), «hijo de Asuero, de la nación de los medos» (9:1). A la muerte de Belsasar el caldeo, «tomó el reino» de Babilonia como virrey en nombre de Ciro. Durante su breve reinado (538-536 a. C.), Daniel fue ascendido a la más alta dignidad (Dn 6:1, 2). Sin embargo, por la malicia de sus enemigos, fue echado en el foso de los leones. Después de que Daniel escapara milagrosamente, Darío promulgó un decreto que ordenaba «reverencia al Dios de Daniel» (6:26). Este rey probablemente fue el «Astiages» de los historiadores griegos. No obstante, nada puede afirmarse con certeza acerca de él. Algunos opinan que el nombre «Darío» es simplemente el título de un cargo, equivalente a «gobernador», y que con ese nombre se hace referencia al «Gobrias» de las inscripciones.
+
+(2.) Darío, rey de Persia, era hijo de Histaspes, de la familia real de los aqueménidas. No sucedió inmediatamente a Ciro en el trono, sino que hubo dos reyes intermedios. El primero fue Cambises (el Asuero de Esdras), hijo de Ciro, que reinó entre los años 529 y 522 a. C. Lo sucedió un usurpador llamado Esmerdis, que ocupó el trono solo diez meses y fue sucedido por este Darío (521-486 a. C.). Esmerdis era margiano y, por lo tanto, no compartía la manera en que Ciro y Cambises habían tratado a los judíos. Promulgó un decreto que prohibía la restauración del templo y de Jerusalén (Esd 4:17-22). Pero 
+...
+da del Señor. Son un símbolo de miseria y adversidad (Job 18:6; Sal 107:10; Is 8:22; Ez 30:18). El «día de tinieblas» de Joel 2:2, causado por nubes de langostas, es un símbolo de la oscuridad que envuelve todos los actos de Dios. Las «obras de las tinieblas» son acciones impuras (Ef 5:11). Las «tinieblas de afuera» aluden a la oscuridad de las calles en Oriente, que después del anochecer nunca se iluminan con lámparas públicas ni privadas, en contraste con el resplandor de la luz alegre dentro de la casa. Las tinieblas son también un símbolo de la ignorancia (Is 9:2; 60:2; Mt 6:23) y de la muerte (Job 10:21; 17:13).</texto></e>
+
+<e id="0976"><termino>"Darling" [vida]</termino><texto>La palabra "darling" [vida] (Sal 22:20; 35:17) significa «única».</texto></e>
+
+<e id="0977"><termino>Dardo</termino><texto>Instrumento de guerra; lanza liviana. Los «dardos de fuego» (Ef 6:16) se llaman así porque se acostumbraba disparar dardos con el arco mientras estaban encendidos o provistos de algún material combustible. Las flechas se comparan con el rayo (Dt 32:23, 42; Sal 7:13; 120:4).</texto></e>
+
+<e id="0978"><termino>Dátil</termino><texto>Fruto de una especie de palmera (véase), la Phoenix dactylifera. Era un árbol común en Palestina (Jl 1:12; Neh 8:15). Los judíos llevaban ramas de palmera en ocasiones festivas, y especialmente en la fiesta de los Tabernáculos (Lv 23:40; Neh 8:15).</texto></e>
+
+<e id="0979"><termino>Datán</termino><texto>Provisto de pozos; perteneciente a una fuente.

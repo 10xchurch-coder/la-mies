@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3017"><termino>Publio</termino><texto>"El hombre principal de la isla" de Malta (Hch 28:7). Hospedó con cortesía a Pablo y a sus compañeros náufragos durante tres días, hasta que encontraron un lugar de residencia más permanente, porque permanecieron en la isla tres meses, hasta que pasó la temporada de tormentas. Algunos suponen que la palabra que aquí se traduce "chief man" [hombre principal] (protos) es en realidad un término maltés, el título oficial del gobernador.</texto></e>
+
+<e id="3018"><termino>Pudente</termino><texto>Vergonzoso. Fue un cristiano de Roma que envió sus saludos a Timoteo (2 Ti 4:21). (Véase [511]CLAUDIA.)</texto></e>
+
+<e id="3019"><termino>Pul</termino><texto>(1.) Rey asirio. Se ha discutido si era la misma persona que Tiglat-pileser III (véase) o si fue su predecesor. El peso de la evidencia favorece claramente que se trata de la misma persona. Pul era el nombre de trono que llevaba en Babilonia como rey de Babilonia, y Tiglat-pileser, el que llevaba como rey de Asiria. Fue el fundador de lo que se llama el segundo imperio asirio. Consolidó y organizó sus conquistas a gran escala. Sometió el norte de Siria y Hamat, y los reyes de Siria le rindieron homenaje y le pagaron tributo. Su ambición era fundar en Asia occidental un reino que abarcara todo el mundo civilizado, con Nínive como centro. Manahem, rey de Israel, le dio el enorme tributo de mil talentos de plata, "para que su mano estuviera con él" (2 R 15:19; 1 Cr 5:26). El hecho de que se p
+...
+veriguar el día propicio para ejecutar su cruel complot contra la nación judía. Se convirtió en una institución nacional por consentimiento común de los judíos, y la siguen celebrando hasta hoy el 14 y el 15 del mes de Adar, un mes antes de la Pascua.</texto></e>
+
+<e id="3025"><termino>Bolsa</termino><texto>(1.) Gr. balantion, una bolsa (Lc 10:4; 22:35, 36).
+
+(2.) Gr. zone, propiamente un cinto (Mt 10:9; Mr 6:8), es decir, un cinturón para llevar dinero.
+
+Sobre el hecho de que nuestro Señor enviara a sus discípulos sin dinero en sus bolsas, se ha observado que en esto "no hubo ningún apartamiento de las costumbres sencillas del país. Todavía hoy el agricultor emprende viajes igual de extensos sin un para en la bolsa, y un profeta musulmán moderno de Tarshiha envía así a sus apóstoles por esta misma región. Ningún viajero en Oriente dudaría en confiarse a la hospitalidad de cualquier aldea" (Thomson, The Land and the Book). (Véase [515]ALFORJA.)</texto></e>
+
+<e id="3026"><termino>Puteoli</termino><texto>Ciudad de la costa de Campania, situada en la orilla norte de una bahía que se extiende hacia el norte desde la bahía de Nápoles. Allí desembarcó Pablo camino a Roma, que estaba a 170 millas de distancia, y se quedó siete días (Hch 28:13, 14). Era el gran puerto comercial de los barcos de grano de Alejandría. Desde allí Pablo y sus compañeros iniciaron el viaje a Roma por la "Vía Apia". Hoy se llama Pozzuoli. Todavía pueden verse allí los restos de un enorme anfiteatro y del mu

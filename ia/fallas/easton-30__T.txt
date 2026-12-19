@@ -1,0 +1,37 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0372"><termino>Azarías</termino><texto>Aquel a quien Jehová ayuda. (1.) Hijo de Etán, de la tribu de Judá (1 Cr 2:8).
+
+(2.) Hijo de Ahimaas, que sucedió a su abuelo Sadoc como sumo sacerdote (1 Cr 6:9; 1 R 4:2) en los días de Salomón. Ofició en la consagración del templo (1 Cr 6:10).
+
+(3.) Hijo de Johanán, sumo sacerdote durante el reinado de Abías y Asa (2 Cr 6:10, 11).
+
+(4.) Sumo sacerdote durante el reinado de Uzías, rey de Judá (2 R 14:21; 2 Cr 26:17-20). Fue contemporáneo de los profetas Isaías, Amós y Joel.
+
+(5.) Sumo sacerdote en los días de Ezequías (2 Cr 31:10-13). Era de la casa de Sadoc.
+
+(6.) Se mencionan varios otros sacerdotes y levitas con este nombre (1 Cr 6:36; Esd 7:1; 1 Cr 9:11; Neh 3:23, etc.).
+
+(7.) Nombre original de Abed-nego (Dn 1:6, 7, 11, 16). Era de la familia real de Judá y, junto con sus otros dos compañeros, se destacaba por su belleza personal y su inteligencia, así como por su piedad.
+
+(8.) Hijo de Obed, profeta notable en los días de Asa (2 Cr 15:1). Movió al rey y al pueblo a una gran reforma nacional.</texto></e>
+
+<e id="0373"><termino>Azazel</termino><texto>(Lv 16:8, 10, 26; solo aquí en la Versión Revisada; traducido "scape-goat" [Azazel] en la Versión Autorizada). Esta palabra ha dado lugar a muchas interpretaciones diferentes. Algunos intérpretes judíos la consideran el nombre de un lugar situado a unas 12 millas al este de Jerusalén, en el desierto. Otros la toman como el nombre de un espíritu maligno, o incluso de Satanás. Pero 
+...
+de Judá, cerca de Jerusalén (Neh 12:29; Esd 2:24).
+
+(4.) 1 Cr 8:36</texto></e>
+
+<e id="0378"><termino>Azoto</termino><texto>Forma helenizada (Hch 8:40, etc.) de Asdod (véase).</texto></e>
+
+<e id="0379"><termino>Azuba</termino><texto>Abandonada. (1.) Esposa de Caleb (1 Cr 2:18, 19).
+
+(2.) Hija de Silhi y madre del rey Josafat (1 R 22:42).</texto></e>
+
+<e id="0380"><termino>Azur</termino><texto>Ayudador. (1.) Padre de Hananías, un falso profeta (Jer 28:1).
+
+(2.) Padre de Jaazanías (Ez 11:1).
+
+(3.) Uno de los que sellaron el pacto con Jehová al regresar de Babilonia (Neh 10:17).</texto></e>
+
+<e id="0381"><termino>Baal</termino><texto>Señor. (1.) Nombre que se dio al principal dios masculino de los fenicios. Aparece en varios lugares en plural, BAALES (Jue 2:11; 10:10; 1 R 18:18; Jer 2:23; Os 2:17). Baal se identifica con Moloc (Jer 19:5). Los israelitas lo conocieron como Baal-peor (Nm 25:3; Dt 4:3); se le rindió culto hasta el tiempo de Samuel (1 S 7:4) y más tarde fue la religión de las diez tribus en tiempos de Acab (1 R 16:31-33; 18:19, 22). También predominó por un tiempo en el reino de Judá (2 R 8:27; comp. 11:18; 16:3; 2 Cr 28:2), hasta que finalmente se le puso fin mediante la severa disciplina del cautiverio (Sof 1:4-6). Los sacerdotes de Baal eran muy numerosos (1 R 18:19) y de diversas clases (2 R 10:19). Su forma de ofrecer sacrificios se describe en 1 R 18:25-29. El dios sol, bajo el título general de Baal, o "señor", era el principal objeto de culto de los cananeos

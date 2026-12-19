@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0167"><termino>Alejandro</termino><texto>Defensor de hombres. (1.) Pariente del sumo sacerdote Anás, presente cuando Pedro y Juan fueron interrogados ante el Sanedrín (Hch 4:6).
+
+(2.) Hombre cuyo padre, Simón de Cirene, llevó la cruz de Cristo (Mr 15:21).
+
+(3.) Judío de Éfeso que tuvo un papel destacado en el alboroto que se levantó allí por la predicación de Pablo (Hch 19:33). Los judíos lo empujaron al frente para que defendiera su causa ante la multitud. Probablemente se pretendía que demostrara que ni él ni los demás judíos simpatizaban con Pablo, como tampoco los efesios. Es posible que este hombre fuera el mismo que el siguiente.
+
+(4.) Un calderero que, junto con Himeneo y otros, difundió ciertas herejías respecto a la resurrección (1 Ti 1:19; 2 Ti 4:14), y naufragó en cuanto a la fe y a la buena conciencia. Pablo lo excomulgó (1 Ti 1:20; comp. 1 Co 5:5).</texto></e>
+
+<e id="0168"><termino>Alejandro Magno</termino><texto>Rey de Macedonia, el gran conquistador; probablemente representado en Daniel por el "belly of brass" [vientre... de bronce] (Dn 2:32), y por el leopardo y el macho cabrío (7:6; 11:3, 4). Sucedió a su padre Filipo, y murió a la edad de treinta y dos años a causa de los efectos de la intemperancia, en el año 323 a.C. Su imperio fue dividido entre sus cuatro generales.</texto></e>
+
+<e id="0169"><termino>Alejandría</termino><texto>La antigua metrópoli del Bajo Egipto, llamada así por su fundador, Alejandro Magno (hacia el año 333 a.C.). Durante un la
+...
+Jedaías, de la familia de los simeonitas, que expulsaron a los camitas del valle de Gedor (1 Cr 4:37).</texto></e>
+
+<e id="0176"><termino>Alón-bacut</termino><texto>Encina del llanto, árbol cerca de Bet-el, en el lugar donde fue sepultada Débora, la nodriza de Rebeca (Gn 35:8). Los árboles grandes, por su rareza en las llanuras de Palestina, eran a menudo designados como puntos de referencia. Este árbol en particular era probablemente el mismo que la "palm tree of Deborah" [palmera de Débora] (Jue 4:5).</texto></e>
+
+<e id="0177"><termino>Almodad</termino><texto>Inmensurable, el primero de los hijos de Joctán que se nombran (Gn 10:26), fundador de una tribu árabe.</texto></e>
+
+<e id="0178"><termino>Almón</termino><texto>Escondido, una de las ciudades sacerdotales de Benjamín (Jos 21:18), llamada también Alemet (1 Cr 6:60).</texto></e>
+
+<e id="0179"><termino>Almendro</termino><texto>Originario de Siria y Palestina. En su forma, sus flores y su fruto se parece al duraznero. Sus flores son de un color rosado muy pálido, y aparecen antes que sus hojas. Su nombre hebreo, shaked, que significa "despierto, que se apresura", se le da por echar sus flores tan temprano, generalmente en febrero, y a veces incluso en enero. En Ec 12:5 se lo menciona probablemente para ilustrar la prisa con que llega la vejez. Hay otros, sin embargo, que todavía sostienen aquí la interpretación antigua. "El almendro echa sus flores en medio del invierno, sobre un tallo desnudo y sin hojas, y estas flores (

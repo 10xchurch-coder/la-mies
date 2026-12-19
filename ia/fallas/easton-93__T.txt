@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1119"><termino>Ébano</termino><texto>Madera negra y dura que los mercaderes traían de la India a Tiro (Ez 27:15). Es el duramen, o corazón de la madera, de la Diospyros ebenus, árbol que crece en Ceilán y en el sur de la India.</texto></e>
+
+<e id="1120"><termino>Abrona</termino><texto>Paso; uno de los lugares donde acamparon los israelitas durante su peregrinación (Nm 33:34, 35). Estaba cerca de Ezión-geber.</texto></e>
+
+<e id="1121"><termino>Ecbatana</termino><texto>(Esd 6:2, margen). (Véase [170]ACMETA.)</texto></e>
+
+<e id="1122"><termino>Eclesiastés</termino><texto>Traducción griega del hebreo Koheleth, que significa "Predicador". La opinión antigua y tradicional atribuye la autoría de este libro a Salomón. Esta postura puede sostenerse satisfactoriamente, aunque otros lo fechan en tiempos del cautiverio. El escritor se presenta implícitamente como Salomón (1:12). Con razón se lo ha llamado la Confesión del Rey Salomón. "El escritor es un hombre que ha pecado al entregarse al egoísmo y a la sensualidad, que ha pagado el precio de ese pecado con hastío y cansancio de la vida, pero que a través de todo esto ha estado bajo la disciplina de una educación divina, y ha aprendido de ella la lección que Dios quería enseñarle." "El escritor concluye señalando que el secreto de una vida verdadera consiste en que el hombre consagre a Dios el vigor de su juventud." La nota clave del libro se da en el cap. 1:2:
+
+"Vanidad de vanidades, dijo el Predicador; vanidad de vanidades, to
+...
+oro" que añoraban los griegos. Los hombres vivían entonces una "vida libre de preocupaciones, sin trabajo ni dolor. No se conocía la vejez; el cuerpo nunca perdía su vigor; la existencia era una fiesta perpetua, sin mancha alguna de mal. La tierra producía espontáneamente y en abundancia todas las cosas buenas."
+
+(2.) Uno de los mercados donde los mercaderes de Tiro conseguían telas ricamente bordadas (Ez 27:23). Probablemente es el mismo que se menciona en 2 R 19:12 y en Is 37:12 como nombre de una región conquistada por los asirios.
+
+(3.) Hijo de Joa, uno de los levitas que ayudaron a reformar el culto público del santuario en tiempos de Ezequías (2 Cr 29:12).</texto></e>
+
+<e id="1127"><termino>Edar</termino><texto>Rebaño. (1.) Ciudad en el sur de Judá, en la frontera con Idumea (Jos 15:21).
+
+(2.) El segundo de los tres hijos de Musi, de la familia de Merari, designado para el oficio levítico (1 Cr 23:23; 24:30).</texto></e>
+
+<e id="1128"><termino>Edom</termino><texto>(1.) Nombre de Esaú (q.v.). En Gn 25:30 dice: "Te ruego que me des a comer de ese guiso rojo [heb. haadom, haadom, es decir, 'lo rojo, lo rojo'] ... Por tanto fue llamado su nombre Edom", es decir, Rojo.
+
+(2.) Idumea (Is 34:5, 6; Ez 35:15). "El campo de Edom" (Gn 32:3), o "la tierra de Edom" (Gn 36:16), era montañoso (Abd 1:8, 9, 19, 21). Se lo llamaba la tierra o "el monte de Seir", nombre de las ásperas colinas al lado oriental del Arabá. Se extendía desde el extremo del golfo de Aqaba, el golfo Elanítico, h

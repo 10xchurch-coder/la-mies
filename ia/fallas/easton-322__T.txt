@@ -1,0 +1,41 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3931"><termino>Ziletai</termino><texto>Sombra (es decir, protección) de Jehová. (1.) Un benjamita (1 Cr 8:20). (2.) Uno de los capitanes de la tribu de Manasés que se unieron a David en Siclag (1 Cr 12:20).</texto></e>
+
+<e id="3932"><termino>Zima</termino><texto>Maldad. (1.) Un levita gersonita (1 Cr 6:20).
+
+(2.) Otro levita gersonita (1 Cr 6:42).
+
+(3.) El padre de Joa (2 Cr 29:12).</texto></e>
+
+<e id="3933"><termino>Zimram</termino><texto>Viñadores; célebre. Uno de los hijos de Abraham y Cetura (Gn 25:2).</texto></e>
+
+<e id="3934"><termino>Zimri</termino><texto>Digno de alabanza. (1.) Hijo de Salu, muerto por Finees, hijo de Eleazar, a causa de su maldad al meter a una mujer madianita en su tienda (Nm 25:6-15).
+
+(2.) Asesinó a Ela en Tirsa y lo sucedió en el trono de Israel (1 R 16:8-10). Reinó solamente siete días, porque Omri, a quien el ejército eligió como rey, sitió Tirsa, y entonces Zimri prendió fuego al palacio y pereció entre sus ruinas (11-20). Omri llegó al trono recién después de cuatro años de feroz guerra con Tibni, otro pretendiente al trono.</texto></e>
+
+<e id="3935"><termino>Zin</termino><texto>Palmera baja. El extremo sudeste del desierto de et-Tih, el desierto de Parán, entre el golfo de Akabah y la cabecera del uadi Guraiyeh (Nm 13:21). No debe confundirse con el desierto de Sin (véase).</texto></e>
+
+<e id="3936"><termino>Zina</termino><texto>Adorno. Uno de los hijos de Simei (1 Cr 23:10).</texto></e>
+
+<e id="3937"><termino>Sion</termino><texto>Sol
+...
+do de Dios (Sal 51:18; 87:5).
+
+En el Nuevo Testamento (véase [686]SION) se usa a veces para designar a la Iglesia de Dios (He 12:22), y a veces a la ciudad celestial (Ap 14:1).</texto></e>
+
+<e id="3938"><termino>Sior</termino><texto>Pequeñez. Ciudad en las montañas de Judá (Jos 15:54); la actual Si'air, 4 1/2 millas al nor-noreste de Hebrón.</texto></e>
+
+<e id="3939"><termino>Zif</termino><texto>Que fluye. (1.) Hijo de Jehalelel (1 Cr 4:16).
+
+(2.) Ciudad en el sur de Judá (Jos 15:24), probablemente en el paso de Sufah.
+
+(3.) Ciudad en las montañas de Judá (Jos 15:55), identificada con las ruinas deshabitadas de Tell ez-Zif, a unas 5 millas al sudeste de Hebrón. Allí se escondió David durante su vida errante (1 S 23:19; Sal 54, título).</texto></e>
+
+<e id="3940"><termino>Zifa</termino><texto>Descendiente de Judá (1 Cr 4:16).</texto></e>
+
+<e id="3941"><termino>Zifrón</termino><texto>Olor agradable. Ciudad en la frontera norte de Palestina (Nm 34:9), al sudeste de Hamat.</texto></e>
+
+<e id="3942"><termino>Zipor</termino><texto>Pajarito. Padre de Balac, rey de Moab (Nm 22:2, 4).</texto></e>
+
+<e id="3943"><termino>Séfora</termino><texto>Ave hembra. Hija de Reuel, que llegó a ser esposa de Moisés (Éx 2:21). A consecuencia del suceso narrado en Éx 4:24-26, ella y sus dos hijos, Gersón y Eliezer, cuando ya habían avanzado cierto trecho con Moisés camino a Egipto, fueron enviados por él de regreso a sus propios parientes, los madianitas, con quienes residieron hasta que Moisés se reun

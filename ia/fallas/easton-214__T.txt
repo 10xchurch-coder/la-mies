@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2589"><termino>Dinero</termino><texto>La primera mención que tenemos de dinero no acuñado aparece en la historia de Abraham (Gn 13:2; 20:16; 24:35). Luego, esta palabra se usa en relación con la compra de la cueva de Macpela (23:16), y otra vez en relación con la compra que Jacob hizo de un campo en Salem (Gn 33:18, 19) por "an hundred pieces of money" [cien monedas] = cien kesitahs hebreas (véase), es decir, probablemente piezas de dinero que, según se supone, llevaban la figura de un cordero.
+
+La historia de José ofrece evidencia del uso constante del dinero, plata de un peso fijo. Esto se ve también en toda la historia posterior del pueblo judío, en todas sus transacciones, tanto internas como con el extranjero. En el comercio se usaban comúnmente piezas de plata de un peso determinado: siclos, medios siclos y cuartos de siclo. Pero estas no eran propiamente monedas, que son piezas de metal emitidas por una autoridad y que llevan un sello.
+
+No tenemos ninguna mención temprana del uso de moneda acuñada entre los hebreos. La primera que se menciona es de acuñación persa: el dárico (Esd 2:69; Neh 7:70) y el adarkon (Esd 8:27). El dárico (véase) era una pieza de oro que circulaba en Palestina en tiempos de Ciro. Mientras los judíos, después del exilio, vivieron bajo el dominio persa, usaron monedas persas. Estas dieron lugar a monedas griegas cuando Palestina quedó bajo el dominio de los griegos (331 a.C.), y consistían en piezas de oro, plata y cobre. Las piezas de oro
+...
+ente fue de Cis de quien se dice (v. 6) que "había sido llevado con los cautivos".
+
+Residía en Susa, la metrópoli de Persia. Adoptó a su prima Hadasa (Ester), una niña huérfana, a quien crió con ternura como a su propia hija. Cuando ella fue llevada al harén del rey y hecha reina en lugar de la reina destituida Vasti, él fue ascendido a algún cargo en la corte de Asuero, y era uno de los que "se sentaban a la puerta del rey" (Est 2:21). Mientras ocupaba este cargo, descubrió una conspiración de los eunucos para matar al rey, la cual, gracias a su vigilancia, fue frustrada. Sus servicios al rey en este asunto quedaron debidamente registrados en las crónicas reales.
+
+Amán (véase) el agagueo había sido elevado a la posición más alta de la corte. Mardoqueo se negó a inclinarse ante él; y Amán, herido en lo más vivo por la conducta de Mardoqueo, resolvió procurar su muerte por medio de una destrucción masiva de los exiliados judíos en todo el imperio persa (Est 3:8-15). La noticia de este cruel plan pronto llegó a oídos de Mardoqueo, quien se comunicó al respecto con la reina Ester, y por la sabia y valiente intervención de ella el plan fue frustrado. Los judíos fueron librados de la destrucción, Mardoqueo fue elevado a un alto rango, y Amán fue ejecutado en la horca que de antemano había levantado para Mardoqueo (6:2-7:10). En memoria de la notable liberación así obrada a su favor, los judíos celebran hasta el día de hoy la fiesta (9:26-32) de Purim (véase).</texto></e>
+
+<e id="2

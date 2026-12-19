@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2697"><termino>Nehilot</termino><texto>Aparece solo en el título del Sal 5. Probablemente deriva de una raíz que significa "taladrar", "perforar", y por lo tanto designa instrumentos de viento perforados de toda clase. Así, el salmo puede considerarse dirigido al director del coro del templo que tocaba flautas e instrumentos semejantes.</texto></e>
+
+<e id="2698"><termino>Nehusta</termino><texto>Cobre; hija de Elnatán de Jerusalén y esposa de Joaquín (2 R 24:8), rey de Judá.</texto></e>
+
+<e id="2699"><termino>Nehustán</termino><texto>De cobre; una cosa de bronce. Nombre despectivo que se dio a la serpiente que Moisés había hecho en el desierto (Nm 21:8), y que Ezequías destruyó porque los hijos de Israel habían comenzado a considerarla un ídolo y "le quemaban incienso". El paso de casi mil años había revestido a la "serpiente de bronce" de una santidad misteriosa; y para librar al pueblo de su obsesión e inculcarle la idea de que no tenía ningún valor, Ezequías la llamó con desprecio "Nehustán", una cosa de bronce, un simple pedazo de bronce (2 R 18:4).</texto></e>
+
+<e id="2700"><termino>Neiel</termino><texto>Morada de Dios; ciudad en el territorio de Aser, cerca de su frontera sur (Jos 19:27). Se la ha identificado con la ruina de Y'anin, cerca de la desembocadura del Wady esh Sha-ghur, a menos de 2 millas al norte de Kabul y a 16 millas al este de Cesarea.</texto></e>
+
+<e id="2701"><termino>Neceb</termino><texto>Caverna; ciudad en el límite de Neftalí (Jos 19:33). Se 
+...
+l caer el día, los quemaban para que sirvieran de luminarias nocturnas. Nerón ofreció sus propios jardines para aquel espectáculo y presentó un juego circense, mezclándose indistintamente con la gente común en traje de auriga, o bien de pie en su carro; de donde surgió un sentimiento de compasión hacia los que sufrían, aunque fueran culpables y merecieran ser castigados de manera ejemplar con la pena capital, porque parecía que no eran eliminados por el bien público, sino que eran víctimas de la ferocidad de un solo hombre". Otro historiador romano, Suetonio (Nerón, xvi.), dice de él: "Infligió también castigos a los cristianos, una clase de gente que profesa una superstición nueva e impía" (Forbes, Footsteps of St. Paul, p. 60).
+
+Nerón fue el emperador ante quien fue llevado Pablo en su primer encarcelamiento en Roma, y se supone que el apóstol sufrió el martirio durante esta persecución. Se alude a él repetidas veces en las Escrituras (Hch 25:11; Fil 1:12, 13; 4:22). Murió en el año 68 d.C.</texto></e>
+
+<e id="2710"><termino>Red</termino><texto>Usada entre los hebreos para pescar, cazar y atrapar aves. La red de pesca probablemente se fabricaba según el modelo de la que usaban los egipcios (Is 19:8). Había tres clases de redes. (1.) La red barredera o red de arrastre (gr. sagene), de gran tamaño, que requería muchos hombres para manejarla. Por lo general se echaba desde la barca de pesca y luego se arrastraba hasta la orilla o hasta la barca, según lo requirieran las circun

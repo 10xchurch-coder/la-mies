@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3209"><termino>Samuel, libros de</termino><texto>Los traductores de la LXX consideraban que los libros de Samuel y de los Reyes formaban una sola historia continua, que dividieron en cuatro libros a los que llamaron "Libros de los Reinos". La versión Vulgata siguió esta división, pero los denominó "Libros de los Reyes". En consecuencia, a estos libros de Samuel los llamaron "Primer" y "Segundo" libros de los Reyes, y no, como en las versiones protestantes modernas, "Primer" y "Segundo" libros de Samuel.
+
+Los autores de los libros de Samuel fueron probablemente Samuel, Gad y Natán. Samuel escribió los primeros veinticuatro capítulos del primer libro. Gad, el compañero de David (1 S 22:5), continuó la historia así comenzada, y Natán la completó, probablemente ordenando el conjunto en la forma en que hoy lo tenemos (1 Cr 29:29).
+
+El contenido de los libros. El primer libro abarca un período de unos cien años y coincide casi exactamente con la vida de Samuel. Contiene (1) la historia de Elí (1-4); (2) la historia de Samuel (5-12); (3) la historia de Saúl, y de David en el exilio (13-31). El segundo libro, que abarca un período de quizás cincuenta años, contiene la historia del reinado de David
+
+(1) sobre Judá (1-4), y (2) sobre todo Israel (5-24), principalmente en sus aspectos políticos. Los últimos cuatro capítulos de Segundo de Samuel pueden considerarse una especie de apéndice que registra diversos acontecimientos, aunque no en orden cronológico. Estos libros no contie
+...
+rrecedor de sí mismo se vuelve, más sensible a todo pecado, y más estrechamente se aferra a Cristo. Las imperfecciones morales que aún tiene las siente como pecados, que lamenta y se esfuerza por vencer. Los creyentes descubren que su vida es una guerra constante, y que necesitan tomar el reino de los cielos por asalto, y velar mientras oran. Están siempre sujetos a la continua disciplina de la mano amorosa de su Padre, que solo puede tener por fin corregir sus imperfecciones y confirmar sus gracias. Y ha sido un hecho notorio que los mejores cristianos han sido los menos propensos a atribuirse haber alcanzado la perfección." Hodge, Outlines.</texto></e>
+
+<e id="3212"><termino>Santuario</termino><texto>Designa (1) la Tierra Santa (Éx 15:17; comp. Sal 114:2); (2) el templo (1 Cr 22:19; 2 Cr 29:21); (3) el tabernáculo (Éx 25:8; Lv 12:4; 21:12); (4) el lugar santo, el lugar de la Presencia (gr. hieron, la casa del templo; no el naos, que es el recinto del templo con sus atrios y pórticos), Lv 4:6; Ef 2:21, R.V., marg.; (5) la santa morada de Dios en el cielo (Sal 102:19). En el estado final no hay propiamente "ningún santuario" (Ap 21:22), porque Dios y el Cordero "son el santuario" (R.V., "temple" [templo]). Allí todo está santificado por la Presencia divina; todo es santuario.</texto></e>
+
+<e id="3213"><termino>Sandalias</termino><texto>Se mencionan solamente en Mr 6:9 y Hch 12:8. La sandalia era simplemente una suela, hecha de madera o de corteza de palmera, sujeta al pie con

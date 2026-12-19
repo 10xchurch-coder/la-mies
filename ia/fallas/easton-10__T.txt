@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0103"><termino>Adramitio</termino><texto>Ciudad de Asia Menor, en la costa de Misia, región que en tiempos antiguos se llamaba Eólida. La nave en la que Pablo se embarcó en Cesarea pertenecía a esta ciudad (Hch 27:2). En ella fue llevado solo hasta Mira, en Licia, desde donde navegó hacia Italia en una nave alejandrina. Era poco común que una nave zarpara desde algún puerto de Palestina directamente hacia Italia. La ciudad todavía lleva el nombre de Adramyti y tiene cierto movimiento comercial.</texto></e>
+
+<e id="0104"><termino>Adria</termino><texto>(Hch 27:27; R.V., "the sea of Adria" [mar Adriático]), el mar Adriático, que en tiempos de Pablo abarcaba toda la parte del Mediterráneo situada entre Creta y Sicilia. Es el moderno golfo de Venecia, el Mare Superum de los romanos, a diferencia del Mare Inferum o mar Tirreno.</texto></e>
+
+<e id="0105"><termino>Adriel</termino><texto>Rebaño de Dios. Hijo de Barzilai, el meholatita, a quien Saúl dio por esposa a su hija Merab (1 S 18:19). Los cinco hijos que nacieron de esta unión fueron muertos por los gabaonitas (2 S 21:8, 9. Aquí se dice que Mical "brought up" [R.V., "bare"; Reina-Valera: "había tenido"] a estos cinco hijos; o bien ella los trató como si hubiera sido su propia madre, o bien en lugar de "Mical" debemos leer "Merab", como en 1 S 18:19).</texto></e>
+
+<e id="0106"><termino>Adulam</termino><texto>Una de las ciudades reales de los cananeos, hoy Aid-el-ma (Jos 12:15; 15:35). Estaba sobre el antiguo camino romano
+...
+n, esta cueva estaba en el Wady Khureitun, entre Belén y el mar Muerto, pero esta opinión difícilmente puede sostenerse.</texto></e>
+
+<e id="0107"><termino>Adulamita</termino><texto>Habitante de la ciudad de Adulam (Gn 38:1, 12, 20).</texto></e>
+
+<e id="0108"><termino>Adulterio</termino><texto>Infidelidad conyugal. Adúltero era el hombre que tenía relaciones ilícitas con una mujer casada o desposada, y tal mujer era adúltera. Las relaciones entre un hombre casado y una mujer soltera eran fornicación. El adulterio era considerado un grave daño social, además de un gran pecado.
+
+La ley mosaica (Nm 5:11-31) prescribía que la esposa sospechosa fuera sometida a la prueba del "agua de los celos" [Reina-Valera: "aguas amargas que acarrean maldición"]. Sin embargo, no hay ningún caso registrado de la aplicación de esta ley. En tiempos posteriores los rabinos dictaron diversas normas con el fin de descubrir a la parte culpable y de llevar a cabo el divorcio. Se ha inferido de Jn 8:1-11 que este pecado llegó a ser muy común durante la época que precedió a la destrucción de Jerusalén.
+
+La idolatría, la avaricia y la apostasía se mencionan como adulterio en sentido espiritual (Jer 3:6, 8, 9; Ez 16:32; Os 1:2; 3; Ap 2:22). Una iglesia apóstata es una adúltera (Is 1:21; Ez 23:4, 7, 37), y a los judíos se los llama "generación adúltera" (Mt 12:39). (Comp. Ap 12.)</texto></e>
+
+<e id="0109"><termino>Adumim</termino><texto>Los rojos. Lugar que aparentemente estaba en el camino entre Jericó y J

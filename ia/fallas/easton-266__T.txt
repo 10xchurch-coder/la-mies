@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3160"><termino>Rufo</termino><texto>Rojo, hijo de Simón de Cirene (Mr 15:21), a quien los soldados romanos obligaron a llevar la cruz en la que fue crucificado nuestro Señor. Probablemente es la misma persona que se menciona otra vez en Ro 16:13 como un discípulo en Roma, cuya madre también era una cristiana estimada por el apóstol. Marcos lo menciona junto con su hermano Alejandro como personas bien conocidas por sus lectores (Mr 15:21).</texto></e>
+
+<e id="3161"><termino>Ruhama</termino><texto>Que ha alcanzado misericordia, nombre simbólico dado a la hija de Oseas (2:1).</texto></e>
+
+<e id="3162"><termino>Ruma</termino><texto>Elevación, probablemente la misma que Aruma (Jue 9:41; 2 R 23:36), cerca de Siquem. Otros la identifican con Tell Rumeh, en Galilea, a unas 6 millas al norte de Nazaret.</texto></e>
+
+<e id="3163"><termino>Junco</termino><texto>El papiro (Job 8:11). (Véase [542]"BULRUSH" [junco].) La expresión "branch and rush" [rama y caña] en Is 9:14; 19:15 significa "por completo".</texto></e>
+
+<e id="3164"><termino>Rut</termino><texto>Amiga, una moabita, esposa de Mahlón, cuyo padre, Elimelec, se había establecido en la tierra de Moab. Tras la muerte de Elimelec y de Mahlón, Noemí fue con Rut, su nuera, que se negó a dejarla, a Belén, el antiguo hogar del cual Elimelec había emigrado. Allí tenía un pariente rico, Booz, con quien Rut finalmente se casó. Ella llegó a ser la madre de Obed, el abuelo de David. Así, Rut, una gentil, se encuentra entre los progenit
+...
+s bien conocidas por sus lectores (Mr 15:21).</texto></e>
+
+<e id="3161"><termino>Ruhama</termino><texto>Que ha alcanzado misericordia, nombre simbólico dado a la hija de Oseas (2:1).</texto></e>
+
+<e id="3162"><termino>Ruma</termino><texto>Elevación, probablemente la misma que Aruma (Jue 9:41; 2 R 23:36), cerca de Siquem. Otros la identifican con Tell Rumeh, en Galilea, a unas 6 millas al norte de Nazaret.</texto></e>
+
+<e id="3163"><termino>Junco</termino><texto>El papiro (Job 8:11). (Véase [542]"BULRUSH" [junco].) La expresión "branch and rush" [rama y caña] en Is 9:14; 19:15 significa "por completo".</texto></e>
+
+<e id="3164"><termino>Rut</termino><texto>Amiga, una moabita, esposa de Mahlón, cuyo padre, Elimelec, se había establecido en la tierra de Moab. Tras la muerte de Elimelec y de Mahlón, Noemí fue con Rut, su nuera, que se negó a dejarla, a Belén, el antiguo hogar del cual Elimelec había emigrado. Allí tenía un pariente rico, Booz, con quien Rut finalmente se casó. Ella llegó a ser la madre de Obed, el abuelo de David. Así, Rut, una gentil, se encuentra entre los progenitores maternos de nuestro Señor (Mt 1:5). La historia de «Rut la espigadora ilustra las relaciones amistosas entre el buen Booz y sus segadores, el sistema agrario judío, el método de transferir propiedades de una persona a otra, el funcionamiento de la ley mosaica para el alivio de las familias afligidas y arruinadas; pero, sobre todo, transmite el desinterés, el amor valiente, la confianza inquebrant

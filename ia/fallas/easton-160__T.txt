@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1965"><termino>Santiago, Epístola de</termino><texto>(1.) Su autor fue Jacobo el Menor, el hermano del Señor, uno de los doce apóstoles. Fue una de las tres columnas de la Iglesia (Gá 2:9).
+
+(2.) Fue dirigida a los judíos de la dispersión, «las doce tribus que están en la dispersión».
+
+(3.) El lugar y la época en que se escribió la epístola fueron Jerusalén, donde residía Jacobo, y, según la evidencia interna, el período entre los dos encarcelamientos de Pablo en Roma, probablemente hacia el año 62 d.C.
+
+(4.) El propósito del escritor era inculcar los deberes prácticos de la vida cristiana. «Los vicios judíos contra los cuales les advierte son: el formalismo, que hacía consistir el servicio de Dios en lavamientos y ceremonias externas, mientras que él les recuerda (1:27) que consiste más bien en el amor activo y la pureza; el fanatismo, que, bajo el manto del celo religioso, estaba despedazando a Jerusalén (1:20); el fatalismo, que echaba sus pecados sobre Dios (1:13); la bajeza, que se postraba servilmente ante los ricos (2:2); la falsedad, que había hecho de las palabras y los juramentos un juguete (3:2-12); el partidismo (3:14); la maledicencia (4:11); la jactancia (4:16); la opresión (5:4). La gran lección que les enseña como cristianos es la paciencia: paciencia en la prueba (1:2), paciencia en las buenas obras (1:22-25), paciencia ante la provocación (3:17), paciencia bajo la opresión (5:7), paciencia bajo la persecución (5:10); y el fundamento de su paciencia es
+...
+a dispersión, «las doce tribus que están en la dispersión».
+
+(3.) El lugar y la época en que se escribió la epístola fueron Jerusalén, donde residía Jacobo, y, según la evidencia interna, el período entre los dos encarcelamientos de Pablo en Roma, probablemente hacia el año 62 d.C.
+
+(4.) El propósito del escritor era inculcar los deberes prácticos de la vida cristiana. «Los vicios judíos contra los cuales les advierte son: el formalismo, que hacía consistir el servicio de Dios en lavamientos y ceremonias externas, mientras que él les recuerda (1:27) que consiste más bien en el amor activo y la pureza; el fanatismo, que, bajo el manto del celo religioso, estaba despedazando a Jerusalén (1:20); el fatalismo, que echaba sus pecados sobre Dios (1:13); la bajeza, que se postraba servilmente ante los ricos (2:2); la falsedad, que había hecho de las palabras y los juramentos un juguete (3:2-12); el partidismo (3:14); la maledicencia (4:11); la jactancia (4:16); la opresión (5:4). La gran lección que les enseña como cristianos es la paciencia: paciencia en la prueba (1:2), paciencia en las buenas obras (1:22-25), paciencia ante la provocación (3:17), paciencia bajo la opresión (5:7), paciencia bajo la persecución (5:10); y el fundamento de su paciencia es que la venida del Señor se acerca, la cual ha de enderezar todo agravio (5:8)».
+
+La «justificación por las obras», que defiende Jacobo, es la justificación ante los hombres, la justificación de nuestra profesión de fe mediante una v

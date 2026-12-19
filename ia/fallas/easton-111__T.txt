@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1293"><termino>Esdras</termino><texto>Ayuda. (1.) Sacerdote que estaba entre los que regresaron a Jerusalén con Zorobabel (Neh 12:1).
+
+(2.) El "escriba" que condujo el segundo grupo de exiliados que regresó de Babilonia a Jerusalén en el año 459 a.C., y autor del libro de las Escrituras que lleva su nombre. Era hijo, o quizás nieto, de Seraías (2 R 25:18-21), y descendiente directo de Finees, hijo de Aarón (Esd 7:1-5). Todo lo que sabemos de su historia personal está contenido en los últimos cuatro capítulos de su libro y en Neh 8 y 12:26.
+
+En el séptimo año del reinado de Artajerjes Longímano (véase [203]DARÍO), obtuvo permiso para subir a Jerusalén y llevar consigo a una compañía de israelitas (Esd 8). Artajerjes mostró gran interés en la empresa de Esdras, concediéndole "todo lo que pidió" y colmándolo de regalos para la casa de Dios. Esdras reunió junto al río Ahava al grupo de exiliados, probablemente unos 5.000 en total, que estaban dispuestos a subir con él a Jerusalén. Allí descansaron tres días y fueron organizados para la marcha a través del desierto, que se completó en cuatro meses. Lo que hizo en Jerusalén después de su llegada está registrado en su libro.
+
+Era "escriba diligente en la ley de Moisés", que "había preparado su corazón para inquirir la ley de Jehová y para cumplirla, y para enseñar en Israel sus estatutos y decretos". "Él es", dice el profesor Binnie, "el primer ejemplo bien definido de una clase de hombres que desde entonces nunca ha dejado d
+...
+la de los cedros del Líbano y el cardo, como respuesta de Joás a Amasías (2 R 14:9).</texto></e>
+
+<e id="1298"><termino>Rostro</termino><texto>Significa simplemente presencia, como cuando se registra que Adán y Eva se escondieron del "face" [RV: "presencia"] (R.V. inglesa: "presence") de Jehová Dios (Gn 3:8; cf. Éx 33:14, 15, donde la misma palabra hebrea se traduce "presence" [RV: "presencia"]). La "luz del rostro" de Dios es su favor (Sal 44:3; Dn 9:17). "Rostro" significa también ira, justicia, severidad (Gn 16:6, 8; Éx 2:15; Sal 68:1; Ap 6:16). "Provocar a Dios en su cara" (Is 65:3) es pecar contra él abiertamente.
+
+Los judíos oraban con el rostro vuelto hacia el templo y Jerusalén (1 R 8:38, 44, 48; Dn 6:10). "Ver el rostro de Dios" es tener acceso a él y gozar de su favor (Sal 17:15; 27:8). Este es el privilegio de los santos ángeles (Mt 18:10; Lc 1:19). El "rostro de Jesucristo" (2 Co 4:6) es el oficio y la persona de Cristo, el revelador de la gloria de Dios (Jn 1:14, 18).</texto></e>
+
+<e id="1299"><termino>Buenos Puertos</termino><texto>Puerto en el sur de Creta, a unas 5 millas al oeste del cual se encontraba la ciudad de Lasea (Hch 27:8). Aquí la nave alejandrina en la que navegaban Pablo y sus compañeros quedó detenida un tiempo considerable esperando un viento favorable. Contra el consejo de Pablo, el patrón de la nave decidió proseguir el viaje, ya que el puerto se consideraba incómodo para invernar (9-12). El resultado fue que, después de una travesía tormentos

@@ -1,0 +1,5 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2751"><termino>Narigueras</termino><texto>Solo se mencionan en Is 3:21, aunque se alude a ellas en Gn 24:47; Pr 11:22; Os 2:
+...
+<e id="2751"><termino>Narigueras</termino><texto>Solo se mencionan en Is 3:21, aunque se alude a ellas en Gn 24:47; Pr 11:22; Os 2:

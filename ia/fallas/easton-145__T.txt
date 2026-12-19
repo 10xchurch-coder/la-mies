@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1745"><termino>Hierba</termino><texto>(1.) Heb. eseb, cualquier planta verde; hierba (Gn 1:11, 12, 29, 30; 2:5; 3:18, etc.); abarca las hortalizas y toda la vegetación verde (Am 7:1, 2).
+
+(2.) Yarak, verde; cualquier cosa verde; follaje de los árboles (2 R 19:26; Sal 37:2); una planta; hierba (Dt 11:10).
+
+(3.) Or, que significa «luz». En Is 26:19 significa «hierbas verdes»; en 2 R 4:39 probablemente el fruto de alguna planta.
+
+(4.) Merorim, plural, «hierbas amargas», que los israelitas comían en la Pascua (Éx 12:8; Nm 9:11). Eran plantas amargas de diversas clases, y aludían simbólicamente a la opresión en Egipto.</texto></e>
+
+<e id="1746"><termino>Vacada</termino><texto>Gn 13:5; Dt 7:14. (Véase [272]GANADO.)</texto></e>
+
+<e id="1747"><termino>Pastor de ganado</termino><texto>En Egipto los pastores de ganado probablemente pertenecían a la casta más baja. Algunos de los hermanos de José fueron puestos como mayorales del ganado de Faraón (Gn 47:6, 17). Los israelitas eran conocidos en Egipto como «pastores de ganado»; y cuando salieron de allí se llevaron consigo sus ovejas y sus vacas (Éx 12:38). Tanto David como Saúl pasaron de «andar tras el ganado» a ocupar el trono (1 S 9; 11:5; Sal 78:70). Los mayorales del ganado de David estaban entre sus principales funcionarios del Estado. También las hijas de los jefes acaudalados solían apacentar los rebaños de la familia (Gn 29:9; Éx 2:16). El «principal de los pastores» era, en tiempos de la monarquía, un funcionario de alt
+...
+ y finalmente poseyó todo el reino de su abuelo, Herodes el Grande, con el título de rey. Mató al apóstol Jacobo el mayor y echó a Pedro en la cárcel (Lc 3:1; Hch 12:1-19). El segundo día de una fiesta celebrada en honor del emperador Claudio, se presentó en el gran teatro de Cesarea. «El rey entró vestido con ropas magníficas, cuyo costoso y brillante material era la plata. Era temprano en el día, y los rayos del sol caían sobre el rey, de modo que los ojos de los espectadores quedaban deslumbrados por el resplandor que lo rodeaba. Voces aquí y allá entre la multitud exclamaban que era la aparición de algo divino. Y cuando habló y les arengó, ellos aclamaron gritando: "¡Es voz de un dios, y no de hombre!" Pero en medio de esta ostentación idolátrica, un ángel de Dios lo hirió de repente. Lo sacaron del teatro moribundo.» Murió (44 d.C.) de la misma enfermedad repugnante que había matado a su abuelo (Hch 12:21-23), a los cincuenta y cuatro años de edad, habiendo reinado cuatro años como tetrarca y tres como rey sobre toda Palestina. Después de su muerte su reino pasó al control del prefecto de Siria, y Palestina quedó desde entonces plenamente incorporada al imperio.</texto></e>
+
+<e id="1756"><termino>Herodes Antipas</termino><texto>Hijo de Herodes y Maltace (Mt 14:1; Lc 3:1, 19; 9:7; Hch 13:1). (Véase [274]ANTIPAS.)</texto></e>
+
+<e id="1757"><termino>Herodes Arquelao</termino><texto>(Mt 2:22), hermano de Antipas (véase).</texto></e>
+
+<e id="1758"><termino>Herodes Agripa II</

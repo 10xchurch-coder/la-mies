@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2231"><termino>Cordero</termino><texto>(1.) Heb. kebes, cordero macho de uno a tres años. Se ofrecía diariamente en el sacrificio de la mañana y en el de la tarde (Éx 29:38-42), en el día de reposo (Nm 28:9), en la fiesta de la luna nueva (28:11), en la de las trompetas (29:2), en la de los tabernáculos (13-40), en la de Pentecostés (Lv 23:18-20) y en la de la Pascua (Éx 12:5), y en muchas otras ocasiones (1 Cr 29:21; 2 Cr 29:21; Lv 9:3; 14:10-25).
+
+(2.) Heb. taleh, cordero tierno que todavía mama (1 S 7:9; Is 65:25). En el lenguaje simbólico de la Escritura, el cordero es figura de la mansedumbre y de la inocencia (Is 11:6; 65:25; Lc 10:3; Jn 21:15).
+
+El cordero era un símbolo de Cristo (Gn 4:4; Éx 12:3; 29:38; Is 16:1; 53:7; Jn 1:36; Ap 13:8).
+
+A Cristo se lo llama el Cordero de Dios (Jn 1:29, 36), por ser el gran sacrificio del cual los sacrificios anteriores eran solo figuras (Nm 6:12; Lv 14:12-17; Is 53:7; 1 Co 5:7).</texto></e>
+
+<e id="2232"><termino>Lamec</termino><texto>El que derriba; el hombre salvaje. (1.) Descendiente de Caín en quinta generación. Fue el primero en violar la ordenanza primitiva del matrimonio (Gn 4:18-24). Sus palabras a sus dos mujeres, Ada y Zila (4:23, 24), son el único ejemplo que se conserva de poesía antediluviana. Se las ha llamado "el canto de la espada de Lamec". Era "rudo y violento", y no temía ni a Dios ni a los hombres. Con él se cierra el telón sobre la descendencia de Caín. Nada sabemos de sus descendientes.
+
+(2.) Descendient
+...
+to de David por Abner. La profecía a veces tomaba la forma de un lamento cuando anunciaba una calamidad (Ez 27:2, 32; 28:12; 32:2, 16).</texto></e>
+
+<e id="2234"><termino>Lamentaciones, Libro de</termino><texto>En el canon hebreo se lo llama 'Ekhah, que significa "Cómo", fórmula con que comenzaba un canto de duelo. Es la primera palabra del libro (véase 2 S 1:19-27). La LXX adoptó el nombre que se traduce "Lamentaciones" (gr. threnoi = heb. qinoth), hoy de uso común, para indicar el carácter del libro, en el que el profeta llora las desolaciones que los caldeos trajeron sobre la ciudad y la tierra santa. En la Biblia hebrea está ubicado entre los Khethubim. (Véase [348]BIBLIA.)
+
+En cuanto a su autoría, no hay motivo para dudar en seguir a la LXX y al Tárgum, que lo atribuyen a Jeremías. El espíritu, el tono, el lenguaje y el contenido concuerdan con el testimonio de la tradición que se lo asigna. Según la tradición, después de la destrucción de Jerusalén por Nabucodonosor, se retiró a una caverna fuera de la puerta de Damasco, donde escribió este libro. Esa caverna todavía se señala hoy. "En la ladera de una colina rocosa, al oeste de la ciudad, la creencia local ha ubicado la gruta de Jeremías. Allí, en esa actitud inmóvil de dolor que Miguel Ángel ha inmortalizado, bien puede suponerse que el profeta lloró la caída de su país" (Stanley, Jewish Church).
+
+El libro consta de cinco poemas independientes. En el capítulo 1 el profeta se detiene en las múltiples miserias bajo cuyo

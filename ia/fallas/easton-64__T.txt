@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0825"><termino>Cub</termino><texto>Nombre de un pueblo aliado de Egipto en tiempos de Nabucodonosor. La palabra se encuentra únicamente en Ez 30:5. Probablemente se trataba de un pueblo del norte de África o de las tierras cercanas a Egipto por el sur.</texto></e>
+
+<e id="0826"><termino>Cun</termino><texto>Una de las ciudades de Hadad-ezer, rey de Siria. David obtuvo de ella bronce (es decir, bronce o cobre) para el templo (1 Cr 18:8). En 2 S 8:8 se la llama Berotai; probablemente es la misma que Berota en Ez 47:16.</texto></e>
+
+<e id="0827"><termino>Iglesia</termino><texto>La palabra inglesa "church" [iglesia] probablemente deriva del griego kuriakon (es decir, "la casa del Señor"), que los autores antiguos usaban para designar el lugar de culto.
+
+En el Nuevo Testamento es la traducción de la palabra griega ecclesia, que es sinónima del hebreo kahal del Antiguo Testamento. Ambas palabras significan simplemente una asamblea, cuyo carácter solo puede conocerse por el contexto en que se encuentra la palabra. No hay ningún caso claro en que se use para designar un lugar de reunión o de culto, aunque en tiempos posapostólicos recibió pronto este significado. Tampoco se usa nunca esta palabra para designar a los habitantes de un país unidos en una misma profesión de fe, como cuando decimos la "Iglesia de Inglaterra", la "Iglesia de Escocia", etc.
+
+En el Nuevo Testamento encontramos la palabra ecclesia usada en los siguientes sentidos:
+
+(1.) Se traduce "assembly" [concurrenc
+...
+e mal carácter o, según el significado literal de la palabra, "duro". La misma palabra griega que usa aquí la LXX se encuentra en Mt 25:24, y allí se traduce "duro".</texto></e>
+
+<e id="0829"><termino>Cusan-risataim</termino><texto>Cus de doble maldad, o gobernador de dos presidencias. Era el rey de Mesopotamia que oprimió a Israel en la generación inmediatamente posterior a Josué (Jue 3:8). Por las tablillas de Tell el-Amarna sabemos que Palestina había sido invadida más de una vez por las fuerzas de Aram-naharaim (A.V., "Mesopotamia") mucho antes del Éxodo, y que en la época en que fueron escritas el rey de Aram-naharaim todavía intrigaba en Canaán. Se lo menciona entre los países que participaron en el ataque contra Egipto durante el reinado de Ramsés III (de la Vigésima Dinastía), pero como su rey no figura entre los príncipes que, según se afirma, fueron conquistados por el faraón, parece que en realidad no llegó a entrar en Egipto. Como el reinado de Ramsés III corresponde a la ocupación israelita de Canaán, es probable que los monumentos egipcios se refieran a la opresión de los israelitas por Cusan-risataim. Canaán todavía era considerada una provincia de Egipto, de modo que, al atacarla, se habría considerado que Cusan-risataim estaba atacando a Egipto.</texto></e>
+
+<e id="0830"><termino>Cilicia</termino><texto>Provincia marítima del sudeste de Asia Menor. Tarso, el lugar de nacimiento de Pablo, era una de sus principales ciudades y sede de una célebre escuela de fil

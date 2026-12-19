@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1224"><termino>Éfeso</termino><texto>Capital de la provincia proconsular de Asia, que era la parte occidental de Asia Menor. Fue colonizada principalmente desde Atenas. En tiempos de los romanos llevaba el título de "la primera y más grande metrópoli de Asia". Se destacaba por el templo de Diana (véase), que tenía allí su santuario principal, y por su teatro, el más grande del mundo, con capacidad para 50.000 espectadores. Como todos los teatros antiguos, estaba a cielo abierto. Allí se exhibían luchas de fieras y de hombres contra fieras. (Comp. 1 Co 4:9; 9:24, 25; 15:32).
+
+Muchos judíos se establecieron en esta ciudad, y aquí se sembró la semilla del evangelio inmediatamente después de Pentecostés (Hch 2:9; 6:9). Al final de su segundo viaje misionero (hacia el año 51 d. C.), cuando Pablo regresaba de Grecia a Siria (18:18-21), visitó por primera vez esta ciudad. Sin embargo, permaneció allí poco tiempo, porque tenía prisa por celebrar la fiesta, probablemente la de Pentecostés, en Jerusalén; pero dejó a Aquila y a Priscila para que continuaran la obra de difundir el evangelio.
+
+Durante su tercer viaje misionero, Pablo llegó a Éfeso desde las "upper coasts" [regiones superiores] (Hch 19:1), es decir, desde las regiones del interior de Asia Menor, y se quedó aquí unos tres años; y tan fructíferos y abundantes fueron sus trabajos que "todos los que habitaban en Asia, judíos y griegos, oyeron la palabra del Señor Jesús" (19:10). Probablemente durante este período se fun
+...
+aas (Jue 2:9). Esta región también se llama "montes de Israel" (Jos 11:21) y "montes de Samaria" (Jer 31:5, 6; Am 3:9).</texto></e>
+
+<e id="1231"><termino>Efraín, Tribu de</termino><texto>Tuvo precedencia sobre la de Manasés en virtud de la bendición de Jacob (Gn 41:52; 48:1). Los descendientes de José formaron dos de las tribus de Israel, mientras que cada uno de los demás hijos de Jacob fue fundador de una sola tribu. Así, en realidad había trece tribus; pero se conservaba el número doce excluyendo la de Leví cuando Efraín y Manasés se mencionan por separado (Nm 1:32-34; Jos 17:14, 17; 1 Cr 7:20).
+
+Territorio de la tribu. En el momento del primer censo en el desierto, esta tribu contaba con 40.500 hombres (Nm 1:32, 33); cuarenta años después, cuando estaba por tomar posesión de la Tierra Prometida, contaba solo con 32.500. Durante la marcha (véase [191]CAMPAMENTO), el lugar de Efraín estaba al lado occidental del tabernáculo (Nm 2:18-24). Cuando se enviaron los espías a reconocer la tierra, "Oseas hijo de Nun", de esta tribu, se distinguió.
+
+Los límites de la porción de tierra asignada a Efraín se dan en Jos 16:1-10. Comprendía la mayor parte de lo que más tarde se llamó Samaria, a diferencia de Judea y Galilea. Así quedaba en el centro de todo el tránsito, de norte a sur y del Jordán al mar, y tenía unas 55 millas de largo por 30 de ancho. El tabernáculo y el arca se depositaron dentro de sus límites, en Silo, donde permanecieron cuatrocientos años. Durante la época de los

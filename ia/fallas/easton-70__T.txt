@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0889"><termino>Conversión</termino><texto>El volverse de un pecador a Dios (Hch 15:3). En un sentido general, se dice que los paganos son "convertidos" cuando abandonan el paganismo y abrazan la fe cristiana; y en un sentido más particular, los hombres son convertidos cuando, por la influencia de la gracia divina en su alma, toda su vida es cambiada, las cosas viejas pasan y todas son hechas nuevas (Hch 26:18). Así hablamos de la conversión del carcelero de Filipos (16:19-34), de Pablo (9:1-22), del tesorero etíope (8:26-40), de Cornelio (10), de Lidia (16:13-15) y de otros. (Véase [125]REGENERACIÓN.)</texto></e>
+
+<e id="0890"><termino>Convocación</termino><texto>Una reunión de carácter religioso, a diferencia de la congregación, que era más general y trataba asuntos políticos y legales. Por eso se la llama "holy convocation" [santa convocación]. Tales convocaciones eran los días de reposo (Lv 23:2, 3), la Pascua (Éx 12:16; Lv 23:7, 8; Nm 28:25), Pentecostés (Lv 23:21), la fiesta de las Trompetas (Lv 23:24; Nm 29:1), la fiesta de las Semanas (Nm 28:26) y la fiesta de los Tabernáculos (Lv 23:35, 36). El gran ayuno, el día anual de la expiación, era "the holy convocation" [santa convocación] (Lv 23:27; Nm 29:7).</texto></e>
+
+<e id="0891"><termino>Cocinero</termino><texto>Persona empleada para realizar el servicio culinario. En los tiempos antiguos, entre los hebreos, la cocina estaba a cargo de la señora de la casa (Gn 18:2-6; Jue 6:19), y la tarea se realizaba con mucha
+...
+ 18:34) debió haber sido "arco de cobre" (o "brass" [bronce], como en la R.V.). Los vasos de "fine copper" [bronce bruñido] de Esd 8:27 probablemente eran semejantes a los de "bright brass" [bronce bruñido] mencionados en 1 R 7:45; Dn 10:6.
+
+Tubal-caín fue el primer artífice en bronce y hierro (Gn 4:22). Hiram se destacó como artífice en bronce (1 R 7:14). El cobre abundaba en Palestina (Dt 8:9; Is 60:17; 1 Cr 22:3, 14). Con él se hacían toda clase de utensilios del tabernáculo y del templo (Lv 6:28; Nm 16:39; 2 Cr 4:16; Esd 8:27), y también armas de guerra (1 S 17:5, 6, 38; 2 S 21:16). El hierro se menciona solo cuatro veces (Gn 4:22; Lv 26:19; Nm 31:22; 35:16) en los cuatro primeros libros de Moisés, mientras que el cobre (traducido "brass" [bronce]) se menciona cuarenta veces. (Véase [126]BRONCE.)
+
+Se menciona a Alejandro (véase), un "coppersmith" [calderero] de Éfeso (2 Ti 4:14).</texto></e>
+
+<e id="0894"><termino>Coro</termino><texto>Esta palabra hebrea, sin traducir, denota una vasija redonda usada como medida tanto para líquidos como para sólidos. Equivalía a un homer y contenía diez efas en la medida de áridos y diez batos en la medida de líquidos (Ez 45:14). Los rabinos calculaban el coro en cuarenta y cinco galones, mientras que Josefo lo calculaba en unos ochenta y siete. En 1 R 4:22; 5:11; 2 Cr 2:10; 27:5, la palabra original se traduce "measure" [coros].</texto></e>
+
+<e id="0895"><termino>Coral</termino><texto>Heb. ramoth, que significa "alturas"; es decir, cosas

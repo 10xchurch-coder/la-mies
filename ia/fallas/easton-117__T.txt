@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1342"><termino>Pez</termino><texto>Los hebreos lo llamaban dag, palabra que denota gran fecundidad (Gn 9:2; Nm 11:22; Jon 2:1, 10). Ni en el Antiguo ni en el Nuevo Testamento se menciona algún pez por su nombre. Los peces abundaban en el Mediterráneo y en los lagos del Jordán, de modo que sin duda los hebreos conocían muchas especies. Dos de las aldeas a orillas del mar de Galilea tomaron su nombre de sus pesquerías: Betsaida (la "casa del pescado"), al oriente y al occidente. Probablemente no haya en el mundo otra masa de agua de iguales dimensiones que contenga tal variedad y abundancia de peces. Se han encontrado unas treinta y siete especies diferentes. Algunos de estos peces son de tipo europeo, como el rutilo, el barbo y el blenio; otros son marcadamente africanos y tropicales, como el siluro, semejante a la anguila. Al parecer había en Jerusalén un mercado de pescado establecido (2 Cr 33:14; Neh 3:3; 12:39; Sof 1:10), así como una puerta del Pescado, que probablemente estaba contigua a él.
+
+Sidón es el establecimiento pesquero más antiguo que se conoce en la historia.</texto></e>
+
+<e id="1343"><termino>Pescador</termino><texto>Además de su sentido literal (Lc 5:2), nuestro Señor aplica también esta palabra a sus discípulos en sentido figurado (Mt 4:19; Mr 1:17).</texto></e>
+
+<e id="1344"><termino>Anzuelos</termino><texto>Se usaban para pescar (Am 4:2; comp. Is 37:29; Jer 16:16; Ez 29:4; Job 41:1, 2; Mt 17:27).</texto></e>
+
+<e id="1345"><termino>Pesca, el arte de
+...
+rgen de la Revised Version se traduce "comino negro". Las semillas se usan como condimento.
+
+En Ez 4:9 esta palabra traduce el hebreo kussemeth (traducido incorrectamente "rye" [centeno en Éx 9:32; avena en Is 28:25] en la Versión Autorizada de Éx 9:32 e Is 28:25, pero "spelt" [espelta] en la Revised Version). La lectura "fitches" [avena] en este pasaje es un error; debería decir "spelt" [espelta].</texto></e>
+
+<e id="1348"><termino>Junco</termino><texto>"Flag" [junco] (heb., o más bien egipcio, ahu, Job 8:11), traducido "meadow" [prado] en Gn 41:2, 18. Probablemente es el Cyperus esculentus, una especie de junco que come el ganado, la caña del Nilo. También crece en Palestina.
+
+En Éx 2:3, 5 e Is 19:6 es la traducción del hebreo suph, palabra que aparece con frecuencia junto con yam, como en yam suph, para designar el "mar Rojo" (véase), o mar de las algas (así se traduce esta palabra en Jon 2:5). Denota alguna clase de juncia o caña que crece en lugares pantanosos. (Véanse [213]PAPEL, [214]CAÑA.)</texto></e>
+
+<e id="1349"><termino>Frasco</termino><texto>Heb. ashishah (2 S 6:19; 1 Cr 16:3; Cnt 2:5; Os 3:1), que significa propiamente "una torta de pasas prensadas". En todos estos pasajes, "flagons of wine" [tortas de pasas; pasas] de la Versión Autorizada debería ser, como en la Revised Version, "cakes of raisins" ("tortas de pasas"). En Is 22:24 es la traducción del hebreo nebel, que propiamente significa una botella o recipiente de cuero. (Comp. 1 S 1:24; 10:3; 25:18; 2 S 16

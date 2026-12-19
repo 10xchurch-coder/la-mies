@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1211"><termino>Enoc</termino><texto>Iniciado. (1.) El hijo mayor de Caín (Gn 4:17), quien edificó una ciudad al oriente del Edén, en la tierra de Nod, y la llamó "del nombre de su hijo, Enoc". Esta es la primera "ciudad" que se menciona en las Escrituras.
+
+(2.) El hijo de Jared y padre de Matusalén (Gn 5:21; Lc 3:37). Su padre tenía ciento sesenta y dos años cuando él nació. Después del nacimiento de Matusalén, Enoc "caminó con Dios trescientos años" (Gn 5:22-24), y entonces fue trasladado sin gustar la muerte. Toda su vida sobre la tierra fue de trescientos sesenta y cinco años. Fue el "séptimo desde Adán" (Jud 1:14), a diferencia del hijo de Caín, que era el tercero desde Adán. Se lo menciona en el catálogo de los hombres ilustres del Antiguo Testamento en la Epístola a los Hebreos (11:5). Cuando fue trasladado, solo Adán, hasta donde consta en el registro, había muerto de muerte natural, y Noé aún no había nacido. Se hace mención de la profecía de Enoc únicamente en Jud 1:14.</texto></e>
+
+<e id="1212"><termino>Enós</termino><texto>Hombre; el hijo de Set y nieto de Adán (Gn 5:6-11; Lc 3:38). Vivió novecientos cinco años. En su tiempo "los hombres comenzaron a invocar el nombre de Jehová" (Gn 4:26), lo que significa o bien (1) que entonces comenzaron los hombres a llamarse por el nombre de Jehová (marg.), es decir, para distinguirse por ello de los idólatras; o bien (2) que entonces los hombres comenzaron a invocar a Jehová de un modo público y ferviente, lo cual indi
+...
+los puntos de referencia en el límite entre Judá y Benjamín (Jos 15:7; 18:17). Estaba entre la "subida de Adumín" y el manantial de En-rogel, y por lo tanto se hallaba al oriente de Jerusalén y del monte de los Olivos. Es la moderna Ain-Haud, es decir, el "pozo de los apóstoles", a una milla aproximadamente al oriente de Betania, el único manantial en el camino a Jericó. El sol brilla sobre él durante todo el día.</texto></e>
+
+<e id="1215"><termino>Enseña</termino><texto>(1.) Heb. oth, un estandarte militar, especialmente de una sola tribu (Nm 2:2). Cada tribu por separado tenía su propia "sign" o "ensign" [enseña].
+
+(2.) Heb. nes, una señal elevada, como una columna o un asta alta (Nm 21:8, 9); un estandarte, señal o bandera colocada sobre montes altos para indicar al pueblo un lugar de reunión ante la irrupción de un enemigo (Is 5:26; 11:12; 18:3; 62:10; Jer 4:6, 21; Sal 60:4). Esta era una señal ocasional, y no un estandarte militar. La palabra implica elevación y visibilidad.
+
+(3.) La palabra hebrea degel denota el estandarte dado a cada una de las cuatro divisiones del ejército de los israelitas en el Éxodo (Nm 1:52; 2:2; 10:14). En Cnt 2:4 se traduce "banner" [bandera]. No tenemos información precisa en cuanto a la naturaleza de estos estandartes militares. (Véase [189]BANDERA.)</texto></e>
+
+<e id="1216"><termino>Agasajo</termino><texto>Los agasajos, "feasts" [banquetes], a veces estaban relacionados con una fiesta pública (Dt 16:11, 14) y acompañados de ofrendas (1 S 9

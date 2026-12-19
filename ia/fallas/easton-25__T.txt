@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0315"><termino>Escudero</termino><texto>Oficial elegido por reyes y generales a causa de su valentía, no solo para llevar sus armas, sino también para permanecer junto a ellos en el momento del peligro. Eran los ayudantes de campo de nuestros ejércitos modernos (Jue 9:54; 1 S 14:7; 16:21; 31:6).</texto></e>
+
+<e id="0316"><termino>Armería</termino><texto>Lugar donde se guardaban las armas cuando no se usaban (Neh 3:19; Jer 50:25). Al principio cada hebreo tenía sus propias armas, porque todos iban a la guerra. No hubo arsenales ni depósitos de armas hasta el tiempo de David, quien tenía una gran colección de armas que consagró al Señor en su tabernáculo (1 S 21:9; 2 S 8:7-12; 1 Cr 26:26, 27).</texto></e>
+
+<e id="0317"><termino>Ejército</termino><texto>Los israelitas salieron de Egipto en orden militar (Éx 13:18, "harnessed" [armados]; margen, "five in a rank" [de cinco en fila]). Cada tribu formaba un batallón, con su propia bandera y su propio jefe (Nm 2:2; 10:14). En la guerra el ejército se dividía en millares y centenas bajo sus respectivos capitanes (Nm 31:14), y también en familias (Nm 2:34; 2 Cr 25:5; 26:12). Desde que entraron en la tierra de Canaán hasta la época de los reyes, los israelitas hicieron pocos progresos en los asuntos militares, aunque con frecuencia estuvieron en guerra. Los reyes introdujeron la costumbre de mantener una guardia personal (los Gibborim, es decir, "héroes"), y así se formó el núcleo de un ejército permanente. Saúl tenía un ejército
+...
+<e id="0319"><termino>Aroer</termino><texto>Ruinas. (1.) Ciudad en la orilla norte del Arnón (Dt 4:48; Jue 11:26; 2 R 10:33), límite sur del reino de Sehón (Jos 12:2). Hoy se llama Arair, a 13 millas al oeste del mar Muerto.
+
+(2.) Una de las ciudades edificadas por la tribu de Gad (Nm 32:34), "enfrente de Rabá" (Jos 13:25), la capital amonita. Fue célebre en la historia de Jefté (Jue 11:33) y de David (2 S 24:5). (Comp. Is 17:2; 2 R 15:29.)
+
+(3.) Ciudad del sur de Judá, a 12 millas al sudeste de Beerseba, a la cual David envió presentes después de recuperar el botín de los amalecitas en Siclag (1 S 30:26, 28). Era la ciudad natal de dos de los guerreros de David (1 Cr 11:44). Hoy se llama Ar'arah.</texto></e>
+
+<e id="0320"><termino>Arfad</termino><texto>(Is 10:9; 36:19; 37:13), también Arphad; apoyo. Ciudad siria cercana a Hamat, junto con la cual se la menciona invariablemente (2 R 19:13; 18:34; Is 10:9), y a Damasco (Jer 49:23). Después de un sitio de tres años cayó (742 a.C.) ante el rey asirio Tiglat-pileser II. Hoy Tell Erfud.</texto></e>
+
+<e id="0321"><termino>Arfaxad</termino><texto>Hijo de Sem, nacido el año siguiente al Diluvio. Murió a la edad de 438 años (Gn 11:10-13; 1 Cr 1:17, 18; Lc 3:36). Habitó en Mesopotamia y llegó a ser, según el historiador judío Josefo, el progenitor de los caldeos. La tendencia es reconocer en esta palabra el nombre del país más cercano al antiguo dominio de los caldeos. Algunos consideran la palabra como una forma egipcianizada del nomb

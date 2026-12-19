@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2403"><termino>Maná</termino><texto>Heb. man-hu, "¿Qué es esto?", nombre que los israelitas dieron al alimento que se les proveyó milagrosamente durante su peregrinación por el desierto (Éx 16:15-35). Por lo general se considera que el nombre deriva de man, una expresión de sorpresa, "¿Qué es?"; pero es más probable que derive de manan, que significa "asignar", y que por lo tanto denote una "porción asignada" o un "don". Este "don" de Dios se describe como "una cosa menuda, redonda", como "escarcha sobre la tierra", y "como semilla de culantro", "como color de bedelio", y de sabor "como de hojuelas con miel". Se lo podía cocer al horno y hervir, moler en molinos o majar en un mortero (Éx 16:23; Nm 11:7). Si se guardaba algo hasta la mañana siguiente, criaba gusanos y se pudría; pero como el día de reposo no caía, el día anterior se daba una porción doble, y esta se podía guardar para suplir las necesidades del día de reposo sin que se pudriera. Las instrucciones sobre cómo recogerlo se dan detalladamente (Éx 16:16-18, 33; Dt 8:3, 16). Cayó por primera vez después del octavo campamento, en el desierto de Sin, y se proveyó diariamente, excepto el día de reposo, durante todos los años de la peregrinación, hasta que acamparon en Gilgal, después de cruzar el Jordán; allí cesó de repente, y allí "comieron del fruto de la tierra; y los hijos de Israel nunca más tuvieron maná" (Jos 5:12). Ya no necesitaban más el "pan del desierto".
+
+Es evidente que este maná fue un don entera
+...
+eza. La usaban no solo los sacerdotes sino también los reyes (1 S 24:4), los profetas (15:27) y los hombres ricos (Job 1:20; 2:12). Esta era la "túnica pequeña" que la madre de Samuel le llevaba año tras año a Silo (1 S 2:19), una miniatura de la vestidura sacerdotal oficial.
+
+(3.) Semikah, "una manta", la prenda que Jael echó para cubrir a Sísara (Jue 4:18). La palabra hebrea no aparece en ninguna otra parte de las Escrituras.
+
+(4.) Maataphoth, plural, solo en Is 3:22, que denota una túnica exterior amplia usada por las mujeres. (Véase VESTIDO.)</texto></e>
+
+<e id="2408"><termino>Maoc</termino><texto>Oprimido; padre de Aquis, rey de Gat (1 S 27:2). Llamado también Maaca (1 R 2:39).</texto></e>
+
+<e id="2409"><termino>Maón</termino><texto>Morada; ciudad de la tribu de Judá, a unas 7 millas al sur de Hebrón, que dio su nombre al desierto, la región que rodea la colina cónica sobre la cual se levantaba la ciudad. Aquí David se escondió de Saúl, y aquí Nabal tenía sus posesiones y su hogar (1 S 23:24, 25; 25:2). "Solo unos pequeños cimientos de piedra labrada, un recinto cuadrado y varias cisternas pueden verse hoy en Maón. ¿Serán los restos de la gran hacienda de Nabal?" La colina se llama actualmente Tell M'ain.</texto></e>
+
+<e id="2410"><termino>Mara</termino><texto>Amarga; triste; nombre simbólico que Noemí se dio a sí misma a causa de sus desgracias (Rt 1:20).</texto></e>
+
+<e id="2411"><termino>Mara</termino><texto>Amargura; fuente en la sexta estación de los israelitas (Éx 

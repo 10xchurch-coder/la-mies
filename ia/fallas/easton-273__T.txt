@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3223"><termino>Sardis</termino><texto>La metrópoli de Lidia, en Asia Menor. Estaba situada junto al río Pactolo, al pie del monte Tmolo. Aquí estaba una de las siete iglesias de Asia (Ap 3:1-6). Hoy es una ruina llamada Sert-Kalessi.</texto></e>
+
+<e id="3224"><termino>Sardónice</termino><texto>(Ap 21:20), una especie de cornalina que combina la sarda y el ónice, con tres capas de manchas o franjas opacas sobre una base roja transparente. Al igual que la "sardine" [cornalina], es una variedad de la calcedonia.</texto></e>
+
+<e id="3225"><termino>Sarepta</termino><texto>(Lc 4:26). Véase [551]SAREPTA.</texto></e>
+
+<e id="3226"><termino>Sargón</termino><texto>(En las inscripciones, "Sarra-yukin", [el dios] ha designado al rey; también "Sarru-kinu", el rey legítimo). A la muerte de Salmanasar (723 a. C.), uno de los generales asirios se instaló en el trono vacante y tomó el nombre de "Sargón", por el del famoso monarca Sargón de Acad, fundador del primer imperio semítico y también de una de las bibliotecas más famosas de Caldea. De inmediato emprendió una carrera de conquistas y llegó a ser uno de los más poderosos de los monarcas asirios. En la Biblia se lo menciona por nombre solamente en relación con el sitio de Asdod (Is 20:1).
+
+Al comienzo mismo de su reinado sitió y tomó la ciudad de Samaria (2 R 17:6; 18:9-12). En una inscripción hallada en el palacio que construyó en Khorsabad, cerca de Nínive, dice: "La ciudad de Samaria sitié, tomé; a 27.280 de sus habitantes llevé
+...
+amente la personalidad distinta de Satanás y su actividad entre los hombres. Tentó a nuestro Señor en el desierto (Mt 4:1-11). Es "Beelzebú, príncipe de los demonios" (12:24). Es "el enemigo constante de Dios, de Cristo, del reino divino, de los seguidores de Cristo y de toda verdad; lleno de falsedad y de toda malicia, que incita y seduce al mal de todas las maneras posibles". Su poder es muy grande en el mundo. Es un "león rugiente, buscando a quien devorar" (1 P 5:8). Se dice que los hombres están "cautivos a voluntad de él" (2 Ti 2:26). A los cristianos se los advierte contra sus "maquinaciones" (2 Co 2:11) y se los llama a "resistirlo" (Stg 4:7). Cristo redime a su pueblo del "que tenía el imperio de la muerte, esto es, el diablo" (He 2:14). Satanás tiene el "imperio de la muerte", no como señor, sino simplemente como verdugo.</texto></e>
+
+<e id="3228"><termino>Sátiro</termino><texto>Velludo. Mencionado en la mitología griega como una criatura compuesta de hombre y macho cabrío, que supuestamente habitaba regiones salvajes y desoladas. La palabra hebrea se traduce también "goat" [macho cabrío] (Lv 4:24) y "devil" [demonios], es decir, un ídolo en forma de macho cabrío (17:7; 2 Cr 11:15). Cuando se dice (Is 13:21; comp. 34:14) "the satyrs shall dance there" ["allí saltarán las cabras salvajes"], el sentido es que el lugar al que se hace referencia llegará a ser un desierto desolado. Algunos traducen la palabra hebrea "babuino", una especie del cual se encuentra en Babilon

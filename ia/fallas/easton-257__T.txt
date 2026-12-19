@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3033"><termino>Cuaternión</termino><texto>Grupo de cuatro soldados. Herodes entregó a Pedro a la custodia de cuatro cuaterniones, es decir, un cuaternión para cada vigilia de la noche (Hch 12:4). Así se tomaron todas las precauciones para evitar que escapara de la cárcel. Dos soldados de cada cuaternión se turnaban apostados a la puerta (12:6), y a otros dos estaba encadenado el apóstol, según la costumbre romana.</texto></e>
+
+<e id="3034"><termino>Reina</termino><texto>No se hace mención explícita de reinas hasta que leemos de la "reina de Sabá". Las esposas de los reyes de Israel no reciben ese título. En Sal 45:9, la palabra hebrea traducida "reina" no es malkah, que designa a una mujer que realmente gobierna, como la reina de Sabá, sino shegal, que significa simplemente la esposa del rey. En 1 R 11:19 se llama "la reina" a la esposa de Faraón, pero la palabra hebrea así traducida (g'birah) es solo un título de honor que designa a una dama de la realeza, y a veces se usa para la "reina madre" (1 R 15:13; 2 Cr 15:16). En Cnt 6:8, 9, a las esposas del rey se las llama "reinas" (heb. melakhoth).
+
+En el Nuevo Testamento leemos de la "reina del Sur", es decir, de Arabia del Sur, Sabá (Mt 12:42; Lc 11:31), y de la "reina de los etíopes" (Hch 8:27), Candace.</texto></e>
+
+<e id="3035"><termino>Reina del cielo</termino><texto>(Jer 7:18; 44:17, 25), la luna, adorada por los asirios como la potencia receptiva de la naturaleza.</texto></e>
+
+<e id="3036"><termino>Arenas movediza
+...
+vió a Joab con un ejército poderoso para tomar la ciudad, que resistió a los sitiadores durante dos años. Mientras su ejército estaba ocupado en este prolongado sitio, David cometió aquel acto vergonzoso que dejó una mancha en su carácter y ensombreció el resto de su vida. Por fin, Joab tomó la "ciudad real" (o la "ciudad de las aguas", 2 S 12:27; es decir, la ciudad baja junto al río, a diferencia de la ciudadela) y mandó llamar a David para que dirigiera el asalto final (11:1; 12:26-31). La ciudad fue entregada al saqueo y sus habitantes fueron ejecutados sin piedad, "y lo mismo hizo a todas las ciudades de los hijos de Amón". La destrucción de Rabá fue la última de las conquistas de David, y su reino alcanzó entonces su máxima extensión (2 S 8:1-15; 1 Cr 18:1-15). Amós (1:14), Jeremías (49:2, 3) y Ezequiel (21:20; 25:5) aluden a la toma de esta ciudad.
+
+(2.) Una ciudad de la región montañosa de Judá (Jos 15:60), posiblemente la ruina Rubba, seis millas al noreste de Beit-Jibrin.</texto></e>
+
+<e id="3043"><termino>Rabí</termino><texto>Mi maestro. Título de dignidad que los judíos daban a sus doctores de la ley y a sus maestros distinguidos. A veces se le aplica a Cristo (Mt 23:7, 8; Mr 9:5 (R.V.); Jn 1:38, 49; 3:2; 6:25, etc.), y también a Juan (3:26).</texto></e>
+
+<e id="3044"><termino>Raboni</termino><texto>(Ídem.) Aparece solo dos veces en el Nuevo Testamento (Mr 10:51, A.V. "Lord" [Maestro], R.V. "Rabboni"; Jn 20:16). Era el más honroso de todos los títulos.</texto></e>

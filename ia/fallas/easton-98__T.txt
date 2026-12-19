@@ -1,0 +1,45 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1156"><termino>Eliada</termino><texto>A quien Dios cuida. (1.) Uno de los hijos de David nacidos después de que se estableció en Jerusalén (2 S 5:16).
+
+(2.) Un valiente guerrero, benjamita (2 Cr 17:17).
+
+(3.) Un arameo de Soba, capitán de una banda de saqueadores que inquietó a Salomón (1 R 11:23).</texto></e>
+
+<e id="1157"><termino>Eliaquim</termino><texto>A quien Dios levantará. (1.) El hijo de Melea (Lc 3:30) y probablemente nieto de Natán.
+
+(2.) El hijo de Abiud, de la descendencia de Zorobabel (Mt 1:13).
+
+(3.) El hijo de Hilcías, que fue enviado a recibir el mensaje de los asirios invasores y a comunicárselo a Isaías (2 R 18:18; 19:2; Is 36:3; 37:2). En su cargo de mayordomo del palacio de Ezequías sucedió a Sebna (Is 22:15-25). Fue un hombre bueno (Is 22:20; 2 R 18:37) y tuvo una carrera brillante y honorable.
+
+(4.) El nombre original de Joacim, rey de Judá (2 R 23:34). Era hijo de Josías.</texto></e>
+
+<e id="1158"><termino>Eliam</termino><texto>Pueblo de Dios. (1.) El padre de Betsabé, la mujer de Urías (2 S 11:3). En 1 Cr 3:5 su nombre es Amiel.
+
+(2.) Este nombre aparece también como el de un gilonita, hijo de Ahitofel y uno de los treinta valientes de David (2 S 23:34). Quizás estos dos fueran la misma persona.</texto></e>
+
+<e id="1159"><termino>Elías</termino><texto>La forma griega de "Elijah" [Elías] (Mt 11:14; 16:14, etc.), que la Revised Version ha adoptado de manera uniforme en el Nuevo Testamento. (Véase [177]ELÍAS.)</texto></e>
+
+<e id="1160"><termino>El
+...
+</texto></e>
+
+<e id="1163"><termino>Eliel</termino><texto>Para quien Dios es poder. (1.) Un jefe de Manasés, al oriente del Jordán (1 Cr 5:24).
+
+(2.) Un gadita que se unió a David en la fortaleza de Siclag (1 Cr 12:11).
+
+(3.) Uno de los mayordomos de las ofrendas durante el reinado de Ezequías (2 Cr 31:13).</texto></e>
+
+<e id="1164"><termino>Eliezer</termino><texto>Dios es su ayuda. (1.) "De Damasco", el "steward" [mayordomo] (R.V., "possessor" [poseedor]) de la casa de Abraham (Gn 15:2, 3). Probablemente fue él quien encabezó la embajada que Abraham envió a la antigua tierra de su familia en Padan-aram para buscar esposa para su hijo Isaac. El relato de esta embajada se da extensamente en Gn 24.
+
+(2.) El hijo de Bequer y nieto de Benjamín (1 Cr 7:8).
+
+(3.) Uno de los dos hijos de Moisés, nacido durante su estadía en Madián (Éx 18:4; 1 Cr 23:15, 17). Se quedó con su madre y con su hermano Gersón junto a Jetro cuando Moisés volvió a Egipto (Éx 18:4). Fueron devueltos a Moisés cuando Jetro supo de su salida de Egipto.
+
+(4.) Uno de los sacerdotes que tocaron la trompeta delante del arca cuando fue llevada a Jerusalén (1 Cr 15:24).
+
+(5.) Hijo de Zicri y jefe de los rubenitas bajo David (1 Cr 27:16).
+
+(6.) Un profeta en el tiempo de Josafat (2 Cr 20:37). Otros con este nombre se mencionan en Lc 3:29; Esd 8:16; 10:18, 23, 31.</texto></e>
+
+<e id="1165"><termino>Eliú</termino><texto>Cuyo Dios es él. (1.) "Hijo de Baraquel buzita" (Job 32:2), uno de los amigos de Job. Cuando el debate

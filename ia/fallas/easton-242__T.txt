@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2911"><termino>Pedro, Primera Epístola de</termino><texto>Esta epístola está dirigida a "the strangers scattered abroad" [los expatriados de la dispersión], es decir, a los judíos de la Dispersión (la Diáspora).
+
+Su objetivo es confirmar a sus lectores en las doctrinas que ya se les habían enseñado. A Pedro se lo ha llamado "el apóstol de la esperanza", porque esta epístola abunda en palabras de consuelo y aliento, apropiadas para sostener una "lively hope" [esperanza viva]. Contiene unas treinta y cinco referencias al Antiguo Testamento.
+
+Fue escrita desde Babilonia, junto al Éufrates, que en aquella época era uno de los principales centros del saber judío y un centro apropiado para la labor entre los judíos. Se ha observado que, al comienzo de su epístola, Pedro nombra las provincias de Asia Menor en el orden en que naturalmente se le ocurrirían a quien escribiera desde Babilonia. Exhorta (1) a la firmeza y la perseverancia en medio de la persecución (1–2:10); (2) a los deberes prácticos de una vida santa (2:11–3:13); (3) presenta el ejemplo de Cristo y otros motivos para la paciencia y la santidad (3:14–4:19); y (4) concluye con consejos a los pastores y al pueblo (cap. 5).</texto></e>
+
+<e id="2912"><termino>Pedro, Segunda Epístola de</termino><texto>La cuestión de la autenticidad de esta epístola se ha discutido mucho, pero el peso de la evidencia está enteramente a favor de su pretensión de ser obra del apóstol cuyo nombre lleva. Parece haber sido escrita poco ant
+...
+ documentos, se descubrió en una tumba cristiana de Ajmim, en el Alto Egipto, un fragmento de pergamino llamado el "Evangelio de Pedro". Orígenes (obiit 254 d.C.), Eusebio (obiit 340) y Jerónimo (obiit 420) mencionan una obra así, y por eso se ha concluido que probablemente fue escrito hacia mediados del siglo II. Pretende ofrecer una historia de la resurrección y la ascensión de nuestro Señor. Aunque difiere en no pocos detalles de los Evangelios canónicos, el escritor demuestra claramente que conocía tanto los sinópticos como el Evangelio de Juan. Aunque es apócrifo, tiene un valor considerable porque muestra que los hechos principales de la historia de nuestro Señor eran entonces ampliamente conocidos.</texto></e>
+
+<e id="2913"><termino>Petaías</termino><texto>Liberado por el Señor. (1.) Jefe de uno de los turnos sacerdotales (el decimonoveno) en tiempos de David (1 Cr 24:16). (2.) Un levita (Esd 10:23). (3.) Neh 9:5. (4.) Un descendiente de Judá que desempeñaba algún cargo en la corte de Persia (Neh 11:24).</texto></e>
+
+<e id="2914"><termino>Petor</termino><texto>Interpretación de sueños; identificada con Pitru, en la margen occidental del Éufrates, a pocas millas al sur de Carquemis, la capital hitita (Nm 22:5, "que está junto al río de la tierra de los hijos de [el dios] Ammo"). (Véase [471]BALAAM.)</texto></e>
+
+<e id="2915"><termino>Petuel</termino><texto>Visión de Dios; padre del profeta Joel (Jl 1:1).</texto></e>
+
+<e id="2916"><termino>Petra</termino><texto>Roca, Is 

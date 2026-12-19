@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2501"><termino>Merom</termino><texto>Altura; lago del norte de Palestina que el Jordán atraviesa. Fue escenario de la tercera y última gran victoria que Josué obtuvo sobre los cananeos (Jos 11:5-7). No vuelve a mencionarse en las Escrituras. Su nombre moderno es Bakrat el-Huleh. "El Ard el-Huleh, cuyo centro ocupa el lago, es una llanura casi plana de 16 millas de largo de norte a sur, y su anchura de este a oeste es de 7 a 8 millas. Al oeste la amuralla la escarpada y elevada cadena de los montes de Cedes de Neftalí; al este la limitan las laderas más bajas y de ascenso más gradual de Basán; al norte la cierra una línea de colinas de forma ondulada e irregular y de poca altura, que se extiende desde los montes de Neftalí hasta las raíces del monte Hermón, el cual se eleva en el ángulo nororiental de la llanura a una altura de 10.000 pies. En su extremo sur, la llanura está igualmente atravesada por un terreno elevado y quebrado, a través del cual, por hendiduras profundas y estrechas, el Jordán, después de pasar por el lago Huleh, desciende rápidamente hacia el mar de Galilea".
+
+El lago tiene forma triangular, de unas 4 1/2 millas de largo por 3 1/2 en su mayor anchura. Su superficie está 7 pies por encima de la del Mediterráneo. Lo rodea un pantano densamente cubierto de cañas y juncos de papiro, que son impenetrables. Macgregor, con su canoa, la Rob Roy, fue el primero que en tiempos modernos navegó por sus aguas. (Véase [396]JORDÁN.)</texto></e>
+
+<e id="2502"><term
+...
+s principales en tiempos de Esdras (8:16).
+
+(10.) Un sacerdote (1 Cr 9:12).
+
+(11.) Uno de los israelitas principales que apoyaron a Esdras cuando exponía la ley al pueblo (Neh 8:4).</texto></e>
+
+<e id="2510"><termino>Mesulemet</termino><texto>Amiga; esposa de Manasés y madre de Amón (2 R 21:19), reyes de Judá.</texto></e>
+
+<e id="2511"><termino>Mesopotamia</termino><texto>El país entre los dos ríos (heb. Aram-naharaim; es decir, "Siria de los dos ríos"), nombre que los griegos y los romanos daban a la región entre el Éufrates y el Tigris (Gn 24:10; Dt 23:4; Jue 3:8, 10). En el Antiguo Testamento se la menciona también con el nombre de "Padan-aram", es decir, la llanura de Aram, o Siria (Gn 25:20). La parte norte de esta fértil meseta fue el hogar original de los antepasados de los hebreos (Gn 11; Hch 7:2). De esta región obtuvo Isaac a su esposa Rebeca (Gn 24:10, 15), y aquí también moró Jacob (28:2-7) y obtuvo a sus esposas, y aquí nacieron la mayoría de sus hijos (35:26; 46:15). Las pequeñas tribus independientes de esta región, cada una bajo su propio príncipe, eran belicosas y usaban carros en la batalla. Mantuvieron su independencia hasta después de la época de David, cuando cayeron bajo el dominio de Asiria y fueron absorbidas por el imperio (2 R 19:13).</texto></e>
+
+<e id="2512"><termino>Porción</termino><texto>"Mess" [porción; presente]: porción de comida que se daba a un invitado (Gn 43:34; 2 S 11:8).</texto></e>
+
+<e id="2513"><termino>Mensajero</termino><texto>(Heb.

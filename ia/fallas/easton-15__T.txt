@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0181"><termino>Almug</termino><texto>"Almug" [sándalo] (1 R 10:11, 12) = "algum" [sándalo] (2 Cr 2:8; 9:10, 11). En hebreo aparece solo en plural, almuggim, lo que indica que la madera se traía en tablones. Era una madera que se traía de Ofir para usarla en la construcción del templo y para otros fines. Algunos suponen que era el sándalo blanco de la India, el Santalum album de los botánicos, originario de las zonas montañosas de la costa de Malabar. Es una madera aromática, y en China se usa como incienso en el culto a los ídolos. Otros, con cierta probabilidad, piensan que era el sándalo rojo de la India, el pterocarpus santalinus, una madera pesada y de grano fino, cuyo nombre en sánscrito es valguka. Se encuentra en la costa de Coromandel y en Ceilán.</texto></e>
+
+<e id="0182"><termino>Áloes</termino><texto>(Heb. ahalim). Madera aromática (Nm 24:6; Sal 45:8; Pr 7:17; Cnt 4:14), la Aquilaria agallochum de los botánicos o, según suponen algunos, la costosa goma o perfume que se extrae de esa madera. Se encuentra en China, Siam y el norte de la India, y a veces alcanza una altura de 120 pies. Esta especie es muy rara aun en la India. Existe otra especie más común, que los indios llaman aghil, de donde los europeos le dieron el nombre de Lignum aquile, o "madera de águila". Los egipcios usaban la madera de áloe para embalsamar los cadáveres. Nicodemo la llevó (madera de áloe molida) para embalsamar el cuerpo de Cristo (Jn 19:39). Sin embargo, no se sabe con certeza si 
+...
+. En su parte más alta se eleva unos 4 pies por encima del pavimento. Al parecer, esta roca se dejó intacta cuando se construyó el templo de Salomón. Con toda probabilidad era el lugar del altar del holocausto. Debajo de esta roca hay una cueva, que posiblemente haya sido el granero de la era de Arauna (1 Cr 21:22).
+
+(2.) El altar del incienso (Éx 30:1-10), llamado también "the golden altar" [el altar de oro] (39:38; Nm 4:11), estaba en el lugar santo, "delante del velo que está junto al arca del testimonio". Sobre este altar se quemaban continuamente especias aromáticas con fuego tomado del altar de bronce. Los servicios de la mañana y de la tarde comenzaban cuando el sumo sacerdote ofrecía incienso sobre este altar. La quema del incienso era figura de la oración (Sal 141:2; Ap 5:8; 8:3, 4).
+
+Este altar era una pequeña mesa portátil, hecha de madera de acacia cubierta de oro (Éx 37:25, 26). Medía 1 codo de largo y de ancho, y 2 codos de alto.
+
+En el templo de Salomón el altar tenía un tamaño similar, pero estaba hecho de madera de cedro (1 R 6:20; 7:48) cubierta de oro. En Ez 41:22 se lo llama "the altar of wood" [el altar de madera]. (Comp. Éx 30:1-6.)
+
+En el templo construido después del exilio se restauró el altar. Antíoco Epífanes se lo llevó, pero después Judas Macabeo lo restauró (1 Macabeos 1:23; 4:49). Entre los trofeos que Tito se llevó al destruir Jerusalén no figura el altar del incienso, ni se lo menciona en He 9. Zacarías ministraba en este altar cuando se le ap

@@ -1,0 +1,45 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3903"><termino>Sofonías</termino><texto>Jehová ha escondido, o Jehová de oscuridad. (1.) Hijo de Cusi y bisnieto de Ezequías; es el noveno en el orden de los profetas menores. Profetizó en los días de Josías, rey de Judá (641-610 a.C.), y fue contemporáneo de Jeremías, con quien tuvo mucho en común. El libro de sus profecías consta de:
+
+(a) Una introducción (1:1-6), que anuncia el juicio del mundo y el juicio sobre Israel a causa de sus transgresiones.
+
+(b) La descripción del juicio (1:7-18).
+
+(c) Una exhortación a buscar a Dios mientras todavía hay tiempo (2:1-3).
+
+(d) El anuncio del juicio sobre los paganos (2:4-15).
+
+(e) La miseria sin esperanza de Jerusalén (3:1-7).
+
+(f) La promesa de salvación (3:8-20).
+
+(2.) Hijo de Maasías, el "segundo sacerdote" durante el reinado de Sedequías. Se lo menciona a menudo en Jeremías como enviado por el rey para consultar (Jer 21:1) acerca de las calamidades venideras que el profeta había denunciado, y para rogarle que intercediera a fin de que se evitara el juicio con que se los amenazaba (Jer 29:25, 26, 29; 37:3; 52:24). Él, junto con otros judíos cautivos, fue ejecutado por el rey de Babilonia "en Ribla en tierra de Hamat" (2 R 25:21).
+
+(3.) Antepasado coatita del profeta Samuel (1 Cr 6:36).
+
+(4.) Padre de Josías, el sacerdote que vivía en Jerusalén cuando Darío promulgó el decreto de que se reedificara el templo (Zac 6:10).</texto></e>
+
+<e id="3904"><termino>Sefat</termino><texto>Faro; atalaya. Ciudad cananea, llamada también H
+...
+ los setenta años. En el segundo año después del Regreso, erigió un altar y echó los cimientos del templo sobre las ruinas del que había sido destruido por Nabucodonosor (3:8-13; caps. 4-6). Durante toda la obra ocupó un lugar destacado, por cuanto era descendiente de la línea real de David.</texto></e>
+
+<e id="3914"><termino>Sarvia</termino><texto>Herida del Señor. Hermana de David y madre de Abisai, Joab y Asael (1 Cr 2:16), que fueron los tres principales héroes del ejército de David y que, por ser sus sobrinos, fueron admitidos a la más estrecha camaradería con él.</texto></e>
+
+<e id="3915"><termino>Zetam</termino><texto>Plantador de olivos. Un levita (1 Cr 23:8).</texto></e>
+
+<e id="3916"><termino>Zetán</termino><texto>Un benjamita (1 Cr 7:10).</texto></e>
+
+<e id="3917"><termino>Zía</termino><texto>Temor. Un gadita (1 Cr 5:13).</texto></e>
+
+<e id="3918"><termino>Siba</termino><texto>Poste; estatua. "Un siervo de la casa de Saúl" (2 S 9:2), que informó a David que Mefi-boset, hijo de Jonatán, estaba vivo. Más tarde actuó con traición contra Mefi-boset, a quien calumnió ante David presentándolo falsamente.</texto></e>
+
+<e id="3919"><termino>Zibeón</termino><texto>Ladrón; o teñido. (1.) Un heveo (Gn 36:2).
+
+(2.) Un horeo, hijo de Seir (Gn 36:20).</texto></e>
+
+<e id="3920"><termino>Sibia</termino><texto>Gacela. Un benjamita (1 Cr 8:9).</texto></e>
+
+<e id="3921"><termino>Sibia</termino><texto>Madre del rey Joás (2 R 12:1; 2 Cr 24:1).</texto></e>
+
+<e id="3922"><termino>Zicri</

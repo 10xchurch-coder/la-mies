@@ -1,0 +1,39 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2711"><termino>Natanael</termino><texto>Dado por Dios. (1.) Hijo de Zuar, jefe de la tribu de Isacar en el tiempo del Éxodo (Nm 1:8; 2:5).
+
+(2.) Uno de los hermanos de David (1 Cr 2:14).
+
+(3.) Sacerdote que tocaba la trompeta delante del arca cuando fue subida a Jerusalén (1 Cr 15:24).
+
+(4.) Un levita (1 Cr 24:6).
+
+(5.) Portero del templo, de la familia de los coreítas (1 Cr 26:4).
+
+(6.) Uno de los "príncipes" designados por Josafat para enseñar la ley por las ciudades de Judá (2 Cr 17:7).
+
+(7.) Jefe de los levitas en tiempos de Josías (2 Cr 35:9).
+
+(8.) Esd 10:22.
+
+(9.) Neh 12:21.
+
+(10.) Hijo de sacerdote que llevaba una trompeta en la dedicación de los muros de Jerusalén (Neh 12:36).</texto></e>
+
+<e id="2712"><termino>Netanías</termino><texto>Dado por Jehová. (1.) Uno de los hijos de Asaf, designado por David para ministrar en el templo (1 Cr 25:2, 12).
+
+(2.) Levita enviado por Josafat para enseñar la ley (2 Cr 17:8).
+
+(3.) Jer 36:14.
+
+(4.) 2 R 25:23, 25.</texto></e>
+
+<e id="2713"><termino>Netineos</termino><texto>Nombre que se da a los sirvientes hereditarios del templo en todos los libros posteriores al exilio de las Escrituras. La palabra significa dados, es decir, "los apartados", a saber, para el trabajo servil del santuario en favor de los levitas. El nombre aparece diecisiete veces, y en cada caso en la Versión Autorizada termina incorrectamente en "s", "Nethinims" [sirvientes del templo]; en la Versión Revisada, correctamente sin la "s" (Esd 2:70; 7:7, 24; 8:
+...
+el propósito de conocer más de sus doctrinas, las cuales nuestro Señor entonces le expuso, destacando la necesidad de "nacer de nuevo". Volvemos a encontrarlo en el Sanedrín (7:50-52), donde protestó contra el proceder que estaban siguiendo al conspirar contra Cristo. Se lo menciona una vez más tomando parte en la preparación para la unción y sepultura del cuerpo de Cristo (Jn 19:39). No volvemos a saber nada de él. Caben pocas dudas de que llegó a ser un verdadero discípulo.</texto></e>
+
+<e id="2724"><termino>Nicolaítas</termino><texto>La iglesia de Éfeso (Ap 2:6) es elogiada por aborrecer las "obras" de los nicolaítas, y la iglesia de Pérgamo es reprendida por tener a los que retienen su "doctrina" (15). Al parecer eran una clase de cristianos profesantes que procuraban introducir en la iglesia una falsa libertad o libertinaje, abusando así de la doctrina de la gracia enseñada por Pablo (comp. 2 P 2:15, 16, 19), y probablemente eran los mismos que retenían la doctrina de Balaam (véase), Ap 2:14.</texto></e>
+
+<e id="2725"><termino>Nicolás</termino><texto>La victoria del pueblo. Prosélito de Antioquía, uno de los siete diáconos (Hch 6:5).</texto></e>
+
+<e id="2726"><termino>Nicópolis</termino><texto>Ciudad de victoria, donde Pablo se proponía pasar el invierno (Tit 3:12). Había varias ciudades con este nombre. La que aquí se menciona era muy probablemente la de Epiro, construida por César Augusto para conmemorar su victoria en la batalla de Accio (31 a.C.). Es la moderna Paleo

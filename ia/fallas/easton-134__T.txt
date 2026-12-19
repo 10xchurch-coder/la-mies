@@ -1,0 +1,27 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1542"><termino>Hierba</termino><texto>(1.) Heb. hatsir, hierba madura apta para segar (1 R 18:5; Job 40:15; Sal 104:14). Como la vegetación se marchita rápidamente bajo el sol abrasador, se usa como imagen de la brevedad de la vida humana (Is 40:6, 7; Sal 90:5). En Nm 11:5 esta palabra se traduce "leeks" [puerros].
+
+(2.) Heb. deshe', hierba verde (Gn 1:11, 12; Is 66:14; Dt 32:2). "Las briznas de hierba, débiles y forzadas, que brotan en los techos planos y revocados de las casas en Oriente se usan como emblema de una destrucción rápida, porque son pequeñas y débiles, y porque, bajo los rayos abrasadores del sol, pronto se marchitan" (2 R 19:26; Sal 129:6; Is 37:27).
+
+Los tallos secos de la hierba se usaban a menudo como combustible para el horno (Mt 6:30; 13:30; Lc 12:28).</texto></e>
+
+<e id="1543"><termino>Saltamontes</termino><texto>Pertenece a la clase de insectos neurópteros llamados Gryllidae. Este insecto no es desconocido en Palestina.
+
+En Jue 6:5; 7:12; Job 39:30; Jer 46:23, donde la Versión Autorizada tiene "grasshopper" [langosta], la Versión Revisada traduce más correctamente la palabra hebrea (arbeh) por "locust" [langosta]. Lo mismo ocurre en Am 7:1; Nah 3:17, donde se usa la palabra hebrea gob; y en Lv 11:22; Nm 13:33; Ec 12:5; Is 40:22, donde se usa hagab. En todos estos casos la traducción correcta es probablemente "langosta" (véase).</texto></e>
+
+<e id="1544"><termino>Enrejado</termino><texto>Una red de bronce para la parte inferior del gran altar del 
+...
+ "langosta" (véase).</texto></e>
+
+<e id="1544"><termino>Enrejado</termino><texto>Una red de bronce para la parte inferior del gran altar del sacrificio (Éx 27:4; 35:16; 38:4, 5, 30).</texto></e>
+
+<e id="1545"><termino>Sepulcro</termino><texto>Entre los antiguos hebreos, los sepulcros estaban fuera de las ciudades, en campo abierto (Lc 7:12; Jn 11:30). Los reyes (1 R 2:10) y los profetas (1 S 25:1) generalmente eran sepultados dentro de las ciudades. Los sepulcros eran por lo general grutas o cuevas, naturales o excavadas en la roca (Is 22:16; Mt 27:60). Había cementerios familiares (Gn 47:29; 50:5; 2 S 19:37). A los pobres se les asignaban lugares públicos de sepultura (Jer 26:23; 2 R 23:6). Los sepulcros se cerraban generalmente con piedras, que se blanqueaban para advertir a los forasteros que no los tocaran (Mt 23:27), ya que ese contacto causaba impureza ceremonial (Nm 19:16).
+
+En Jerusalén no había sepulcros, excepto los de los reyes y, según la tradición, el de la profetisa Hulda.</texto></e>
+
+<e id="1546"><termino>Imagen tallada</termino><texto>Dt 27:15; Sal 97:7 (heb. pesel), se refiere a los dioses domésticos de los idólatras. "Cada nación y cada ciudad tenía sus propios dioses... Sin embargo, cada familia tenía su propio dios doméstico o tutelar."</texto></e>
+
+<e id="1547"><termino>Grabado</termino><texto>(1.) Heb. hatsabh. En Job 19:24 se traduce "graven" [esculpidas], pero generalmente significa piedra o madera labrada, en la cantera o en el bosque.
+
+(2.) Heb. har

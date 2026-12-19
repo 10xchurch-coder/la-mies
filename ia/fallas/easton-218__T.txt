@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2634"><termino>Misterio</termino><texto>El llamamiento de los gentiles a la iglesia cristiana se designa así (Ef 1:9, 10; 3:8-11; Col 1:25-27): una verdad imposible de descubrir salvo por revelación, largo tiempo escondida y ahora manifestada. La resurrección de los muertos (1 Co 15:51) y otras doctrinas que necesitan ser explicadas, pero que la inteligencia finita no puede comprender plenamente (Mt 13:11; Ro 11:25; 1 Co 13:2), también son misterios en este sentido. Lo mismo ocurre con la unión entre Cristo y su pueblo, simbolizada por la unión matrimonial (Ef 5:31, 32; comp. 6:19), con las siete estrellas y los siete candeleros (Ap 1:20) y con la mujer vestida de escarlata (17:7). El apóstol llama "mystery of iniquity" ["misterio de la iniquidad"] (2 Ts 2:7) al poder anticristiano que obraba en sus días.</texto></e>
+
+<e id="2635"><termino>Naam</termino><texto>Amenidad. Uno de los tres hijos de Caleb hijo de Jefone (1 Cr 4:15).</texto></e>
+
+<e id="2636"><termino>Naama</termino><texto>La hermosa. (1.) Hija de Lamec y Zila (Gn 4:22).
+
+(2.) Hija del rey de Amón y una de las esposas de Salomón. Parece haber sido la única que le dio un hijo, a saber, Roboam (1 R 14:21, 31).
+
+(3.) Ciudad de la llanura de Judá (Jos 15:41). Algunos suponen que debe identificarse con Na'aneh, a unos 8 kilómetros (5 millas) al sudeste de Maceda.</texto></e>
+
+<e id="2637"><termino>Naamán</termino><texto>Amenidad. Sirio, general de los ejércitos de Ben-adad II en tiempos de Joram, rey de Israel. P
+...
+a una viña y estaba "junto al palacio de Acab" (1 R 21:1, 2), quien la codiciaba en gran manera. Sin embargo, Nabot se negó a cedérsela al rey en ninguna condición. La había heredado de sus padres, y ningún israelita podía vender legítimamente su propiedad (Lv 25:23). Jezabel, la esposa de Acab, se sintió gravemente ofendida por la negativa de Nabot a desprenderse de su viña. Mediante una conspiración astuta y cruel, tramó su muerte. Sus hijos también corrieron la misma suerte (2 R 9:26; 1 R 21:19). Luego Jezabel fue a Acab y le dijo: "Levántate y toma la viña [...]; porque Nabot no vive, sino que ha muerto". Acab se levantó y fue al huerto que había sido adquirido de manera tan traicionera y cruel. Al parecer disfrutaba de su nueva posesión cuando, de repente, Elías se presentó ante él y pronunció contra él una sentencia terrible (1 R 21:17-24). Jehú y Bidcar estaban con Acab en ese momento. Las palabras de Elías quedaron tan grabadas en la memoria de Jehú que muchos años después se refirió a ellas (2 R 9:26). Él fue el principal instrumento para ejecutar esta sentencia sobre Acab, Jezabel y toda su casa (9:30-37). Jehú exterminó la casa de Acab: no perdonó a ninguno de sus grandes, de sus parientes ni de sus sacerdotes (10:11).
+
+Acab se humilló ante las palabras de Elías (1 R 21:28, 29). Por eso, la profecía no se cumplió en su propio destino, sino en el de su hijo Joram (2 R 9:25).
+
+La historia de Nabot, comparada con la de Acab y Jezabel, ofrece una notable ilustración de

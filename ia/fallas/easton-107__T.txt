@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1256"><termino>Muerte eterna</termino><texto>El destino desdichado de los impíos en el infierno (Mt 25:46; Mr 3:29; He 6:2; 2 Ts 1:9; Mt 18:8; 25:41; Jud 1:7). La Escritura enseña con tanta claridad la duración sin fin de los sufrimientos penales de los perdidos como enseña la "vida perdurable", la "vida eterna" de los justos. Las mismas palabras griegas del Nuevo Testamento (aion, aionios, aidios) se usan para expresar (1) la existencia eterna de Dios (1 Ti 1:17; Ro 1:20; 16:26); (2) la de Cristo (Ap 1:18); (3) la del Espíritu Santo (He 9:14); y (4) la duración eterna de los sufrimientos de los perdidos (Mt 25:46; Jud 1:6).
+
+Su condición después de dejar el cuerpo mortal se describe con estas expresivas palabras: "fuego que no puede ser apagado" (Mr 9:45, 46), "fuego que nunca se apagará" (Lc 3:17), "el gusano que no muere", el "pozo del abismo" (Ap 9:1), "el humo de su tormento sube por los siglos de los siglos" (Ap 14:10, 11).
+
+La idea de que la "muerte segunda" (Ap 20:14) consiste, en el caso de los impíos, en su destrucción absoluta, su aniquilación, no tiene el más mínimo respaldo en la Escritura, que siempre presenta su futuro como un sufrimiento consciente que dura para siempre.
+
+La suposición de que Dios finalmente logrará el arrepentimiento y la restauración de todos los pecadores es igualmente contraria a la Escritura. No hay el más mínimo rastro de tal restauración en todas las Escrituras. Los sufrimientos, por sí mismos, no tienen ninguna tendencia a purif
+...
+nde en general a lo que hoy se conoce como el Sudán (es decir, la tierra de los negros). Este país era conocido por los hebreos, y se lo describe en Is 18:1; Sof 3:10. Mantenían cierto intercambio comercial con él (Is 45:14).
+
+Sus habitantes eran descendientes de Cam (Gn 10:6; Jer 13:23; Is 18:2: "scattered and peeled" [dispersa y despojada] en la versión King James; pero en la Revised Version inglesa, "tall and smooth" [Reina-Valera: "de elevada estatura y tez brillante"]). Heródoto, el historiador griego, los describe como "los más altos y hermosos de los hombres". Están representados con frecuencia en los monumentos egipcios, y todos son del tipo del verdadero negro. Como era de esperar, la historia de este país está entrelazada con la de Egipto.
+
+Se habla de Etiopía en la profecía (Sal 68:31; 87:4; Is 45:14; Ez 30:4-9; Dn 11:43; Nah 3:8-10; Hab 3:7; Sof 2:12).</texto></e>
+
+<e id="1263"><termino>Eunuco etíope</termino><texto>El oficial principal o primer ministro de Estado de Candace (véase), reina de Etiopía. Se convirtió al cristianismo por medio de Felipe (Hch 8:27). La parte norte de Etiopía formaba el reino de Meroe, que durante un largo período fue gobernado por reinas, y probablemente de este reino provenía el eunuco.</texto></e>
+
+<e id="1264"><termino>Mujer cusita</termino><texto>La esposa de Moisés (Nm 12:1). Se supone que Séfora, la primera esposa de Moisés (Éx 2:21), ya había muerto. Su casamiento con esta "mujer" descendiente de Cam ofendió a Aarón y a María.</

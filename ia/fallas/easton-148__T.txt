@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1790"><termino>Hiram</termino><texto>De noble nacimiento. (1.) Generalmente "Huram" [Hiram], uno de los hijos de Bela (1 Cr 8:5).
+
+(2.) También "Huram" y "Horam", rey de Tiro. Hizo alianza con David y lo ayudó a construir su palacio enviándole obreros hábiles, y también cedros y cipreses del Líbano (2 S 5:11; 1 Cr 14:1). Después de la muerte de David hizo una alianza semejante con Salomón, y lo ayudó en gran manera en la construcción del templo (1 R 5:1; 9:11; 2 Cr 2:3). También participó en el comercio de Salomón con los mares orientales (1 R 9:27; 10:11; 2 Cr 8:18; 9:10).
+
+(3.) El "maestro de obras" que Hiram envió a Salomón. Era hijo de una viuda de Dan y de padre tirio. En 2 Cr 2:13, "Huram my father" [Hiram Abi] debería ser Huram Abi, considerando la palabra "Abi" (traducida aquí "mi padre") como nombre propio; o quizás sea un título de distinción dado a Huram, equivalente a "maestro". (Comp. 1 R 7:14; 2 Cr 4:16.) Fundió las magníficas obras de bronce para el templo de Salomón en tierra arcillosa en el valle del Jordán, entre Sucot y Saretán.</texto></e>
+
+<e id="1791"><termino>Jornalero</termino><texto>Trabajador empleado a sueldo por un tiempo limitado (Job 7:1; 14:6; Mr 1:20). Su salario se le pagaba tan pronto como terminaba su trabajo (Lv 19:13). En tiempos de nuestro Señor, el jornal de un día era un "penny" [denario] (véase), es decir, un denario romano (Mt 20:1-14).</texto></e>
+
+<e id="1792"><termino>Silbar</termino><texto>Expresar desprecio (Job 27:23). As
+...
+sur. El nombre se interpreta como "habitantes del interior" o "aldeanos" (Gn 10:17; 1 Cr 1:15). Probablemente eran una rama de los heteos. Cuando Jacob volvió a Canaán, Hamor heveo era el "príncipe de aquella tierra" (Gn 24:2-28).
+
+Se los menciona luego durante la conquista (Jos 9:7; 11:19). Habitaban principalmente los confines septentrionales de Palestina occidental (Jos 11:3; Jue 3:3). En tiempos de Salomón todavía existía un remanente de ellos (1 R 9:20).</texto></e>
+
+<e id="1795"><termino>Ezequías</termino><texto>Antepasado del profeta Sofonías (1:1).</texto></e>
+
+<e id="1796"><termino>Ezequías</termino><texto>(Neh 10:17), uno de los que firmaron el pacto.</texto></e>
+
+<e id="1797"><termino>Hobab</termino><texto>Amado; el ceneo, a quien generalmente se ha identificado con Jetro (véase), Éx 18:5, 27; comp. Nm 10:29, 30. En Jue 4:11, la palabra traducida "father-in-law" [suegro] significa propiamente cualquier pariente varón por matrimonio (comp. Gn 19:14, "son-in-law" [yernos], A.V.), y debería traducirse "brother-in-law" [cuñado], como en la R.V. Sus descendientes siguieron a Israel hasta Canaán (Nm 10:29), y al principio plantaron sus tiendas cerca de Jericó, pero después se establecieron en el sur, en los confines de Arad (Jue 1:8-11, 16).</texto></e>
+
+<e id="1798"><termino>Hoba</termino><texto>Escondite; lugar al norte de Damasco, hasta donde Abraham persiguió a Quedorlaomer y a sus aliados (Gn 14:15).</texto></e>
+
+<e id="1799"><termino>Hodías</termino><texto>Majestad

@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2259"><termino>Líbano</termino><texto>Blanco, «la montaña blanca de Siria». Es la cordillera más elevada y célebre de Siria. Es una rama que se desprende del Cáucaso hacia el sur y que en su extremo inferior se bifurca en dos cordilleras paralelas: la oriental o Antilíbano, y la occidental o Líbano propiamente dicho. Ambas encierran un largo valle (Jos 11:17) de 5 a 8 millas de ancho, llamado por los escritores romanos Celesiria y hoy llamado el-Buka'a, «el valle», que es una prolongación del valle del Jordán.
+
+El Líbano propiamente dicho, Jebel es-Sharki, comienza en su extremo sur en la garganta del Leontes, el antiguo Litany, y se extiende hacia el noreste, paralelo a la costa del Mediterráneo, hasta el río Eleutero, en la llanura de Emesa, «la entrada de Hamat» (Nm 34:8; 1 R 8:65). Tiene en total unas 90 millas geográficas de extensión. La altura media de esta cordillera es de 6.000 a 8.000 pies; el pico de Jebel Mukhmel tiene unos 10.200 pies y el Sannin unos 9.000. Los picos más altos están cubiertos de nieves y hielos perpetuos. En los lugares recónditos de la cordillera todavía abundan las fieras, como antiguamente (2 R 14:9; Cnt 4:8). Los paisajes del Líbano son notables por su grandeza y su belleza, y proporcionaron a los escritores sagrados muchas comparaciones expresivas (Sal 29:5, 6; 72:16; 104:16-18; Cnt 4:15; Is 2:13; 35:2; 60:13; Os 14:5). Es famoso por sus cedros (Cnt 5:15), sus vinos (Os 14:7) y sus aguas frías (Jer 18:14). Sus antiguos habitantes era
+...
+></e>
+
+<e id="2271"><termino>Lepra</termino><texto>(Heb. tsara'ath, un «golpe», una «herida», porque la enfermedad se consideraba un castigo directo de la Providencia). Este nombre proviene del griego lepra, con el cual los médicos griegos designaban la enfermedad por sus escamas. Tenemos la descripción de la enfermedad, así como las disposiciones relacionadas con ella, en Lv 13; 14; Nm 12:10-15, etc. Se contaban seis circunstancias diferentes en que podía desarrollarse: (1) sin ninguna causa aparente (Lv 13:2-8); (2) su reaparición (9-17);
+
+(3) a partir de una inflamación (18-28); (4) en la cabeza o en la barba (29-37); (5) en manchas blancas brillantes (38, 39); (6) en la parte posterior o anterior de la cabeza (40-44).
+
+Los leprosos debían vivir fuera del campamento o de la ciudad (Nm 5:1-4; 12:10-15, etc.). Esta enfermedad se consideraba un terrible castigo del Señor (2 R 5:7; 2 Cr 26:20). (Véase [351]MARÍA; [352]GIEZI; [353]UZÍAS.)
+
+Esta enfermedad «comienza con manchitas en los párpados y en las palmas de las manos, que se van extendiendo gradualmente por el cuerpo, blanqueando el pelo dondequiera que aparecen, cubriendo las partes afectadas con escamas blancas y causando terribles llagas e hinchazones. Desde la piel, la enfermedad va carcomiendo hacia adentro hasta los huesos, pudriendo todo el cuerpo pedazo a pedazo». «En los días de Cristo ningún leproso podía vivir en una ciudad amurallada, aunque sí podía hacerlo en una aldea abierta. Pero dondequiera que estuviera

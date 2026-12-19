@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3365"><termino>Shibolet</termino><texto>Río, o espiga de grano. Las tribus que vivían al este del Jordán, separadas de sus hermanos del oeste por los profundos barrancos y el río caudaloso, llegaron gradualmente a adoptar costumbres peculiares y, por mezclarse en gran medida con los moabitas, los ismaelitas y los amonitas, a pronunciar ciertas letras de un modo que las distinguía de las demás tribus. Así, cuando los efrainitas del oeste invadieron Galaad y fueron derrotados por los galaaditas bajo el liderazgo de Jefté, y trataron de escapar por los "vados del Jordán", los galaaditas tomaron los vados y no dejaban pasar a nadie que no pudiera pronunciar "shibboleth" con una aspiración fuerte. Esto los fugitivos no lo podían hacer. Decían "sibboleth", como pronunciaban la palabra las tribus del oeste, y así eran descubiertos (Jue 12:1-6). Cuarenta y dos mil fueron descubiertos de esta manera, y
+
+"Sin indulto, condenados a muerte, por no pronunciar bien shibboleth."</texto></e>
+
+<e id="3366"><termino>Sibma</termino><texto>Fragancia, ciudad de Rubén, al este del Jordán (Nm 32:38).</texto></e>
+
+<e id="3367"><termino>Escudo</termino><texto>Se usaba en la guerra defensiva y variaba en tamaño, forma y material según las épocas y las circunstancias (1 S 17:7; 2 S 1:21; 1 R 10:17; 1 Cr 12:8, 24, 34; Is 22:6; Ez 39:9; Nah 2:3).
+
+Se usa en sentido figurado de Dios y de los príncipes terrenales como defensores de su pueblo (Gn 15:1; Dt 33:29; Sal 33:20; 84:11). La fe se compara co
+...
+mo hasta su redescubrimiento por el Dr. Robinson en 1838 el sitio mismo estuvo olvidado y desconocido." Jeremías se refiere a él (7:12, 14; 26:4-9) quinientos años después de su destrucción.</texto></e>
+
+<e id="3375"><termino>Silonita</termino><texto>Así se designa al profeta Ahías, cuyo hogar estaba en Silo (1 R 11:29; 15:29). La forma plural aparece en 1 Cr 9:5, y designa a los descendientes de Sela, el hijo menor de Judá.</texto></e>
+
+<e id="3376"><termino>Simea</termino><texto>El que oye la oración. (1.) Uno de los hijos de David con Betsabé (1 Cr 3:5); llamado también Samúa (14:4).
+
+(2.) Un levita de la familia de Merari (1 Cr 6:30).
+
+(3.) Otro levita de la familia de Gersón (1 Cr 6:39).
+
+(4.) Uno de los hermanos de David (1 S 16:9, marg.).</texto></e>
+
+<e id="3377"><termino>Simea</termino><texto>(1.) Uno de los hermanos de David (2 S 13:3); el mismo que Simea (4).
+
+(2.) Un benjamita, descendiente de Gabaón (1 Cr 8:32); llamado también Simeam (9:38).</texto></e>
+
+<e id="3378"><termino>Simei</termino><texto>Famoso. (1.) Hijo de Gersón y nieto de Leví (Nm 3:18; 1 Cr 6:17, 29); llamado "Shimi" [Simei] en Éx 6:17.
+
+(2.) Un benjamita de la casa de Saúl, que apedreó y maldijo a David cuando llegó a Bahurim en su huida de Jerusalén con ocasión de la rebelión de Absalón (2 S 16:5-13). Después de la derrota de Absalón, "vino a postrarse servilmente ante el rey, pidiendo humildemente perdón, trayendo consigo a mil hombres de su tribu de Benjamín, y alegando que estaba sinceramente

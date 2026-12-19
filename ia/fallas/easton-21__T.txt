@@ -1,0 +1,29 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0255"><termino>Yunque</termino><texto>La traducción de la palabra hebrea , «golpeado», que aparece solo en Is 41:7.</texto></e>
+
+<e id="0256"><termino>Mono</termino><texto>Un animal de la familia de los simios (1 R 10:22; 2 Cr 9:21). Fue traído de la India por las flotas de Salomón e Hiram. Los hebreos lo llamaban koph y los griegos kepos, y ambas palabras son simplemente el nombre tamil indio del mono, kapi, es decir, veloz, ágil, activo. Nunca se ha encontrado ninguna especie de mono en Palestina ni en las regiones vecinas.</texto></e>
+
+<e id="0257"><termino>Apeles</termino><texto>Un cristiano de Roma a quien Pablo saluda (Ro 16:10) y a quien llama «aprobado en Cristo».</texto></e>
+
+<e id="0258"><termino>Afarsaquitas</termino><texto>Un grupo de los colonos que el rey asirio estableció en Samaria (Esd 5:6; 6:6).</texto></e>
+
+<e id="0259"><termino>Afarsitas</termino><texto>Otra de las tribus trasladadas a Samaria (Esd 4:9), o quizá la misma que la anterior.</texto></e>
+
+<e id="0260"><termino>Afec</termino><texto>(Jue 1:31); Afec (Jos 13:4; 19:30), «fortaleza». (1.) Una ciudad de la tribu de Aser. Fue escenario del culto licencioso de la Afrodita siria. Las ruinas del templo, «ruinas magníficas» en un «paraje de extraña belleza y aspecto salvaje», todavía pueden verse en Afka, en las laderas noroccidentales del Líbano, cerca del nacimiento del río Adonis (hoy Nahr Ibrahim), a 12 millas al este de Gebal.
+
+(2.) Una ciudad de la tribu de Isacar, cerca de Jezreel (1 S 4:1; 
+...
+elitas (1 R 20:26, 30; 2 R 13:17). Se la ha identificado con la moderna Fik, 6 millas al este del mar de Galilea, frente a Tiberias.</texto></e>
+
+<e id="0261"><termino>Apocalipsis</termino><texto>El nombre griego del libro de la Revelación (véase).</texto></e>
+
+<e id="0262"><termino>Apócrifos</termino><texto>Ocultos, espurios. Es el nombre que se da a ciertos libros antiguos que figuraron en las versiones de la LXX y de la Vulgata latina del Antiguo Testamento, y que se añadieron a todas las grandes traducciones hechas a partir de ellas en el siglo XVI, pero que no tienen ningún derecho a ser considerados, en ningún sentido, partes de la Palabra inspirada.
+
+(1.) Los escritores del Nuevo Testamento no los citan ni una sola vez, aunque citan con frecuencia la LXX. Nuestro Señor y sus apóstoles confirmaron con su autoridad el canon judío corriente, que era en todos los aspectos el mismo que tenemos hoy.
+
+(2.) Estos libros no fueron escritos en hebreo sino en griego, y durante el «período de silencio» que siguió a la época de Malaquías, después de la cual cesaron los oráculos y las revelaciones directas de Dios hasta la era cristiana.
+
+(3.) El contenido mismo de los libros demuestra que no formaban parte de las Escrituras. Los apócrifos del Antiguo Testamento constan de catorce libros, de los cuales los principales son los libros de los Macabeos (véase), los libros de Esdras, el libro de la Sabiduría, el libro de Baruc, el libro de Ester, el Eclesiástico, Tobías, Judit, etc.
+
+Los

@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2829"><termino>Oruga</termino><texto>(heb. gazam). La palabra inglesa “palmer-worm” [oruga] puede designar una oruga (como traduce la LXX), que vaga como un “palmer” o peregrino, o que viaja en bandas como los peregrinos (Jl 1:4; 2:25), las langostas sin alas, o la langosta migratoria en su estado de larva.</texto></e>
+
+<e id="2830"><termino>Palmera</termino><texto>(heb. tamar), la palmera datilera característica de Palestina. Se la describe como “floreciente” (Sal 92:12), alta (Cnt 7:7), “erguida” (Jer 10:5). Sus ramas son símbolo de victoria (Ap 7:9). “Elevándose con su esbelto tronco a 40 o 50 pies de altura, y a veces hasta 80, con sus únicas ramas, las frondas plumosas, níveas y de un verde pálido, de 6 a 12 pies de largo, que se inclinan desde su copa, la palmera atrae la mirada dondequiera que se la vea.” Los griegos y los romanos llamaban a toda la tierra de Palestina Fenicia, es decir, “la tierra de las palmeras”. Tadmor, en el desierto, era llamada por los griegos y los romanos Palmira, es decir, “la ciudad de las palmeras”. Los mejores ejemplares de este árbol crecían en Jericó (Dt 34:3) y En-gadi, y a lo largo de las riberas del Jordán. En la fiesta de los Tabernáculos se llevaban ramas de palmera (Lv 23:40). En la entrada triunfal de nuestro Señor en Jerusalén, las multitudes tomaron ramas de palmera y salieron a recibirle, clamando: “¡Hosanna! ¡Bendito el Rey de Israel, el que viene en el nombre del Señor!” (Mt 21:8; Jn 12:13). (Véase [457]DÁTIL.)</texto>
+...
+Los “fire-pans” [braseros] de Éx 27:3 eran palas para el fuego, usadas para recoger las brasas. La misma palabra hebrea se traduce “snuff-dishes” [platillos] (25:38; 37:23) y “censers” [incensarios] (Lv 10:1; 16:12; Nm 4:14, etc.). Probablemente eran simples recipientes de metal empleados para llevar brasas encendidas desde el altar de bronce hasta el altar del incienso.
+
+La “frying-pan” [cazuela] mencionada en Lv 2:7; 7:9 era una olla para hervir.</texto></e>
+
+<e id="2838"><termino>Panag</termino><texto>(Ez 27:17; marg. de la Revised Version: “quizás una especie de confitura”). Los judíos lo explican como el nombre de una especie de pastelería dulce. Otros lo toman como el nombre de algún lugar, identificándolo con Pingi, en el camino entre Damasco y Baalbek. “Pannaga” es el nombre sánscrito de una planta aromática (cf. Gn 43:11).</texto></e>
+
+<e id="2839"><termino>Papel</termino><texto>La expresión de la Versión Autorizada (Is 19:7), “the paper reeds by the brooks” [la pradera de junto al río], aparece más correctamente en la Versión Revisada como “the meadows by the Nile” (las praderas junto al Nilo). Las palabras se refieren sin duda a un lugar con pasto en las riberas del Nilo, apto para el pastoreo.
+
+En 2 Jn 1:12 la palabra se usa en su sentido propio. El material así mencionado se fabricaba con el papiro, y de allí su nombre. El papiro (heb. gome) era una especie de junco (véase). Lo mencionan Job (8:11) e Isaías (35:7). Se usaba para muchos fines. Esta planta (Papyrus

@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3230"><termino>Salvador</termino><texto>El que salva de cualquier forma o grado de mal. En su sentido más elevado, la palabra indica la relación que nuestro Señor mantiene con sus redimidos: él es su Salvador. El gran mensaje del evangelio trata de la salvación y del Salvador. Es el «evangelio de salvación». La fe en el Señor Jesucristo le asegura al pecador una participación personal en la obra de la redención. La salvación es la redención hecha eficaz en el individuo por el poder del Espíritu Santo.</texto></e>
+
+<e id="3231"><termino>Chivo expiatorio</termino><texto>«Scapegoat» [macho cabrío por Azazel] (Lv 16:8-26); la R.V. dice «the goat for Azazel» [el macho cabrío por Azazel] (véase), nombre dado al macho cabrío que era llevado al desierto el día de la Expiación (16:20-22). El sacerdote hacía expiación sobre el chivo expiatorio, poniendo sobre él la culpa de Israel, y luego lo enviaba lejos, y el macho cabrío llevaba «sobre sí todas las iniquidades de ellos a tierra inhabitada».
+
+En un período posterior, los judíos introdujeron una evasión o modificación de la ley de Moisés. «El macho cabrío era conducido a un monte llamado Tzuk, situado a una distancia de diez caminos de un día de reposo, o unas seis millas inglesas y media, de Jerusalén. En ese lugar se suponía que comenzaba el desierto de Judea; y al hombre a cuyo cargo se enviaba el macho cabrío se le instruía que, al soltarlo, empujara al desdichado animal por la pendiente de la ladera del monte, que era tan
+...
+ervo o mensajero de Dios; pero ¿qué clase de hombres son ustedes, que no han sido facultados por ninguno de los dos para actuar como lo hacen?» (Lindsay, sobre los Hechos de los Apóstoles).</texto></e>
+
+<e id="3235"><termino>Cisma</termino><texto>«Schism» [desavenencia]. Una separación, un distanciamiento que causa divisiones entre los cristianos, que deberían estar unidos (1 Co 12:25).</texto></e>
+
+<e id="3236"><termino>Ayo</termino><texto>«Schoolmaster» [ayo]: así designa Pablo a la ley (Gá 3:24, 25). Usada de este modo, la palabra no significa maestro, sino pedagogo (abreviado en el inglés moderno como page, «paje»), es decir, uno a quien se le confiaba la supervisión de una familia, que llevaba a los niños a la escuela y los traía de ella, y era responsable de su seguridad y de sus modales. Por eso el pedagogo era estricto y severo en su disciplina. Así, la ley fue un pedagogo para los judíos con miras a Cristo, es decir, para preparar para la fe en Cristo produciendo convicción de culpa y de impotencia. El oficio del pedagogo cesó «venida la fe», es decir, el objeto de esa fe, la simiente, que es Cristo.</texto></e>
+
+<e id="3237"><termino>Escuelas de los profetas</termino><texto>(1 S 19:18-24; 2 R 2:3, 5, 7, 12, 15) fueron instituidas con el propósito de formar a jóvenes para los oficios profético y sacerdotal. (Véase [553]PROFETA; [554]SAMUEL.)</texto></e>
+
+<e id="3238"><termino>Escorpiones</termino><texto>Se mencionan junto con las serpientes (Dt 8:15). Se usan también

@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3617"><termino>Terafines</termino><texto>Dadores de prosperidad; ídolos de forma humana, grandes o pequeños, análogos a las imágenes de los antepasados que veneraban los romanos. Para engañar a los guardias enviados por Saúl a apresar a David, Mical, su esposa, preparó uno de los terafines de la casa, le puso el gorro de pelo de cabra que usaban los que dormían y los enfermos, y lo acostó en una cama, cubriéndolo con un manto. Se lo señaló a los soldados y alegó que David estaba postrado en cama por una enfermedad repentina (1 S 19:13-16). Así ganó tiempo para que David escapara. Parece extraño leer que en la casa de David hubiera terafines, imágenes de antepasados conservadas con fines supersticiosos. Probablemente Mical los había traído a escondidas de la casa de su padre. «Quizás —dice el obispo Wordsworth—, Saúl, abandonado por Dios y poseído por el espíritu malo, había recurrido a los terafines (como más tarde recurrió a la hechicería); y Dios convirtió el mal en bien, e hizo que sus propios terafines (por mano de su propia hija) fueran un instrumento para la huida de David», David, de Deane, p. 32. Josías intentó suprimir esta forma de idolatría (2 R 23:24). El efod y los terafines se mencionan juntos en Os 3:4. Algunos (Hosea, de Cheyne) han supuesto que el «efod» aquí mencionado, y también en Jue 8:24-27, no era la parte de la vestidura sacerdotal así llamada (Éx 28:6-14), sino una imagen de Jehová recubierta de oro o plata (comp. Jue 17, 18; 1 S 21:9; 23:6, 9;
+...
+s se llamaba el «arca del testimonio» (40:3), y también simplemente el «testimonio» (27:21; 30:6).</texto></e>
+
+<e id="3625"><termino>Tetrarca</termino><texto>Estrictamente, el gobernante de la cuarta parte de una provincia; pero la palabra designa en general al gobernante de una provincia (Mt 14:1; Lc 3:1, 19; 9:7; Hch 13:1). Herodes y Fasael, hijos de Antípater, fueron los primeros tetrarcas en Palestina. Herodes el tetrarca tenía el título de rey (Mt 14:9).</texto></e>
+
+<e id="3626"><termino>Tadeo</termino><texto>Pecho; nombre de uno de los apóstoles (Mr 3:18), llamado «Lebeo» en Mt 10:3, y en Lc 6:16 «Judas hermano de Jacobo»; mientras que Juan (14:22), refiriéndose probablemente a la misma persona, habla de «Judas (no el Iscariote)». Todos estos nombres designan a la misma persona, a saber, Judas, el autor de la epístola.</texto></e>
+
+<e id="3627"><termino>Tahas</termino><texto>Tejón; hijo de Nacor, hermano de Abraham (Gn 22:24).</texto></e>
+
+<e id="3628"><termino>Tarsis</termino><texto>(1 R 10:22; 22:48). Véase [630]TARSIS.</texto></e>
+
+<e id="3629"><termino>Teatro</termino><texto>Se menciona solo en Hch 19:29, 31. Las ruinas de este teatro de Éfeso todavía existen, y muestran que era una estructura magnífica, con capacidad para unas 56.700 personas. Fue la estructura más grande de su tipo que jamás existió. Los teatros, como lugares de diversión, eran desconocidos para los judíos.</texto></e>
+
+<e id="3630"><termino>Tebes</termino><texto>Brillo; lugar situado a unas 11 

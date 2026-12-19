@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0223"><termino>Anac</termino><texto>De cuello largo; hijo de Arba, padre de los anaceos (Jos 15:13; 21:11, en hebreo Anok).</texto></e>
+
+<e id="0224"><termino>Anaceos</termino><texto>Los descendientes de Anac (Jos 11:21; Nm 13:33; Dt 9:2). Habitaban en el sur de Palestina, en las cercanías de Hebrón (Gn 23:2; Jos 15:13). En los días de Abraham (Gn 14:5, 6) habitaban la región conocida más tarde como Edom y Moab, al este del Jordán. Probablemente eran un remanente de los habitantes originales de Palestina anteriores a los cananeos, una tribu cusita procedente de Babel y de la misma raza que los fenicios y los reyes pastores de Egipto. Su temible aspecto guerrero, tal como lo describieron los espías enviados a reconocer la tierra, llenó de terror a los israelitas. Al parecer los identificaron con los nefilim, los "giants" [gigantes] (Gn 6:4; Nm 13:33) de la época antediluviana. Había varias tribus de anaceos (Jos 15:14). Finalmente Josué los expulsó de la tierra, excepto un remanente que halló refugio en las ciudades de Gaza, Gat y Asdod (Jos 11:22). Los gigantes filisteos con los que se enfrentó David (2 S 21:15-22) eran descendientes de los anaceos. (Véase GIGANTES.)</texto></e>
+
+<e id="0225"><termino>Anamim</termino><texto>Nombre de una tribu egipcia descendiente de Mizraim (Gn 10:13; 1 Cr 1:11).</texto></e>
+
+<e id="0226"><termino>Anamelec</termino><texto>Uno de los dioses adorados por los habitantes de Sefarvaim que colonizaron Samaria (2 R 17:31). El nombre signific
+...
+m, derivada de un verbo que significa (1) consagrar o dedicar, y (2) exterminar. Ningún objeto así consagrado al Señor podía ser redimido (Nm 18:14; Lv 27:28, 29); de ahí la idea de exterminio vinculada con la palabra. El verbo hebreo (haram) se usa con frecuencia para referirse al exterminio de naciones idólatras. Tenía un amplio campo de aplicación. El anathema o herem era una persona o cosa consagrada irrevocablemente a Dios (Lv 27:21, 28); y "ninguna persona separada como anatema podrá ser rescatada; indefectiblemente ha de ser muerta" (27:29). Por lo tanto, la palabra llevaba la idea de consagrado a la destrucción (Nm 21:2, 3; Jos 6:17); y de ahí que, en general, significara una cosa maldita. En Dt 7:26 a un ídolo se lo llama herem = anatema, una cosa maldita.
+
+En el Nuevo Testamento esta palabra implica siempre execración. En algunos casos, un individuo pronuncia un anatema sobre sí mismo a menos que se cumplan ciertas condiciones (Hch 23:12, 14, 21). Llamar a Jesús "accursed" [anatema] (anathema) (1 Co 12:3) es declararlo execrado o maldito. Si alguno predicara otro evangelio, dice el apóstol, "sea anatema" (Gá 1:8, 9); es decir, sea tenida por maldita su conducta al hacerlo.
+
+En Ro 9:3, la expresión "accursed" [anatema] (anathema) de Cristo, es decir, excluido de la comunión o alianza con Cristo, ha ocasionado mucha dificultad. El apóstol no habla aquí de su deseo como algo posible. Es simplemente una expresión vehemente de sentimiento, que muestra cuán intenso era su

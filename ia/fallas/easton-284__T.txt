@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3423"><termino>Sidim, Valle de</termino><texto>Valle de las llanuras anchas, "que es el Mar Salado" (Gn 14:3, 8, 10), entre En-gadi y las ciudades de la llanura, en el extremo sur del Mar Muerto. Estaba "full of slime-pits" [lleno de pozos de asfalto] (R.V. inglesa, "pozos de betún"). Aquí Quedorlaomer y los reyes confederados derrotaron a los reyes de Sodoma y de las ciudades de la llanura. Después, Dios, a causa de su maldad, "destruyó las ciudades, y toda aquella llanura, con todos los moradores de aquellas ciudades"; y el humo de su destrucción "subía de la tierra como el humo de un horno" (19:24-28), y era visible desde Mamre, donde habitaba Abraham.
+
+Algunos, sin embargo, sostienen que las "ciudades de la llanura" estaban en algún lugar al norte del Mar Muerto. (Véase [587]SODOMA.)</texto></e>
+
+<e id="3424"><termino>Sidón</termino><texto>Pesca; pesquería, Gn 10:15, 19 (margen de la A.V., Tzidon; R.V. inglesa, Zidon); Mt 11:21, 22; Lc 6:17. (Véase [588]ZIDON.)</texto></e>
+
+<e id="3425"><termino>Sello</termino><texto>Sello usado para autenticar documentos (Dn 6:8-10, 12). En 6:17, esta palabra ("signet" [anillo]) designa propiamente un anillo. Recientemente se ha descubierto, entre las ruinas de Nínive, la impresión de un anillo de sello sobre arcilla fina. Lleva el nombre y el título de un rey egipcio. También se han descubierto dos anillos de sello auténticos de antiguos monarcas egipcios (Keops y Horus).
+
+Al cavar un pozo cerca del muro sur del área del templo, 
+...
+Bosque; miembro destacado de la iglesia de Jerusalén; llamado también Silvano. Él y Judas, por sobrenombre Barsabás, fueron elegidos por la iglesia de allí para acompañar a Pablo y a Bernabé en su regreso a Antioquía desde el concilio de los apóstoles y ancianos (Hch 15:22), como portadores del decreto adoptado por el concilio. Ayudó a Pablo allí en sus labores evangelísticas, y también fue elegido por él para ser su compañero en su segundo viaje misionero (Hch 16:19-24). Se lo menciona en las epístolas con el nombre de Silvano (2 Co 1:19; 1 Ts 1:1; 2 Ts 1:1; 1 P 5:12). No hay registro del tiempo ni del lugar de su muerte.</texto></e>
+
+<e id="3429"><termino>Seda</termino><texto>Heb. demeshek, "damasco", tela de seda fabricada en Damasco, Am 3:12. A.V.: "in the corner of a bed, and in Damascus in a couch" [en el rincón de una cama, y al lado de un lecho]; R.V. inglesa: "en el rincón de un diván, y sobre los cojines de seda de una cama" (margen: "en Damasco sobre una cama").
+
+Heb. meshi (Ez 16:10, 13, traducido "silk" [seda]). En Gn 41:42 (margen de la A.V.) y Pr 31:22 (R.V. inglesa, "lino fino"), la palabra "silk" [seda] debería ser "fine linen" [lino fino].
+
+La seda era común en tiempos del Nuevo Testamento (Ap 18:12).</texto></e>
+
+<e id="3430"><termino>Sila</termino><texto>Calzada; vara; solo en 2 R 12:20. Si se toma como nombre propio (como en la LXX y otras versiones), la localidad es desconocida.</texto></e>
+
+<e id="3431"><termino>Siloé, Estanque de (Siloah)</termino><tex

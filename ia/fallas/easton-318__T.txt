@@ -1,0 +1,41 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3853"><termino>Zabdi</termino><texto>Don de Jehová. (1.) Antepasado de Acán (Jos 7:1, 17, 18). Probablemente es el "Zimri" de 1 Cr 2:6.
+
+(2.) Un benjamita (1 Cr 8:19).
+
+(3.) Llamado "el sifmita", uno de los oficiales de David, que estaba a cargo de sus viñas (1 Cr 27:27).
+
+(4.) Un levita, uno de los hijos de Asaf (Neh 11:17). Probablemente es el mismo que Zicri (1 Cr 9:15) y Zacur (Neh 12:35).</texto></e>
+
+<e id="3854"><termino>Zabdiel</termino><texto>Don de Dios. (1.) Padre de Jasobeam, uno de los oficiales de David (1 Cr 27:2).
+
+(2.) Un supervisor de los sacerdotes después del cautiverio (Neh 11:14).</texto></e>
+
+<e id="3855"><termino>Zabud</termino><texto>Don. Hijo de Natán, que era "amigo del rey" en la corte de Salomón (1 R 4:5).</texto></e>
+
+<e id="3856"><termino>Zabulón</termino><texto>(Mt 4:13, 15; Ap 7:8). Véase [676]ZABULÓN.</texto></e>
+
+<e id="3857"><termino>Zacai</termino><texto>Puro. Uno cuyos "hijos" volvieron a Jerusalén con Zorobabel (Esd 2:9; Neh 7:14). (Véase [677]ZABAI.)</texto></e>
+
+<e id="3858"><termino>Zaqueo</termino><texto>Puro. Superintendente de aduanas, jefe de los recaudadores de impuestos (publicanus) en Jericó (Lc 19:1-10). "La recaudación de aduanas en Jericó, que en ese tiempo producía y exportaba una cantidad considerable de bálsamo, era sin duda un puesto importante, y explicaría que Zaqueo fuera un hombre rico". Como era de baja estatura, se adelantó a la multitud que se agolpaba alrededor de Cristo cuando pasaba por Jericó rumbo a Je
+...
+a tenía la intención de quedarse en su casa. Esto dio lugar al notable encuentro que registra el evangelista y a la impactante parábola de las diez minas (Lc 19:12-27). En Er-riha (Jericó) hay una torre cuadrada grande y de aspecto venerable, que lleva el nombre tradicional de Casa de Zaqueo.</texto></e>
+
+<e id="3859"><termino>Zacur</termino><texto>Que recuerda. (1.) Padre de Samúa, que fue uno de los espías enviados por Moisés (Nm 13:4).
+
+(2.) Un levita merarita (1 Cr 24:27).
+
+(3.) Hijo de Asaf y jefe de uno de los turnos de cantores organizados por David (1 Cr 25:2, 10).
+
+(4.) Hijo de Imri (Neh 3:2).
+
+(5.) Un levita (Neh 10:12).
+
+(6.) Hijo de Matanías (Neh 13:13).</texto></e>
+
+<e id="3860"><termino>Zacarías</termino><texto>Recordado por el Señor. (1.) Hijo de Jeroboam II, rey de Israel. A la muerte de su padre hubo un interregno de diez años, al cabo del cual sucedió en el trono. Lo ocupó solo seis meses, pues fue asesinado por Salum, que usurpó el trono. "E hizo lo malo ante los ojos de Jehová, como habían hecho sus padres" (2 R 14:29; 15:8-12). Con él llegó a su fin la dinastía de Jehú.
+
+(2.) Padre de Abi, que fue la madre de Ezequías (2 R 18:2).</texto></e>
+
+<e id="3861"><termino>Zacarías</termino><texto>(1.) Sacerdote de la clase de Abías, la octava de las veinticuatro clases en que David había dividido originalmente a los sacerdotes (1 Cr 23:1-19). Solo cuatro de estas clases o "familias" de sacerdotes volvieron del exilio (Esd 2:36-39), pero entonces se las redistribu

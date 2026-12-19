@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0933"><termino>Codo</termino><texto>Heb. ammah, es decir, "madre del brazo", el antebrazo. La palabra inglesa "cubit" [codo] deriva del latín cubitus, la parte inferior del brazo. Es difícil determinar la longitud exacta de esta medida, por la incertidumbre de si incluía toda la longitud desde el codo hasta la punta del dedo más largo, o solo desde el codo hasta el nacimiento de la mano, en la muñeca. Lo probable es que el codo original fuera el más largo. El cálculo común de la longitud del codo le asigna 20,24 pulgadas al codo ordinario y 21,888 pulgadas al sagrado. Estas son las mismas que las medidas egipcias.
+
+En Jue 3:16 se llama gomed a una vara o bastón de la medida de un codo; la palabra significa literalmente "corte", algo "cortado". La Septuaginta y la Vulgata la traducen "palmo".</texto></e>
+
+<e id="0934"><termino>Cuclillo</termino><texto>(Heb. shahaph), de una raíz que significa "ser flaco, delgado". Esta ave se menciona solo en Lv 11:16 y Dt 14:15 (R.V. inglesa, "seamew" [gaviota]). Algunos han interpretado la palabra hebrea como "petrel" o "pardela" (Puffinus cinereus), que se encuentra en la costa de Siria; otros piensan que designa a la "gaviota". El cuclillo común (Cuculus canorus) se alimenta de reptiles e insectos grandes. Se encuentra en Asia y África, así como en Europa. En Palestina solo pasa el invierno. Los árabes creen que emite el grito Yakub, y por eso lo llaman tir el-Yakub, es decir, "pájaro de Jacob".</texto></e>
+
+<e id="0935"><termino>Pe
+...
+texto></e>
+
+<e id="0937"><termino>Copa</termino><texto>Copa para el vino (Gn 40:11, 21), de la cual se encuentran diversas formas en los monumentos asirios y egipcios. Todos los vasos de beber de Salomón eran de oro (1 R 10:21). Las copas mencionadas en el Nuevo Testamento se hacían según modelos romanos y griegos, y a veces eran de oro (Ap 17:4).
+
+El arte de adivinar por medio de una copa se practicaba en Egipto (Gn 44:2-17), y en Oriente en general.
+
+La "copa de la salvación" (Sal 116:13) es la copa de acción de gracias por la gran salvación. El "vaso de consolación" (Jer 16:7) alude a la costumbre de que los amigos enviaran alimentos y vino para consolar a los parientes que estaban de duelo (Pr 31:6). En 1 Co 10:16 la "copa de bendición" se contrasta con la "copa de los demonios" (1 Co 10:21). La copa sacramental es la "copa de bendición" por la bendición que se pronuncia sobre ella (Mt 26:27; Lc 22:17). La "porción de la copa" (Sal 11:6; 16:5) denota la condición de vida de uno, próspera o adversa. Una "copa" es también figura de la seducción sensual (Jer 51:7; Pr 23:31; Ap 17:4). Leemos también del "cáliz de desolación", el "cáliz de aturdimiento" y el "cáliz de la ira de Dios" (Sal 75:8; Is 51:17; Jer 25:15; Lm 4:21; Ez 23:32; Ap 16:19; cf. Mt 26:39, 42; Jn 18:11). La copa es también símbolo de la muerte (Mt 16:28; Mr 9:1; He 2:9).</texto></e>
+
+<e id="0938"><termino>Copero</termino><texto>Oficial de alto rango al servicio de los monarcas egipcios, persas, asirios y judí

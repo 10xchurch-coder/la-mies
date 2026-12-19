@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1590"><termino>Cabello</termino><texto>(1.) Los egipcios se dejaban crecer el cabello de la cabeza y la barba solo cuando estaban de luto, y se los rasuraban en otras ocasiones. «Eran tan escrupulosos en este punto que descuidarlo era motivo de reproche y de burla; y siempre que querían transmitir la idea de un hombre de baja condición, o de una persona desaliñada, los artistas lo representaban con barba». José se rasuró antes de presentarse ante Faraón (Gn 41:14). Las mujeres de Egipto llevaban el cabello largo y trenzado. Sacerdotes y laicos usaban pelucas para cubrir el cráneo rapado, y las barbas postizas eran comunes. Así, las grandes masas de cabello que se ven en los retratos y estatuas de reyes y sacerdotes son totalmente artificiales.
+
+(2.) Entre los asirios prevalecía una práctica exactamente opuesta en lo que respecta a los hombres. En las esculturas asirias el cabello aparece siempre largo y peinado bien pegado a la cabeza. También se dejaba crecer la barba en toda su longitud.
+
+(3.) Entre los griegos la costumbre en este aspecto varió en distintas épocas, como también entre los romanos. En tiempos del apóstol, entre los griegos los hombres llevaban el cabello corto, mientras que el de las mujeres era largo (1 Co 11:14, 15). Pablo reprende a los corintios por adoptar un estilo de costumbres que confundía de tal modo la distinción entre los sexos y era perjudicial para las buenas costumbres. (Véase, sin embargo, 1 Ti 2:9 y 1 P 3:3, en lo que respecta a las m
+...
+Revisada. En Jn 10:1, 16 significa «sheep-fold» [«redil»]. En Mt 27:27 y Mr 15:16 (A.V., «common hall» [«pretorio»]; R.V., «palace») se refiere al pretorio o residencia del gobernador romano en Jerusalén. El «porch» [«puerta»] de Mt 26:71 es el vestíbulo o pasaje de entrada que conduce al patio central, el cual está abierto al cielo.</texto></e>
+
+<e id="1596"><termino>Hallel</termino><texto>Alabanza; nombre dado al grupo de los Salmos 113–118, que son por excelencia salmos de alabanza. Se lo llama «el Hallel egipcio» porque se cantaba en el templo mientras se sacrificaban los corderos de la Pascua. Se cantaba también en otras ocasiones festivas, como en Pentecostés, la fiesta de los Tabernáculos y la fiesta de la Dedicación. Los levitas, de pie delante del altar, lo cantaban versículo por versículo, y el pueblo respondía repitiendo los versículos o entonando aleluyas. También se cantaba en las familias, en privado, en la fiesta de la Pascua. Probablemente este fue el himno que nuestro Salvador y sus discípulos cantaron al concluir la cena de la Pascua que celebraron en el aposento alto en Jerusalén (Mt 26:30; Mr 14:26).
+
+Hay también otro grupo llamado «el Gran Hallel», que comprende los Salmos 118–136, el cual se recitaba la primera noche en la cena de la Pascua y en ocasiones de gran gozo.</texto></e>
+
+<e id="1597"><termino>Aleluya</termino><texto>Alabad a Jehová; traducido con frecuencia «Praise ye the LORD» [«Aleluya»], se encuentra al comienzo de diez de los salmos (106, 

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0952"><termino>Cirenio</termino><texto>La forma helenizada de Quirino. Su nombre completo era Publio Sulpicio Quirino. Investigaciones históricas recientes han demostrado que Quirino era gobernador de Cilicia, que estaba anexada a Siria en el tiempo del nacimiento de nuestro Señor. Como Cilicia, que él gobernaba, era una provincia de Siria, se lo llama gobernador de Siria, cosa que era de jure. Unos diez años después fue nombrado gobernador de Siria por segunda vez. Durante su mandato, en el tiempo del nacimiento de nuestro Señor (Lc 2:2), se hizo "por primera vez" un "taxing" [censo] (R.V., "enrolment", es decir, un empadronamiento) del pueblo; es decir, se hizo por primera vez bajo su gobierno. (Véase [139]CENSO.)</texto></e>
+
+<e id="0953"><termino>Ciro</termino><texto>(Heb. Ko'resh), el célebre "rey de Persia" (Elam), que conquistó Babilonia y promulgó el decreto de liberación de los judíos (Esd 1:1, 2). Era hijo de Cambises, príncipe de Persia, y nació alrededor del año 599 a.C. En el año 559 a.C. llegó a ser rey de Persia, y el reino de Media se le añadió en parte por conquista. Ciro fue un gran caudillo militar, empeñado en la conquista universal. Babilonia cayó ante su ejército (538 a.C.) la noche del banquete de Belsasar (Dn 5:30), y entonces el antiguo dominio de Asiria también se añadió a su imperio (cf. "Sube, oh Elam", Is 21:2).
+
+Hasta entonces los grandes reyes de la tierra solo habían oprimido a los judíos. Ciro fue para ellos como un "pastor" (Is 44:28; 
+...
+guera (12:22), epilepsia (Mr 9:17-27) y locura (Mt 8:28; Mr 5:1-5). Con frecuencia se distingue a los endemoniados de quienes padecen enfermedades corporales comunes (Mr 1:32; 16:17, 18; Lc 6:17, 18). Los demonios hablan en primera persona (Mt 8:29; Mr 1:23, 24; 5:7). Esta influencia se distingue claramente del poder ordinario de la corrupción y de la tentación sobre los hombres. En el endemoniado, su personalidad parece quedar anulada, y sus acciones, palabras y aun pensamientos parecen quedar dominados por el espíritu maligno (Mr, l. c.; Hch 19:15).</texto></e>
+
+<e id="0957"><termino>Dagón</termino><texto>Pececito; diminutivo de dag = pez; el dios pez; el dios nacional de los filisteos (Jue 16:23). Este ídolo tenía cuerpo de pez, con cabeza y manos de hombre. Era una deidad asirio-babilónica, cuyo culto fue introducido entre los filisteos desde Caldea. Los templos más famosos de Dagón estaban en Gaza (Jue 16:23-30) y en Asdod (1 S 5:1-7). (Véase [140]PEZ.)</texto></e>
+
+<e id="0958"><termino>Casa de Dagón</termino><texto>(1 S 5:2), o Bet-dagón, como se traduce en otros lugares (Jos 15:41; 19:27), era el santuario o templo de Dagón.
+
+La Bet-dagón de Jos 15:41 era una de las ciudades de la tribu de Judá, en la llanura o tierra baja que se extiende hacia el oeste. No ha sido identificada.
+
+La Bet-dagón de Jos 19:27 era una de las ciudades fronterizas de Aser.
+
+La de 1 Cr 10:10 estaba en la media tribu occidental de Manasés, donde los filisteos, después de su victoria en Gilboa,

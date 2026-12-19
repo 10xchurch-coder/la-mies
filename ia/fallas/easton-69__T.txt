@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0874"><termino>Concubina</termino><texto>En la Biblia designa a una mujer unida conyugalmente a un hombre, pero en una relación inferior a la de esposa. Entre los antiguos judíos, por diversas causas, la diferencia entre una esposa y una concubina era menos marcada de lo que sería entre nosotros. La concubina era una esposa de rango secundario. Hay registradas diversas leyes que disponían su protección (Éx 21:7; Dt 21:10-14) y fijaban los límites de la relación que mantenían con la casa a la que pertenecían (Gn 21:14; 25:6). No tenían autoridad en la familia ni podían participar en el gobierno de la casa.
+
+La causa inmediata del concubinato puede deducirse de las historias conyugales de Abraham y de Jacob (Gn 16; 30). Pero con el paso del tiempo la costumbre del concubinato degeneró, y se dictaron leyes para restringirla y regularla (Éx 21:7-9).
+
+El cristianismo ha restituido la sagrada institución del matrimonio a su carácter original, y el concubinato se cuenta entre los pecados de fornicación y adulterio (Mt 19:5-9; 1 Co 7:2).</texto></e>
+
+<e id="0875"><termino>Concupiscencia</termino><texto>Deseo, Ro 7:8 (R.V., «coveting» [codicia]); Col 3:5 (R.V., «desire» [malos deseos]). La expresión «lust of concupiscence» [pasión de concupiscencia] (1 Ts 4:5; R.V., «passion of lust») denota el mal deseo, el pecado que mora en nosotros.</texto></e>
+
+<e id="0876"><termino>Acueducto</termino><texto>Un curso o canal de agua (Job 38:25). El «acueducto del estanque de arriba» (Is 7:
+...
+to></e>
+
+<e id="0875"><termino>Concupiscencia</termino><texto>Deseo, Ro 7:8 (R.V., «coveting» [codicia]); Col 3:5 (R.V., «desire» [malos deseos]). La expresión «lust of concupiscence» [pasión de concupiscencia] (1 Ts 4:5; R.V., «passion of lust») denota el mal deseo, el pecado que mora en nosotros.</texto></e>
+
+<e id="0876"><termino>Acueducto</termino><texto>Un curso o canal de agua (Job 38:25). El «acueducto del estanque de arriba» (Is 7:3) fue construido por Ezequías con el fin de conducir las aguas desde el estanque de arriba, en el valle de Gihón, hasta el lado occidental de la ciudad de David (2 R 18:17; 20:20; 2 Cr 32:30). Al llevar a cabo esta obra, cegó «las fuentes de agua que estaban fuera de la ciudad», es decir, «los manantiales de Gihón la de arriba», y condujo el agua desde el occidente por un canal hacia el interior de la ciudad, de modo que, en caso de asedio, los habitantes de la ciudad tuvieran provisión de agua, la cual quedaría así fuera del alcance del enemigo. (Véase [123]SILOÉ.)
+
+Existen también los restos de un acueducto que llevaba agua a la ciudad desde los llamados «Estanques de Salomón», más allá de Belén. Todavía hoy se conduce agua a la ciudad desde las fuentes que abastecían esos estanques, mediante un canal que atraviesa el valle de Hinom.</texto></e>
+
+<e id="0877"><termino>Conejo</termino><texto>(Heb. shaphan, es decir, «el que se esconde»), animal que habita en las gargantas de las montañas y en las regiones rocosas de Arabia Pétrea y de Tier

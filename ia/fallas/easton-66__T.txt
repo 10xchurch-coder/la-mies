@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0840"><termino>Claudio</termino><texto>Cojo. (1.) El cuarto emperador romano. Sucedió a Calígula (41 d.C.). Aunque en general trató a los judíos, especialmente a los de Asia y Egipto, con gran indulgencia, hacia la mitad de su reinado (49 d.C.) los desterró a todos de Roma (Hch 18:2). En este edicto quedaron incluidos los cristianos, pues se suponía que eran una secta de los judíos. Sin embargo, los judíos pronto regresaron a Roma.
+
+Durante el reinado de este emperador hubo varias persecuciones de los cristianos por parte de los judíos en los dominios de Herodes Agripa, en una de las cuales el apóstol Jacobo fue "muerto" (Hch 12:2). Murió en el año 54 d.C.
+
+(2.) Claudio Lisias, un griego que, habiendo obtenido por compra el privilegio de la ciudadanía romana, tomó el nombre de Claudio (Hch 21:31-40; 22:28; 23:26).</texto></e>
+
+<e id="0841"><termino>Barro</termino><texto>Esta palabra se usa para referirse al sedimento que se encuentra en los pozos o en las calles (Is 57:20; Jer 38:60), al polvo mezclado con saliva (Jn 9:6) y al barro del alfarero (Is 41:25; Nah 3:14; Jer 18:1-6; Ro 9:21). El barro se usaba para sellar (Job 38:14; Jer 32:14). Es posible que la tumba de nuestro Señor haya sido sellada de este modo (Mt 27:66). La costumbre de sellar las puertas con barro todavía es común en Oriente. En tiempos primitivos el barro también se usaba como mortero (Gn 11:3). La "clay ground" ["tierra arcillosa"] en la que se fundieron los grandes utensilios del templo (1 R 7:46
+...
+año; (3) la grasa que está sobre los intestinos, llamada mesenterio; (4) la grasa de los riñones; y (5) la cola grasa de ciertas ovejas (Éx 29:13, 22; Lv 3:4-9; 9:19; 17:10; 19:26).
+
+El propósito principal de estas disposiciones parece haber sido establecer un sistema de régimen que distinguiera a los judíos de todas las demás naciones. En cuanto al propósito y la abolición de estas disposiciones, el lector encontrará todos los detalles en Lv 20:24-26; Hch 10:9-16; 11:1-10; He 9:9-14.</texto></e>
+
+<e id="0843"><termino>Clemente</termino><texto>Apacible. Cristiano de Filipos, "colaborador" de Pablo, cuyo nombre menciona como inscrito "en el libro de la vida" (Fil 4:3). Era opinión de los escritores antiguos que se trataba de Clemente de Roma, cuyo nombre es bien conocido en la historia de la iglesia, y que fue el autor de una Epístola a los Corintios, cuyo único manuscrito conocido está anexado al Códice Alejandrino, que hoy se encuentra en el Museo Británico. Esta epístola tiene cierto interés histórico y ha dado lugar a mucha discusión entre los críticos. Hace referencia explícita a la Primera Epístola de Pablo a los Corintios.</texto></e>
+
+<e id="0844"><termino>Cleofas</termino><texto>(Abreviatura de Cleópatros.) Uno de los dos discípulos con quienes Jesús conversó en el camino a Emaús el día de la resurrección (Lc 24:18). No sabemos nada con certeza acerca de él. No es seguro que fuera el Clopas de Jn 19:25, ni el Alfeo de Mt 10:3, aunque puede haberlo sido.</texto></e>
+
+<

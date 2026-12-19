@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3053"><termino>Rahab</termino><texto>Insolencia; soberbia. Nombre poético que se aplica a Egipto en Sal 87:4; 89:10; Is 51:9, como "la soberbia".
+
+Rahab (heb. Rajab; es decir, "ancha", "amplia"). Cuando los hebreos estaban acampados en Sitim, en el "Arabá" o valle del Jordán, frente a Jericó, listos para cruzar el río, Josué, como preparación final, envió a dos espías para "reconocer la tierra". Al cabo de cinco días regresaron, después de haber cruzado a nado el río, que en esa estación, el mes de Abib, se desbordaba por el deshielo de las nieves del Líbano. Los espías informaron lo que les había sucedido (Jos 2:1-7). Habían estado en peligro en Jericó y se habían salvado gracias a la fidelidad de Rahab la ramera, a cuya casa habían ido en busca de protección. Cuando cayó la ciudad de Jericó (6:17-25), Rahab y toda su familia fueron preservados conforme a la promesa de los espías y quedaron incorporados al pueblo judío. Más tarde ella llegó a ser la esposa de Salmón, un príncipe de la tribu de Judá (Rt 4:21; 1 Cr 2:11; Mt 1:5). "Que a Rahab se le pidiera que sacara a los espías ante los soldados enviados a buscarlos (Jos 2:3) concuerda plenamente con las costumbres orientales, que no permitían que ningún hombre entrara en la casa de una mujer sin su permiso. El hecho de que ella cubriera a los espías con los manojos de lino que tenía sobre el terrado de su casa (2:6) es una 'coincidencia no intencionada' que corrobora rigurosamente el relato. Era el tiempo de la cosec
+...
+ cerca de la desembocadura del río Aujeh, es decir, "agua amarilla". (Véase [517]CANÁ.)</texto></e>
+
+<e id="3060"><termino>Ram</termino><texto>Exaltado. (1.) Hijo de Hezrón y uno de los antepasados de la línea real (Rt 4:19). El margen de 1 Cr 2:9, y también Mt 1:3, 4 y Lc 3:33, dicen "Aram".
+
+(2.) Uno de los hijos de Jerameel (1 Cr 2:25, 27).
+
+(3.) Persona mencionada en Job 32:2 como fundador de un clan al que pertenecía Eliú. Es el mismo Aram de Gn 22:21.</texto></e>
+
+<e id="3061"><termino>Ramá</termino><texto>(Mt 2:18), forma griega de Ramá. (1.) Ciudad mencionada por primera vez en Jos 18:25, cerca de Gabaa de Benjamín. Fue fortificada por Baasa, rey de Israel (1 R 15:17-22; 2 Cr 16:1-6). Asa, rey de Judá, se valió de Ben-adad, rey de Siria, para expulsar a Baasa de esta ciudad (1 R 15:18, 20). Isaías (10:29) se refiere a ella, y también Jeremías, que estuvo allí prisionero una vez junto con los demás cautivos de Jerusalén cuando esta fue tomada por Nabucodonosor (Jer 39:8-12; 40:1). Raquel, cuya tumba se encuentra cerca de Belén, es presentada llorando en Ramá (Jer 31:15) por sus hijos asesinados. Esta profecía se ilustra y se cumple cuando el dolor de Raquel se despierta de nuevo ante la matanza de los niños de Belén (Mt 2:18). Se la identifica con la actual aldea de er-Ram, entre Gabaón y Beerot, unas 5 millas directamente al norte de Jerusalén. (Véase [518]SAMUEL.)
+
+(2.) Ciudad identificada con Rameh, en el límite de Aser, unas 13 millas al sudeste de Tiro, "sobre una

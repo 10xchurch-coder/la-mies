@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3891"><termino>Zacarías</termino><texto>Jehová es renombrado, o recordado. (1.) Profeta de Judá, el undécimo de los doce profetas menores. Al igual que Ezequiel, era de linaje sacerdotal. Se describe a sí mismo (1:1) como «hijo de Berequías». En Esd 5:1 y 6:14 se lo llama «hijo de Iddo», quien en realidad era su abuelo. Su carrera profética comenzó en el segundo año de Darío (520 a.C.), unos dieciséis años después del regreso del primer grupo del exilio. Fue contemporáneo de Hageo (Esd 5:1).
+
+Su libro consta de dos partes bien diferenciadas: (1) los capítulos 1 al 8 inclusive, y (2) del 9 hasta el final. Comienza con un prefacio (1:1-6) que recuerda la historia pasada de la nación, con el propósito de presentar una solemne advertencia a la generación presente. Luego sigue una serie de ocho visiones (1:7–6:8), sucesivas en una misma noche, que pueden considerarse una historia simbólica de Israel, destinada a brindar consuelo a los exiliados que habían regresado y a despertar esperanza en sus mentes. La acción simbólica de la coronación de Josué (6:9-15) describe cómo los reinos del mundo llegan a ser el reino del Cristo de Dios.
+
+Los capítulos 7 y 8, pronunciados dos años después, son una respuesta a la pregunta de si debían seguir guardándose los días de duelo por la destrucción de la ciudad, y un discurso de aliento al pueblo, en el que se le asegura la presencia y la bendición de Dios.
+
+La segunda parte del libro (caps. 9–14) no tiene fecha. Es probable que la separe
+...
+d="3894"><termino>Zeeb</termino><texto>El lobo. Uno de los dos jefes del gran ejército madianita que invadió Israel y fue completamente derrotado por Gedeón. La parte de ese ejército que intentó escapar cruzando el Jordán, al mando de Oreb y Zeeb, fue alcanzada por los efrainitas, quienes, en una gran batalla, la vencieron por completo; sus jefes fueron capturados y muertos (Jue 7:25; Sal 83:11; Is 10:26).</texto></e>
+
+<e id="3895"><termino>Zela</termino><texto>Pendiente; lado. Ciudad de Benjamín donde fueron sepultados Saúl y su hijo Jonatán (2 S 21:14). Probablemente era el lugar de nacimiento de Saúl.</texto></e>
+
+<e id="3896"><termino>Selec</termino><texto>Hendidura. Amonita; uno de los valientes de David (2 S 23:37).</texto></e>
+
+<e id="3897"><termino>Zelofehad</termino><texto>Primogénito. De la tribu de Manasés y de la familia de Galaad; murió en el desierto. Como no dejó hijos varones, sus hijas, preocupadas de que el nombre de su padre fuera «quitado de entre su familia», apelaron a Moisés, quien, por dirección divina, estableció como «estatuto de derecho» en Israel que las hijas heredaran la porción de su padre cuando no quedaran hijos varones (Nm 27:1-11). Pero para que la posesión de Zelofehad no pasara, en el año del jubileo, de la tribu a la que él pertenecía a otra, Moisés ordenó que sus hijas no se casaran con nadie fuera de la tribu de su padre; y esto llegó a ser después una ley general (Nm 36).</texto></e>
+
+<e id="3898"><termino>Zelote</termino><texto>(Lc 6:

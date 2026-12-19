@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2436"><termino>Matana</termino><texto>Don. Lugar donde acamparon los israelitas (Nm 21:18, 19), entre el desierto y los límites de Moab, en el Wadi Waleh.</texto></e>
+
+<e id="2437"><termino>Matanías</termino><texto>Don de Jehová. (1.) Levita, hijo de Hemán, jefe del noveno turno de cantores del templo (1 Cr 25:4, 16).
+
+(2.) Levita que ayudó a purificar el templo durante la reforma de Ezequías (2 Cr 29:13).
+
+(3.) Nombre original de Sedequías (véase), el último de los reyes de Judá (2 R 24:17). Era el tercer hijo de Josías, el que cayó en Meguido. Sucedió en el trono a su sobrino Joaquín.</texto></e>
+
+<e id="2438"><termino>Matatías</termino><texto>Ídem. (1.) Hijo de Amós, en la genealogía de nuestro Señor (Lc 3:25).
+
+(2.) Hijo de Semei, en la misma genealogía (Lc 3:26).</texto></e>
+
+<e id="2439"><termino>Matán</termino><texto>Don. Uno de los antepasados de nuestro Señor (Mt 1:15).</texto></e>
+
+<e id="2440"><termino>Matat</termino><texto>Don de Dios. (1.) Hijo de Leví y padre de Elí (Lc 3:24).
+
+(2.) Hijo de otro Leví (Lc 3:29).</texto></e>
+
+<e id="2441"><termino>Mateo</termino><texto>Don de Dios. Nombre judío común después del exilio. Era hijo de Alfeo y era publicano, o recaudador de impuestos, en Capernaum. En cierta ocasión, Jesús, que subía desde la orilla del lago, pasó junto al banco de los tributos públicos, donde estaba sentado Mateo, y le dijo: "Sígueme". Mateo se levantó, lo siguió y se convirtió en su discípulo (Mt 9:9). Antes se lo conocía con el nombre de Lev
+...
+n una antigua tradición, que fue escrito originalmente en hebreo (es decir, en el dialecto arameo o sirocaldeo, que era entonces la lengua vernácula de los habitantes de Palestina), y que luego fue traducido al griego, ya sea por el mismo Mateo o por alguna persona desconocida. Esta teoría, aunque sostenida con empeño por críticos capaces, no vemos fundamento alguno para adoptarla. Desde el principio este Evangelio en griego fue recibido como autoritativo en la iglesia. No hay nada en él que muestre que sea una traducción. Aunque Mateo escribió principalmente para los judíos, estos estaban en todas partes familiarizados con la lengua griega. Las mismas razones que habrían hecho necesaria una traducción al griego habrían llevado al evangelista a escribir en griego desde el principio. Se reconoce que este Evangelio nunca se ha encontrado en otra forma que la que poseemos hoy.
+
+La característica principal de este Evangelio es que presenta la gloria real de Cristo y lo muestra como el verdadero heredero del trono de David. Es el Evangelio del reino. Mateo usa la expresión "reino de los cielos" (treinta y dos veces), mientras que Lucas usa la expresión "reino de Dios" (treinta y tres veces). En este Evangelio aparecen algunas formas latinizadas, como kodrantes (Mt 5:26), por el latín quadrans, y phragello (27:26), por el latín flagello. Debe recordarse que Mateo era recaudador de impuestos para el gobierno romano y, por lo tanto, estaba en contacto con quienes usaban la lengua lat

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0430"><termino>"Bands" [ligaduras]</termino><texto>(1) de amor (Os 11:4); (2) de Cristo (Sal 2:3); (3) que unen entre sí el cuerpo de Cristo, la iglesia (Col 2:19; 3:14; Ef 4:3);
+
+(4) emblema de la cautividad de Israel (Ez 34:27; Is 28:22; 52:2); (5) de hermandad (Ez 37:15-28); (6) los impíos no tienen ligaduras en su muerte (Sal 73:4; Job 21:7; Sal 10:6). También denota cadenas (Lc 8:29); compañías de soldados (Hch 21:31); un cayado de pastor, que indica la unión entre Judá e Israel (Zac 11:7).</texto></e>
+
+<e id="0431"><termino>Bani</termino><texto>Edificado. (1.) 1 Cr 6:46. (2.) Uno de los treinta y siete guerreros de David, gadita (2 S 23:36). (3.) Esd 2:10; 10:29, 34, 38. (4.) Levita que tuvo un papel destacado en las reformas al regreso de Babilonia (Neh 8:7; 9:4, 5). Su hijo Rehum participó en la reconstrucción del muro de Jerusalén (Neh 3:17).</texto></e>
+
+<e id="0432"><termino>Bandera</termino><texto>(1.) La bandera o estandarte de mayor tamaño, que servía para tres tribus que marchaban juntas. Estos estandartes, que eran cuatro, estaban bordados y bellamente ornamentados (Nm 1:52; 2:2, 3, 10, 18, 25; Cnt 2:4; 6:4, 10).
+
+(2.) La bandera que llevaba cada tribu por separado, de forma más pequeña. Probablemente tenía el nombre de la tribu a la que pertenecía, o alguna divisa distintiva (Nm 2:2, 34).
+
+(3.) Una bandera de señales alzada en lo alto, que no se llevaba de un lado a otro, sino que era fija. Por lo general se levantaba sobre un monte u otro lugar elevad
+...
+omp. Jn 12:2). En los días de Cristo, estas comidas solían llamarse "cenas", según la costumbre de los romanos, y se tomaban hacia el final del día. Era habitual enviar una segunda invitación (Mt 22:3; Lc 14:17) a quienes ya habían sido invitados. Cuando todos los invitados estaban reunidos, el dueño de casa cerraba la puerta con sus propias manos (Lc 13:25; Mt 25:10).
+
+Primero se refrescaba a los invitados con agua y aceite perfumado (Lc 7:38; Mr 7:4). Una costumbre menos frecuente era proveer a cada invitado de un manto para usar durante el banquete (Ec 9:8; Ap 3:4, 5; Mt 22:11). En los banquetes privados presidía el dueño de casa; pero en las ocasiones públicas se elegía un "governor of the feast" [maestresala] (Jn 2:8). Los invitados se ubicaban en orden según su edad (Gn 43:33), o según el rango que tenían (Pr 25:6, 7; Mt 23:6; Lc 14:7).
+
+Como las cucharas, los cuchillos y los tenedores son un invento moderno y eran totalmente desconocidos en Oriente, necesariamente se usaban solo las manos, que se mojaban en el plato, el cual era común a dos de los invitados (Jn 13:26). En los días de nuestro Señor los invitados se reclinaban a la mesa; pero los antiguos israelitas se sentaban alrededor de mesas bajas, con las piernas cruzadas, como los orientales modernos. Se honraba de manera especial a los invitados cuando se les servían porciones adicionales (Gn 43:34), y cuando se les llenaba la copa de vino hasta rebosar (Sal 23:5). Los invitados solían limpiarse las manos frotánd

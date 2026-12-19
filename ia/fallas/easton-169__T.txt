@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2061"><termino>Judío</termino><texto>Nombre derivado del patriarca Judá, que al principio se daba a quien pertenecía a la tribu de Judá o al reino separado de Judá (2 R 16:6; 25:25; Jer 32:12; 38:19; 40:11; 41:3), en contraposición a los que pertenecían al reino de las diez tribus, a quienes se llamaba israelitas.
+
+Sin embargo, durante el Cautiverio y después de la Restauración, el nombre se extendió a toda la nación hebrea sin distinción (Est 3:6, 10; Dn 3:8, 12; Esd 4:12; 5:1, 5).
+
+Originalmente a este pueblo se lo llamaba hebreos (Gn 39:14; 40:15; Éx 2:7; 3:18; 5:3; 1 S 4:6, 9, etc.), pero después del Exilio este nombre cayó en desuso. No obstante, Pablo se llamó a sí mismo hebreo (2 Co 11:22; Fil 3:5).
+
+La historia de la nación judía está entretejida con la historia de Palestina y con los relatos de las vidas de sus gobernantes y hombres principales. Actualmente [1897] están dispersos por todas las tierras, y hasta el día de hoy siguen siendo un pueblo aparte, "sin rey, sin príncipe, sin sacrificio, sin 'image' [estatua] [R.V.: 'pilar'; marg.: 'obelisco'], sin efod y sin terafines" (Os 3:4). Hasta aproximadamente el comienzo del presente siglo [1800] fueron en todas partes muy oprimidos, y a menudo cruelmente perseguidos; pero ahora su condición ha mejorado mucho, y en la mayoría de los países europeos se les reconocen todos los derechos de ciudadanos libres. En 1860 se eliminaron las "incapacidades judías", y se les permitió ocupar un escaño en el Parlamento britá
+...
+ermino><texto>El asesinato perpetrado allí por Acab y Jehú (Os 1:4; cf. 1 R 18:4; 2 R 9:6-10).</texto></e>
+
+<e id="2067"><termino>Jezreel, Día de</termino><texto>El tiempo predicho para ejecutar la venganza por los hechos de sangre cometidos allí (Os 1:5).</texto></e>
+
+<e id="2068"><termino>Jezreel, Foso de</termino><texto>(1 R 21:23; cf. 13), la fortificación que rodeaba la ciudad, fuera de la cual fue ejecutado Nabot.</texto></e>
+
+<e id="2069"><termino>Jezreel, Fuente de</termino><texto>Lugar donde Saúl acampó antes de la batalla de Gilboa (1 S 29:1). En el valle, al pie de Zerín, hay dos manantiales considerables, uno de los cuales, quizá el que se menciona aquí, "brota de debajo de una especie de caverna en la pared de roca conglomerada que forma aquí la base de Gilboa. El agua es excelente; y al salir de las grietas de las rocas, se extiende enseguida en un hermoso estanque cristalino de cuarenta o cincuenta pies de diámetro, lleno de peces" (Robinson). Esta puede ser la misma que la "fuente de Harod" (Jue 7:1; cf. 2 S 23:25), probablemente Ain Jalud, es decir, la "fuente de Goliat".</texto></e>
+
+<e id="2070"><termino>Jezreel, Heredad de</termino><texto>El campo contiguo a la ciudad (2 R 9:10, 21, 36, 37). Aquí Nabot fue muerto a pedradas (1 R 21:13).</texto></e>
+
+<e id="2071"><termino>Jezreel, Torre de</termino><texto>Una de las torres que custodiaban la entrada de la ciudad (2 R 9:17).</texto></e>
+
+<e id="2072"><termino>Jezreel, Valle de</termino><texto>Situado al lado

@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2399"><termino>Manasés</termino><texto>Que hace olvidar. "Dios me hizo olvidar" (heb. nashshani), Gn 41:51. (1.) El mayor de los dos hijos de José. Él y su hermano Efraín fueron luego adoptados por Jacob como hijos propios (48:1). Hay un relato de su casamiento con una siria (1 Cr 7:14), y lo único que se registra de él después es que sus nietos fueron "brought up upon Joseph's knees" [criados sobre las rodillas de José] (Gn 50:23; la R.V. dice "born upon Joseph's knees" [nacidos sobre las rodillas de José]), es decir, desde su nacimiento fueron adoptados por José como hijos propios.
+
+La tribu de Manasés estuvo asociada con las de Efraín y Benjamín durante el peregrinaje en el desierto. Acampaban al lado occidental del tabernáculo. Según el censo levantado en el Sinaí, esta tribu contaba entonces con 32.200 hombres (Nm 1:10, 35; 2:20, 21). Cuarenta años después, su número había aumentado a 52.700 (26:34, 37), y en ese tiempo era la más destacada de todas las tribus.
+
+La mitad de esta tribu, junto con Rubén y Gad, recibió de Moisés su territorio al oriente del Jordán (Jos 13:7-14), pero quedó a cargo de Josué fijar los límites de cada tribu. Este territorio al oriente del Jordán era más valioso y de mayor extensión que todo lo que se asignó a las nueve tribus y media en la tierra de Palestina. A veces se lo llama "la tierra de Galaad", y también se habla de él como "al otro lado del Jordán". La porción dada a la media tribu de Manasés era la más grande al oriente del Jo
+...
+itar el escándalo de nombrar al nieto de Moisés, el gran legislador, como fundador de una religión idólatra.</texto></e>
+
+<e id="2400"><termino>Mandrágoras</termino><texto>En hebreo dudaim, es decir, "plantas del amor"; aparece solo en Gn 30:14-16 y Cnt 7:13. Se han dado muchas interpretaciones de esta palabra dudaim. Se la ha traducido "violetas", "lirios", "jazmines", "trufas u hongos", "flores", la "cidra", etc. El peso de la autoridad favorece considerarla la Mandragora officinalis de los botánicos, "pariente cercana de las solanáceas, la manzana de Sodoma y la planta de la papa". Posee propiedades estimulantes y narcóticas (Gn 30:14-16). El fruto de esta planta se parece en tamaño al fruto de la papa y es de color anaranjado pálido. Se la ha llamado la "manzana del amor". Los árabes la llaman "manzana de Satanás". Todavía crece cerca de Jerusalén y en otras partes de Palestina.</texto></e>
+
+<e id="2401"><termino>Maneh</termino><texto>Porción (Ez 45:12), traducido "pound" [libra] (1 R 10:17; Esd 2:69; Neh 7:71, 72); un peso estimado de diversas maneras, probablemente unas 2 1/2 o 3 libras. Un maneh de oro constaba de cien siclos comunes (véase). (Compárese 1 R 10:17 y 2 Cr 9:16).</texto></e>
+
+<e id="2402"><termino>Pesebre</termino><texto>(Lc 2:7, 12, 16), nombre (gr. phatne, traducido "stall" [pesebre] en Lc 13:15) que se da al lugar donde fue acostado el Redentor recién nacido. Parece haber sido un establo o comedero para alimentar al ganado. Los establos y pesebres en n

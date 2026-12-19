@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3835"><termino>Gusano</termino><texto>(1.) Heb. sas (Is 51:8), designa la oruga de la polilla de la ropa.
+
+(2.) El maná crió gusanos (tola'im), pero en el día de reposo no hubo en él ningún gusano (rimmah) (Éx 16:20, 24). Aquí estas palabras se refieren a orugas o larvas que se alimentan de materia en descomposición.
+
+Estas dos palabras hebreas parecen ser intercambiables (Job 25:6; Is 14:11). Tola'im en algunos lugares designa la oruga (Dt 28:39; Jon 4:7), y rimmah, las larvas que se crían de la putrefacción (Job 17:14; 21:26; 24:20). En Mi 7:17, donde se dice: "They shall move out of their holes like worms" ["temblarán en sus encierros"], quizás se refiere a serpientes o "cosas que se arrastran", o, como en la Versión Revisada, "reptiles".
+
+La palabra se usa en sentido figurado en Job 25:6; Sal 22:6; Is 41:14; Mr 9:44, 46, 48; Is 66:24.</texto></e>
+<e id="3836"><termino>Ajenjo</termino><texto>Heb. la'anah, la Artemisia absinthium de los botánicos. Se destaca por su intenso amargor (Dt 29:18; Pr 5:4; Jer 9:15; Am 5:7). Es figura de la amargura, la aflicción, el remordimiento y el sufrimiento como castigo. En Am 6:12 esta palabra hebrea se traduce "hemlock" [ajenjo] (Versión Revisada, "wormwood", "ajenjo"). En el lenguaje simbólico del Apocalipsis (Ap 8:10, 11) se representa una estrella que cae sobre las aguas de la tierra, haciendo que la tercera parte de las aguas se convierta en ajenjo.
+
+El nombre con que los griegos la designaban, absinthion, significa "imbebible"
+...
+ibían en manadas, cada manada a un precio".</texto></e>
+<e id="3842"><termino>Año</termino><texto>Heb. shanah, que significa "repetición" o "revolución" (Gn 1:14; 5:3). Entre los antiguos egipcios el año constaba de doce meses de treinta días cada uno, con cinco días añadidos para completar una revolución de la tierra alrededor del sol. Los judíos contaban el año de dos maneras: (1) según un calendario sagrado, en el cual el año comenzaba hacia el equinoccio de primavera, con el mes de Abib; y (2) según un calendario civil, en el cual el año comenzaba hacia el equinoccio de otoño, con el mes de Nisán. El mes de Tisri es ahora el comienzo del año judío.</texto></e>
+<e id="3843"><termino>Yeshebi</termino><texto>La palabra hebrea traducida "inhabitants" [los que habitan] en Jos 17:7, pero probablemente sea más bien el nombre de la aldea de Yeshepheh, probablemente Yassuf, 8 millas al sur de Siquem.</texto></e>
+<e id="3844"><termino>Yugo</termino><texto>(1.) Se colocaba sobre el cuello de los bueyes con el fin de sujetarles los tiros por medio de los cuales podían tirar del arado, etc. (Nm 19:2; Dt 21:3). Era una pieza curva de madera llamada 'ol.
+
+(2.) En Jer 27:2; 28:10, 12 la palabra que en la Versión Autorizada se traduce "yoke" [yugo] es motah, que propiamente significa "vara" o, como en la Versión Revisada, "barra".
+
+Ambas palabras hebreas se usan en sentido figurado para referirse a una servidumbre severa, o a la aflicción, o al sometimiento (Lv 26:13; 1 R 12:4; Is 47:6; L

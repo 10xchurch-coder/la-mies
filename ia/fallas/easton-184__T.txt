@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2196"><termino>Kir-hareset</termino><texto>Fortaleza construida; ciudad y fortaleza de Moab, la moderna Kerak, un pequeño pueblo situado en la cima de una colina escarpada, a unas 6 millas de Rabat-moab y a 10 millas del mar Muerto; llamada también Kir-hares, Kir-hareset, Kir-heres (Is 16:7, 11; Jer 48:31, 36). Después de la muerte de Acab, Mesa, rey de Moab (véase [341]PIEDRA MOABITA), se sacudió la sujeción al rey de Israel y luchó con éxito por la independencia de su reino. Después de esto Joram, rey de Israel, procurando recuperar su supremacía sobre Moab, hizo alianza con Josafat, rey de Judá, y con el rey de Edom. Los tres reyes condujeron sus ejércitos contra Mesa, quien fue rechazado y tuvo que buscar refugio en Kir-hareset. Los moabitas fueron llevados a la desesperación. Mesa tomó entonces a su hijo primogénito, que había de reinar en su lugar, y lo ofreció en holocausto sobre el muro de la fortaleza a la vista de los ejércitos aliados. "Y hubo grande enojo contra Israel; y se apartaron de él, y se volvieron a su tierra." Los invasores evacuaron la tierra de Moab, y Mesa logró la independencia de su país (2 R 3:20-27).</texto></e>
+
+<e id="2197"><termino>Quiriat</termino><texto>Ciudad; ciudad perteneciente a Benjamín (Jos 18:28), la moderna Kuriet el-Enab, es decir, "ciudad de uvas", a unas 7 1/2 millas al oeste-noroeste de Jerusalén.</texto></e>
+
+<e id="2198"><termino>Quiriataim</termino><texto>Dos ciudades; una ciudad doble. (1.) Una ciudad de refugio en Nef
+...
+annah, es decir, ¿de la palmera? (Jos 15:49); la misma que Quiriat-sefer (15:16; Jue 1:11) y Debir (véase), ciudad real cananea incluida en Judá (Jos 10:38; 15:49), y probablemente el principal centro de saber entre los heteos. Estaba a unas 12 millas al suroeste de Hebrón.</texto></e>
+
+<e id="2203"><termino>Quiriat-sefer</termino><texto>Ciudad de libros (Jos 15:15); la misma que Quiriat-sana (véase), representada hoy por el valle de ed-Dhaberiyeh, al suroeste de Hebrón. El nombre de esta ciudad es una prueba de que los cananeos conocían la escritura y los libros. "La ciudad probablemente albergaba una escuela célebre, o era la sede de un oráculo y la residencia de algún sacerdote erudito." Los "libros" probablemente eran piedras o ladrillos grabados.</texto></e>
+
+<e id="2204"><termino>Kir de Moab</termino><texto>Is 15:1. Las dos fortalezas de Moab eran Ar y Kir; esta última es probablemente Kir-hareset (16:7), que sigue a continuación.</texto></e>
+
+<e id="2205"><termino>Cis</termino><texto>Un arco. (1.) Un levita de la familia de Merari (1 Cr 23:21; 24:29).
+
+(2.) Un benjamita de Jerusalén (1 Cr 8:30; 9:36).
+
+(3.) Un levita en tiempos de Ezequías (2 Cr 29:12).
+
+(4.) El bisabuelo de Mardoqueo (Est 2:5).
+
+(5.) Un benjamita, hijo de Abiel y padre del rey Saúl (1 S 9:1, 3; 10:11, 21; 14:51; 2 S 21:14). Todo lo que se registra de él es que envió a su hijo Saúl a buscar sus asnas que se habían extraviado, y que fue sepultado en Zela. Llamado "Cis" en Hch 13:21 (R.V., "Kish") [en la

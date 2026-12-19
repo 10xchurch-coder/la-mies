@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2484"><termino>Mefi-boset</termino><texto>Exterminador de la vergüenza, es decir, de los ídolos. (1.) Nombre del hijo de Saúl con la concubina Rizpa (véase), hija de Aja. Él y su hermano Armoni, junto con otros cinco, fueron «ahorcados en el monte delante de Jehová» por los gabaonitas, y sus cuerpos quedaron expuestos al sol durante cinco meses (2 S 21:8-10). (2.) Hijo de Jonatán y nieto de Saúl (2 S 4:4). Tenía apenas cinco años cuando su padre y su abuelo cayeron en el monte Gilboa. Al enterarse de esta desgracia, la nodriza del niño huyó con él de Gabaa, la residencia real. En su apuro tropezó, el niño cayó al suelo y quedó lisiado de ambos pies, y desde entonces no pudo caminar (19:26). Lo llevaron a la tierra de Galaad, donde halló refugio en Lodebar, en la casa de Maquir hijo de Amiel, quien lo crió.
+
+Algunos años después, cuando David hubo sometido a todos los adversarios de Israel, se acordó de la familia de Jonatán y descubrió que Mefi-boset vivía en la casa de Maquir. Envió allá mensajeros reales y lo trajo a Jerusalén junto con su hijo pequeño. Allí residió desde entonces (2 S 9).
+
+Según el relato de Siba (2 S 16:1-4), cuando David andaba fugitivo, Mefi-boset le fue infiel y por eso fue privado de la mitad de sus posesiones. Sin embargo, según su propio relato (19:24-30), había permanecido leal a su amigo. Después de este episodio solo se lo menciona como protegido por David de la venganza que se permitió a los gabaonitas ejecutar sobre la casa de Saúl (21:7
+...
+r los desdichados. Su objeto es la desdicha. Por el sacrificio expiatorio de Cristo se abre un camino para el ejercicio de la misericordia hacia los hijos de los hombres, en armonía con las exigencias de la verdad y la justicia (Gn 19:19; Éx 20:6; 34:6, 7; Sal 85:10; 86:15, 16). En Cristo la misericordia y la verdad se encuentran. La misericordia es también una gracia cristiana (Mt 5:7; 18:33-35).</texto></e>
+
+<e id="2494"><termino>Propiciatorio</termino><texto>(Heb. kapporeth, "cubierta"; LXX y N.T., hilasterion; Vulg., propitiatorium). La cubierta o tapa del arca del pacto (véase). Era de madera de acacia recubierta de oro, o quizás más bien una plancha de oro macizo, de 2 1/2 codos de largo y 1 1/2 de ancho (Éx 25:17; 30:6; 31:7). Se lo compara con el trono de la gracia (He 9:5; Ef 2:6). Al lugar santísimo se lo llama el "place of the mercy-seat" [la casa del propiciatorio] (1 Cr 28:11; Lv 16:2).
+
+Se ha conjeturado que el "censer" [incensario] mencionado en He 9:4 (thumiaterion, que significa "cualquier cosa relacionada con la quema de incienso o empleada en ella") era el "propiciatorio". Allí el sumo sacerdote quemaba el incienso en el gran día de la expiación, y sobre él o hacia él se rociaba la sangre del macho cabrío (Lv 16:11-16; comp. Nm 7:89 y Éx 25:22).</texto></e>
+
+<e id="2495"><termino>Mered</termino><texto>Rebelión. Uno de los hijos de Esdras, de la tribu de Judá (1 Cr 4:17).</texto></e>
+
+<e id="2496"><termino>Meremot</termino><texto>Exaltaciones, alturas. Sacer

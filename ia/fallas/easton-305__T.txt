@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3680"><termino>Diezmo</termino><texto>La décima parte de los productos de la tierra, consagrada y apartada para fines especiales. La dedicación de una décima parte a Dios se reconocía como un deber ya antes del tiempo de Moisés. Abraham pagó diezmos a Melquisedec (Gn 14:20; He 7:6); y Jacob hizo voto al Señor y dijo: "De todo lo que me dieres, el diezmo apartaré para ti".
+
+La primera ley mosaica sobre este tema está registrada en Lv 27:30-32. La legislación posterior reguló el destino de los diezmos (Nm 18:21-24, 26-28; Dt 12:5, 6, 11, 17; 14:22, 23). El pago de los diezmos era una parte importante del culto religioso judío. En los días de Ezequías, uno de los primeros resultados de la reforma religiosa fue el entusiasmo con que el pueblo traía sus diezmos (2 Cr 31:5, 6). Los profetas reprendieron severamente el descuido de este deber (Am 4:4; Mal 3:8-10). No puede afirmarse que la ley de los diezmos del Antiguo Testamento sea obligatoria para la iglesia cristiana; sin embargo, el principio de esa ley permanece y está incorporado en el evangelio (1 Co 9:13, 14). Y si, como es el caso, el motivo que debe impulsar a la liberalidad en la causa de la religión y del servicio de Dios es mayor ahora que en los tiempos del Antiguo Testamento, entonces los cristianos deberían ir más allá que el antiguo hebreo al consagrar tanto a sí mismos como sus bienes a Dios.
+
+La ley levítica exigía a todo judío pagar tres diezmos de sus bienes: (1) un diezmo para los levitas; (2) uno para 
+...
+.
+
+En la nota final de la epístola se dice que fue escrita desde "Nicópolis de Macedonia", pero no se conoce ningún lugar con ese nombre. Las notas finales de las epístolas no tienen autoridad, ya que no son auténticas.</texto></e>
+
+<e id="3684"><termino>Tobadonías</termino><texto>Bueno es Jehová, mi Señor. Levita enviado por Josafat para instruir al pueblo de Judá en la ley (2 Cr 17:8).</texto></e>
+
+<e id="3685"><termino>Tobías</termino><texto>Agradable a Jehová. El "siervo amonita" que se unió a quienes se oponían a la reconstrucción de Jerusalén después del exilio (Neh 2:10). Era un hombre de gran influencia, que ejerció en oposición a los judíos, y "enviaba cartas" a Nehemías "para atemorizarle" (Neh 6:17-19). "El sacerdote Eliasib" le preparó, durante la ausencia de Nehemías, "una cámara en los atrios de la casa de Dios", lo cual, a su regreso, le dolió a Nehemías en gran manera, y por eso "arrojó todos los muebles de la casa de Tobías fuera de la cámara" (13:7, 8).</texto></e>
+
+<e id="3686"><termino>Tobías</termino><texto>Ídem. Levita enviado por Josafat por todo Judá para enseñar al pueblo (2 Cr 17:8).</texto></e>
+
+<e id="3687"><termino>Tob, La tierra de</termino><texto>Distrito al este del Jordán, a unas 13 millas al sudeste del mar de Galilea, adonde Jefté huyó de sus hermanos (Jue 11:3, 5). Estaba en el límite norte de Perea, entre Siria y la tierra de Amón (2 S 10:6, 8). Su nombre moderno es Taiyibeh.</texto></e>
+
+<e id="3688"><termino>Toquén</termino><texto>Medido

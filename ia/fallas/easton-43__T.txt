@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0575"><termino>Al otro lado</termino><texto>Cuando se usa con referencia al Jordán, la expresión "beyond" [al otro lado] significa en los escritos de Moisés el lado occidental del río, ya que él escribió en la ribera oriental (Gn 50:10, 11; Dt 1:1, 5; 3:8, 20; 4:46); pero en los escritos de Josué, después de que este cruzó el río, significa el lado oriental (Jos 5:1; 12:7; 22:7).</texto></e>
+
+<e id="0576"><termino>Bezaleel</termino><texto>A la sombra de Dios; es decir, "bajo su protección". Fue el artífice que ejecutó la obra artística relacionada con el tabernáculo en el desierto (Éx 31:2; 35:30). Se ocupó principalmente de los trabajos en metal, madera y piedra, mientras que Aholiab, que estaba asociado con él y le estaba subordinado, tenía a su cargo los tejidos (36:1, 2; 38:22). Era de la tribu de Judá, hijo de Uri y nieto de Hur (31:2). En Esd 10:30 se menciona a otro del mismo nombre.</texto></e>
+
+<e id="0577"><termino>Bezec</termino><texto>Relámpago. (1.) La residencia de Adoni-bezec, en la heredad de Judá (Jue 1:5). Estaba en las montañas, no lejos de Jerusalén. Probablemente sea la moderna Bezkah, 6 millas al sudeste de Lida.
+
+(2.) El lugar donde Saúl contó las fuerzas de Israel y de Judá (1 S 11:8); en algún punto del centro del país, cerca del valle del Jordán. Probablemente sea la moderna Ibzik, 13 millas al nordeste de Siquem.</texto></e>
+
+<e id="0578"><termino>Beser</termino><texto>Mineral de oro o de plata. (1.) Una ciudad de los rubenitas; una de las tr
+...
+stableció Súa, el sexto hijo de Abraham y Cetura (Gn 25:2). Tomó parte en cada una de las tres controversias que los amigos de Job sostuvieron con él (Job 8:1; 18:1; 25:1), y pronunció tres discursos de tono muy severo y duro, aunque menos violentos que los de Zofar, pero más que los de Elifaz.</texto></e>
+
+<e id="0584"><termino>Bilga</termino><texto>Alegre. (1.) El jefe del decimoquinto turno sacerdotal para el servicio del templo (1 Cr 24:14). (2.) Un sacerdote que volvió de Babilonia con Zorobabel (Neh 12:5, 18).</texto></e>
+
+<e id="0585"><termino>Bilha</termino><texto>Vacilante; tímida. Sierva de Raquel, que ella dio a Jacob (Gn 29:29). Fue la madre de Dan y de Neftalí (Gn 30:3-8). Rubén fue maldecido por su padre por cometer adulterio con ella (35:22; 49:4). Fue privado de la primogenitura, que fue dada a los hijos de José.</texto></e>
+
+<e id="0586"><termino>Bilsán</termino><texto>Hijo de la lengua; es decir, "elocuente". Hombre de cierta importancia que volvió del cautiverio con Zorobabel (Esd 2:2; Neh 7:7).</texto></e>
+
+<e id="0587"><termino>Ave</termino><texto>En la ley mosaica las aves se dividen en dos clases: (1) las limpias (Lv 1:14-17; 5:7-10; 14:4-7), que se ofrecían en sacrificio; y (2) las inmundas (Lv 11:13-20). Cuando se ofrecían en sacrificio, no se las dividía como a las demás víctimas (Gn 15:10). También se las menciona como alimento (Dt 14:11). Se alude al arte de cazar aves silvestres con lazo (Sal 124:7; Pr 1:17; 7:23; Jer 5:27). Las aves cantoras se m

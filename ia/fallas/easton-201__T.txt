@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2418"><termino>Marcos</termino><texto>El evangelista; "Juan, el que tenía por sobrenombre Marcos" (Hch 12:12, 25). Marcos (Marcus, Col 4:10, etc.) era su nombre romano, que poco a poco llegó a reemplazar su nombre judío, Juan. Se lo llama Juan en Hch 13:5, 13, y Marcos en 15:39, 2 Ti 4:11, etc.
+
+Era hijo de María, una mujer al parecer de ciertos recursos e influencia, y probablemente nació en Jerusalén, donde residía su madre (Hch 12:12). De su padre no sabemos nada. Era primo de Bernabé (Col 4:10). Fue en la casa de su madre donde Pedro encontró a "muchos reunidos orando" cuando fue liberado de la cárcel; y es probable que haya sido allí donde se convirtió por medio de Pedro, quien lo llama su "hijo" (1 P 5:13). Es probable que el "joven" del que se habla en Mr 14:51, 52 fuera el mismo Marcos. Se lo menciona por primera vez en Hch 12:25. Acompañó a Pablo y a Bernabé en su primer viaje (alrededor del año 47 d.C.) como su "ayudante", pero por alguna razón se volvió cuando llegaron a Perge de Panfilia (Hch 12:25; 13:13). Tres años después surgió entre Pablo y Bernabé "tal desacuerdo" (15:36-40), porque Pablo no quería llevar a Marcos consigo. Sin embargo, es evidente que finalmente se reconcilió con el apóstol, pues estaba con él durante su primer encarcelamiento en Roma (Col 4:10; Flm 1:24). Más tarde estuvo con Pedro en Babilonia (1 P 5:13), que en aquel entonces, y por varios siglos después, era uno de los principales centros del saber judío; y estaba con Timoteo en É
+...
+sí decirlo, más gráfica, debe acudir a Marcos." El principio rector que recorre este Evangelio puede expresarse con el lema: "Jesús vino... predicando el evangelio del reino" (Mr 1:14).
+
+"De un total de 662 versículos, Marcos tiene 406 en común con Mateo y Lucas, 145 con Mateo, 60 con Lucas, y a lo sumo 51 que le son propios." (Véase [379]MATEO.)</texto></e>
+
+<e id="2421"><termino>Marot</termino><texto>Amarguras; es decir, "dolor completo"; lugar no muy lejos de Jerusalén, mencionado en relación con la invasión del ejército asirio (Mi 1:12).</texto></e>
+
+<e id="2422"><termino>Matrimonio</termino><texto>Fue instituido en el Paraíso cuando el hombre estaba en estado de inocencia (Gn 2:18-24). Aquí tenemos su estatuto original, que fue confirmado por nuestro Señor como la base sobre la cual deben formularse todas las normas (Mt 19:4, 5). Es evidente que la monogamia era la ley original del matrimonio (Mt 19:5; 1 Co 6:16). Esta ley fue violada en tiempos posteriores, cuando comenzaron a introducirse costumbres corruptas (Gn 4:19; 6:2). Encontramos el predominio de la poligamia y el concubinato en la época patriarcal (Gn 16:1-4; 22:21-24; 28:8, 9; 29:23-30, etc.). La poligamia fue reconocida en la ley mosaica y tomada como base de la legislación, y se siguió practicando a lo largo de todo el período de la historia judía hasta el Cautiverio, después del cual no hay registro de ningún caso.
+
+Parece haber sido costumbre desde el principio que los padres eligieran esposas para sus hij

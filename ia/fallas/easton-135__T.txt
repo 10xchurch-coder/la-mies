@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1562"><termino>Habacuc, Profecías de</termino><texto>Fueron escritas probablemente hacia 650-627 a.C., o, según piensan algunos, unos pocos años más tarde. Este libro consta de tres capítulos, cuyo contenido se describe de manera abarcadora así: "Cuando el profeta vio en espíritu el formidable poder de los caldeos que se acercaba y amenazaba a su tierra, y vio los grandes males que causarían en Judea, presentó sus quejas y dudas delante de Jehová, el justo y el puro (1:2-17). Y en esta ocasión le fue revelado el castigo futuro de los caldeos (2). En el tercer capítulo, en el corazón inspirado del profeta, el presentimiento de la destrucción de su país lucha con su esperanza de que el enemigo sería castigado." El tercer capítulo es un sublime cántico dedicado "al jefe de los cantores", y por lo tanto destinado, al parecer, a ser usado en el culto a Dios. Es "sin igual en majestad y esplendor de lenguaje e imágenes".
+
+El pasaje de 2:4, "mas el justo por su fe vivirá", es citado por el apóstol en Ro 1:17. (Compárese Gá 3:12; He 10:37, 38.)</texto></e>
+
+<e id="1563"><termino>Coselete (Habergeon)</termino><texto>Antigua palabra inglesa, "habergeon" [coselete], que designa la coraza. En Job 41:26 (heb. shiryah) es propiamente una "coat of mail" [cota de malla]; la Revised Version dice "pointed shaft" ("dardo puntiagudo"). En Éx 28:32; 39:23, designa una prenda militar tejida de manera fuerte y tupida y cubierta de malla alrededor del cuello y del pecho. Se han encontrado en 
+...
+oseletes de lino de este tipo. La palabra usada en estos versículos es tahra, que es de origen egipcio. La Revised Version, sin embargo, la traduce por "coat of mail" ("cota de malla"). (Véase [253]ARMADURA.)</texto></e>
+
+<e id="1564"><termino>Habitación</termino><texto>Dios es la habitación de su pueblo, que halla en él descanso y seguridad (Sal 71:3; 91:9). La justicia y el juicio son la habitación del trono de Dios (Sal 89:14, heb. mekhon, "cimiento"), porque todos sus actos están fundados en la justicia y el juicio. (Véase Sal 132:5, 13; Ef 2:22, acerca de Canaán, Jerusalén y el templo como habitación de Dios.) Dios habita la eternidad (Is 57:15), es decir, mora no solo entre los hombres, sino en la eternidad, donde el tiempo es desconocido; y "las alabanzas de Israel" (Sal 22:3), es decir, mora entre esas alabanzas y está continuamente rodeado por ellas.</texto></e>
+
+<e id="1565"><termino>Habor</termino><texto>La corriente unida, o, según otros, de hermosas riberas; nombre de un río de Asiria, y también de la región por la que corría (1 Cr 5:26). Hay un río llamado Khabur que nace en las tierras altas centrales del Kurdistán y corre hacia el sudoeste hasta desembocar en el Tigris, unas 70 millas más arriba de Mosul. Sin embargo, este no era el Habor de las Escrituras.
+
+Hay otro río del mismo nombre (el Chaboras) que, tras un recorrido de unas 200 millas, desemboca en el Éufrates en Karkesia, la antigua Circesium. Este era, sin lugar a dudas, el antiguo Habor.</texto></e>

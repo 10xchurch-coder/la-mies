@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0361"><termino>Expiación</termino><texto>Esta palabra, "atonement" [reconciliación], no aparece en la Versión Autorizada del Nuevo Testamento, excepto en Ro 5:11, donde la Versión Revisada usa la palabra "reconciliation" [reconciliación]. En el Antiguo Testamento aparece con frecuencia.
+
+El significado de la palabra es sencillamente "at-one-ment" [estar en uno], es decir, el estado de estar unidos o de estar reconciliados, de modo que la expiación es reconciliación. Así se usa para denotar el efecto que fluye de la muerte de Cristo.
+
+Pero la palabra también se usa para denotar aquello por medio de lo cual se lleva a cabo esta reconciliación, a saber, la muerte misma de Cristo; y cuando se usa así significa satisfacción, y en este sentido hacer expiación por alguien es dar satisfacción por sus ofensas (Éx 32:30; Lv 4:26; 5:16; Nm 6:11) y, en lo que respecta a la persona, reconciliar, propiciar a Dios a favor de ella.
+
+Por la expiación de Cristo entendemos generalmente su obra mediante la cual expió nuestros pecados. Pero en el uso de las Escrituras la palabra denota la reconciliación misma, y no el medio por el cual se efectúa. Al hablar de la obra salvadora de Cristo, debe preferirse la palabra "satisfacción", que es la que usaron los teólogos de la Reforma, a la palabra "atonement" [expiación]. La satisfacción de Cristo es todo lo que él hizo en lugar de los pecadores y a favor de ellos para satisfacer las demandas de la ley y de la justicia de Dios. La obra de Cristo
+...
+ptada por él en lugar de la pena misma en que el hombre había incurrido. También debe tenerse siempre presente que la expiación no es la causa, sino la consecuencia del amor de Dios hacia los hombres culpables (Jn 3:16; Ro 3:24, 25; Ef 1:7; 1 Jn 1:9; 4:9). La expiación también puede considerarse necesaria, no en un sentido absoluto sino relativo, es decir, si el hombre ha de ser salvo, no hay otro camino que este que Dios ha ideado y llevado a cabo (Éx 34:7; Jos 24:19; Sal 5:4; 7:11; Nah 1:2, 6; Ro 3:5). Este es el plan de Dios, claramente revelado; y eso nos basta saber.</texto></e>
+
+<e id="0362"><termino>Expiación, Día de la</termino><texto>El gran día anual de humillación y expiación por los pecados de la nación, "el ayuno" (Hch 27:9), y el único ordenado en la ley de Moisés. La forma de su observancia se describe en Lv 16:3-10; 23:26-32; y Nm 29:7-11.
+
+Se celebraba el día diez del mes de Tisri, es decir, cinco días antes de la fiesta de los Tabernáculos, y duraba de una puesta de sol a la siguiente. (Véase [41]AZAZEL.)</texto></e>
+
+<e id="0363"><termino>Augusto</termino><texto>El sobrenombre del primer emperador romano, C. Julio César Octaviano, durante cuyo reinado nació Cristo (Lc 2:1). Su edicto de "que todo el mundo fuese empadronado" fue la ocasión dispuesta por Dios para que Jesús naciera en Belén, conforme a la profecía (Mi 5:2). Este nombre, que es simplemente un título que significa "majestad" o "venerable" y que le fue otorgado primero por el senado (27 a.C.), l

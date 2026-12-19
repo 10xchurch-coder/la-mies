@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2562"><termino>Misdeem [Envanecerse]</termino><texto>(Dt 32:27, R.V.). La Versión Autorizada dice "should behave themselves strangely" [se envanezcan]; es decir, no reconocer la verdad, entender mal o equivocarse sobre la causa de la ruina de Israel, que se debió a que Dios los había abandonado a causa de su apostasía.</texto></e>
+
+<e id="2563"><termino>Misgab</termino><texto>Altura; una ciudad de Moab, o simplemente la altura = la ciudadela, alguna fortaleza así llamada; o quizás un nombre general para las tierras altas de Moab, como algunos piensan (Jer 48:1). En Is 25:12 la palabra se traduce "high fort" [fortaleza].</texto></e>
+
+<e id="2564"><termino>Misael</termino><texto>¡Quién es como Dios! (1.) Un levita; el mayor de los tres hijos de Uziel (Éx 6:22).
+
+(2.) Uno de los tres jóvenes hebreos que fueron instruidos junto con Daniel en Babilonia (Dn 1:11, 19) y ascendidos al rango de magos. Él y sus compañeros fueron después arrojados al horno de fuego ardiendo por negarse a adorar el ídolo que el rey había levantado, del cual fueron librados milagrosamente (3:13-30). Su nombre caldeo era Mesac (véase).</texto></e>
+
+<e id="2565"><termino>Miseal (Masal)</termino><texto>Una ciudad de la tribu de Aser (Jos 21:30; 1 Cr 6:74). Probablemente es la actual Misalli, en la costa cerca del Carmelo.</texto></e>
+
+<e id="2566"><termino>Misam</termino><texto>Su purificación o su contemplación; un benjamita, uno de los hijos de Elpaal (1 Cr 8:12).</texto></e>
+
+<e id="2567"><termino>
+...
+una noche. Está situada entre Asón y Quío. Ahora está bajo dominio turco y lleva el nombre de Metelin.</texto></e>
+
+<e id="2576"><termino>Multitud mixta</termino><texto>(Éx 12:38), un grupo que acompañó a los israelitas cuando viajaron de Ramesés a Sucot, la primera etapa del Éxodo. Estos eran probablemente seguidores diversos que se habían agregado a los hebreos, ya fueran egipcios de las clases bajas o los restos de los hicsos (véase EGIPTO; MOISÉS), como algunos piensan. Lo mismo ocurrió al regresar los judíos de Babilonia (Neh 13:3): una "mixed multitude" [los mezclados con extranjeros] los acompañó hasta cierto punto.</texto></e>
+
+<e id="2577"><termino>Mizar</termino><texto>Pequeñez; una cumbre en la cordillera oriental del Líbano, cerca de la cual estuvo David después de escapar de Absalón (Sal 42:6). Quizás sea el actual Jebel Ajlun, así llamado, "el pequeño", en contraste con la mayor elevación del Líbano y del Hermón.</texto></e>
+
+<e id="2578"><termino>Mizpa</termino><texto>O Mizpa, atalaya; el puesto de observación. (1.) Un lugar en Galaad, así nombrado por Labán, quien alcanzó a Jacob en este lugar (Gn 31:49) cuando este volvía a Palestina desde Padan-aram. Aquí Jacob y Labán erigieron su majano conmemorativo de piedras. Es el mismo que Ramat-mizpa (Jos 13:26).
+
+(2.) Una ciudad de Galaad, donde residía Jefté y donde asumió el mando de los israelitas en un tiempo de peligro nacional. Aquí hizo su voto temerario; y aquí su hija se sometió a su misterioso destino (Jue

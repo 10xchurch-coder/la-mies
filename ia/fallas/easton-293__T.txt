@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3536"><termino>Espesura (del Jordán)</termino><texto>La "swelling" [espesura] del Jordán (Jer 12:5) es literalmente el "orgullo" del Jordán (como en la R.V.). Se refiere a los frondosos matorrales de tamariscos, álamos, cañas, etc., que eran la guarida de leones y otras fieras. No alude al desborde de las orillas del río. (Compárese Jer 49:19; 50:44; Zac 11:3).</texto></e>
+
+<e id="3537"><termino>Cerdo</termino><texto>(Heb. hazir). Era considerado el más inmundo y el más aborrecido de todos los animales (Lv 11:7; Is 65:4; 66:3, 17; Lc 15:15, 16). Un hato de cerdos se ahogó en el mar de Galilea (Lc 8:32, 33). Se lo menciona en sentido figurado en Mt 7:6 (véase Pr 11:22). Con frecuencia aparece como animal salvaje, y evidentemente se trata del jabalí (árabe khanzir), que es común en los pantanos del valle del Jordán (Sal 80:13).</texto></e>
+
+<e id="3538"><termino>Espada</termino><texto>La espada de los hebreos era puntiaguda, a veces de dos filos. Se llevaba en una vaina y colgaba del cinto (Éx 32:27; 1 S 31:4; 1 Cr 21:27; Sal 149:6; Pr 5:4; Ez 16:40; 21:3-5).
+
+Es símbolo del castigo divino (Dt 32:25; Sal 7:12; 78:62) y de la lengua calumniadora (Sal 57:4; 64:3; Pr 12:18). También la palabra de Dios se compara con una espada (He 4:12; Ef 6:17; Ap 1:16). La consigna de Gedeón era: "La espada de Jehová" (Jue 7:20).</texto></e>
+
+<e id="3539"><termino>Sicómino</termino><texto>Se menciona solamente en Lc 17:6, donde la versión inglesa dice "sycamine" [sicómoro]. Lutero lo trad
+...
+ley de Dios claramente, y poner el sentido, de modo que entiendan la lectura' (Neh 8:4, 8); el arca cuidadosamente cerrada, en el lado del edificio más cercano a Jerusalén, para guardar los rollos o manuscritos de la ley; los asientos alrededor de todo el edificio, desde donde 'los ojos de todos en la sinagoga' pueden estar 'fijos' en el que habla (Lc 4:20); y 'las primeras sillas' (Mt 23:6), reservadas para el 'principal' o los 'principales' de la sinagoga, según su organización fuera más o menos completa". Estos eran rasgos comunes a todas las sinagogas.
+
+Donde llegó a perfeccionarse como sistema, el culto de la sinagoga, que se celebraba a las mismas horas que el del templo, consistía en:
+
+(1) la oración, que formaba una especie de liturgia, con dieciocho oraciones en total; (2) la lectura de las Escrituras en ciertas porciones determinadas; y (3) la exposición de las porciones leídas. (Véase Lc 4:15, 22; Hch 13:14).
+
+A veces la sinagoga se usaba también como tribunal de justicia, presidido por los principales (Mt 10:17; Mr 5:22; Lc 12:11; 21:12; Hch 13:15; 22:19), y además como escuela pública.
+
+El establecimiento de sinagogas dondequiera que hubiera judíos en número suficiente ayudó mucho a mantener viva la esperanza de Israel en la venida del Mesías, y a preparar el camino para la difusión del evangelio en otras tierras. Más adelante, el culto de la iglesia cristiana se organizó siguiendo el modelo de la sinagoga.
+
+Cristo y sus discípulos enseñaron con frecuencia en las

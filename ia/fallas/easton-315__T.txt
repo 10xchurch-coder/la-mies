@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3815"><termino>Vino</termino><texto>La palabra hebrea común para vino es yayin, de una raíz que significa "hervir", "estar en fermentación". Otros la derivan de una raíz que significa "pisar", y por lo tanto designaría el jugo de la uva extraído al pisarla. La palabra griega para vino es oinos, y la latina vinum. Pero además de esta palabra hebrea común, hay varias otras que se traducen así.
+
+(1.) Ashishah (2 S 6:19; 1 Cr 16:3; Cnt 2:5; Os 3:1), que, sin embargo, más bien denota una torta sólida de uvas prensadas o, como en la Versión Revisada, una torta de pasas.
+
+(2.) Asis, "vino dulce" o "vino nuevo", el producto del mismo año (Cnt 8:2; Is 49:26; Jl 1:5; 3:18; Am 9:13). Viene de una raíz que significa "pisar", y designa, por lo tanto, el jugo extraído al pisar o prensar las uvas, en referencia al método por el cual se obtiene. Se le atribuye poder embriagante.
+
+(3.) Hometz. Véase VINAGRE.
+
+(4.) Hemer: Dt 32:14 (traducido "blood of the grape" [sangre de la uva]), Is 27:2 ("red wine" [vino rojo]), Esd 6:9; 7:22; Dn 5:1, 2, 4. Esta palabra transmite la idea de "hacer espuma", como en el proceso de fermentación o al ser escanciado. Se deriva de la raíz hamar, que significa "hervir" y también "ser rojo", por la idea de hervir o de inflamarse.
+
+(5.) Enabh, uva (Dt 32:14). La última cláusula de este versículo debería traducirse como en la Versión Revisada: "y de la sangre de la uva [enabh] bebiste vino [hemer]". En Os 3:1, la frase de la Versión
+...
+<e id="3815"><termino>Vino</termino><texto>La palabra hebrea común para vino es yayin, de una raíz que significa "hervir", "estar en fermentación". Otros la derivan de una raíz que significa "pisar", y por lo tanto designaría el jugo de la uva extraído al pisarla. La palabra griega para vino es oinos, y la latina vinum. Pero además de esta palabra hebrea común, hay varias otras que se traducen así.
+
+(1.) Ashishah (2 S 6:19; 1 Cr 16:3; Cnt 2:5; Os 3:1), que, sin embargo, más bien denota una torta sólida de uvas prensadas o, como en la Versión Revisada, una torta de pasas.
+
+(2.) Asis, "vino dulce" o "vino nuevo", el producto del mismo año (Cnt 8:2; Is 49:26; Jl 1:5; 3:18; Am 9:13). Viene de una raíz que significa "pisar", y designa, por lo tanto, el jugo extraído al pisar o prensar las uvas, en referencia al método por el cual se obtiene. Se le atribuye poder embriagante.
+
+(3.) Hometz. Véase VINAGRE.
+
+(4.) Hemer: Dt 32:14 (traducido "blood of the grape" [sangre de la uva]), Is 27:2 ("red wine" [vino rojo]), Esd 6:9; 7:22; Dn 5:1, 2, 4. Esta palabra transmite la idea de "hacer espuma", como en el proceso de fermentación o al ser escanciado. Se deriva de la raíz hamar, que significa "hervir" y también "ser rojo", por la idea de hervir o de inflamarse.
+
+(5.) Enabh, uva (Dt 32:14). La última cláusula de este versículo debería traducirse como en la Versión Revisada: "y de la sangre de la uva [enabh] bebiste vino [hemer]". En Os 3:1, la frase de la Versión

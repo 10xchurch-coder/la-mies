@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2682"><termino>Nebo</termino><texto>Pregonero; profeta. (1.) Dios caldeo cuyo culto fue introducido en Asiria por Pul (Is 46:1; Jer 48:1). A este ídolo estaba dedicado el gran templo cuyas ruinas todavía se ven en Birs Nimrud. Una estatua de Nebo hallada en Cala, donde la erigió Pul, rey de Asiria, se encuentra actualmente en el Museo Británico.
+
+(2.) Monte en la tierra de Moab desde el cual Moisés contempló por primera y última vez la Tierra Prometida (Dt 32:49; 34:1). Se lo ha identificado con Jebel Nebah, en la orilla oriental del mar Muerto, cerca de su extremo norte, y a unas 5 millas al sudoeste de Hesbón. Era la cumbre de la cadena de Pisga (véase), que formaba parte de la cordillera de los "montes de Abarim". Tiene unos 2.643 pies de altura, pero por su posición domina una vista de Palestina occidental. Justo debajo de él están los llanos de Moab, donde Balaam, y después Moisés, vieron las tiendas de Israel extendidas.
+
+(3.) Ciudad al este del Jordán que la tribu de Rubén tomó en posesión y reedificó (Nm 32:3, 38; 1 Cr 5:8). Estaba a unas 8 millas al sur de Hesbón.
+
+(4.) Los "hijos de Nebo" (Esd 2:29; Neh 7:33) estaban entre los que volvieron de Babilonia. Era una ciudad de Benjamín, probablemente la actual Beit Nubah, a unas 7 millas al noroeste de Hebrón.</texto></e>
+
+<e id="2683"><termino>Nabucodonosor</termino><texto>En la ortografía babilónica, Nabu-kudur-uzur, que significa "¡Nebo, protege la corona!" o "las fronteras". En una inscripción se titula a sí m
+...
+ y tres u ochenta y cuatro años de edad, después de un reinado de cuarenta y tres años. Le sucedió su hijo Evil-merodac, a quien, después de un reinado de dos años, sucedió Neriglisar (559-555), a quien sucedió Nabonido (555-538), al final de cuyo reinado (menos de un cuarto de siglo después de la muerte de Nabucodonosor) Babilonia cayó ante Ciro, que iba al frente de los ejércitos combinados de Media y Persia.
+
+"He examinado —dice Sir H. Rawlinson— los ladrillos que pertenecen quizás a cien pueblos y ciudades diferentes de los alrededores de Bagdad, y nunca encontré otra leyenda que la de Nabucodonosor, hijo de Nabopolasar, rey de Babilonia". Nueve décimas partes de todos los ladrillos que hay entre las ruinas de Babilonia están sellados con su nombre.</texto></e>
+
+<e id="2684"><termino>Nebuchadrezzar</termino><texto>"Nebuchadrezzar" [Nabucodonosor] = Nabucodonosor (Jer 21:2, 7; 22:25; 24:1, etc.), forma más cercana a la grafía correcta de la palabra.</texto></e>
+
+<e id="2685"><termino>Nabusazbán</termino><texto>Adorador de Nebo, o Nebo me salva; el "Rabsaris", o jefe de los eunucos, de la corte de Babilonia. Fue uno de los que el rey envió para liberar a Jeremías de la prisión en Jerusalén (Jer 39:13).</texto></e>
+
+<e id="2686"><termino>Nabuzaradán</termino><texto>"El capitán de la guardia", inmediatamente inferior en rango al rey, que aparece en un lugar destacado dirigiendo las operaciones en la toma de Jerusalén (2 R 25:8-20; Jer 39:11; 40:2-5). Mostró bondad hacia Jerem

@@ -1,0 +1,16 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0408"><termino>Babilonia</termino><texto>Forma griega de BABEL; su forma semítica es Babilu, que significa "La puerta de Dios". En las tablillas asirias significa "La ciudad de la dispersión de las tribus". La lista monumental de sus reyes se remonta al año 2300 a.C. e incluye a Khammurabi, o Amrafel (véase), contemporáneo de Abraham. Estaba situada sobre el Éufrates, unas 200 millas más arriba de su confluencia con el Tigris. El río la atravesaba y la dividía en dos partes casi iguales. Los elamitas invadieron Caldea (es decir, la Baja Mesopotamia, o Sinar, y la Alta Mesopotamia, o Acad, ya unidas en una sola) y la mantuvieron sometida. Finalmente Khammu-rabi la libró del yugo extranjero y fundó el nuevo imperio de Caldea (véase), con Babilonia como capital del reino unificado. Esta ciudad creció poco a poco en extensión y grandeza, pero con el tiempo quedó sujeta a Asiria. Con la caída de Nínive (606 a.C.) se sacudió el yugo asirio y llegó a ser la capital del creciente imperio babilónico. Bajo Nabucodonosor se convirtió en una de las ciudades más espléndidas del mundo antiguo.
+
+Después de pasar por diversas vicisitudes, la ciudad fue ocupada en el año 538 a.C. por Ciro, "rey de Elam". Él promulgó un decreto que permitía a los judíos regresar a su propia tierra (Esd 1). Desde entonces dejó de ser la capital de un imperio. Los ejércitos enemigos la invadieron una y otra vez, hasta que todos sus habitantes fueron expulsados de sus hogares. La ciudad quedó completamente
+...
+belión fue sofocada con dificultad.
+
+Cuando Nínive fue destruida, en el año 606 a.C., Nabopolasar, virrey de Babilonia, que al parecer era de ascendencia caldea, se independizó. Su hijo Nabucodonosor (Nabu-kudur-uzur), después de derrotar a los egipcios en Carquemis, lo sucedió como rey en el año 604 a.C. y fundó el imperio babilónico. Fortificó sólidamente Babilonia y la adornó con palacios y otros edificios. Su hijo Evil-merodac, que lo sucedió en el año 561 a.C., fue asesinado después de un reinado de dos años. El último monarca del imperio babilónico fue Nabonido (Nabu-nahid), 555-538 a.C. Su hijo mayor, Belsasar (Bilu-sar-uzur), se menciona en varias inscripciones. Ciro tomó Babilonia en el año 538 a.C. Aunque se rebeló más de una vez en años posteriores, nunca logró mantener su independencia.</texto></e>
+
+<e id="0411"><termino>Baca, valle de</termino><texto>(Sal 84:6; Revised Version, "valle del llanto", al margen, "o de árboles de bálsamo"). Probablemente era un valle en alguna parte de Palestina. También podría tratarse, en general, de alguno de los valles por los que debían pasar los peregrinos en su camino al santuario de Jehová en Sion. O bien puede ser, en sentido figurado, "un valle de lágrimas".</texto></e>
+
+<e id="0412"><termino>"Backbite" [calumniar, detractar]</termino><texto>El término tiene distintos sentidos según el pasaje:
+
+- En Sal 15:3 traduce una palabra que significa andar de un lado a otro chismeando y calumniando.
+- En Pr 25:23 se refiere a la murm

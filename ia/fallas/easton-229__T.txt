@@ -1,0 +1,37 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2759"><termino>Abdías</termino><texto>Siervo del Señor. (1.) Un israelita que era mayordomo de la casa del rey Acab (1 R 18:3). En medio de una gran degeneración espiritual mantuvo su fidelidad a Dios, e intervino para proteger a los profetas del Señor, de los cuales escondió a cien en una cueva con gran riesgo personal (vv. 4, 13). Acab parece haber tenido a Abdías en gran estima, aunque no simpatizaba con su piedad (vv. 5, 6, 7). La última mención que se hace de él es cuando le lleva a Acab la noticia de que Elías, a quien había buscado por tanto tiempo, estaba cerca (vv. 9-16). "Ve", le dijo Elías cuando lo encontró en el camino, "di a tu amo: Aquí está Elías."
+
+(2.) Un jefe de la tribu de Isacar (1 Cr 7:3).
+
+(3.) Un descendiente de Saúl (1 Cr 8:38).
+
+(4.) Un levita, después del cautiverio (1 Cr 9:16).
+
+(5.) Un gadita que se unió a David en Siclag (1 Cr 12:9).
+
+(6.) Un príncipe de Zabulón en tiempos de David (1 Cr 27:19).
+
+(7.) Uno de los príncipes enviados por Josafat para instruir al pueblo en la ley (2 Cr 17:7).
+
+(8.) Un levita que supervisó las reparaciones del templo bajo Josías (2 Cr 34:12).
+
+(9.) Uno que acompañó a Esdras en el regreso de Babilonia (Esd 8:9).
+
+(10.) Un profeta, el cuarto de los profetas menores en el canon hebreo y el quinto en la LXX. Probablemente fue contemporáneo de Jeremías y de Ezequiel. Nada se sabe de su historia personal.</texto></e>
+
+<e id="2760"><termino>Abdías, Libro de</termino><texto>Consta de un solo capítulo, "acerca de Edom":
+...
+ed-edom</termino><texto>Siervo de Edom. (1.) "El geteo" (llamado así probablemente porque era natural de Gat-rimón), levita de la familia de los coreítas (1 Cr 26:1, 4-8), a quien se le confió especialmente la custodia del arca (1 Cr 15:18). Cuando David subía el arca "de la casa de Abinadab, que estaba en Gabaa" (probablemente alguna colina o altura cerca de Quiriat-jearim), y había llegado a la era de Nacón, tuvo temor a causa del "quebrantamiento de Uza", y la llevó aparte a la casa de Obed-edom (2 S 6:1-12). Allí permaneció durante seis meses, y fue para él y para su casa ocasión de gran bendición. Luego David la trasladó con gran regocijo a Jerusalén, y la puso en medio de la tienda que había levantado para ella.
+
+(2.) Un levita merarita, portero del templo, que con sus ocho hijos custodiaba la puerta del sur (1 Cr 15:18, 21; 26:4, 8, 15).
+
+(3.) Uno que tenía a su cargo los tesoros del templo (2 Cr 25:24).</texto></e>
+
+<e id="2764"><termino>Reverencia</termino><texto>Homenaje o reverencia hacia alguien (Gn 37:7; 43:28).</texto></e>
+
+<e id="2765"><termino>Obil</termino><texto>Cuidador de camellos; ismaelita que estaba "sobre los camellos" en tiempos de David (1 Cr 27:30).</texto></e>
+
+<e id="2766"><termino>Obot</termino><texto>Odres; un campamento de los israelitas durante su peregrinación por el desierto (Nm 33:43), el primero después de que se levantó la serpiente de bronce.</texto></e>
+
+<e id="2767"><termino>Obed (Oded)</termino><texto>Que restaura, o que establece. (1

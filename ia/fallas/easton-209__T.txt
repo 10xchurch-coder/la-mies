@@ -1,0 +1,45 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2516"><termino>Metusael</termino><texto>Campeón de El; hombre de Dios. Descendiente de Caín (Gn 4:18), llamado así, quizás, para indicar que aun entre los descendientes de Caín Dios no se había dejado a sí mismo sin testimonio.</texto></e>
+
+<e id="2517"><termino>Matusalén</termino><texto>Hombre del dardo. Hijo de Enoc y abuelo de Noé. Fue el hombre más anciano del que tenemos registro: murió a la edad de novecientos sesenta y nueve años, en el año del Diluvio (Gn 5:21-27; 1 Cr 1:3).</texto></e>
+
+<e id="2518"><termino>Mezaab</termino><texto>Agua de oro. Padre de Matred (Gn 36:39; 1 Cr 1:50) y abuelo de Mehetabel, esposa de Hadar, el último rey de Edom.</texto></e>
+
+<e id="2519"><termino>Miamín</termino><texto>=Mijamín, de la mano derecha. (1.) Jefe de uno de los turnos de los sacerdotes (1 Cr 24:9).
+
+(2.) Uno de los principales sacerdotes que volvieron de Babilonia con Zorobabel (Neh 12:5); llamado Mijamín (10:7) y Miniamín (12:17).</texto></e>
+
+<e id="2520"><termino>Mibhar</termino><texto>Elección. Agareno, uno de los guerreros de David (1 Cr 11:38); llamado también Bani gadita (2 S 23:36).</texto></e>
+
+<e id="2521"><termino>Mibsam</termino><texto>Fragancia. (1.) Uno de los doce hijos de Ismael y jefe de una tribu árabe (Gn 25:13).
+
+(2.) Un hijo de Simeón (1 Cr 4:25).</texto></e>
+
+<e id="2522"><termino>Mibzar</termino><texto>Fortaleza. Uno de los "dukes" [jefes] edomitas descendientes de Esaú (Gn 36:42; 1 Cr 1:53).</texto></e>
+
+<e id="2523"><termino>Miqueas (Micaía)</t
+...
+ero Josafat, todavía insatisfecho, preguntó si no había otro profeta además de los cuatrocientos que se habían presentado, y le informaron acerca de este Micaías. Lo mandaron a buscar a la cárcel, donde había estado encerrado, probablemente a causa de alguna predicción que le había desagradado a Acab; y él condenó la expedición y profetizó que terminaría en desastre, como en efecto sucedió. No se nos dice nada más acerca de este profeta. Algunos han supuesto que era el profeta sin nombre al que se hace referencia en 1 R 20:35-42.</texto></e>
+
+<e id="2526"><termino>Micaía</termino><texto>(1.) 2 S 9:12 =MIQUEAS (2).
+
+(2.) Hijo de Zabdi, levita de la familia de Asaf (Neh 11:17, 22).</texto></e>
+
+<e id="2527"><termino>Miguel</termino><texto>¿Quién como Dios? (1.) Título que se da a uno de los principales ángeles (Dn 10:13, 21; 12:1). Tenía a su cargo especialmente a Israel como nación. Contendió con Satanás (Jud 1:9) acerca del cuerpo de Moisés. También se lo presenta en guerra contra "la serpiente antigua, que se llama diablo y Satanás, el cual engaña al mundo entero" (Ap 12:7-9).
+
+(2.) Padre de Setur, el espía escogido para representar a Aser (Nm 13:13).
+
+(3.) 1 Cr 7:3, un jefe de la tribu de Isacar.
+
+(4.) 1 Cr 8:16, un benjamita.
+
+(5.) Un jefe gadita en Basán (1 Cr 5:13).
+
+(6.) Uno de Manasés, "príncipe de millares", que se unió a David en Siclag (1 Cr 12:20).
+
+(7.) Un levita gersonita (1 Cr 6:40).
+
+(8.) Padre de Omri (1 Cr 27:18).
+
+(9.) Uno de los hijos del rey Josafat (2 Cr 

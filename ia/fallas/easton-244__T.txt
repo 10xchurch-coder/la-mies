@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2923"><termino>Hijas de Faraón</termino><texto>Tres princesas se mencionan así en las Escrituras: (1.) La princesa que adoptó al niño Moisés (véase), Éx 2:10. Se la menciona dos veces en el Nuevo Testamento (Hch 7:21; He 11:24). Parecería que estaba viva y en alguna posición de influencia en la corte cuando Moisés se vio obligado a huir de Egipto, y que así, durante cuarenta años, él había estado de algún modo bajo su influencia. Con toda probabilidad era hermana de Ramsés e hija de Seti I. Josefo la llama Termutis. Algunos suponen que era Nefertari, esposa y a la vez hermana de Ramsés. La momia de esta reina estaba entre los tesoros hallados en Deir el-Bahari.
+
+(2.) «Bitia hija de Faraón, con la cual casó Mered» (1 Cr 4:18).
+
+(3.) La esposa de Salomón (1 R 3:1). Esta es la primera referencia, desde el Éxodo, a alguna relación de Israel con Egipto.</texto></e>
+
+<e id="2924"><termino>Fares</termino><texto>Brecha, el mayor de los hijos gemelos de Judá (Gn 38:29). De él descendió la línea real de David (Rt 4:18-22). «El jefe de todos los capitanes de las compañías» era de los hijos de Fares (1 Cr 27:3; Mt 1:3).</texto></e>
+
+<e id="2925"><termino>Fariseos</termino><texto>Separatistas (heb. persahin, de parash, «separar»). Probablemente fueron los sucesores de los asideos (es decir, los «piadosos»), un partido que se originó en tiempos de Antíoco Epífanes como rebelión contra su política paganizante. La primera mención de ellos se encuentra en una descripción que hace Josef
+...
+en la cantera por los hábiles obreros de Hiram, rey de Tiro.» (Véase [477]TEMPLO.)
+
+Por lo general se ha considerado a los fenicios como los inventores de la escritura alfabética. Los egipcios expresaban sus pensamientos mediante ciertos símbolos llamados «jeroglíficos», es decir, grabados sagrados, llamados así porque se usaban casi exclusivamente en temas sagrados. Sin embargo, el reciente descubrimiento de inscripciones en el sur de Arabia (Yemen y Hadramaut), conocidas como himyaríticas, junto con diversas consideraciones filológicas, ha llevado a algunos a la conclusión de que el alfabeto fenicio derivó de los mineos (admitiendo la antigüedad del reino de Ma'in, Jue 10:12; 2 Cr 26:7). Así, el alfabeto fenicio deja de ser el alfabeto madre. Sayce piensa que «es más que posible que los egipcios mismos fueran emigrantes del sur de Arabia». (Véase [478]PIEDRA MOABITA.)
+
+«Los fenicios eran renombrados en la antigüedad por la fabricación de vidrio, y algunos de los ejemplares de este trabajo que se han conservado siguen siendo la admiración de la humanidad... En materia de navegación, ya se piense en la construcción de barcos o en el tráfico marítimo, los fenicios superaron a todas las demás naciones.» «El nombre Fenicia es de origen incierto, aunque puede derivar de Fenkhu, nombre dado en las inscripciones egipcias a los nativos de Palestina. Entre las principales ciudades fenicias estaban Tiro y Sidón, Gebal al norte de Beirut, Arvad o Arados, y Zemar.»</texto></e>
+
+<e id="2

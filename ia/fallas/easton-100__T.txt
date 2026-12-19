@@ -1,0 +1,27 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1172"><termino>Elifaz</termino><texto>Dios es su fuerza. (1.) Uno de los "tres amigos" de Job que lo visitaron en su aflicción (4:1). Era "temanita", es decir, natural de Temán, en Idumea. Es el primero en entrar en debate con Job. Su lenguaje es siempre más delicado y amable que el de los otros dos, aunque atribuye a Job pecados particulares como causa de sus sufrimientos presentes. Expone con notable fuerza de lenguaje la infinita pureza y majestad de Dios (4:12-21; 15:12-16).
+
+(2.) Hijo de Esaú y de su mujer Ada, y padre de varias tribus edomitas (Gn 36:4, 10, 11, 16).</texto></e>
+
+<e id="1173"><termino>Elifelehu</termino><texto>Dios lo distinguirá. Uno de los porteros designados para tocar "on the Sheminith" [afinadas en la octava] cuando se subió el arca a la ciudad de David (1 Cr 15:18, 21).</texto></e>
+
+<e id="1174"><termino>Elifelet</termino><texto>Dios es su liberación. (1.) Uno de los guerreros destacados de David (2 S 23:34); llamado también Elifal en 1 Cr 11:35.
+
+(2.) Uno de los hijos de David nacidos en Jerusalén (1 Cr 3:6; 14:5); llamado Elpelet en 1 Cr 14:5. También otro de los hijos de David (1 Cr 3:8); llamado Elifalet en 2 S 5:16; 1 Cr 14:7.
+
+(3.) Un descendiente del rey Saúl por medio de Jonatán (1 Cr 8:39).</texto></e>
+
+<e id="1175"><termino>Elisabet</termino><texto>Dios es su juramento. Madre de Juan el Bautista (Lc 1:5). Era descendiente de Aarón. Ella y su esposo Zacarías (véase) "ambos eran justos delante de Dios" (Lc 1:5, 13). La visita de Marí
+...
+no entre Samaria y Jezreel; del sitio de Samaria por el rey de Siria y de los terribles sufrimientos del pueblo a causa de él, y de la profecía de Eliseo acerca del alivio que había de venir (2 R 6:24–7:2).
+
+Luego encontramos a Eliseo en Damasco, para cumplir el mandato dado a su maestro de ungir a Hazael como rey de Siria (2 R 8:7-15); después indica a uno de los hijos de los profetas que unja a Jehú, hijo de Josafat, como rey de Israel en lugar de Acab. Así se cumplieron por fin los tres mandatos dados a Elías (9:1-10).
+
+No volvemos a leer de él hasta que lo encontramos en su lecho de muerte, en su propia casa (2 R 13:14-19). Joás, nieto de Jehú, viene a llorar por su cercana partida, y pronuncia las mismas palabras que había dicho Eliseo cuando Elías fue arrebatado: "¡Padre mío, padre mío, carro de Israel y su gente de a caballo!".
+
+Después, cuando un cadáver es arrojado en el sepulcro de Eliseo un año después de su sepultura, apenas toca los restos venerados, el hombre "revivió, y se levantó sobre sus pies" (2 R 13:20-21).</texto></e>
+
+<e id="1177"><termino>Elisa</termino><texto>El mayor de los cuatro hijos de Javán (Gn 10:4), cuyos descendientes poblaron Grecia. Se ha supuesto que los descendientes de Elisa poblaron el Peloponeso, que era conocido con el nombre de Élide. Esto puede ser lo que se quiere decir con "las islas de Elisa" (Ez 27:7).</texto></e>
+
+<e id="1178"><termino>Elisama</termino><texto>A quien Dios oye. (1.) Un príncipe de Benjamín, abuelo de Josué (Nm 1:

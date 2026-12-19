@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0640"><termino>Bronce</termino><texto>El «brass» [bronce], que propiamente es una aleación de cobre y cinc, no se conoció hasta el siglo XIII. Lo que en la Escritura se designa con esta palabra es propiamente cobre (Dt 8:9). Se usaba para grillos (Jue 16:21; 2 R 25:7), para piezas de armadura (1 S 17:5, 6), para instrumentos musicales (1 Cr 15:19; 1 Co 13:1) y para dinero (Mt 10:9).
+
+Es símbolo de insensibilidad y obstinación en el pecado (Is 48:4; Jer 6:28; Ez 22:18), y de fortaleza (Sal 107:16; Mi 4:13).
+
+El imperio macedonio se describe como un reino de bronce (Dn 2:39). Se ha supuesto que los «montes de bronce» de los que habla Zacarías (6:1) representan los decretos inmutables de Dios.
+
+Moisés hizo la serpiente de bronce por mandato de Dios (Nm 21:4-9) y la levantó sobre un asta, para que la vieran todos los que eran mordidos por las serpientes enviadas al pueblo como castigo por sus murmuraciones contra Dios y contra Moisés. Después los judíos la llevaron a Canaán y la conservaron hasta el tiempo de Ezequías, quien finalmente la hizo destruir porque el pueblo había empezado a mirarla con reverencia supersticiosa (2 R 18:4). (Véase [75]NEHUSTÁN.)
+
+Nuestro Señor alude a la serpiente de bronce en Jn 3:14, 15. (Véase [76]SERPIENTE.)</texto></e>
+
+<e id="0641"><termino>Atavío</termino><texto>(Is 3:18), «bravery» [atavío], antigua palabra inglesa que significa hermosura o belleza.</texto></e>
+
+<e id="0642"><termino>Brecha</termino><texto>Abertura en un muro (1 R 11:27; 
+...
+id="0642"><termino>Brecha</termino><texto>Abertura en un muro (1 R 11:27; 2 R 12:5); fractura de un miembro (Lv 24:20), y de ahí la expresión «Sana sus roturas», etc. (Sal 60:2). En Jue 5:17, «breaches» [puertos] designa una bahía o puerto; la R.V. (Revised Version) dice «by his creeks» («junto a sus ensenadas»).</texto></e>
+
+<e id="0643"><termino>Pan</termino><texto>Entre los judíos se hacía generalmente de trigo (Éx 29:2; Jue 6:19), aunque a veces también de otros granos (Gn 14:18; Jue 7:13). A veces el grano tostado se usaba como alimento sin ninguna otra preparación (Rt 2:14).
+
+El pan se preparaba amasándolo en recipientes de madera o «artesas» (Gn 18:6; Éx 12:34; Jer 7:18). La masa se mezclaba con levadura, se formaban tortas delgadas, redondas u ovaladas, y luego se cocían. El pan que se comía en la Pascua era siempre sin levadura (Éx 12:15-20; Dt 16:3). En las ciudades había hornos públicos, muy usados para cocer el pan; también había panaderos de oficio (Os 7:4; Jer 37:21). Sus hornos no eran muy distintos de los actuales. Pero a veces el pan se cocía colocándolo sobre el suelo previamente calentado con fuego y cubriéndolo con las brasas (1 R 19:6). Probablemente de este modo preparó Sara el pan en la ocasión mencionada en Gn 18:6.
+
+En Lv 2 hay una descripción de las distintas clases de panes y tortas que usaban los judíos. (Véase [77]COCER.)
+
+El pan de la proposición (véase) consistía en doce panes sin levadura, preparados y presentados calientes sobre la mesa de oro

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3806"><termino>Rueda</termino><texto>(heb. galgal; traducido "wheel" [torbellinos] en Sal 83:13, y "a rolling thing" [polvo] en Is 17:13; la R.V., en ambos casos, "whirling dust" [polvo arremolinado]). Se ha supuesto que esta palabra designa la alcachofa silvestre, que adopta la forma de un globo y en otoño se desprende de sus raíces y es arrastrada rodando por el viento, en algunos lugares en gran cantidad.</texto></e>
+
+<e id="3807"><termino>Blanco</termino><texto>Símbolo de pureza (2 Cr 5:12; Sal 51:7; Is 1:18; Ap 3:18; 7:14). Nuestro Señor, en su transfiguración, apareció con vestiduras "blancas como la luz" (Mt 17:2, etc.).</texto></e>
+
+<e id="3808"><termino>Viudas</termino><texto>Debían ser tratadas con bondad (Éx 22:22; Dt 14:29; 16:11, 14; 24:17, 19-21; 26:12; 27:19, etc.). En el Nuevo Testamento se inculca (Hch 6:1-6; 1 Ti 5:3-16) y se manifiesta la misma tierna consideración hacia ellas.</texto></e>
+
+<e id="3809"><termino>Esposa</termino><texto>La ordenanza del matrimonio fue sancionada en el Paraíso (Gn 2:24; Mt 19:4-6). La monogamia fue la ley original bajo la cual vivió el hombre, pero la poligamia comenzó temprano (Gn 4:19) y siguió prevaleciendo a lo largo de toda la historia judía. La ley de Moisés reguló la poligamia, pero no la prohibió. Un hombre podía tener varias esposas, pero una esposa solo podía tener un marido. Se especifican los derechos legales de la esposa (Éx 21:10) y sus deberes (Pr 31:10-31; 1 Ti 5:14). Podía ser repudiada en casos especia
+...
+idental se llama "desierto de Shur" (Éx 15:22), y la oriental, "desierto de Parán".
+
+El "desierto de Judea" (Mt 3:1) es una región agreste y árida, situada entre el mar Muerto y los montes de Hebrón. Es el "Jesimón" mencionado en 1 S 23:19.</texto></e>
+
+<e id="3811"><termino>Sauces</termino><texto>(1.) heb. arabim (Lv 23:40; Job 40:22; Is 15:7; 44:3, 4; Sal 137:1, 2). Se suponía que era el sauce llorón, llamado por Linneo Salix Babylonica, a causa de la referencia del Sal 137. Este árbol se encuentra con frecuencia "en la costa, inclinado sobre pozos y estanques. Hay un árbol notable de esta especie sobre un estanque en la llanura de Acre, y otros en la llanura fenicia". Hay varias especies de salix en Palestina, pero no es autóctono de Babilonia ni se cultivaba allí. Algunos opinan que el árbol aludido es el tamarisco o el álamo.
+
+(2.) heb. tzaphtzaphah (Ez 17:5), llamado por los árabes safsaf, el nombre general del sauce. Este puede ser el Salix AEgyptica de los naturalistas.
+
+Tristram piensa que con el "sauce junto a las riberas de las aguas" se alude al Nerium oleander, la adelfa o laurel rosa. Dice: "Bordea el Alto Jordán, sumergiendo su ondulante copa roja en la espuma de los rápidos al pie del Hermón, y se nutre de los pantanos cenagosos del Bajo Jordán casi hasta Jericó... En el Arnón, el Jaboc y el Yarmuk forma un borde continuo. En muchos de los arroyos de Moab forma una pantalla completa que los rayos del sol nunca pueden penetrar para evaporar la preciosa humedad.

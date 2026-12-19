@@ -1,0 +1,33 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3326"><termino>Sebna</termino><texto>Joven tierno. "Mayordomo" sobre la casa en el reinado de Ezequías, es decir, intendente o gobernador del palacio. A causa de su orgullo fue destituido de su cargo, y Eliaquim fue promovido a él (Is 22:15-25). Parece haber sido el jefe del partido que favorecía una alianza con Egipto contra Asiria. Se conjetura que "Sebna el escriba", que fue uno de los que el rey envió a conferenciar con el embajador asirio (2 R 18:18, 26, 37; 19:2; Is 36:3, 11, 22; 37:2), era una persona distinta.</texto></e>
+
+<e id="3327"><termino>Sebuel</termino><texto>Cautivo de Dios. (1.) Uno de los descendientes de Gersón, que tenía a su cargo los tesoros del templo en tiempos de David (1 Cr 23:16; 26:24).
+
+(2.) Uno de los hijos de Hemán; uno de aquellos cuyo deber era "alzar el cuerno" en el servicio del templo (1 Cr 25:4, 5); llamado también Subael (v. 20).</texto></e>
+
+<e id="3328"><termino>Secanías</termino><texto>Uno íntimo con Jehová. (1.) Un sacerdote a quien le tocó la décima suerte cuando David dividió a los sacerdotes (1 Cr 24:11).
+
+(2.) Uno de los sacerdotes que fueron puestos "para dar a sus hermanos por turnos" la porción diaria (2 Cr 31:15).
+
+Secanías, ídem. (1.) Un sacerdote cuyos hijos se mencionan en 1 Cr 3:21, 22.
+
+(2.) Esd 8:5.
+
+(3.) Esd 10:2-4.
+
+(4.) El padre de Semaías, que reparó el muro de Jerusalén (Neh 3:29).
+
+(5.) El suegro de Tobías (Neh 6:18).
+
+(6.) Un sacerdote que volvió del cautiverio con Zorobabel (Neh 12:3; al margen, o Sebanía
+...
+por su pueblo (Sal 23:1, 2; 74:1; 77:20; Is 40:11; 53:6; Jn 10:1-5, 7-16).
+
+"Las ovejas de Palestina tienen la cabeza más larga que las nuestras, y tienen colas que van de 5 pulgadas de ancho en la parte más angosta a 15 pulgadas en la más ancha, con un peso proporcional, que generalmente oscila entre 10 y 14 libras, pero que a veces llega a 30 libras. Las colas son, en efecto, enormes masas de grasa" (Geikie, Holy Land, etc.). La cola era sin duda el "rump" [cola] al que tan frecuentemente se hace referencia en los sacrificios levíticos (Éx 29:22; Lv 3:9; 7:3; 9:19). La esquila de las ovejas era generalmente ocasión de gran fiesta (Gn 31:19; 38:12, 13; 1 S 25:4-8, 36; 2 S 13:23-28).</texto></e>
+
+<e id="3332"><termino>Redil</termino><texto>Recinto fuertemente cercado para la protección de las ovejas reunidas dentro de él (Nm 32:24; 1 Cr 17:7; Sal 50:9; 78:70). En Jn 10:16 la Versión Autorizada traduce por "fold" [redil] dos palabras griegas distintas, aule y poimne, la última de las cuales significa propiamente "rebaño", y así se traduce en la Versión Revisada. (Véanse también Mt 26:31; Lc 2:8; 1 Co 9:7.) (Véase [578]REDIL.)</texto></e>
+
+<e id="3333"><termino>Puerta de las Ovejas</termino><texto>Una de las puertas de Jerusalén mencionadas por Nehemías (3:1, 32; 12:39). Estaba en el muro oriental de la ciudad.</texto></e>
+
+<e id="3334"><termino>Mercado de las ovejas</termino><texto>Aparece solo en Jn 5:2 (al margen, y también en la Versión Revisada, "sheep-gate" [puerta de las

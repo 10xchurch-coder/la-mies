@@ -1,0 +1,33 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1985"><termino>Celos</termino><texto>Sospecha sobre la pureza de una esposa; una de las pasiones más fuertes (Nm 5:14; Pr 6:34; Cnt 8:6). También, un interés intenso por la honra o la prosperidad de otro (Sal 79:5; 1 Co 10:22; Zac 1:14).</texto></e>
+
+<e id="1986"><termino>Imagen del celo</termino><texto>Objeto idolátrico que Ezequiel vio en visión (Ez 8:3, 5). Estaba en el atrio de los sacerdotes, o atrio interior, del templo. Probablemente era la misma estatua de Astarté (2 R 21:7).</texto></e>
+
+<e id="1987"><termino>Ofrenda de celos</termino><texto>Nombre de la ofrenda que el marido debía llevar cuando acusaba a su esposa de adulterio (Nm 5:11-15).</texto></e>
+
+<e id="1988"><termino>Aguas de celos</termino><texto>Agua que debía beber la esposa sospechosa, para que el resultado probara su culpabilidad o su inocencia (Nm 5:12-17, 27). No tenemos registro de que esta forma de juicio se haya practicado realmente.</texto></e>
+
+<e id="1989"><termino>Jearim</termino><texto>Bosques. Monte en el límite de Judá (Jos 15:10).</texto></e>
+
+<e id="1990"><termino>Jebús</termino><texto>Hollado, o fortaleza, o "la colina sin agua". Nombre de la ciudad cananea que estaba sobre el monte Sion (Jos 15:8; 18:16, 28). En Jue 19:10 se la identifica con Jerusalén (véase), y en 1 Cr 11:4, 5 con la fortaleza o ciudad de David. Era un lugar de gran fortaleza natural, y su conquista fue una de las hazañas más brillantes de David (2 S 5:8).</texto></e>
+
+<e id="1991"><termino>Jebuseos</termino><te
+...
+ de los que repararon los muros de Jerusalén después del regreso de Babilonia (Neh 3:10).
+
+(3.) Que conoce a Jehová. Jefe de uno de los turnos de los sacerdotes (1 Cr 24:7).
+
+(4.) Sacerdote en Jerusalén después del exilio (1 Cr 9:10).</texto></e>
+
+<e id="1994"><termino>Jediael</termino><texto>Conocido por Dios. (1.) Uno de los hijos de Benjamín. Sus descendientes sumaban 17.200 guerreros (1 Cr 7:6, 10, 11).
+
+(2.) Un simrita, uno de los guardias personales de David (1 Cr 11:45). Probablemente es el mismo de 12:20.
+
+(3.) Un coreíta de la familia de Ebiasaf, y uno de los porteros del templo (1 Cr 26:2).</texto></e>
+
+<e id="1995"><termino>Jedidías</termino><texto>Amado por Jehová. Nombre que, por boca de Natán, el Señor le dio a Salomón al nacer, como señal del favor divino (2 S 12:25).</texto></e>
+
+<e id="1996"><termino>Jedutún</termino><texto>Más alabador; que alaba. Levita de la familia de Merari, y uno de los tres maestros de música que nombró David (1 Cr 16:41, 42; 25:1-6). En 2 Cr 35:15 se lo llama "vidente del rey". Sus descendientes aparecen como cantores y tañedores de instrumentos (Neh 11:17). Probablemente era la misma persona que Etán (1 Cr 15:17, 19). En los títulos de los Salmos 39, 62 y 77, las palabras "upon Jeduthun" ["a Jedutún"] probablemente indican un instrumento musical. También pueden indicar el estilo o la melodía que Jedutún inventó o introdujo, o que el salmo debía cantarlo su coro.</texto></e>
+
+<e id="1997"><termino>Jegar Sahaduta</termino><texto>Majano

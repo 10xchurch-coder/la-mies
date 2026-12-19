@@ -1,0 +1,22 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0739"><termino>Ganado</termino><texto>Abundaba en la Tierra Santa. Sus habitantes se dedicaban principalmente a su cría y cuidado (Dt 8:13; 12:21; 1 S 11:5; 12:3; Sal 144:14; Jer 3:24). Puede clasificarse así:
+
+(1.) Ganado vacuno. Muchos cientos de estos animales se consumían cada año en los sacrificios o se usaban como alimento. Las mejores manadas se encontraban en Basán, al otro lado del Jordán (Nm 32:4). También pastaban grandes manadas en las amplias y fértiles llanuras de Sarón. Se los uncía al arado (1 R 19:19) y se los empleaba para llevar cargas (1 Cr 12:40). Se los arreaba con una vara puntiaguda (Jue 3:31), o aguijada (véase).
+
+Según la ley mosaica, no se debía poner bozal en la boca del ganado que trabajaba en la era, para no impedirle comer del forraje que pisoteaba (Dt 25:4). Quien robaba un buey y lo vendía o lo mataba debía dar cinco en compensación (Éx 22:1); pero si se lo hallaba vivo en poder del que lo había robado, solo se le exigía restituir el doble (22:4). Si un buey se extraviaba, quien lo encontraba debía devolverlo a su dueño (23:4; Dt 22:1, 4). No se podía uncir juntos un buey y un asno para arar (Dt 22:10).
+
+(2.) Ganado menor. Después de las manadas de ganado vacuno, las ovejas constituían la posesión más importante de los habitantes de Palestina (Gn 12:16; 13:5; 26:14; 21:27; 29:2, 3). Se las menciona con frecuencia entre el botín tomado en la guerra (Nm 31:32; Jos 6:21; 1 S 14:32; 15:3). Muchos eran dueños de grandes rebaños (1 S 25:2; 2 
+...
+de Saúl (1 S 22:1, 2).
+
+La cueva de En-gadi (véase), hoy llamada Ain Jidy, es decir, la "Fuente del Cabrito", donde David cortó la orilla del manto de Saúl (24:4). Allí también halló refugio para sí y para sus seguidores, que eran unos 600 (23:29; 24:1). "Por todos lados la región está llena de cavernas que podían servir de escondite a David y a sus hombres, como hoy en día sirven a los forajidos".
+
+La cueva en que Abdías escondió a los profetas (1 R 18:4) estaba probablemente en el norte, pero no se la puede identificar.
+
+La cueva de Elías (1 R 19:9) y la "cleft" [hendidura] de Moisés en Horeb (Éx 33:22) no se pueden determinar.
+
+En tiempos de Gedeón, los israelitas se refugiaron de los madianitas en cuevas y cavernas, como las que abundaban en las regiones montañosas de Manasés (Jue 6:2).
+
+Las cuevas se usaban con frecuencia como viviendas (Nm 24:21; Cnt 2:14; Jer 49:16; Abd 1:3). "Las excavaciones de Deir Dubban, en el lado sur del uadi que conduce a Santa Hanneh, son probablemente las viviendas de los horeos", los antiguos habitantes de Idumea propiamente dicha. Los pozos o cavidades en las rocas también se usaban a veces como cárceles (Is 24:22; 51:14; Zac 9:11). Las que tenían nichos en sus costados se usaban como lugares de sepultura (Ez 32:23; Jn 11:38).</texto></e>
+<e id="0744"><termino>Cedro</termino><texto>(Heb. e'rez, gr. kedros, lat. cedrus), árbol mencionado con mucha frecuencia en las Escrituras. Era majestuoso (Ez 31:3-5), de ramas largas (Sal 80:10; 92:12; Ez

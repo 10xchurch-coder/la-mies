@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3720"><termino>Tribulación</termino><texto>Angustia o aflicción de cualquier clase (Dt 4:30; Mt 13:21; 2 Co 7:4). En Ro 2:9, "tribulación y angustia" son los sufrimientos penales que sobrevendrán a los impíos. En Mt 24:21, 29, la palabra denota las calamidades que habrían de acompañar la destrucción de Jerusalén.</texto></e>
+
+<e id="3721"><termino>Tributo</termino><texto>Impuesto que un rey imponía a sus súbditos (2 S 20:24; 1 R 4:6; Ro 13:6). En Mt 17:24-27, la palabra denota la contribución del templo (la "didracma", el "half-shekel" [medio siclo], según la traducción de la R.V. [Revised Version inglesa]), que debía pagar para el sostenimiento del templo todo judío mayor de veinte años (Éx 30:12; 2 R 12:4; 2 Cr 24:6, 9). No era un impuesto civil, sino religioso.
+
+En Mt 22:17, Mr 12:14 y Lc 20:22, la palabra puede interpretarse como el impuesto de capitación que los romanos imponían al pueblo judío. Sin embargo, puede considerarse legítimamente que denota cualquier impuesto impuesto por una potencia extranjera al pueblo de Israel. La "tribute money" [moneda del tributo] que le mostraron a nuestro Señor (Mt 22:19) era el denario, que llevaba la inscripción del César. Era el impuesto que todo judío pagaba a los romanos. (Véase [645]DENARIO.)</texto></e>
+
+<e id="3722"><termino>Trinidad</termino><texto>Palabra que no se encuentra en las Escrituras, pero que se usa para expresar la doctrina de la unidad de Dios subsistente en tres Personas distintas. Esta palabra deriva de
+...
+n impuesto civil, sino religioso.
+
+En Mt 22:17, Mr 12:14 y Lc 20:22, la palabra puede interpretarse como el impuesto de capitación que los romanos imponían al pueblo judío. Sin embargo, puede considerarse legítimamente que denota cualquier impuesto impuesto por una potencia extranjera al pueblo de Israel. La "tribute money" [moneda del tributo] que le mostraron a nuestro Señor (Mt 22:19) era el denario, que llevaba la inscripción del César. Era el impuesto que todo judío pagaba a los romanos. (Véase [645]DENARIO.)</texto></e>
+
+<e id="3722"><termino>Trinidad</termino><texto>Palabra que no se encuentra en las Escrituras, pero que se usa para expresar la doctrina de la unidad de Dios subsistente en tres Personas distintas. Esta palabra deriva del griego trias, usado por primera vez por Teófilo (168-183 d. C.), o del latín trinitas, usado por primera vez por Tertuliano (220 d. C.), para expresar esta doctrina. Las proposiciones que comprende la doctrina son estas: 1. Que Dios es uno, y que no hay más que un solo Dios (Dt 6:4; 1 R 8:60; Is 44:6; Mr 12:29, 32; Jn 10:30). 2. Que el Padre es una Persona divina distinta (hypostasis, subsistentia, persona, suppositum intellectuale), distinta del Hijo y del Espíritu Santo. 3. Que Jesucristo era verdaderamente Dios y, sin embargo, era una Persona distinta del Padre y del Espíritu Santo. 4. Que el Espíritu Santo también es una Persona divina distinta.</texto></e>
+
+<e id="3723"><termino>Troas</termino><texto>Ciudad de la costa de Misia, en

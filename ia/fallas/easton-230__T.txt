@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2778"><termino>Olivo</termino><texto>Se menciona con frecuencia en las Escrituras. La paloma del arca le llevó a Noé una rama de olivo (Gn 8:11). Se lo menciona entre los árboles más notables de Palestina, donde se cultivaba mucho antes de la época de los hebreos (Dt 6:11; 8:8). Aparece en la primera parábola del Antiguo Testamento, la de Jotam (Jue 9:9), se lo nombra entre las bendiciones de la "buena tierra" y es hoy en día el árbol característico por excelencia de Palestina. Los olivos más antiguos del país son los que están dentro del huerto de Getsemaní. Se lo usa como emblema de prosperidad, de belleza y de privilegio religioso (Sal 52:8; Jer 11:16; Os 14:6). De los dos "testigos" mencionados en Ap 11:4 se dice que son "los dos olivos [...] que están en pie delante del Dios de la tierra". (Comp. Zac 4:3, 11-14.)
+
+El "olivo silvestre por naturaleza" (Ro 11:24) es el retoño o esqueje del olivo bueno que, si no se injerta, crece hasta convertirse en un "olivo silvestre". En Ro 11:17 Pablo alude a la práctica de injertar retoños de olivo silvestre en un olivo "bueno" que se ha vuelto improductivo. Mediante este proceso, la savia del olivo bueno, al penetrar la rama que ha sido "graffed in" [injertada], la convierte en una rama buena, que da buenas aceitunas. Así los gentiles, que eran un "olivo silvestre" pero que ahora han sido injertados, dan fruto, pero solo por medio de la savia del árbol en el que fueron injertados. Este es un proceso "contra naturaleza" (11:24)
+...
+upó en sus días y en los días de su hijo, cuarenta años".</texto></e>
+
+<e id="2785"><termino>On</termino><texto>Luz; el sol (Gn 41:45, 50). Gran centro del culto al sol, llamada también Bet-semes (Jer 43:13) y Avén (Ez 30:17); estaba situada en la margen oriental del Nilo, a pocas millas al norte de Menfis, y cerca de El Cairo, hacia el nordeste. La Vulgata y la versión de los LXX tienen "Heliópolis" ("ciudad del sol") en lugar de On en Génesis y de Avén en Ezequiel. La "city of destruction" [ciudad de Heres] de la que habla Isaías (19:18, marg. "de Heres"; heb. Ir-ha-heres, que algunos mss. leen Ir-ha-heres, es decir, "ciudad del sol") puede ser el nombre dado a On, y la profecía sería que llegará el tiempo en que aquella ciudad conocida como la "ciudad del dios sol" se convertirá en la "ciudad de destrucción" del dios sol, es decir, cuando cese la idolatría y se establezca el culto al Dios verdadero.
+
+En la antigüedad esta ciudad estaba llena de obeliscos dedicados al sol. De ellos solo uno sigue en pie hoy. La "Aguja de Cleopatra" era uno de los que se alzaban en esta ciudad frente al templo de Tum, es decir, "el sol". Actualmente está erigida en el Thames Embankment, en Londres.
+
+"Fue en On donde José cortejó y conquistó a la morena Asenat, hija del sumo sacerdote de su gran templo". Era una famosa ciudad universitaria, y aquí Moisés adquirió su conocimiento de "toda la sabiduría de los egipcios".</texto></e>
+
+<e id="2786"><termino>Onán</termino><texto>Fuerte; segundo hij

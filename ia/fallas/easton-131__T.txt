@@ -1,0 +1,5 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1508"><termino>Cabra</termino><texto>(1.) Heb. ez, la cabra hembra (Gn 15:9; 30:35; 31:38). Esta palabra hebrea se usa también para el macho cabrío (Éx 12:5; Lv 4:23; Nm 28:15) y para designar un cabrito (Gn 38:17, 20). Por lo tanto, puede considerarse el nomb
+...
+<e id="1508"><termino>Cabra</termino><texto>(1.) Heb. ez, la cabra hembra (Gn 15:9; 30:35; 31:38). Esta palabra hebrea se usa también para el macho cabrío (Éx 12:5; Lv 4:23; Nm 28:15) y para designar un cabrito (Gn 38:17, 20). Por lo tanto, puede considerarse el nomb

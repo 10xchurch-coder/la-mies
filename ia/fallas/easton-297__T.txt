@@ -1,0 +1,22 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3596"><termino>Teil, árbol de</termino><texto>(nombre antiguo del tilo, la tilia), Is 6:13 ["roble"], el terebinto o árbol de la trementina, la Pistacia terebinthus de los botánicos. La palabra hebrea que se usa aquí (elah) se traduce "oak" ["encina"] (véase) en Gn 35:4; Jue 6:11, 19; Is 1:29, etc. En Is 61:3 se traduce en plural "trees" ["árboles"]; en Os 4:13, "elm" ["olmo"] (Revised Version inglesa, R.V.: "terebinto"). Os 4:13, "elm" ["olmo"] (R.V.: "terebinto"). En 1 S 17:2, 19 se toma como nombre propio, "Ela" (R.V., margen: "terebinto").
+
+"El terebinto de Mamre, o su sucesor directo, permaneció desde los días de Abraham hasta el siglo IV de la era cristiana, y en su lugar Constantino erigió una iglesia cristiana, cuyas ruinas aún se conservan".
+
+Este árbol "rara vez se ve en grupos o arboledas, nunca en bosques, sino que se alza aislado y como fantasmal en algún barranco pelado o en la ladera de una colina donde ninguna otra cosa sobresale por encima de los matorrales bajos" (Tristram).</texto></e>
+<e id="3597"><termino>Tekel</termino><texto>Pesado (Dn 5:27).</texto></e>
+<e id="3598"><termino>Tecoa</termino><texto>Asentamiento de tiendas; fijación, una ciudad de Judá, a unas 12 millas al sur de Jerusalén y visible desde la ciudad. De este lugar Joab hizo traer a una "wise woman" ["mujer astuta"], que fingió estar en gran aflicción y con habilidad le presentó su caso a David. Su discurso al rey tuvo la forma de un apólogo, semejante al de Natán (2 S 12:1-6). El pr
+...
+ue fingió estar en gran aflicción y con habilidad le presentó su caso a David. Su discurso al rey tuvo la forma de un apólogo, semejante al de Natán (2 S 12:1-6). El propósito de Joab era, mediante la intervención de esta mujer, inducir a David a hacer volver a Absalón a Jerusalén (2 S 14:2, 4, 9).
+
+Este fue también el lugar de nacimiento del profeta Amós (Am 1:1).
+
+Hoy es la aldea de Teku'a, en la cima de una colina entre ruinas, a 5 millas al sur de Belén y cerca de Bet-haquerem ("el monte de Herodes").</texto></e>
+<e id="3599"><termino>Tel-abib</termino><texto>Colina de grano, un lugar junto al río Quebar, donde residía Ezequiel (Ez 3:15). Se desconoce su ubicación.</texto></e>
+<e id="3600"><termino>Telaim</termino><texto>Corderos tiernos, lugar donde Saúl reunió a su ejército para pelear contra Amalec (1 S 15:4); probablemente el mismo que Telem (2).</texto></e>
+<e id="3601"><termino>Telasar</termino><texto>O Thelasar (Is 37:12; 2 R 19:12), provincia en el sudeste de Asiria, probablemente en Babilonia. Algunos la han identificado con Tel Afer, un lugar de Mesopotamia, a unas 30 millas de Sinjar.</texto></e>
+<e id="3602"><termino>Telem</termino><texto>Opresión. (1.) Un portero del templo en tiempos de Esdras (Esd 10:24).
+
+(2.) Una ciudad en el límite sur de Judá (Jos 15:24); probablemente la misma que Telaim.</texto></e>
+<e id="3603"><termino>Tel-harsa</termino><texto>Colina del bosque, un lugar de Babilonia del cual algunos judíos cautivos regresaron a Jerusalén (Esd 2:59

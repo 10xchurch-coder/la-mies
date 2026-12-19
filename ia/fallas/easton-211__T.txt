@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2552"><termino>Milo</termino><texto>(Heb. siempre con el artículo, "el" Milo). (1.) Probablemente el nombre cananeo de alguna fortificación, formada por muros rellenos de tierra y piedras, que protegía a Jerusalén por el norte como su defensa más exterior. En la LXX siempre se traduce Akra, es decir, "la ciudadela". Ya existía cuando David conquistó Jerusalén (2 S 5:9). David la extendió a derecha e izquierda y así completó la defensa de la ciudad. Fue reconstruida por Salomón (1 R 9:15, 24; 11:27) y reparada por Ezequías (2 Cr 32:5).
+
+(2.) En Jue 9:6, 20 es el nombre de un baluarte en Siquem, probablemente la "torre de Siquem" (9:46, 49).</texto></e>
+
+<e id="2553"><termino>"Mincing" [danzando]</termino><texto>(Heb. taphoph, Is 3:16), dar pasos cortos y rápidos de manera afectada. Lutero traduce la palabra por "menearse" o "contonearse", y así representa "el andar afectado de las mujeres coquetas".</texto></e>
+
+<e id="2554"><termino>Mina</termino><texto>El proceso de la minería se describe en Job 28:1-11. Moisés habla de la riqueza mineral de Palestina (Dt 8:9). La Versión Revisada (inglesa) traduce acertadamente Job 28:4 así: "Abre un pozo lejos de donde habitan los hombres; son olvidados del pie [que pasa]; cuelgan lejos de los hombres, se balancean de un lado a otro". Estas palabras ilustran las operaciones mineras de la antigüedad.</texto></e>
+
+<e id="2555"><termino>Ministro</termino><texto>El que sirve, a diferencia del amo. (1.) Heb. meshereth, que se aplica a qu
+...
+ivo de fuerzas físicas. En todas partes y siempre hay, por encima de todo lo demás, separada de ello y superior a ello, una voluntad personal infinita. Esa voluntad no anula las causas físicas, sino que las dirige y controla, y actúa con ellas o sin ellas". Dios ordinariamente cumple su propósito por medio de causas segundas. Pero también tiene el poder de cumplirlo inmediatamente, sin la intervención de causas segundas, es decir, de irrumpir en el orden fijo y así obrar milagros. Así afirmamos la posibilidad de los milagros: la posibilidad de que una mano superior intervenga para controlar o invertir los movimientos ordinarios de la naturaleza.
+
+En el Nuevo Testamento se usan principalmente estas cuatro palabras griegas para designar los milagros:
+
+(1.) Semeion, "señal", es decir, una evidencia de una comisión divina y una confirmación de un mensaje divino (Mt 12:38, 39; 16:1, 4; Mr 8:11; Lc 11:16; 23:8; Jn 2:11, 18, 23; Hch 6:8, etc.). Es una muestra de la presencia y la obra de Dios, el sello de un poder superior.
+
+(2.) Terata, "prodigios": sucesos que causan asombro, portentos que producen admiración en quien los contempla (Hch 2:19).
+
+(3.) Dunameis, "obras poderosas": obras de poder sobrehumano (Hch 2:22; Ro 15:19; 2 Ts 2:9), de un poder nuevo y superior.
+
+(4.) Erga, "obras": las obras de Aquel que es "maravilloso en obrar" (Jn 5:20, 36).
+
+Los milagros son sellos de una misión divina. Los escritores sagrados apelaban a ellos como pruebas de que eran mensajeros de Dios. N

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2427"><termino>María</termino><texto>En hebreo, Miriam. (1.) La esposa de José, la madre de Jesús, llamada la "Virgen María", aunque nunca se la designa así en las Escrituras (Mt 2:11; Hch 1:14). Poco se sabe de su historia personal. Su genealogía se da en Lc 3. Era de la tribu de Judá y del linaje de David (Sal 132:11; Lc 1:32). Estaba emparentada por matrimonio con Elisabet, que era del linaje de Aarón (Lc 1:36).
+
+Mientras residía en Nazaret con sus padres, antes de llegar a ser la esposa de José, el ángel Gabriel le anunció que ella sería la madre del Mesías prometido (Lc 1:35). Después de esto fue a visitar a su prima Elisabet, que vivía con su esposo Zacarías (probablemente en Juta, Jos 15:55; 21:16, en las inmediaciones de Maón), a una distancia considerable de Nazaret, unas 100 millas. Inmediatamente al entrar en la casa, Elisabet la saludó como la madre de su Señor, y entonces ella prorrumpió enseguida en su himno de acción de gracias (Lc 1:46-56; cf. 1 S 2:1-10). Al cabo de tres meses María regresó a Nazaret, a su propia casa. José fue informado de manera sobrenatural (Mt 1:18-25) de su condición, y la llevó a su propia casa. Poco después, el decreto de Augusto (Lc 2:1) exigió que se dirigieran a Belén (Mi 5:2), a unas 80 o 90 millas de Nazaret; y mientras estaban allí buscaron refugio en el mesón o khan destinado a los forasteros (Lc 2:6, 7). Pero como el mesón estaba lleno, María tuvo que retirarse a un lugar entre el ganado, y allí dio a luz a su hijo, a qu
+...
+anto que inculca alguna lección de sabiduría o de piedad, un canto didáctico. En Sal 47:7 se traduce, en la Versión Autorizada, "with understanding" [con inteligencia]; en la Versión Revisada, al margen, "in a skilful psalm" [en un salmo hábil].</texto></e>
+
+<e id="2429"><termino>Mas</termino><texto>(= Mesec, 1 Cr 1:17), uno de los cuatro hijos de Aram, y nombre de una tribu descendiente de él (Gn 10:23) que habitaba probablemente alguna parte de Mesopotamia. Algunos han supuesto que eran los habitantes del monte Masio, el actual Karja Baghlar, que forma parte de la cordillera del Tauro.</texto></e>
+
+<e id="2430"><termino>Masal</termino><texto>Súplica; una ciudad levítica en la tribu de Aser (1 Cr 6:74); llamada Miseal (Jos 21:30).</texto></e>
+
+<e id="2431"><termino>Albañil</termino><texto>Artífice que trabaja la piedra. Los tirios parecen haber sido especialmente hábiles en la arquitectura (1 R 5:17, 18; 2 S 5:11). Sin duda los hebreos aprendieron este arte en Egipto (Éx 1:11, 14), donde todavía hoy las ruinas de templos y palacios llenan de asombro al viajero.</texto></e>
+
+<e id="2432"><termino>Masreca</termino><texto>Viña de vides nobles; un lugar de Idumea, lugar natal de Samla, uno de los reyes edomitas (Gn 36:36; 1 Cr 1:47).</texto></e>
+
+<e id="2433"><termino>Masa</termino><texto>Elevación, don; uno de los hijos de Ismael, fundador de una tribu árabe (Gn 25:14); una tribu nómada que habitaba el desierto de Arabia hacia Babilonia.</texto></e>
+
+<e id="2434"><termino>Masah

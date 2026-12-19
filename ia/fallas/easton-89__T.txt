@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1062"><termino>Dotán</termino><texto>Dos pozos. Fue un célebre lugar de pastoreo donde José halló a sus hermanos apacentando sus rebaños. Allí, a sugerencia de Judá, lo vendieron a los mercaderes ismaelitas (Gn 37:17). Se lo menciona en monumentos del año 1600 a. C.
+
+Fue la residencia de Eliseo (2 R 6:13) y el escenario de una notable visión de carros y caballos de fuego que rodeaban el monte sobre el cual estaba la ciudad. Se la identifica con la moderna Tell-Dothan, en el lado sur de la llanura de Jezreel, a unas 12 millas al norte de Samaria, entre las colinas de Gilboa. Los «dos pozos» todavía existen, y uno de ellos lleva el nombre de «pozo de José» (Jubb Yusuf).</texto></e>
+
+<e id="1063"><termino>Masa</termino><texto>(batsek, que significa «hinchazón», es decir, en fermentación). Los israelitas sacaron de Egipto en sus artesas la masa que habían preparado para cocer (Éx 12:34, 39). En el proceso de cocción, la masa debía darse vuelta (Os 7:8).</texto></e>
+
+<e id="1064"><termino>Paloma</termino><texto>En estado silvestre, las palomas generalmente hacen sus nidos en las hendiduras de las peñas, pero cuando están domesticadas se les preparan «palomares» (Cnt 2:14; Jer 48:28; Is 60:8). La paloma se colocaba en los estandartes de los asirios y babilonios, según se supone, en honor de Semíramis (Jer 25:38; Vulgata: «furor de la paloma»; comp. Jer 46:16; 50:16). Las palomas y las tórtolas eran las únicas aves que podían ofrecerse en sacrificio, ya que eran limpias según
+...
+ninim) la Authorized Version traduce «whales» [grandes monstruos marinos], y la Revised Version «sea monsters». En Éx 7:9 se traduce «serpent» [culebra]. Se usa en sentido figurado en Sal 74:13; Ez 29:3.
+
+En el Nuevo Testamento la palabra «dragón» se encuentra solo en Ap 12:3, 4, 7, 9, 16, 17, etc., y allí se usa metafóricamente para referirse a «Satanás». (Véase [162]BALLENA).</texto></e>
+
+<e id="1068"><termino>Fuente del Dragón</termino><texto>(Neh 2:13), que algunos suponen idéntica al estanque de Gihón.</texto></e>
+
+<e id="1069"><termino>Dracma</termino><texto>La Authorized Version entendió que la palabra adarkonim (1 Cr 29:7; Esd 8:27), y la palabra similar darkomnim (Esd 2:69; Neh 7:70), equivalían a la moneda griega de plata llamada dracma. Pero la Revised Version la considera, con razón, como el griego dareikos, una moneda persa de oro (el dárico) con un valor de alrededor de 1 libra y 2 chelines, acuñada por primera vez por Darío, hijo de Histaspes, y que siguió circulando en Asia occidental mucho después de la caída del Imperio persa. (Véase [163]DÁRICO).</texto></e>
+
+<e id="1070"><termino>Letrina</termino><texto>«Draught-house» [letrinas] (2 R 10:27). Jehú ordenó que se destruyera el templo de Baal y que el lugar se convirtiera para el vil uso de recibir desperdicios o excrementos. (Comp. Mt 15:17).</texto></e>
+
+<e id="1071"><termino>Aguador</termino><texto>«Drawer of water» [el que saca agua; aguador] (Dt 29:11; Jos 9:21, 23), un oficio servil al que fueron conden

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0964"><termino>Damasco</termino><texto>Actividad. La más antigua de las ciudades orientales; capital de Siria (Is 7:8; 17:3). Está situada a unas 133 millas al norte de Jerusalén. Su nombre moderno es Esh-Sham, es decir, "el Oriente".
+
+Se dice que su ubicación es la más hermosa de toda Asia occidental. Figura entre las conquistas del rey egipcio Tutmosis III (1500 a.C.) y en las tablillas de Amarna (1400 a.C.).
+
+Las Escrituras la mencionan por primera vez en relación con la victoria de Abraham sobre los reyes confederados bajo Quedorlaomer (Gn 14:15). Era la ciudad natal del mayordomo de Abraham (15:2). No vuelve a mencionarse hasta el tiempo de David, cuando "vinieron los sirios de Damasco para dar ayuda a Hadad-ezer" (véase), 2 S 8:5; 1 Cr 18:5. Durante el reinado de Salomón, Rezón se puso al frente de una banda que se rebeló contra Hadad-ezer (1 R 11:23). Se fueron a Damasco, se establecieron allí e hicieron rey a su caudillo. Hubo una larga guerra, con resultados variables, entre los israelitas y los sirios, que más tarde se aliaron con Israel contra Judá (2 R 15:37).
+
+Finalmente los asirios sometieron a los sirios: tomaron y destruyeron la ciudad de Damasco y llevaron cautivos a sus habitantes a Asiria (2 R 16:7-9; comp. Is 7:8). Así se cumplió la profecía (Is 17:1; Am 1:4; Jer 49:24). El reino de Siria siguió siendo una provincia de Asiria hasta que los medos tomaron Nínive (625 a.C.), y entonces pasó a manos de los conquistadores. Después de atravesar diversas v
+...
+a y cambiaron el nombre de la ciudad conquistada por el de Dan (Jos 19:47). Esta nueva ciudad de Dan se convirtió en su nuevo hogar y solía citarse como el límite norte de Palestina. La longitud del país llegó a expresarse con la frase "desde Dan hasta Beerseba", es decir, unas 144 millas.
+
+"Pero, como Lot ante una tentación semejante, parecen haber sucumbido a las malas influencias que los rodeaban y haber caído en un estado de semipaganismo del que nunca salieron. Los montículos de ruinas que señalan el sitio de la ciudad muestran que esta abarcaba una considerable extensión de terreno. Pero no queda registro de ninguna acción noble realizada por la tribu degenerada. Su nombre desaparece del registro del Israel natural y espiritual." Manning, Those Holy Fields.
+
+Esta antigua ciudad fronteriza se llamaba originalmente Lais. Su nombre moderno es Tell el-Kady, "Colina del Juez". Se encuentra a unas cuatro millas al sur de Cesarea de Filipo, en medio de una región de extraordinaria riqueza y belleza.
+
+(2.) Este nombre aparece en Ez 27:19 en la Authorized Version. Sin embargo, las palabras "Dan also" [Asimismo Dan] deberían ser simplemente, como en la Revised Version, "Vedan", una ciudad árabe de la que se llevaban a Tiro diversas clases de mercancías. Algunos suponen que se trataba de la ciudad de Adén, en Arabia. (Véase [142]MAHANE-DAN.)</texto></e>
+
+<e id="0967"><termino>Danza</termino><texto>"Dance" [danza] se encuentra en Jue 21:21, 23; Sal 30:11; 149:3; 150:4; Jer 31:4, 13

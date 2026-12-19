@@ -1,0 +1,27 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0012"><termino>Abdón</termino><texto>Servil. (1.) Hijo de Hilel, piratonita, décimo juez de Israel (Jue 12:13-15). Probablemente es el Bedán de 1 S 12:11.
+
+(2.) El primogénito de Gabaón, de la tribu de Benjamín (1 Cr 8:30; 9:36).
+
+(3.) Hijo de Micaía, uno de los que Josías envió a la profetisa Hulda para averiguar por medio de ella el significado del libro de la ley recientemente descubierto (2 Cr 34:20). En 2 R 22:12 se lo llama Acbor.
+
+(4.) Uno de los «hijos» de Sasac (1 Cr 8:23).
+
+Este es también el nombre de una ciudad levítica de los gersonitas, en la tribu de Aser (Jos 21:30; 1 Cr 6:74). Las ruinas de Abdeh, unas 8 millas al noreste de Aco, probablemente señalan su ubicación.</texto></e>
+
+<e id="0013"><termino>Abed-nego</termino><texto>Siervo de Nego (= Nebo), nombre caldeo que se le dio a Azarías, uno de los tres compañeros de Daniel (Dn 2:49). Junto con Sadrac y Mesac, fue librado del horno de fuego ardiendo (3:12-30).</texto></e>
+
+<e id="0014"><termino>Abel</termino><texto>(Heb. Hebhel), aliento, o vanidad; segundo hijo de Adán y Eva. Fue muerto por su hermano Caín (Gn 4:1-16). Guiados por la instrucción de su padre, los dos hermanos fueron educados en el deber de adorar a Dios. «Andando el tiempo» (marg. «al cabo de los días», es decir, en el día de reposo) cada uno de ellos ofreció a Dios de las primicias de su trabajo. Caín, como labrador, ofreció de los frutos de la tierra; Abel, como pastor, de los primogénitos de sus ovejas. «Y miró Jehová con agrado a A
+...
+de el Wady el-Maleh desemboca en el valle del Jordán, «la rica tierra de praderas que se extiende unas 4 millas al sur de Bet-seán; húmeda y exuberante». Aquí encontró Elías a Eliseo arando, a su regreso de Horeb subiendo por el valle del Jordán (1 R 19:16). Hoy se llama Ain Helweh.</texto></e>
+
+<e id="0018"><termino>Abel-mizraim</termino><texto>Pradera de Egipto, o llanto de Egipto, lugar situado «al otro lado», es decir, al oeste del Jordán, en la «era de Atad». Aquí los egipcios hicieron duelo por Jacob durante setenta días (Gn 50:4-11). Se desconoce su ubicación.</texto></e>
+
+<e id="0019"><termino>Abel-sitim</termino><texto>Pradera de las acacias, frecuentemente llamada simplemente «Sitim» (Nm 25:1; Jos 2:1; Mi 6:5), lugar situado al este del Jordán, en la llanura de Moab, casi frente a Jericó. Fue el cuadragésimo segundo campamento de los israelitas, su último lugar de descanso antes de cruzar el Jordán (Nm 33:49; 22:1; 26:3; 31:12; comp. 25:1; 31:16).</texto></e>
+
+<e id="0020"><termino>Abez</termino><texto>Estaño, o blanco, ciudad de la tribu de Isacar (Jos 19:20), al norte de la llanura de Esdraelón. Probablemente se identifica con las ruinas de el-Beida.</texto></e>
+
+<e id="0021"><termino>Abía</termino><texto>Mi padre es el Señor; forma griega de Abías, o Abiam (Mt 1:7), en lugar de Abías (1 Cr 7:8). En Lc 1:5, el nombre se refiere al jefe de la octava de las veinticuatro clases en que David dividió a los sacerdotes (1 Cr 24:10).</texto></e>
+
+<e id="0022"><termino>Abi

@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1698"><termino>Corazón</termino><texto>Según la Biblia, el corazón es el centro no solo de la actividad espiritual, sino de todas las operaciones de la vida humana. "Corazón" y "alma" se usan a menudo de manera intercambiable (Dt 6:5; 26:16; comp. Mt 22:37; Mr 12:30, 33), pero por lo general no es así.
+
+El corazón es el "hogar de la vida personal", y por eso a un hombre se lo califica, según su corazón, de sabio (1 R 3:12, etc.), puro (Sal 24:4; Mt 5:8, etc.), recto y justo (Gn 20:5, 6; Sal 11:2; 78:72), piadoso y bueno (Lc 8:15), etc. En estos pasajes y otros semejantes, la palabra "alma" no podría sustituir a "corazón".
+
+El corazón es también la sede de la conciencia (Ro 2:15). Es por naturaleza malo (Gn 8:21), y por eso contamina toda la vida y el carácter (Mt 12:34; 15:18; comp. Ec 8:11; Sal 73:7). Por lo tanto, el corazón debe ser cambiado, regenerado (Ez 36:26; 11:19; Sal 51:10-14), antes de que un hombre pueda obedecer a Dios de buena voluntad.
+
+El proceso de la salvación comienza en el corazón por la recepción creyente del testimonio de Dios, mientras que el rechazo de ese testimonio endurece el corazón (Sal 95:8; Pr 28:14; 2 Cr 36:13). "La dureza de corazón se evidencia por una visión liviana del pecado; un reconocimiento y una confesión parciales de él; orgullo y engreimiento; ingratitud; indiferencia hacia la palabra y las ordenanzas de Dios; desatención a las providencias divinas; el sofocar las convicciones de la conciencia; el rehuir la reprensión; la pre
+...
+n hombre pueda obedecer a Dios de buena voluntad.
+
+El proceso de la salvación comienza en el corazón por la recepción creyente del testimonio de Dios, mientras que el rechazo de ese testimonio endurece el corazón (Sal 95:8; Pr 28:14; 2 Cr 36:13). "La dureza de corazón se evidencia por una visión liviana del pecado; un reconocimiento y una confesión parciales de él; orgullo y engreimiento; ingratitud; indiferencia hacia la palabra y las ordenanzas de Dios; desatención a las providencias divinas; el sofocar las convicciones de la conciencia; el rehuir la reprensión; la presunción, y una ignorancia general de las cosas divinas".</texto></e>
+
+<e id="1699"><termino>Brasero</termino><texto>Heb. ah (Jer 36:22, 23; Revised Version, "brazier" [brasero]), que significa una vasija grande semejante a un brasero, un horno portátil en el que se mantenía el fuego en la habitación de invierno del rey.
+
+Heb. kiyor (Zac 12:6; Revised Version, "pan" [brasero]), una paila para el fuego.
+
+Heb. moqed (Sal 102:3; Revised Version, "fire-brand" [tizón]), propiamente un haz de leña.
+
+Heb. yaqud (Is 30:14), una masa ardiente sobre un hogar.</texto></e>
+
+<e id="1700"><termino>Asno</termino><texto>Heb. hamor (Gn 12:16), la designación general del asno usado para llevar cargas (Gn 42:26) y para arar (Is 30:24). Se lo describe en Gn 49:14 y 2 S 19:26. (Véase [263]ASNO.)</texto></e>
+
+<e id="1701"><termino>Retama</termino><texto>Heb. arar (Jer 17:6; 48:6), una especie de enebro que los árabes llaman con el m

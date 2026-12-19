@@ -1,0 +1,18 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1087"><termino>Zampoña</termino><texto>(Heb. sumphoniah), instrumento musical mencionado en Dn 3:5, 15, junto con los otros instrumentos allí nombrados, que se tocaban delante de la estatua de oro. No era un instrumento judío. En el margen de la Revised Version [versión revisada inglesa] se lo llama "gaita". Lutero lo tradujo "laúd", y Grocio "trompeta curva". Es probable que lo haya introducido en Babilonia algún músico griego o de Asia occidental. Algunos comentaristas rabínicos lo traducen "órgano", el conocido instrumento compuesto por una serie de tubos; otros, "lira". La interpretación más probable es que se tratara de una gaita semejante a la zampoña del sur de Europa.</texto></e>
+<e id="1088"><termino>Duma</termino><texto>Silencio (comp. Sal 94:17). El cuarto hijo de Ismael; también la tribu que descendió de él; y, por lo tanto, también la región de Arabia que esta habitó (Gn 25:14; 1 Cr 1:30).
+
+Hubo también una ciudad con este nombre en Judá (Jos 15:52), que ha sido identificada con ed-Domeh, unas 10 millas al suroeste de Hebrón. El lugar mencionado en la "burden" [profecía] del profeta Isaías (21:11) es Edom o Idumea.</texto></e>
+<e id="1089"><termino>Mudo</termino><texto>Por enfermedad natural (Éx 4:11); por no saber qué decir (Pr 31:8); por no querer hablar (Sal 39:9; Lv 10:3). Cristo devolvió repetidas veces el uso del habla a los mudos (Mt 9:32, 33; Lc 11:14; Mt 12:22).</texto></e>
+<e id="1090"><termino>Estiércol</termino><texto>(1.) Se usaba como abono (
+...
+castigo por haberlo abandonado, una lluvia de "polvo y ceniza" (Dt 28:24).
+
+Echarse polvo sobre la cabeza era señal de duelo (Jos 7:6); y sentarse en el polvo, de aflicción extrema (Is 47:1). "Polvo" se usa para designar el sepulcro (Job 7:21). "Sacudir el polvo de los pies" contra alguien es renunciar a todo trato futuro con esa persona (Mt 10:14; Hch 13:51). "Lamer el polvo" es señal de sumisión abyecta (Sal 72:9); y arrojarle polvo a alguien es señal de aborrecimiento (2 S 16:13; comp. Hch 22:23).</texto></e>
+<e id="1096"><termino>Enano</termino><texto>Persona flaca o demacrada (Lv 21:20).</texto></e>
+<e id="1097"><termino>Morar</termino><texto>En los tiempos primitivos, las tiendas eran la vivienda común de los hombres. Después se construyeron casas, cuyas paredes eran con frecuencia de barro (Job 24:16; Mt 6:19, 20) o de ladrillos secados al sol.
+
+Dios "habita en luz" (1 Ti 6:16; 1 Jn 1:7), en el cielo (Sal 123:1), en su iglesia (Sal 9:11; 1 Jn 4:12). Cristo moró en la tierra en los días de su humillación (Jn 1:14). Ahora mora en el corazón de su pueblo (Ef 3:17-19). El Espíritu Santo mora en los creyentes (1 Co 3:16; 2 Ti 1:14). Se nos exhorta a que "la palabra de Dios more en abundancia en nosotros" (Col 3:16; Sal 119:11).
+
+"Dwell deep" [habitad en lugares profundos] aparece solamente en Jer 49:8, y alude a la costumbre de buscar refugio frente a un peligro inminente retirándose a los recovecos de las rocas y las cavernas, o a lugares apartados del desierto.</texto></e

@@ -1,0 +1,37 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0655"><termino>Rumor</termino><texto>Un rumor o noticia (Jer 10:22, Versión Revisada: "rumour" [rumor]; Nah 3:19).</texto></e>
+
+<e id="0656"><termino>Cubo</termino><texto>Recipiente para sacar agua (Is 40:15). Se usa en sentido figurado, probablemente para referirse a una descendencia numerosa (Nm 24:7).</texto></e>
+
+<e id="0657"><termino>Broquel</termino><texto>(1.) Un escudo portátil (2 S 22:31; 1 Cr 5:18).
+
+(2.) Un escudo que rodea a la persona, es decir, la rodela o escudo redondo. Se usa una vez en sentido figurado (Sal 91:4).
+
+(3.) Un escudo grande que protege todo el cuerpo (Sal 35:2; Ez 23:24; 26:8).
+
+(4.) Una lanza o pica. En la Versión Autorizada se traduce impropiamente "buckler" [pavés] (1 Cr 12:8), pero la Versión Revisada lo traduce correctamente "spear" [lanza].
+
+El cuero de los escudos debía aceitarse (2 S 1:21; Is 21:5) para que la humedad no lo dañara. También se usaban escudos de cobre (= "brass" [bronce]) (1 S 17:6; 1 R 14:27). Los que se mencionan en 1 R 10:16, etc.; 14:26, probablemente eran de metal macizo.
+
+Los escudos que David había tomado de sus enemigos se colgaban en el templo como recuerdo (2 R 11:10). (Véase [81]ARMADURA, [82]ESCUDO.)</texto></e>
+
+<e id="0658"><termino>Construcción</termino><texto>Entre los judíos, la construcción se adaptaba al clima y a las condiciones del país. Probablemente adoptaron para sus viviendas el tipo de arquitectura que ya encontraron al entrar en Canaán (Dt 6:10; Nm 13:19). Artífices fenicios (2 S 5:11; 1 R
+...
+><termino>Rumor</termino><texto>Un rumor o noticia (Jer 10:22, Versión Revisada: "rumour" [rumor]; Nah 3:19).</texto></e>
+
+<e id="0656"><termino>Cubo</termino><texto>Recipiente para sacar agua (Is 40:15). Se usa en sentido figurado, probablemente para referirse a una descendencia numerosa (Nm 24:7).</texto></e>
+
+<e id="0657"><termino>Broquel</termino><texto>(1.) Un escudo portátil (2 S 22:31; 1 Cr 5:18).
+
+(2.) Un escudo que rodea a la persona, es decir, la rodela o escudo redondo. Se usa una vez en sentido figurado (Sal 91:4).
+
+(3.) Un escudo grande que protege todo el cuerpo (Sal 35:2; Ez 23:24; 26:8).
+
+(4.) Una lanza o pica. En la Versión Autorizada se traduce impropiamente "buckler" [pavés] (1 Cr 12:8), pero la Versión Revisada lo traduce correctamente "spear" [lanza].
+
+El cuero de los escudos debía aceitarse (2 S 1:21; Is 21:5) para que la humedad no lo dañara. También se usaban escudos de cobre (= "brass" [bronce]) (1 S 17:6; 1 R 14:27). Los que se mencionan en 1 R 10:16, etc.; 14:26, probablemente eran de metal macizo.
+
+Los escudos que David había tomado de sus enemigos se colgaban en el templo como recuerdo (2 R 11:10). (Véase [81]ARMADURA, [82]ESCUDO.)</texto></e>
+
+<e id="0658"><termino>Construcción</termino><texto>Entre los judíos, la construcción se adaptaba al clima y a las condiciones del país. Probablemente adoptaron para sus viviendas el tipo de arquitectura que ya encontraron al entrar en Canaán (Dt 6:10; Nm 13:19). Artífices fenicios (2 S 5:11; 1 R 5:6, 18) ay

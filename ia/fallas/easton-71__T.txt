@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0900"><termino>Corintios, Primera Epístola a los</termino><texto>Fue escrita desde Éfeso (1 Co 16:8), alrededor del tiempo de la Pascua, en el tercer año de la estadía del apóstol allí (Hch 19:10; 20:31), cuando se había propuesto visitar Macedonia y luego regresar a Corinto (probablemente en el año 57 d.C.).
+
+Sin embargo, las noticias que le llegaron desde Corinto frustraron su plan. Se había enterado de los abusos y contiendas que habían surgido entre ellos: primero por Apolos (Hch 19:1), luego por una carta que le habían escrito sobre el asunto, y también por algunos de "los de Cloé", y por Estéfanas y sus dos amigos, que lo habían visitado (1 Co 1:11; 16:17). Entonces Pablo escribió esta carta para frenar el espíritu de división y corregir las opiniones erróneas que habían surgido entre ellos, y para remediar los muchos abusos y prácticas desordenadas que predominaban. Probablemente Tito y un hermano cuyo nombre no se menciona llevaron la carta (2 Co 2:13; 8:6, 16-18).
+
+La epístola puede dividirse en cuatro partes:
+
+(1.) El apóstol trata el tema de las lamentables divisiones y luchas partidarias que habían surgido entre ellos (1 Co 1-4).
+
+(2.) Luego aborda ciertos casos de inmoralidad que se habían vuelto notorios entre ellos. Al parecer, habían despreciado los principios más elementales de la moral (5; 6).
+
+(3.) En la tercera parte analiza diversas cuestiones de doctrina y de ética cristiana, en respuesta a ciertas comunicaciones que ellos le habían enviado. En es
+...
+ismo grupo familiar que el pelícano. Es un ave que "se zambulle" y es común en las costas y en los mares interiores de Palestina. Algunos piensan que la palabra hebrea debería traducirse "alcatraz" (Sula bassana, el "solan goose"); otros, que se trata del "charrán" o "golondrina de mar", que también frecuenta las costas de Palestina, así como el mar de Galilea y el valle del Jordán, durante varios meses del año. Pero no hay razón para apartarse de la traducción habitual.
+
+En Is 34:11 y Sof 2:14 (aunque en la Versión Revisada inglesa se traduce "pelícano"), la palabra hebrea traducida "cormorant" [pelícano] es ka'ath. En Sal 102:6 se traduce "pelícano" (véase). La palabra significa literalmente "el que vomita", y el pelícano recibe ese nombre porque vomita las conchas y otras cosas que ha tragado con voracidad. (Véase [127]PELÍCANO.)</texto></e>
+
+<e id="0903"><termino>Grano, trigo</termino><texto>La palabra traducida "corn" [trigo, grano] (dagan) en Gn 27:28, 37; Nm 18:27; Dt 28:51; Lm 2:12 es un término general que abarca todos los productos que solemos designar con las palabras trigo, grano, semillas, arvejas y habas. A esto corresponde el uso de la palabra en Jn 12:24.
+
+En Gn 41:35, 49; Pr 11:26; Jl 2:24 ("wheat" [trigo]), la palabra así traducida (bar, es decir, "aventado") designa el grano limpio de paja. A esto corresponde el uso de la palabra en el Nuevo Testamento (Mt 3:12; Lc 3:17; Hch 7:12). En Sal 65:13 significa "grano en crecimiento".
+
+En Gn 42:1, 2, 19; Jos 9:14;

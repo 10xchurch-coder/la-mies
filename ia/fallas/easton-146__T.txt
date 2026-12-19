@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1764"><termino>Herodes el Grande</termino><texto>(Mt 2:1-22; Lc 1:5; Hch 23:35), hijo de Antípatro, un idumeo, y de Cipros, una árabe de noble linaje. En el año 47 a.C., Julio César nombró procurador de Judea a Antípatro, un "astuto idumeo", quien dividió sus territorios entre sus cuatro hijos. A Herodes le tocó Galilea. Más tarde Marco Antonio lo nombró tetrarca de Judea (40 a.C.), y el senado romano lo nombró además rey de Judea.
+
+Era de carácter severo y cruel. "Era brutal y ajeno a toda humanidad." Alarmado por la noticia de uno "que ha nacido rey de los judíos", mandó "matar a todos los niños menores de dos años que había en Belén y en todos sus alrededores" (Mt 2:16). Era amante del esplendor y gastó grandes sumas en reconstruir y embellecer las ciudades de su imperio. Reconstruyó la ciudad de Cesarea (véase), sobre la costa, y también la ciudad de Samaria (véase), a la que llamó Sebaste en honor de Augusto. Restauró el templo en ruinas de Jerusalén. La obra comenzó en el año 20 a.C., pero no se terminó sino hasta después de la muerte de Herodes, probablemente no antes del año 50 d.C. (Jn 2:20). Tras un reinado turbulento de treinta y siete años, murió en Jericó en medio de grandes agonías, tanto del cuerpo como de la mente, en el año 4 a.C. Según la cronología común, es el año en que nació Jesús.
+
+Después de su muerte, su reino se dividió entre tres de sus hijos. Felipe recibió la tierra al oriente del Jordán, entre Cesarea de Filipo y Betábara. Antipas recibió 
+...
+pués, fue asesinado por sus hijos Adramelec y Sarezer (2 R 19:37). (Véase [275]SENAQUERIB.)
+
+El relato de la enfermedad de Ezequías y de su curación milagrosa se encuentra en 2 R 20:1, 2 Cr 32:24 e Is 38:1. Diversos embajadores vinieron a felicitarlo por su recuperación, entre ellos Merodac-baladán, virrey de Babilonia (2 Cr 32:23; 2 R 20:12). Terminó sus días en paz y prosperidad, y lo sucedió su hijo Manasés. Fue sepultado "en el lugar más prominente de los sepulcros de los hijos de David" (2 Cr 32:27-33). "Ni después ni antes de él hubo otro como él entre todos los reyes de Judá" (2 R 18:5). (Véase [276]ISAÍAS.)</texto></e>
+
+<e id="1771"><termino>Hezión</termino><texto>Visión. Padre de Tabrimón y abuelo de Ben-adad, rey de Siria (1 R 15:18).</texto></e>
+
+<e id="1772"><termino>Hezir</termino><texto>Cerdo, o fuerte. (1.) Jefe del decimoséptimo turno de los sacerdotes (1 Cr 24:15). (2.) Neh 10:20, uno de los que firmaron el pacto de Nehemías.</texto></e>
+
+<e id="1773"><termino>Hezro</termino><texto>Carmelita, uno de los guerreros de David (1 Cr 11:37).</texto></e>
+
+<e id="1774"><termino>Hezrón</termino><texto>Cercado. (1.) Uno de los hijos de Rubén (Gn 46:9; Éx 6:14). (2.) El mayor de los dos hijos de Fares (Gn 46:12). (3.) Llanura en el sur de Judá, al occidente de Cades-barnea (Jos 15:3).</texto></e>
+
+<e id="1775"><termino>Hidai</termino><texto>Regocijo de Jehová. Uno de los treinta y siete guardias de David (2 S 23:30).</texto></e>
+
+<e id="1776"><termino>Hidekel</termino><

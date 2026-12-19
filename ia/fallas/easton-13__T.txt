@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0145"><termino>Ahío</termino><texto>Fraternal. (1.) Uno de los hijos de Bería (1 Cr 8:14).
+
+(2.) Uno de los hijos de Jehiel el gabaonita (1 Cr 8:31; 9:37).
+
+(3.) Uno de los hijos de Abinadab el levita. Mientras Uza iba al lado del arca, él iba delante de ella guiando los bueyes que tiraban del carro en que era llevada, después de haberla sacado de la casa de su padre en Gabaa (1 Cr 13:7; 2 S 6:3, 4).</texto></e>
+
+<e id="0146"><termino>Ahira</termino><texto>Hermano del mal = desafortunado, o mi hermano es amigo; jefe de la tribu de Neftalí en el tiempo del Éxodo (Nm 1:15; 2:29).</texto></e>
+
+<e id="0147"><termino>Ahisar</termino><texto>Hermano del canto = cantor; el funcionario que estaba "over the household" [mayordomo] de Salomón (1 R 4:6).</texto></e>
+
+<e id="0148"><termino>Ahitofel</termino><texto>Hermano de la insipidez o de la impiedad; un hombre muy renombrado entre los judíos por su sagacidad. En tiempos de la rebelión de Absalón abandonó a David (Sal 41:9; 55:12-14) y abrazó la causa de Absalón (2 S 15:12). David envió de regreso a su viejo amigo Husai a Absalón, para que contrarrestara el consejo de Ahitofel (2 S 15:31-37). Este fin se logró hasta tal punto que Ahitofel vio que ya no tenía influencia alguna, y, en consecuencia, dejó de inmediato el campamento de Absalón y volvió a Gilo, su lugar natal, donde, después de poner en orden sus asuntos terrenales, se ahorcó, y fue sepultado en el sepulcro de sus padres (2 S 17:1-23). Fue un tipo de Judas (Sal 41:9).
+...
+a el tabernáculo (Éx 31:6; 35:34; 36:1, 2; 38:23).</texto></e>
+
+<e id="0155"><termino>Aholiba</termino><texto>Mi tienda está en ella; nombre de una ramera imaginaria, aplicado simbólicamente a Jerusalén, porque había abandonado el culto del Dios verdadero y se había entregado a las idolatrías de las naciones extranjeras. (Ez 23:4, 11, 22, 36, 44).</texto></e>
+
+<e id="0156"><termino>Aholibama</termino><texto>Tienda de la altura; nombre dado a Judit, hija de Beeri = Aná (Gn 26:34; 36:2), cuando llegó a ser esposa de Esaú. Una región entre los montes de Edom, probablemente cerca del monte Hor, fue llamada por su nombre, o tal vez ella recibió su nombre de esa región. De ella descendieron tres tribus de edomitas, fundadas por sus tres hijos.</texto></e>
+
+<e id="0157"><termino>Hai</termino><texto>Ruinas. (1.) Una de las ciudades reales de los cananeos (Jos 10:1; Gn 12:8; 13:3). Fue escenario de la derrota de Josué y, después, de su victoria. Fue la segunda ciudad cananea tomada por Israel (Jos 7:2-5; 8:1-29). Fue reedificada y habitada por los benjamitas (Esd 2:28; Neh 7:32; 11:31). Estaba al oriente de Bet-el, "junto a Bet-avén". El lugar que muy probablemente corresponde a esta antigua ciudad es Haiyan, a 2 millas al este de Bet-el. Estaba en la parte alta del Wady Suweinit, un valle empinado y escabroso que se extiende desde el valle del Jordán hasta Bet-el.
+
+(2.) Una ciudad en el territorio amonita (Jer 49:3). Algunos han pensado que la lectura correcta de la palabra es Ar (Is

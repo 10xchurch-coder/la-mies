@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3266"><termino>Seleucia</termino><texto>El puerto marítimo de Antioquía, cerca de la desembocadura del Orontes. Pablo y sus compañeros zarparon de este puerto en su primer viaje misionero (Hch 13:4). Esta ciudad fue construida por Seleuco Nicátor, el "rey de Siria". Se dice de él que "pocos príncipes han vivido jamás con una pasión tan grande por la construcción de ciudades. Se le atribuye haber construido en total nueve Seleucias, dieciséis Antioquías y seis Laodiceas". Seleucia llegó a ser una ciudad de gran importancia, y Pompeyo la declaró "ciudad libre". Hoy es una pequeña aldea llamada el-Kalusi.</texto></e>
+
+<e id="3267"><termino>Semei</termino><texto>Mencionado en la genealogía de nuestro Señor (Lc 3:26).</texto></e>
+
+<e id="3268"><termino>Senaa</termino><texto>Espinoso. Lugar del cual muchos de sus habitantes regresaron de Babilonia con Zorobabel (Esd 2:35; Neh 7:38).</texto></e>
+
+<e id="3269"><termino>Senado</termino><texto>(Hch 5:21; "senate" [ancianos]), los "ancianos de Israel" que formaban una parte integrante del Sanedrín.</texto></e>
+
+<e id="3270"><termino>Sene</termino><texto>La acacia; espino de roca. El peñasco del sur en el Wady es-Suweinit, un valle al sur de Micmas, que Jonatán escaló con su paje de armas (1 S 14:4, 5). La roca de enfrente, al otro lado del wady, se llamaba Boses.</texto></e>
+
+<e id="3271"><termino>Senir</termino><texto>=Shenir, el nombre que los amorreos daban al Hermón (Dt 3:9). Significa "cota de malla" o "coraza", y equivale a
+...
+ital de Lidia. El padre latino Jerónimo la consideraba una palabra asiria que significa "límite", e interpretaba la frase "que están en Sefarad" como "que están esparcidos en todos los límites y regiones de la tierra". Perowne dice: "Cualquiera sea la incertidumbre que rodea a la palabra Sefarad, el sentido de la profecía es claro, a saber, que no solo los exiliados de Babilonia, sino también los cautivos judíos de otras regiones lejanas, serán traídos de vuelta para vivir prósperamente dentro de los límites ensanchados de su propia tierra".</texto></e>
+
+<e id="3276"><termino>Sefarvaim</termino><texto>Tomada por Sargón, rey de Asiria (2 R 17:24; 18:34; 19:13; Is 37:13). Era una ciudad doble, y recibió el nombre común de Sefarvaim, es decir, "las dos Sipparas", o "las dos ciudades de los libros". La Sippara de la margen oriental del Éufrates se llama hoy Abu-Habba; la de la otra margen era Acad, la antigua capital de Sargón I, donde este estableció una gran biblioteca. (Véase SARGÓN). El reciente descubrimiento de inscripciones cuneiformes en Tell el-Amarna, en Egipto, que consisten en despachos oficiales dirigidos al faraón Amenofis IV y a su predecesor por sus agentes en Palestina, prueba que en el siglo anterior al Éxodo se mantenía un activo intercambio literario entre estas naciones, y que el medio de la correspondencia era la lengua y la escritura babilónicas. (Véase QUIRIAT-SEFER).</texto></e>
+
+<e id="3277"><termino>Septuaginta</termino><texto>Véase VERSIONES.</texto></

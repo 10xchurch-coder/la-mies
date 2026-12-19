@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0054"><termino>Seno de Abraham</termino><texto>(Lc 16:22, 23) alude a la costumbre, muy difundida entre los judíos, de reclinarse en divanes a la mesa. En esa disposición la cabeza de una persona quedaba casi sobre el seno de la que estaba sentada o reclinada por encima de ella. Por lo tanto, "estar en el seno de Abraham" significaba gozar de felicidad y reposo (Mt 8:11; Lc 16:23) en el banquete del Paraíso. (Véase [8]BANQUETE; [9]COMIDAS.)</texto></e>
+
+<e id="0055"><termino>Abram</termino><texto>Padre enaltecido. (Véase [10]ABRAHAM.)</texto></e>
+
+<e id="0056"><termino>Abrona</termino><texto>En la Revised Version, uno de los lugares donde Israel acampó en el desierto (Nm 33:34, 35), justo antes de Ezión-geber. En la Versión Autorizada (King James) figura como "Ebronah" [Abrona].</texto></e>
+
+<e id="0057"><termino>Absalón</termino><texto>Padre de paz, es decir, "pacífico". Era hijo de David y de Maaca (2 S 3:3; comp. 1 R 1:6). Se destacaba por su hermosura y por su abundantísima cabellera (2 S 14:25, 26). El primer acto público de su vida fue la venganza de sangre que ejecutó contra Amnón, hijo mayor de David, que había deshonrado vilmente a Tamar, hermana de Absalón. Esta venganza se llevó a cabo durante las fiestas de una gran esquila de ovejas en Baal-hazor. Los demás hijos de David huyeron horrorizados del lugar y llevaron a Jerusalén la noticia de la muerte de Amnón. Temiendo las consecuencias de su acto, Absalón huyó a la casa de su abuelo en Gesur y permaneció al
+...
+mino><texto>A Satanás se lo llama el "acusador de los hermanos" (Ap 12:10. Comp. Job 1:6; Zac 3:1), porque procura sostener su influencia entre los hombres levantando falsas acusaciones contra los cristianos. Su propósito es debilitar la influencia de ellos y dañar la causa con la que se identifican. Los judíos lo consideraban el acusador de los hombres delante de Dios: les imputaba las violaciones de la ley de las que eran culpables y exigía su castigo. La misma palabra griega, traducida "accuser" [acusador], aparece en Jn 8:10 (aunque se omite en la Revised Version) y en Hch 23:30, 35; 24:8; 25:16, 18. En todos estos pasajes se usa para alguien que presenta una acusación contra otro.</texto></e>
+
+<e id="0062"><termino>Acéldama</termino><texto>Es el nombre que los judíos dieron en su propia lengua, es decir, en arameo, al campo que se compró con el dinero que se había dado al que entregó a nuestro Señor. La palabra significa "campo de sangre". Antes se lo llamaba "el campo del alfarero" (Mt 27:7, 8; Hch 1:19), y se lo destinó a sepultura de los extranjeros. Se encuentra en una estrecha terraza llana en la ladera sur del valle de Hinom. Su nombre moderno es Hak ed-damm.</texto></e>
+
+<e id="0063"><termino>Acaya</termino><texto>Originalmente era el nombre de una estrecha franja de territorio de Grecia, al noroeste del Peloponeso. Más tarde los romanos lo aplicaron a todo el Peloponeso, hoy llamado Morea, y al sur de Grecia. Acaya pasó a ser entonces una de las dos provincias en

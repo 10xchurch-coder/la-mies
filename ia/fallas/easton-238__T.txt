@@ -1,0 +1,29 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2871"><termino>Enlosado</termino><texto>Era costumbre de los gobernadores romanos levantar sus tribunales en lugares abiertos, como la plaza del mercado, el circo o incluso el camino real. Pilato hizo colocar su asiento de juicio en un lugar llamado "the Pavement" [el Enlosado] (Jn 19:13), es decir, un lugar pavimentado con un mosaico de piedras de colores. Probablemente era un lugar así preparado frente al "judgment hall" [pretorio]. (Véase [463]GABATA).</texto></e>
+
+<e id="2872"><termino>Pabellón</termino><texto>Una tienda o tabernáculo (2 S 22:12; 1 R 20:12-16), o recinto (Sal 18:11; 27:5). En Jer 43:10 probablemente denota el dosel suspendido sobre el asiento de juicio del rey.</texto></e>
+
+<e id="2873"><termino>Ofrendas de paz</termino><texto>(heb. shelamim). Las regulaciones detalladas acerca de ellas se dan en Lv 3; 7:11-21, 29-34. Eran de tres clases: (1) ofrendas eucarísticas o de acción de gracias, que expresaban gratitud por las bendiciones recibidas; (2) en cumplimiento de un voto, pero que expresaban también gratitud por los beneficios recibidos; y (3) ofrendas voluntarias, algo consagrado espontáneamente a Dios.</texto></e>
+
+<e id="2874"><termino>Pavo real</termino><texto>(heb. tuk, aparentemente tomado del tamil tokei). Esta ave es originaria de la India. Las naves de Salomón se la traían desde Tarsis (1 R 10:22; 2 Cr 9:21), que en este caso era probablemente una región de la costa de Malabar, en la India, o de Ceilán. La palabra que se traduce así en Jo
+...
+(2 R 23:36).
+
+(2.) Padre de Zorobabel (1 Cr 3:17-19).
+
+(3.) Padre de Joel, gobernante de la media tribu de Manasés (1 Cr 27:20).
+
+(4.) Neh 3:25.
+
+(5.) Un levita (8:4).
+
+(6.) Un benjamita (11:7).
+
+(7.) Un levita (13:13).</texto></e>
+
+<e id="2880"><termino>Peka</termino><texto>De ojos abiertos. Hijo de Remalías, capitán en el ejército de Pekaía, rey de Israel, a quien mató con la ayuda de una banda de galaaditas, y a quien sucedió en el trono (758 a. C.) (2 R 15:25). Diecisiete años después de esto, entró en alianza con Rezín, rey de Siria, y participó con él en el sitio de Jerusalén (2 R 15:37; 16:5). Pero Tiglat-pileser, que estaba aliado con Acaz, rey de Judá, subió contra Peka y llevó cautivos a muchos de los habitantes de su reino (2 R 15:29). Este fue el comienzo de la "Cautividad". Poco después, Peka fue muerto por Oseas hijo de Ela, quien usurpó el trono (2 R 15:30; 16:1-9; cf. Is 7:16; 8:4; 9:12). Algunos suponen que fue el "pastor" mencionado en Zac 11:16.</texto></e>
+
+<e id="2881"><termino>Pekaía</termino><texto>El Señor abrió sus ojos. Hijo y sucesor de Manahem en el trono de Israel. Fue asesinado en el palacio real de Samaria por Peka, uno de los capitanes de su ejército (2 R 15:23-26), después de un reinado de dos años (761-759 a. C.). "Hizo lo malo ante los ojos de Jehová".</texto></e>
+
+<e id="2882"><termino>Pecod</termino><texto>Probablemente un lugar en Babilonia (Jer 50:21; Ez 23:23). Sin embargo, algunos opinan que esta palabra significa "visitación", "castig

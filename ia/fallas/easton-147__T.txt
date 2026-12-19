@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1781"><termino>Sumo sacerdote</termino><texto>Aarón fue el primero que fue solemnemente apartado para este oficio (Éx 29:7; 30:23; Lv 8:12). Usaba una vestimenta particular, que a su muerte pasaba a su sucesor en el oficio (Éx 29:29, 30). Además de las vestiduras que usaba en común con todos los sacerdotes, había cuatro que eran propias de él como sumo sacerdote:
+
+(1.) El "manto" del efod, todo de azul, de "obra de tejedor", que se usaba inmediatamente debajo del efod. No tenía costura ni mangas. El borde o falda estaba adornado con granadas y campanillas de oro, setenta y dos de cada una, alternadas. El sonido de las campanillas indicaba al pueblo que estaba en el atrio exterior el momento en que el sumo sacerdote entraba en el lugar santo para quemar incienso delante de Jehová (Éx 28).
+
+(2.) El "efod" constaba de dos partes, una de las cuales cubría la espalda y la otra el pecho, unidas por el "cinto de obra primorosa". Estaba hecho de lino torcido fino y adornado con oro y púrpura. Cada una de las hombreras estaba adornada con una piedra preciosa, en la que estaban grabados los nombres de las doce tribus. Esta era la vestidura distintiva del sumo sacerdote (1 S 2:28; 14:3; 21:9; 23:6, 9; 30:7).
+
+(3.) El "pectoral del juicio" (Éx 28:6-12, 25-28; 39:2-7), de "obra primorosa". Era una pieza de tela doblada, de un palmo en cuadro. Llevaba doce piedras preciosas, dispuestas en cuatro hileras de tres por hilera, que constituían el Urim y Tumim (véase). Estas piedras tenía
+...
+"1786"><termino>Colina del Mal Consejo</termino><texto>Al sur del valle de Hinom. Se llama así por una tradición según la cual allí estaba la casa del sumo sacerdote Caifás cuando los gobernantes de los judíos resolvieron dar muerte a Cristo.</texto></e>
+
+<e id="1787"><termino>Cierva</termino><texto>Heb. ayalah (2 S 22:34; Sal 18:33, etc.) y ayeleth (Sal 22, título), la hembra del ciervo. Se la menciona como emblema de agilidad (Gn 49:21), mansedumbre (Pr 5:19), modestia femenina (Cnt 2:7; 3:5), anhelo ferviente (Sal 42:1) y timidez (Sal 29:9). En el título del Sal 22, la palabra probablemente se refiere a alguna melodía que llevaba ese nombre.</texto></e>
+
+<e id="1788"><termino>Quicio</termino><texto>(Heb. tsir), aquello sobre lo cual gira una puerta. "En Oriente las puertas giran más bien sobre pivotes que sobre lo que nosotros llamamos bisagras. En Siria, y especialmente en el Haurán, hay muchas puertas antiguas que consisten en losas de piedra con pivotes tallados de la misma pieza, insertados en cavidades arriba y abajo, y fijados durante la construcción de la casa" (Pr 26:14).</texto></e>
+
+<e id="1789"><termino>Hinom</termino><texto>Barranco profundo y estrecho que separa el monte Sion de la llamada "Colina del Mal Consejo". Tomó su nombre de "algún antiguo héroe, el hijo de Hinom". Se menciona por primera vez en Jos 15:8. Había sido el lugar donde los judíos idólatras quemaban vivos a sus hijos en honor de Moloc y de Baal. Una parte determinada del valle se llamaba Tof

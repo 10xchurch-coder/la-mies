@@ -1,0 +1,43 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2074"><termino>Joa</termino><texto>Jehová es su hermano; es decir, su ayudador. (1.) Uno de los hijos de Obed-edom (1 Cr 26:4), portero coreíta.
+
+(2.) Levita de la familia de Gersón (1 Cr 6:21), probablemente el mismo que Etán (v. 42).
+
+(3.) Hijo de Asaf, "recorder" [canciller] (véase) o cronista del rey Ezequías (2 R 18:18, 26, 37).
+
+(4.) Hijo de Joacaz, "recorder" [canciller] (véase) o guardián de los archivos del Estado bajo el rey Josías (2 Cr 34:8).</texto></e>
+
+<e id="2075"><termino>Joacaz</termino><texto>(2 Cr 34:8), forma contraída de Joacaz (Jehoahaz) (véase).</texto></e>
+
+<e id="2076"><termino>Joana; Juana</termino><texto>A quien Jehová ha dado por gracia. (1.) Nieto de Zorobabel, en la genealogía de Cristo (Lc 3:27); el mismo que Hananías (1 Cr 3:19).
+
+(2.) Esposa de Chuza, intendente de Herodes Antipas, tetrarca de Galilea (Lc 8:3). Fue una de las mujeres que servían a nuestro Señor, y a quienes él se apareció después de su resurrección (Lc 8:3; 24:10).</texto></e>
+
+<e id="2077"><termino>Joás</termino><texto>A quien Jehová concedió. (1.) Forma contraída de Jehoás, padre de Gedeón (Jue 6:11, 29; 8:13, 29, 32).
+
+(2.) Uno de los arqueros benjamitas que se unieron a David en Siclag (1 Cr 12:3).
+
+(3.) Uno de los hijos del rey Acab (1 R 22:26).
+
+(4.) Rey de Judá (2 R 11:2; 12:19, 20). (Véase [318]JOÁS [1].)
+
+(5.) Rey de Israel (2 R 13:9, 12, 13, 25). (Véase [319]JOÁS [2].)
+
+(6.) 1 Cr 7:8.
+
+(7.) Uno que tenía a su cargo los almacenes reales de aceite bajo David y 
+...
+ería y a otros asuntos".</texto></e>
+
+<e id="2081"><termino>Jocabed</termino><texto>Jehová es su gloria; esposa de Amram, y madre de María, Aarón y Moisés (Nm 26:59). Se la menciona como hermana de Coat, padre de Amram (Éx 6:20; comp. 16, 18; 2:1-10).</texto></e>
+
+<e id="2082"><termino>Joel</termino><texto>Jehová es su Dios. (1.) El mayor de los dos hijos de Samuel, a quienes él puso como jueces en Beerseba (1 S 8:2). (Véase VASNI.) (2.) Descendiente de Rubén (1 Cr 5:4, 8). (3.) Uno de los valientes famosos de David (1 Cr 11:38). (4.) Levita de la familia de Gersón (1 Cr 15:7, 11). (5.) 1 Cr 7:3. (6.) 1 Cr 27:20. (7.) El segundo de los doce profetas menores. Era hijo de Petuel. Su historia personal solo se conoce por su libro.</texto></e>
+
+<e id="2083"><termino>Joela</termino><texto>Benjamita que se unió a David en Siclag (1 Cr 12:7).</texto></e>
+
+<e id="2084"><termino>Joel, Libro de</termino><texto>Joel probablemente residía en Judá, ya que su comisión era para ese pueblo. Menciona con frecuencia a Judá y a Jerusalén (1:14; 2:1, 15, 32; 3:1, 12, 17, 20, 21).
+
+Probablemente floreció en el reinado de Uzías (hacia el 800 a.C.), y fue contemporáneo de Amós y de Isaías.
+
+El contenido de este libro es: (1.) Una profecía de una gran calamidad pública que entonces se cernía sobre la tierra, consistente en falta de agua y una extraordinaria plaga de langostas (1:1–2:11). (2.) Luego el profeta llama a sus compatriotas a arrepentirse y a volverse a Dios, asegurándoles que él está dispu

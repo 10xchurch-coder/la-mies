@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2898"><termino>Pérez-uza</termino><texto>La brecha de Uza, lugar donde Dios "quebrantó a Uza, de modo que murió", cuando este temerariamente "sostuvo" el arca (2 S 6:6-8). No estaba lejos de Quiriat-jearim (véase).</texto></e>
+
+<e id="2899"><termino>Perfección</termino><texto>Véase [467]SANTIFICACIÓN.</texto></e>
+
+<e id="2900"><termino>Perfumes</termino><texto>Se usaban en el culto religioso y para el deleite personal y doméstico (Éx 30:35-37; Pr 7:17; Cnt 3:6; Is 57:9), y también para embalsamar a los muertos y en otras ceremonias fúnebres (Mr 14:8; Lc 24:1; Jn 19:39).</texto></e>
+
+<e id="2901"><termino>Perge</termino><texto>La capital de Panfilia, en la costa de Asia Menor. Pablo y sus compañeros desembarcaron en este lugar, procedentes de Chipre, durante su primer viaje misionero (Hch 13:13, 14), y aquí Marcos abandonó al grupo y regresó a Jerusalén. Algún tiempo después, Pablo y Bernabé visitaron otra vez esta ciudad y "predicaron la palabra" (14:25). Estaba situada a orillas del río Cestro, a unas 7 millas de su desembocadura, y era un lugar de cierta importancia comercial. Hoy es una ruina llamada Eski Kalessi.</texto></e>
+
+<e id="2902"><termino>Pérgamo</termino><texto>La ciudad principal de Misia, en Asia Menor. Una de las "siete iglesias" se estableció aquí (Ap 1:11; 2:17). Era notoria por su maldad, a tal punto que nuestro Señor dice que allí estaba "el trono de Satanás". La iglesia de Pérgamo fue reprendida por desviarse de la verdad y abrazar las doctrinas d
+...
+ítica", procuró del modo más implacable extirpar el culto a Jehová y sustituirlo por el culto a Astarot y a Baal. El ejemplo de Acab en este aspecto fue seguido por Manasés, quien "derramó mucha sangre inocente en gran manera, hasta llenar a Jerusalén de extremo a extremo" (2 R 21:16; comp. 24:4). En todas las épocas, de una u otra forma, el pueblo de Dios ha tenido que sufrir persecución. En su historia más temprana, la iglesia cristiana atravesó muchas persecuciones sangrientas. De los siglos posteriores, en nuestra propia tierra y en otras, puede hacerse el mismo triste registro.
+
+A los cristianos se les prohíbe procurar la propagación del evangelio por la fuerza (Mt 7:1; Lc 9:54-56; Ro 14:4; Stg 4:11, 12). Las palabras de Sal 7:13, "He ordaineth his arrows against the persecutors" ("Él dispone sus saetas contra los perseguidores") [Reina-Valera: "ha labrado saetas ardientes"], deberían más bien leerse, como en la Revised Version, "He maketh his arrows fiery [shafts]" ("Hace ardientes sus saetas").</texto></e>
+
+<e id="2906"><termino>Perseverancia de los santos</termino><texto>Su permanencia segura en el estado de gracia. Una vez justificado y regenerado, el creyente no puede caer de la gracia ni total ni finalmente, sino que ciertamente perseverará en ella y alcanzará la vida eterna.
+
+Esta doctrina se enseña claramente en estos pasajes: Jn 10:28, 29; Ro 11:29; Fil 1:6; 1 P 1:5. Además, se desprende de la consideración de (1) la inmutabilidad de los decretos divinos (Jer 31

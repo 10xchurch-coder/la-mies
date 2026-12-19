@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1332"><termino>Abeto</termino><texto>Es la traducción uniforme en la Versión Autorizada, "fir" [haya, ciprés] (margen de la R.V., "cypress" [ciprés]), de berosh (2 S 6:5; 1 R 5:8, 10; 6:15, 34; 9:11, etc.), un árbol elevado (Is 55:13) que crecía en el Líbano (37:24). Su madera se usaba para fabricar instrumentos musicales y puertas de casas, y para techos (2 Cr 3:5), las cubiertas de los barcos (Ez 27:5), pisos y astas de lanzas (Nah 2:3, R.V.). El verdadero abeto (abies) no se encuentra en Palestina, pero el pino, del cual hay cuatro especies, es común.
+
+No se sabe con certeza qué clase de árbol se quiere decir exactamente con "green fir tree" [haya verde] (Os 14:8). Algunos lo consideran el árbol sherbin, un ciprés parecido al cedro; otros, el pino de Alepo o pino marítimo (Pinus halepensis), que se asemeja al pino silvestre; mientras que otros piensan que probablemente se trata del "pino piñonero" (Pinus pinea). (Véase [210]PINO.)</texto></e>
+
+<e id="1333"><termino>Fuego</termino><texto>(1.) Para fines sagrados. Los sacrificios eran consumidos por el fuego (Gn 8:20). El fuego que ardía continuamente sobre el altar fue encendido primero desde el cielo (Lv 6:9, 13; 9:24), y después fue vuelto a encender en la dedicación del templo de Salomón (2 Cr 7:1, 3). Las expresiones "fire from heaven" [fuego del cielo] y "fire of the Lord" [fuego de Jehová] denotan generalmente el rayo, pero a veces también se llamaba así al fuego del altar (Éx 29:18; Lv 1:9; 2:3; 3:5, 9).
+
+El f
+...
+statuas] (2 R 10:26; R.V., "pillars") del templo de Baal. Estos objetos de culto parecen haber sido de la naturaleza de los obeliscos, y a veces evidentemente estaban hechos de madera.
+
+A veces los soldados llevaban antorchas en la batalla (Jue 7:16).
+
+(5.) En sentido figurado, el fuego es un símbolo de la presencia de Jehová y el instrumento de su poder (Éx 14:19; Nm 11:1, 3; Jue 13:20; 1 R 18:38; 2 R 1:10, 12; 2:11; Is 6:4; Ez 1:4; Ap 1:14, etc.).
+
+La palabra de Dios también es comparada con el fuego (Jer 23:29). Se lo menciona como emblema de pruebas o desgracias severas (Zac 12:6; Lc 12:49; 1 Co 3:13, 15; 1 P 1:7), y del castigo eterno (Mt 5:22; Mr 9:44; Ap 14:10; 21:8).
+
+La influencia del Espíritu Santo es comparada con el fuego (Mt 3:11). Su descenso fue señalado por la aparición de lenguas como de fuego (Hch 2:3).</texto></e>
+
+<e id="1334"><termino>Tizón</termino><texto>"Firebrand" [tizón], en Is 7:4, Am 4:11 y Zac 3:2, denota el extremo quemado de un palo (heb. ud); en Jue 15:4, una lámpara o antorcha, una tea (heb. lappid); en Pr 26:18 (comp. Ef 6:16), dardos o flechas encendidos (heb. zikkim).</texto></e>
+
+<e id="1335"><termino>Brasero</termino><texto>"Firepan" [brasero] (Éx 27:3; 38:3), uno de los utensilios del servicio del templo (traducido "snuff-dish" [platillo] en Éx 25:38; 37:23; y "censer" [incensario] en Lv 10:1; 16:12). Probablemente era un recipiente metálico para brasas que se usaba para llevar carbón encendido para quemar el incienso, y para retirar los

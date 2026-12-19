@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3010"><termino>Proverbios, Libro de</termino><texto>Colección de máximas morales y filosóficas sobre una amplia variedad de temas, presentadas en forma poética. Este libro expone la "filosofía de la vida práctica. Es para nosotros la señal de que la Biblia no desprecia el sentido común ni la discreción. Nos inculca de la manera más contundente el valor de la inteligencia, de la prudencia y de una buena educación. Toda la fuerza de la lengua hebrea y de la autoridad sagrada del libro recae sobre estas verdades sencillas. Trata, además, de esa visión refinada, perspicaz y cuidadosa de los matices más sutiles del carácter humano, tantas veces pasada por alto por los teólogos, pero tan necesaria para cualquier valoración verdadera de la vida humana" (Jewish Church de Stanley).
+
+En cuanto al origen de este libro, "es probable que Salomón haya recopilado y reelaborado muchos proverbios que surgieron de la experiencia humana en épocas anteriores y que pasaban flotando junto a él en la corriente del tiempo, y que también haya elaborado muchos nuevos a partir del material de su propia experiencia. Hacia el final del libro, en efecto, se conservan algunos dichos del propio Salomón que parecen haber salido de sus labios en sus últimos años y haber sido recopilados por otras manos" (Laws from Heaven de Arnot, etc.).
+
+Este libro suele dividirse en tres partes: (1.) La que comprende los caps. 1–9, que contienen una exposición de la sabiduría como el bien supremo.
+
+(2.) La que compre
+...
+l servicio del canto en el culto a Dios. David fue el primero en enseñar a la Iglesia a cantar las alabanzas del Señor. Él fue quien introdujo por primera vez la música y el canto en el ritual del tabernáculo.
+
+A los salmos se les dan diversos nombres. (1.) Algunos llevan la designación hebrea shir (gr. ode, un canto). Trece tienen este título. Significa el fluir del habla, por así decirlo, en línea recta o en una cadencia regular. Este título incluye tanto el canto secular como el sagrado.
+
+(2.) Cincuenta y ocho salmos llevan la designación (heb.) mitsmor (gr. psalmos, un salmo), una oda lírica o un canto puesto en música; un canto sagrado acompañado de un instrumento musical.
+
+(3.) El Sal 145, y muchos otros, llevan la designación (heb.) tehillah (gr. hymnos, un himno), que significa un canto de alabanza; un canto cuyo pensamiento predominante es la alabanza de Dios.
+
+(4.) Seis salmos (16, 56–60) llevan el título (heb.) michtam (q.v.).
+
+(5.) El Sal 7 y Hab 3 llevan el título (heb.) shiggaion (q.v.).</texto></e>
+
+<e id="3013"><termino>Salterio</termino><texto>Instrumento musical que se supone era una especie de lira, o un arpa de doce cuerdas. La palabra hebrea nebhel, así traducida, se vierte como "viol" [vihuela] en Is 5:12 (R.V., "lute" [laúd]); 14:11 ["viol"; arpas]. En Dn 3:5, 7, 10, 15, la palabra así traducida es caldea, pesanterin, que se supone es un vocablo de origen griego que designa un instrumento del tipo del arpa.</texto></e>
+
+<e id="3014"><termino>Tolemaida</

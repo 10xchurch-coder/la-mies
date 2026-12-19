@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2187"><termino>Cina</termino><texto>Elegía. Ciudad en el extremo sur de Judá (Jos 15:22). Probablemente no estaba lejos del mar Muerto, en el Wady Fikreh.</texto></e>
+
+<e id="2188"><termino>Vacas</termino><texto>(Heb. sing. parah, es decir, "fructífera"). Se mencionan en el sueño de Faraón (Gn 41:18). Aquí la palabra denota "búfalos", que se alimentaban de los juncos y la juncia a la orilla del río.</texto></e>
+
+<e id="2189"><termino>Rey</termino><texto>En las Escrituras se usa muy generalmente para designar a alguien investido de autoridad, ya sea amplia o limitada. Hubo treinta y un reyes en Canaán (Jos 12:9, 24), a quienes Josué sometió. Adoni-bezec sometió a setenta reyes (Jue 1:7). En el Nuevo Testamento se habla del emperador romano como rey (1 P 2:13, 17); y a Herodes Antipas, que era solo tetrarca, también se le llama rey (Mt 14:9; Mr 6:22).
+
+Este título se aplica a Dios (1 Ti 1:17) y a Cristo, el Hijo de Dios (1 Ti 6:15, 16; Mt 27:11). Al pueblo de Dios también se le llama "reyes" (Dn 7:22, 27; Mt 19:28; Ap 1:6, etc.). A la muerte se la llama el "rey de los espantos" (Job 18:14).
+
+Jehová era el único Rey de la nación judía (1 S 8:7; Is 33:22). Pero llegó un momento en la historia de ese pueblo en que se pidió un rey, para ser como las demás naciones (1 S 8:5). El profeta Samuel los reconvino, pero el pueblo clamó: "No, sino que habrá rey sobre nosotros". La mala conducta de los hijos de Samuel fue la causa inmediata de esta petición.
+
+Los reyes hebreos no gobe
+...
+(2) el "libro de las historias de los reyes de Judá" (14:29; 15:7, 23, etc.); (3) el "libro de las historias de los reyes de Israel" (14:19; 15:31; 16:14, 20, 27, etc.).
+
+La fecha de su composición se sitúa entre el año 561 a. C., fecha del último capítulo (2 R 25), cuando Joaquín fue liberado del cautiverio por Evil-merodac, y el año 538 a. C., fecha del decreto de liberación de Ciro.</texto></e>
+
+<e id="2194"><termino>Pariente</termino><texto>Heb. goel, de una raíz que significa redimir. Entre los hebreos, el goel era el pariente varón consanguíneo más cercano que estuviera vivo. Le correspondían ciertas obligaciones importantes para con su pariente más próximo. (1.) Si alguien, por pobreza, no podía rescatar su heredad, era deber del pariente rescatarla (Lv 25:25, 28; Rt 3:9, 12). También se le exigía rescatar a su pariente que se hubiera vendido como esclavo (Lv 25:48, 49).
+
+Dios es el Goel de su pueblo porque lo redime (Éx 6:6; Is 43:1; 41:14; 44:6, 22; 48:20; Sal 103:4; Job 19:25, etc.).
+
+(2.) El goel era también el vengador (véase) de la sangre (Nm 35:21) en caso de asesinato de su pariente más cercano.</texto></e>
+
+<e id="2195"><termino>Kir</termino><texto>Muro o fortaleza. Lugar al que Tiglat-pileser llevó cautivos a los sirios después de tomar la ciudad de Damasco (2 R 16:9; Am 1:5; 9:7). Isaías (22:6), que también fue contemporáneo de estos sucesos, lo menciona junto con Elam. Algunos han supuesto que Kir es una variante de Cus (Susiana), al sur de Elam.</texto></e

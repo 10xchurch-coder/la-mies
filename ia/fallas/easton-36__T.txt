@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0435"><termino>Bautismo por los muertos</termino><texto>Solo se menciona en 1 Co 15:29. Esta expresión, tal como la usa el apóstol, puede equivaler a decir: «El que pasa por un bautismo de sangre para unirse a una iglesia glorificada que no existe [es decir, si los muertos no resucitan] es un necio». Algunos consideran también que la afirmación alude aquí a la extraña práctica que, según se dice, comenzó a imponerse en Corinto, en la cual una persona era bautizada en lugar de otras que habían muerto antes de ser bautizadas, con la esperanza de que algunos de los beneficios de ese rito se extendieran a ellas. Piensan que esta pudo haber sido una de las costumbres erróneas que Pablo fue a Corinto a «poner en orden».</texto></e>
+
+<e id="0436"><termino>Bautismo de Juan</termino><texto>No era el bautismo cristiano, como tampoco lo era el que practicaban los discípulos antes de la crucifixión de nuestro Señor. Hasta entonces no existía la economía del Nuevo Testamento. El bautismo de Juan obligaba a quienes lo recibían al arrepentimiento, y no a la fe en Cristo. No se administraba en el nombre de la Trinidad, y aquellos a quienes Juan había bautizado fueron rebautizados por Pablo (Hch 18:24; 19:7).</texto></e>
+
+<e id="0437"><termino>Bautismo de Cristo</termino><texto>Cristo tenía que ser inaugurado formalmente en el ejercicio público de sus oficios. Con este propósito vino a Juan, que era el representante de la ley y los profetas, para ser introducido por él en sus oficios y
+...
+ansón, es una ilustración de las palabras de He 11:34: "sacaron fuerzas de debilidad"». (Véase [47]DÉBORA.)</texto></e>
+
+<e id="0443"><termino>Bárbaro</termino><texto>Palabra griega usada en el Nuevo Testamento (Ro 1:14) para designar a alguien de otra nación. En Col 3:11 la palabra designa más definidamente a aquellas naciones del Imperio romano que no hablaban griego. En 1 Co 14:11 se refiere simplemente a alguien que habla una lengua diferente. Así se llama a los habitantes de Malta (Hch 28:1, 2, 4). Originalmente eran una colonia cartaginesa. En ninguna parte de las Escrituras esta palabra tiene el significado que tiene en los tiempos modernos.</texto></e>
+
+<e id="0444"><termino>Barbero</termino><texto>«Barber» [barbero] se encuentra una sola vez, en Ez 5:1, donde se hace referencia a la costumbre judía de raparse la cabeza en señal de duelo. A los nazareos no los tocaba la navaja desde su nacimiento (Nm 6:5). Compárese Jue 16:19.</texto></e>
+
+<e id="0445"><termino>Descalzo</termino><texto>Andar descalzo era señal de gran aflicción (Is 20:2, 3, 4), o de que alguna gran calamidad había caído sobre una persona (2 S 15:30).</texto></e>
+
+<e id="0446"><termino>Barías</termino><texto>Fugitivo; uno de los cinco hijos de Semaías. Su padre se cuenta junto con ellos en 1 Cr 3:22.</texto></e>
+
+<e id="0447"><termino>Barjesús</termino><texto>Hijo de Josué; patronímico de Elimas el hechicero (Hch 13:6), que se encontró con Pablo y Bernabé en Pafos. Elimas es una palabra de origen árabe

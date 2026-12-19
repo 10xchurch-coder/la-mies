@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0039"><termino>Abimelec</termino><texto>Mi padre es rey, o padre de un rey; nombre común de los reyes filisteos, así como "Faraón" lo era de los reyes egipcios. (1.) El rey filisteo de Gerar en tiempos de Abraham (Gn 20:1-18). Por una intervención de la Providencia, Sara fue librada de su harén y devuelta a su esposo Abraham. Como muestra de respeto, él le dio a Abraham valiosos regalos y le ofreció establecerse en cualquier parte de su país; al mismo tiempo, con delicadeza pero también con severidad, lo reprendió por haberlo engañado al hacer pasar a Sara solo por su hermana. Entre los regalos que le hizo el rey había mil monedas de plata como "covering of the eyes" [velo para los ojos] para Sara; es decir, ya sea como un regalo expiatorio y un testimonio de su inocencia a la vista de todos, o más bien con el fin de procurarle a Sara un velo para ocultar su belleza, y así como reprensión por no haber usado un velo, como debería haberlo hecho siendo una mujer casada. Pocos años después, Abimelec visitó a Abraham, que se había trasladado hacia el sur, más allá de su territorio, y allí hizo con él un pacto de paz y amistad. Este pacto fue el primero del que tenemos registro. Fue confirmado con un juramento mutuo en Beerseba (Gn 21:22-34).
+
+(2.) Un rey de Gerar en tiempos de Isaac, probablemente hijo del anterior (Gn 26:1-22). Isaac buscó refugio en su territorio durante una hambruna, y allí actuó con respecto a su esposa Rebeca de manera parecida a como lo había hecho su
+...
+esposa (1 R 1:3, 4, 15). Después de la muerte de David, Adonías convenció a Betsabé, madre de Salomón, de que le rogara al rey que le permitiera casarse con Abisag. Salomón sospechó que detrás de esta petición había una aspiración al trono, y por eso hizo que lo mataran (1 R 2:17-25).</texto></e>
+
+<e id="0044"><termino>Abisai</termino><texto>Padre de (es decir, "deseoso de") un regalo; el hijo mayor de Sarvia, hermana de David. Era hermano de Joab y de Asael (2 S 2:18; 1 Cr 2:16). Abisai fue el único que acompañó a David cuando fue al campamento de Saúl y tomó la lanza y la vasija de agua de la cabecera de Saúl (1 S 26:5-12). Tuvo el mando de una de las tres divisiones del ejército de David en la batalla contra Absalón (2 S 18:2, 5, 12). Mató al gigante filisteo Isbi-benob, que amenazaba la vida de David (2 S 21:15-17). Fue el jefe del segundo rango de los tres "mighties" [valientes] (2 S 23:18, 19; 1 Cr 11:20, 21); y en una ocasión hizo frente a 300 hombres y los mató con su propia lanza (2 S 23:18). Abisai es el nombre del jefe semita que ofrece regalos al señor de Beni-Hassan. Véase la ilustración frente a la página 10.</texto></e>
+
+<e id="0045"><termino>Abisúa</termino><texto>Padre de bienestar; es decir, "afortunado". (1.) El nieto de Benjamín (1 Cr 8:4).
+
+(2.) El hijo de Finees, el sumo sacerdote (1 Cr 6:4, 5, 50; Esd 7:5).</texto></e>
+
+<e id="0046"><termino>Abisur</termino><texto>Padre del muro; es decir, "albañil"; uno de los dos hijos de Samai, de la tribu de Judá (1

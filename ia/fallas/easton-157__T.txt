@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1912"><termino>Itamar</termino><texto>Isla de palmeras. Cuarto y menor de los hijos de Aarón (1 Cr 6:3). Fue consagrado al sacerdocio junto con sus hermanos (Éx 6:23); y después de la muerte de Nadab y Abiú, él y Eleazar fueron los únicos que desempeñaron las funciones de ese oficio (Lv 10:6, 12; Nm 3:4). Él y su familia ocuparon el puesto de sacerdotes comunes hasta que el sumo sacerdocio pasó a su familia en la persona de Elí (1 R 2:27); no se registran las razones de ello. (Véase SADOC.)</texto></e>
+
+<e id="1913"><termino>Itrita</termino><texto>Así se designa a dos de los guerreros de David (2 S 23:38; 1 Cr 11:40).</texto></e>
+
+<e id="1914"><termino>Itai</termino><texto>Cercano; oportuno; o, con el Señor. (1.) Benjamita, uno de los treinta valientes de David (2 S 23:29).
+
+(2.) Natural de Gat, filisteo, que al parecer tenía el mando de los seiscientos valientes que formaban la banda de David durante sus andanzas (2 S 15:19-22; comp. 1 S 23:13; 27:2; 30:9, 10). Más tarde aparece con David en Mahanaim, con un rango en el ejército igual al de Joab y Abisai (2 S 18:2, 5, 12). Después desaparece de la narración.</texto></e>
+
+<e id="1915"><termino>Iturea</termino><texto>Distrito situado al noreste de Palestina que, junto con el territorio adyacente de Traconite, formaba la tetrarquía de Felipe (Lc 3:1). El actual Jedur comprende la mayor parte de Iturea. Limita al este con Traconite, al sur con Gaulanítide, al oeste con el Hermón y al norte con la llanura de Damasco.</text
+...
+ llamada Sar o Seir, a unas 10 millas al oeste de Amán y a 12 de Hesbón. "Las viñas que antes cubrían las laderas han desaparecido, y los beduinos salvajes del desierto oriental hacen imposible cualquier clase de cultivo."</texto></e>
+
+<e id="1930"><termino>Jaazías</termino><texto>Consolado por Jehová. Descendiente de Merari el levita (1 Cr 24:26, 27).</texto></e>
+
+<e id="1931"><termino>Jaaziel</termino><texto>Consolado por Dios. Músico levita (1 Cr 15:18).</texto></e>
+
+<e id="1932"><termino>Jabal</termino><texto>Corriente de agua. Descendiente de Caín y hermano de Jubal; "padre de los que habitan en tiendas y crían ganados" (Gn 4:20). Esta descripción indica que llevaba una vida errante.</texto></e>
+
+<e id="1933"><termino>Jaboc</termino><texto>Derramamiento, o lucha. Una de las corrientes del lado oriental del Jordán, en el cual desemboca aproximadamente a mitad de camino entre el mar de Galilea y el mar Muerto, o sea, unas 45 millas al sur del mar de Galilea. Nace en la vertiente oriental de los montes de Galaad y recorre unas 65 millas por un barranco agreste y profundo. Era el límite entre el territorio de los amonitas y el de Og, rey de Basán (Jos 12:1-5; Nm 21:24); y también entre la tribu de Rubén y la media tribu de Manasés (Nm 21:24; Dt 3:16). En su curso hacia el oeste a través de las llanuras, pasa más de una vez bajo tierra. "El paisaje a lo largo de sus orillas es probablemente el más pintoresco de Palestina; y las ruinas de ciudades, aldeas y fortalezas que salp

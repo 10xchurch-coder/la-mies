@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1417"><termino>Galilea, Mar de</termino><texto>(Mt 4:18; 15:29), se menciona en la Biblia con otros tres nombres. (1.) En el Antiguo Testamento se lo llama "sea of Chinnereth" [mar de Cineret] (Nm 34:11; Jos 12:3; 13:27), según se supone, por su forma de arpa. (2.) "Lake of Gennesareth" [lago de Genesaret], una vez en Lucas (5:1), por la llanura que se extiende sobre su costa occidental. (3.) Juan (6:1; 21:1) lo llama "sea of Tiberias" [mar de Tiberias] (véase). Los árabes modernos conservan este nombre: Bahr Tabariyeh.
+
+Este lago tiene 12 1/2 millas de largo y de 4 a 7 1/2 de ancho. Su superficie está a 682 pies por debajo del nivel del Mediterráneo. Su profundidad va de 80 a 160 pies. El Jordán entra en él 10 1/2 millas más abajo del extremo sur del lago Hula, o a unas 26 1/2 millas de su nacimiento. En esa distancia de 26 1/2 millas el río tiene un descenso de 1.682 pies, o sea, más de 60 pies por milla. Está a 27 millas al este del Mediterráneo y a unas 60 millas al noreste de Jerusalén. Tiene forma ovalada y abunda en peces.
+
+Su aspecto actual se describe así: "La completa soledad y la quietud absoluta del paisaje son sumamente impresionantes. Parece como si toda la naturaleza se hubiera echado a descansar, languideciendo bajo el calor abrasador. ¡Qué distinto era en los días de nuestro Señor! Entonces todo era vida y bullicio a lo largo de sus orillas; las ciudades y aldeas que las salpicaban en abundancia resonaban con el murmullo de una población activa, mientr
+...
+ provincia así se llamaba "procónsul". Sus contemporáneos lo mencionan como "el dulce Galión", y se lo describe como un hombre sumamente popular y afectuoso. Cuando los judíos llevaron a Pablo ante su tribunal acusándolo de que persuadía "a los hombres a honrar a Dios contra la ley" (18:13), se negó a escucharlos, y "los echó del tribunal" (18:16).</texto></e>
+
+<e id="1422"><termino>Horca</termino><texto>Heb. ets, que significa "árbol" (Est 6:4), un poste o patíbulo. En Gn 40:19 y Dt 21:22 la palabra se traduce "tree" [horca en Gn 40:19; madero en Dt 21:22].</texto></e>
+
+<e id="1423"><termino>Gamaliel</termino><texto>Recompensa de Dios. (1.) Jefe de la tribu de Manasés en el censo del Sinaí (Nm 1:10; 2:20; 7:54, 59).
+
+(2.) Hijo del rabino Simeón y nieto del famoso rabino Hillel. Era fariseo, y por lo tanto adversario del partido de los saduceos. Era conocido por su erudición, fue presidente del Sanedrín durante los reinados de Tiberio, Calígula y Claudio, y murió, según se dice, unos dieciocho años antes de la destrucción de Jerusalén.
+
+Cuando los apóstoles fueron llevados ante el concilio, acusados de predicar la resurrección de Jesús, Gamaliel, como fariseo celoso, aconsejó moderación y calma. Haciendo referencia a hechos bien conocidos, les aconsejó: "Apartaos de estos hombres". Si su obra o su consejo era de los hombres, se desvanecería; pero si era de Dios, no podrían destruirla, y por eso debían cuidarse de no ser "hallados luchando contra Dios" (Hch 5:34-40). Pablo fue

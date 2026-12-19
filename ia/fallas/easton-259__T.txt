@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3069"><termino>Ramot de Galaad</termino><texto>Alturas de Galaad, ciudad de refugio al este del Jordán; llamada "Ramot en Galaad" (Dt 4:43; Jos 20:8; 21:38). Aquí Acab, que se unió a Josafat en un intento de rescatarla de manos del rey de Siria, fue herido de muerte (1 R 22:1-36). Más tarde Ocozías y Joram hicieron un intento similar, en el que este último resultó herido (2 R 8:28). En esta ciudad Jehú, hijo de Josafat, fue ungido por uno de los hijos de los profetas (9:1, 4).
+
+Se la ha identificado con probabilidad con Reimun, en la ladera norte del Jaboc, a unas 5 millas al oeste de Jerash o Gerasa, una de las ciudades de Decápolis. Otros la identifican con Gerosh, a unas 25 millas al noreste de es-Salt, con la cual también muchos la han identificado. (Véase [520]RAMAT-MIZPA.)</texto></e>
+
+<e id="3070"><termino>"Ranges" [hornillos; filas]</termino><texto>(1.) Lv 11:35. Probablemente un horno de cocina para dos o más ollas, ya que la palabra hebrea aquí está en número dual; o tal vez un fogón preparado para recibir un par de hornos.
+
+(2.) 2 R 11:8. Aquí se usa una palabra hebrea diferente de la anterior, que significa "filas de soldados". Los levitas fueron designados para custodiar la persona del rey dentro del templo (2 Cr 23:7), mientras que los soldados eran su guardia en el atrio y en el trayecto del templo al palacio. Aquí se ordena a los soldados matar a cualquiera que irrumpiera a través de las "ranks" [filas] (como se traduce en la Revised Version) para acerc
+...
+que se "reconcilien con Dios", es decir, que dejen de lado su enemistad.
+
+(2.) Ro 5:10 no se refiere a ningún cambio en nuestra disposición hacia Dios, sino a Dios mismo como la parte reconciliada. Ro 5:11 enseña la misma verdad. De Dios hemos recibido "la reconciliación" (R.V.), es decir, él nos ha concedido la prueba de su amistad. Así también 2 Co 5:18, 19 habla de una reconciliación que se origina en Dios y que consiste en la remoción de su ira merecida. En Ef 2:16 está claro que el apóstol no se refiere a ganar de nuevo al pecador para el amor y la lealtad a Dios, sino a la restauración del favor de Dios que se había perdido. Esto se efectúa al ser satisfecha su justicia, de modo que él pueda, en coherencia con su propia naturaleza, ser favorable a los pecadores. La justicia exige el castigo de los pecadores. La muerte de Cristo satisface la justicia, y así reconcilia a Dios con nosotros. Esta reconciliación hace de Dios nuestro amigo y le permite perdonarnos y salvarnos. (Véase [523]EXPIACIÓN.)</texto></e>
+
+<e id="3081"><termino>"Recorder" [cronista]</termino><texto>(Heb. mazkir, es decir, "el que menciona", "el que hace recordar"), cargo desempeñado primero por Josafat en la corte de David (2 S 8:16), y también en la corte de Salomón (1 R 4:3). El siguiente cronista mencionado es Joa, en el reinado de Ezequías (2 R 18:18, 37; Is 36:3, 22). En el reinado de Josías otro del mismo nombre, Joa, ocupó este cargo (2 Cr 34:8). El "recorder" [cronista] era el canciller o visir

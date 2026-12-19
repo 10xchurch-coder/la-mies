@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3759"><termino>Uzías</termino><texto>Forma contraída de Azarías; el Señor es mi fortaleza. (1.) Uno de los hijos de Amasías, a quien el pueblo hizo rey de Judá en lugar de su padre (2 R 14:21; 2 Cr 26:1). Su largo reinado de unos cincuenta y dos años fue "el más próspero, con excepción del de Josafat, desde el tiempo de Salomón". Fue un gobernante enérgico y capaz, y "se divulgó su fama hasta la frontera de Egipto" (2 Cr 26:8, 14). En la primera parte de su reinado, bajo la influencia de Zacarías, fue fiel a Jehová e "hizo lo recto ante los ojos de Jehová" (2 R 15:3; 2 Cr 26:4, 5); pero hacia el final de su larga vida "su corazón se enalteció para su ruina", y usurpó temerariamente el oficio del sacerdote (2 Cr 26:16): entró en el santuario y se dispuso a ofrecer incienso sobre el altar de oro. El sumo sacerdote Azarías vio adónde conducía semejante acto de osadía por parte del rey, y con un grupo de ochenta sacerdotes se le opuso (2 Cr 26:17), diciendo: "No te corresponde a ti, oh Uzías, el quemar incienso". Uzías fue herido repentinamente de lepra mientras ofrecía el incienso (26:19-21), y fue echado del templo y obligado a habitar en una "casa apartada" hasta el día de su muerte (2 R 15:5, 27; 2 Cr 26:3). Fue sepultado en una tumba separada "en el campo de los sepulcros reales" (2 R 15:7; 2 Cr 26:23). "Aquella tumba solitaria en la necrópolis real daría elocuente testimonio a las generaciones venideras de que toda monarquía terrenal debe inclinarse ante el orden inv
+...
+po de ochenta sacerdotes se le opuso (2 Cr 26:17), diciendo: "No te corresponde a ti, oh Uzías, el quemar incienso". Uzías fue herido repentinamente de lepra mientras ofrecía el incienso (26:19-21), y fue echado del templo y obligado a habitar en una "casa apartada" hasta el día de su muerte (2 R 15:5, 27; 2 Cr 26:3). Fue sepultado en una tumba separada "en el campo de los sepulcros reales" (2 R 15:7; 2 Cr 26:23). "Aquella tumba solitaria en la necrópolis real daría elocuente testimonio a las generaciones venideras de que toda monarquía terrenal debe inclinarse ante el orden inviolable de la voluntad divina, y de que no podía tolerarse ninguna interferencia con el desarrollo de los propósitos de Dios, que, en el cumplimiento del tiempo, revelaría al Cristo, el verdadero Sumo Sacerdote y Rey para siempre" (Dr. Green, Kingdom of Israel, etc.).
+
+(2.) Padre de Jonatán, uno de los administradores de David (1 Cr 27:25).</texto></e>
+
+<e id="3760"><termino>Uziel</termino><texto>Fortaleza de Dios. (1.) Uno de los hijos de Coat, y tío de Aarón (Éx 6:18; Lv 10:4).
+
+(2.) Un capitán simeonita (1 Cr 4:39-43).
+
+(3.) Hijo de Bela, y nieto de Benjamín (1 Cr 7:7).
+
+(4.) Uno de los hijos de Hemán (1 Cr 25:4); llamado también Azareel (18).
+
+(5.) Hijo de Jedutún (2 Cr 29:14).
+
+(6.) Hijo de Harhaía (Neh 3:8).</texto></e>
+
+<e id="3761"><termino>Vagabundo</termino><texto>Del latín vagabundus, "errante", "fugitivo"; no se usa en sentido oprobioso (Gn 4:12, R.V., "wanderer" [errante]; Sal 109:10; Hch 

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3820"><termino>Sabio, sabiduría</termino><texto>Es una cualidad moral más que intelectual. Ser «necio» es ser impío (Sal 14:1; comp. Jue 19:23; 2 S 13:13). La verdadera sabiduría es un don de Dios para quienes la piden (Job 28:12-28; Pr 3:13-18; Ro 1:22; 16:27; 1 Co 1:17-21; 2:6-8; Stg 1:5). La «Sabiduría» de Pr 1:20; 8:1; 9:1-5 puede considerarse no como una mera personificación del atributo de la sabiduría, sino como una persona divina, «Cristo poder de Dios, y sabiduría de Dios» (1 Co 1:24). En Mt 11:19 se trata del principio personificado de la sabiduría.</texto></e>
+
+<e id="3821"><termino>Bruja</termino><texto>La palabra «witch» [hechicera] aparece solamente en Éx 22:18, como traducción de mekhashshepheh, la forma femenina de la palabra, que significa «encantadora» (Revised Version, «sorceress» [hechicera]), y en Dt 18:10, como traducción de mekhashshepheth, la forma masculina de la palabra, que significa «encantador».</texto></e>
+
+<e id="3822"><termino>Hechicería</termino><texto>(1 S 15:23; 2 R 9:22; 2 Cr 33:6; Mi 5:12; Nah 3:4; Gá 5:20). En el sentido popular de la palabra, la Escritura no menciona ni brujas ni brujería.
+
+La «bruja de Endor» (1 S 28) era una nigromante, es decir, alguien que fingía conversar con los muertos. La muchacha que tenía «espíritu de adivinación» (Hch 16:16) estaba poseída por un espíritu maligno o, según la traducción literal de las palabras, «que tenía un espíritu, un pitón». Se alude al dios pagano Apolo, a quien se consideraba el di
+...
+ncia. «El varón es la cabeza de la mujer»; pero aun así se ha de dar honor a la esposa «como a vaso más frágil» (1 Co 11:3, 8, 9; 1 P 3:7). En la Escritura se menciona a varias mujeres que fueron dotadas de dones proféticos, como María (Éx 15:20), Débora (Jue 4:4, 5), Hulda (2 R 22:14), Noadías (Neh 6:14), Ana (Lc 2:36, 37) y las hijas de Felipe el evangelista (Hch 21:8, 9). A las mujeres se les prohíbe enseñar públicamente (1 Co 14:34, 35; 1 Ti 2:11, 12). Entre los hebreos correspondía a las mujeres preparar las comidas de la familia (Gn 18:6; 2 S 13:8), ocuparse del trabajo de hilar (Éx 35:26; Pr 31:19) y de confeccionar la ropa (1 S 2:19; Pr 31:21), traer agua del pozo (Gn 24:15; 1 S 9:11) y cuidar los rebaños (Gn 29:6; Éx 2:16).
+
+La palabra «woman» [mujer], tal como se usa en Mt 15:28, Jn 2:4 y 20:13, 15, implica ternura y cortesía, y no falta de respeto. Solo donde se conoce la revelación se le asigna a la mujer el lugar de honor que le corresponde.</texto></e>
+
+<e id="3828"><termino>Bosque</termino><texto>Véase [669]BOSQUE.</texto></e>
+
+<e id="3829"><termino>Ofrenda de la leña</termino><texto>(Neh 10:34; 13:31). Parece que en tiempos de Nehemías se tomaron disposiciones, probablemente a causa de la relativa escasez de leña, por las cuales se exigía a ciertos distritos, elegidos por sorteo, que proveyeran leña para mantener el fuego del altar ardiendo continuamente (Lv 6:13).</texto></e>
+
+<e id="3830"><termino>Lana</termino><texto>Uno de los primeros materiales que se us

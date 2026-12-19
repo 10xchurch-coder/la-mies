@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3457"><termino>Esclavo</termino><texto>Jer 2:14 (Versión Autorizada), aunque allí no se encuentra en el original. En Ap 18:13, la palabra "slaves" [esclavos] traduce un término griego que significa "cuerpos". Las palabras hebreas y griegas para esclavo suelen traducirse simplemente como "servant" [siervo], "bondman" [esclavo] o "bondservant" [siervo]. La esclavitud que existía bajo la ley mosaica no tiene paralelo moderno. Esa ley no originó la costumbre de la esclavitud, que ya existía, sino que solamente la reguló (Éx 21:20, 21, 26, 27; Lv 25:44-46; Jos 9:6-27). El evangelio, por su espíritu y su naturaleza, es contrario a la esclavitud en todas sus formas, y bajo su influencia esta va desapareciendo gradualmente de entre los hombres.</texto></e>
+
+<e id="3458"><termino>Asfalto</termino><texto>"Slime" [asfalto] (Gn 11:3; LXX, "asfalto"; Versión Revisada, margen, "betún"). El valle de Sidim estaba lleno de pozos de asfalto (14:10). Jocabed recubrió con asfalto la "ark of bulrushes" [arquilla de juncos] (Éx 2:3). (Véase [596]BREA.)</texto></e>
+
+<e id="3459"><termino>Honda</termino><texto>Con una honda y una piedra, David hirió al gigante filisteo (1 S 17:40, 49). Había 700 benjamitas tan diestros en su uso que con la mano izquierda "tiraban una piedra con la honda a un cabello, y no erraban" (Jue 20:16; 1 Cr 12:2). Los israelitas la usaban en la guerra (2 R 3:25). (Véase [597]ARMAS.)
+
+Las palabras de Pr 26:8, "As he that bindeth a stone in a sling" [Como quien liga la p
+...
+>Común en Palestina durante el invierno (Sal 147:16). La nieve de las cumbres de la cordillera del Líbano se ve casi siempre durante todo el año. Los escritores sagrados usan la palabra con frecuencia en sentido figurado (Job 24:19; Sal 51:7; 68:14; Is 1:18). En los libros históricos se menciona una sola vez (2 S 23:20). Se "llevaba a Tiro, Sidón y Damasco como un lujo, y los trabajadores que se sofocaban en los calurosos campos de la siega la usaban para enfriar el agua que bebían (Pr 25:13; Jer 18:14). Sin duda, Herodes Antipas, en sus banquetes en Tiberias, también disfrutaba, gracias a esta misma fuente, del lujo moderno del agua helada".</texto></e>
+
+<e id="3465"><termino>So</termino><texto>(Nubio, Sabako), rey etíope que sometió a Egipto bajo su dominio. Oseas lo sobornó para que lo ayudara contra el monarca asirio Salmanasar (2 R 17:4). Esto significó un regreso a la política que había tenido éxito durante el reinado de Jeroboam I.</texto></e>
+
+<e id="3466"><termino>Jabón</termino><texto>(Jer 2:22; Mal 3:2; heb. borith), propiamente un álcali vegetal, obtenido de las cenizas de ciertas plantas, en particular la salsola kali (barrilla), que abunda en las orillas del mar Muerto y del Mediterráneo. No parece que los hebreos conocieran lo que hoy se llama "jabón", que es un compuesto de carbonatos alcalinos con materia oleaginosa. La palabra "purely" [hasta lo más puro] en Is 1:25 (Versión Revisada, "completamente"; margen, "como con lejía") es literalmente "como con bor".

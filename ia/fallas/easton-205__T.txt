@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2452"><termino>Medida</termino><texto>Varias palabras se traducen "measure" [medida] en la Versión Autorizada. (1.) Las que son indefinidas. (a) Hok, Is 5:14; en otros lugares "statute" [estatuto]. (b) Mad, Job 11:9; Jer 13:25; en otros lugares "garment" [vestido]. (c) Middah, la palabra que con más frecuencia se traduce así, Éx 26:2, 8, etc. (d) Mesurah, Lv 19:35; 1 Cr 23:29. (e) Mishpat, Jer 30:11; en otros lugares "judgment" [juicio]. (f) Mithkoneth y token, Ez 45:11. (g) En el Nuevo Testamento, metron, la palabra griega que habitualmente se traduce así (Mt 7:2; 23:32; Mr 4:24).
+
+(2.) Las que son definidas. (a) Eyphah, Dt 25:14, 15; habitualmente "ephah" [efa]. (b) Ammah, Jer 51:13; habitualmente "cubit" [codo]. (c) Kor, 1 R 4:22; en otros lugares "cor" [coro]; en griego koros, Lc 16:7. (d) Seah, Gn 18:6; 1 S 25:18, un seah; en griego saton, Mt 13:33; Lc 13:21. (e) Shalish, "a great measure" [tres dedos], Is 40:12; literalmente un tercio, es decir, de un efa. (f) En el Nuevo Testamento, batos, Lc 16:6, el "bath" [bato] hebreo; y choinix, Ap 6:6, el choenix, equivalente en productos secos a un octavo de un modius.</texto></e>
+
+<e id="2453"><termino>Ofrenda de cereal</termino><texto>(Heb. minhah), originalmente un regalo de cualquier clase. Esta palabra hebrea llegó con el tiempo a designar un sacrificio "incruento", en contraposición a un sacrificio "cruento". Por lo general la acompañaba una "libación". La ley que la regula se encuentra en Lv 2 y 6:14-23. Era un rec
+...
+s quedaron unidas bajo un solo monarca, Ciro el persa (558 a.C.).
+
+Las "ciudades de los medos" se mencionan por primera vez en relación con la deportación de los israelitas tras la destrucción de Samaria (2 R 17:6; 18:11). Poco después, Isaías (13:17; 21:2) habla de la parte que tomaron los medos en la destrucción de Babilonia (cf. Jer 51:11, 28). Daniel da un relato del reinado de Darío el medo, a quien Ciro hizo virrey (Dn 6:1-28). El decreto de Ciro, según nos informa Esdras (6:2-5), fue hallado en "el palacio que está en la provincia de Media", Acmeta, o la Ecbatana de los griegos, que es la única ciudad meda mencionada en las Escrituras.</texto></e>
+
+<e id="2460"><termino>Mediador</termino><texto>Aquel que interviene entre dos personas que están enemistadas, con el fin de reconciliarlas. Esta palabra no se encuentra en el Antiguo Testamento; pero la idea que expresa se halla en Job 9:33, en la palabra "daysman" [árbitro] (véase), al margen, "umpire" [árbitro].
+
+Esta palabra se usa en el Nuevo Testamento para designar simplemente a un internuncius, un embajador, alguien que actúa como medio de comunicación entre dos partes contratantes. En este sentido se llama a Moisés mediador en Gá 3:19.
+
+Cristo es el único mediador entre Dios y el hombre (1 Ti 2:5; He 8:6; 9:15; 12:24). Él hace la reconciliación entre Dios y el hombre mediante su sacrificio expiatorio absolutamente perfecto. Un mediador así debe ser a la vez divino y humano: divino, para que su obediencia y sus sufrim

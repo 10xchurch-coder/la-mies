@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1482"><termino>Don, regalo</termino><texto>(1.) Una dádiva (Pr 19:6) para obtener favor (Pr 18:16; 21:14), una ofrenda de acción de gracias (Nm 18:11) o una dote (Gn 34:12).
+
+(2.) Una oblación o regalo propiciatorio (2 S 8:2, 6; 1 Cr 18:2, 6; 2 Cr 26:8; Sal 45:12; 72:10).
+
+(3.) Un soborno a un juez para obtener un veredicto favorable (Éx 23:8; Dt 16:19).
+
+(4.) Simplemente algo que se da (Mt 7:11; Lc 11:13; Ef 4:8); de carácter sacrificial (Mt 5:23, 24; 8:4); como limosna (Lc 21:1); una dádiva gratuita (Jn 4:10; Hch 8:20). En Hch 2:38 la palabra genérica dorea se traduce "gift" [don]. Se diferencia del charisma (1 Co 12:4) en que no denota poderes milagrosos, sino la obra de un espíritu nuevo en los hombres, y ese espíritu procedente de Dios.
+
+La entrega de regalos ocupaba un lugar importante en los asuntos de la vida común en Oriente. La naturaleza de los regalos era tan variada como las ocasiones: alimentos (1 S 9:7; 16:20), ovejas y ganado (Gn 32:13-15), oro (2 S 18:11), joyas (Gn 24:53), muebles y utensilios para comer y beber (2 S 17:28); manjares, como especias, miel, etc. (1 R 10:25; 2 R 5:22). Se los presentaba con la mayor ostentación posible: los regalos eran llevados en manos de siervos (Jue 3:18) o, mejor aún, a lomo de bestias de carga (2 R 8:9). Rechazar un regalo se consideraba una gran afrenta; y en esto consistió el insulto agravado que se menciona en Mt 22:11, pues el vestido de boda había sido ofrecido y rechazado.</texto></e>
+
+<e id="1483"><termino>D
+...
+d="1488"><termino>Gilgal</termino><texto>Rodadura. (1.) Después de la solemne ceremonia de la lectura de la ley en el valle de Siquem, entre Ebal y Gerizim, los israelitas avanzaron hasta Gilgal, y allí establecieron un campamento permanente (Jos 9:6; 10:6). Estaba "junto al encinar de More", cerca del cual Abraham levantó su primer altar (Gn 12:6, 7). Esta fue una de las tres ciudades a las que acudía Samuel para administrar justicia (1 S 7:16), y allí también ofreció sacrificios cuando el arca ya no estaba en el tabernáculo de Silo (1 S 10:8; 13:7-9). A este lugar, como a un santuario central, se reunió todo Israel para renovar su lealtad a Saúl (1 S 11:14). En un período posterior se convirtió en escenario de culto idólatra (Os 4:15; 9:15). Se lo ha identificado con las ruinas de Jiljilieh, a unas 5 millas al suroeste de Silo y a más o menos la misma distancia de Bet-el.
+
+(2.) El lugar en "los llanos de Jericó", "al lado oriental de Jericó", donde los israelitas acamparon por primera vez después de cruzar el Jordán (Jos 4:19, 20). Allí celebraron su primera Pascua en la tierra de Canaán (Jos 5:10) y renovaron el rito de la circuncisión, y así "quitaron el oprobio" de su esclavitud en Egipto. Allí se erigieron las doce piedras conmemorativas tomadas del lecho del Jordán; y allí también permaneció el tabernáculo hasta que fue trasladado a Silo (Jos 18:1). Se lo ha identificado con Tell Jiljulieh, a unas 5 millas del Jordán.
+
+(3.) Un lugar, probablemente en la región montaños

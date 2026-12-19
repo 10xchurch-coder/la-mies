@@ -1,0 +1,29 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2983"><termino>Pobres</termino><texto>La legislación mosaica sobre los pobres es especialmente importante. (1.) Tenían derecho a espigar en los campos (Lv 19:9, 10; Dt 24:19, 21).
+
+(2.) En el año sabático debían recibir su parte de los productos de los campos y de las viñas (Éx 23:11; Lv 25:6).
+
+(3.) En el año del jubileo recuperaban su propiedad (Lv 25:25-30).
+
+(4.) La usura estaba prohibida, y la ropa tomada en prenda debía devolverse antes de la puesta del sol (Éx 22:25-27; Dt 24:10-13). Los ricos debían ser generosos con los pobres (Dt 15:7-11).
+
+(5.) En los años sabáticos y de jubileo el siervo debía quedar libre (Dt 15:12-15; Lv 25:39-42, 47-54).
+
+(6.) Ciertas porciones de los diezmos se destinaban a los pobres (Dt 14:28, 29; 26:12, 13).
+
+(7.) Participaban en las fiestas (Dt 16:11, 14; Neh 8:10).
+
+(8.) El jornal debía pagarse al terminar cada día (Lv 19:13).
+
+En el Nuevo Testamento (Lc 3:11; 14:13; Hch 6:1; Gá 2:10; Stg 2:15, 16) encontramos mandatos similares acerca de los pobres. La mendicidad no era común en tiempos del Antiguo Testamento, mientras que sí lo era en tiempos del Nuevo Testamento (Lc 16:20, 21, etc.). Pero la mendicidad está prohibida para quienes pueden trabajar, y a todos ellos se les ordena "trabajar con sus propias manos" como deber cristiano (1 Ts 4:11; 2 Ts 3:7-13; Ef 4:28). Esta palabra se usa en sentido figurado en Mt 5:3; Lc 6:20; 2 Co 8:9; Ap 3:17.</texto></e>
+<e id="2984"><termino>Álamo</termino><texto>En hebreo libneh, "blanco" (Gn 30
+...
+I de Francia en el año 1464 d. C.
+
+(2.) Esta palabra a veces se usa también para el dintel o el umbral (Is 6:4).</texto></e>
+<e id="2989"><termino>Potifar</termino><texto>Consagrado a Ra, es decir, al dios sol; el egipcio a quien los ismaelitas vendieron a José (Gn 39:1). Era "capitán de la guardia", es decir, probablemente jefe de la policía del estado, la cual, aunque formaba parte del ejército egipcio, también se empleaba ampliamente en tareas civiles (37:36; al margen, "jefe de los verdugos"). José, aunque era extranjero, fue ganando gradualmente su confianza y llegó a ser mayordomo de todas sus posesiones. Creyendo la falsa acusación que su disoluta esposa presentó contra José, Potifar lo echó en la cárcel, donde permaneció algunos años. (Véase [503]JOSÉ.)</texto></e>
+<e id="2990"><termino>Potifera</termino><texto>Sacerdote de On, cuya hija Asenat llegó a ser esposa de José (Gn 41:45).</texto></e>
+<e id="2991"><termino>Tiesto</termino><texto>Un "shred" [fragmento], es decir, cualquier cosa desprendida, como un pedazo de vasija de barro (Job 2:8; Pr 26:23; Is 45:9).</texto></e>
+<e id="2992"><termino>Potaje</termino><texto>En hebreo nazid, "hervido"; un plato de comida hervida, como de lentejas (Gn 25:29; 2 R 4:38).</texto></e>
+<e id="2993"><termino>Campo del alfarero</termino><texto>Nombre dado al terreno que después se compró con el dinero que se le había dado a Judas. Se lo llamó "Campo de sangre" (Mt 27:7-10). La tradición lo ubica en el valle de Hinom. (Véase [504]ACÉ

@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2342"><termino>Maaca</termino><texto>Opresión. Pequeño reino sirio cerca de Gesur, al este de Haurán, en el distrito de Batanea (Jos 13:13; 2 S 10:6, 8; 1 Cr 19:7).
+
+(2.) Hija de Talmai, rey de la antigua población nativa de Gesur. Fue una de las esposas de David y la madre de Absalón (2 S 3:3).
+
+(3.) Padre de Hanán, uno de los miembros de la guardia personal de David (1 Cr 11:43).
+
+(4.) Hija de Abisalom (llamado Absalón, 2 Cr 11:20-22), tercera esposa de Roboam y madre de Abiam (1 R 15:2). Se la llama "Micaías hija de Uriel", quien era el esposo de Tamar, hija de Absalón (2 Cr 13:2). Su hijo Abías o Abiam fue el heredero del trono.
+
+(5.) Padre de Aquis, rey de Gat (1 R 2:39), llamado también Maoc (1 S 27:2).</texto></e>
+<e id="2343"><termino>Maale-acrabim</termino><texto>Subida de los escorpiones; es decir, "colina del escorpión". Paso en la frontera sudeste de Palestina (Nm 34:4; Jos 15:3). Se lo identifica con el paso de Sufah, que entra en Palestina desde el gran Wady el-Fikreh, al sur del mar Muerto. (Véase [370]ACRABIM).</texto></e>
+<e id="2344"><termino>Maarat</termino><texto>Desolación. Lugar en las montañas de Judá (Jos 15:59), probablemente la actual aldea de Beit Ummar, 6 millas al norte de Hebrón.</texto></e>
+<e id="2345"><termino>Maasías</termino><texto>Obra de Jehová. (1.) Uno de los levitas que David designó como portero del arca (1 Cr 15:18, 20).
+
+(2.) Uno de los "jefes de centenas" que se unieron a Joiada para restaurar al rey Joás en el trono (2 Cr 23
+...
+</texto></e>
+<e id="2352"><termino>Maqueronte</termino><texto>La Fortaleza Negra. Fue construida por Herodes el Grande en la garganta de Calírroe, uno de los uadis situados a 9 millas al este del mar Muerto, como baluarte fronterizo contra los merodeadores árabes. Juan el Bautista probablemente fue echado en la prisión anexa a este castillo por Herodes Antipas, a quien había reprendido por su matrimonio adúltero con Herodías. Aquí Herodes "daba una cena" en su cumpleaños. En ese momento marchaba contra Aretas, rey de Perea, con cuya hija había estado casado. Durante el jolgorio del banquete celebrado en la fortaleza fronteriza, para complacer a Salomé, que había danzado delante de él, envió a un verdugo, que decapitó a Juan y "trajo su cabeza en un plato, y la dio a la muchacha" (Mr 6:14-29). Este castillo se levantaba "audaz y nítido" a 3.860 pies sobre el mar Muerto y a 2.546 sobre el Mediterráneo. Sus ruinas, llamadas hoy M'khaur, todavía son visibles en el extremo norte del Jebel Attarus.</texto></e>
+<e id="2353"><termino>Macbanai</termino><texto>Vestido con un manto, o vínculo del Señor. Uno de los héroes gaditas que se unieron a David en el desierto (1 Cr 12:13).</texto></e>
+<e id="2354"><termino>Maquir</termino><texto>Vendido. (1.) Hijo mayor de Manasés (Jos 17:1), o probablemente su único hijo (véase 1 Cr 7:14, 15; comp. Nm 26:29-33; Jos 13:31). Se hace referencia a sus descendientes con el nombre de maquiritas, que eran la descendencia de Galaad (Nm 26:29). Se establ

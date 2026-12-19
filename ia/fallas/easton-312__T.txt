@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3769"><termino>Vid</termino><texto>Uno de los productos más importantes de Palestina. La primera mención de ella se encuentra en la historia de Noé (Gn 9:20). Después se la menciona con frecuencia tanto en el Antiguo como en el Nuevo Testamento, y las ruinas de viñedos en terrazas muestran que los judíos la cultivaron extensamente. Ya se cultivaba en Palestina antes de que los israelitas tomaran posesión de ella. Los hombres enviados por Moisés trajeron del valle de Escol un racimo de uvas tan grande que "lo trajeron dos en un palo" (Nm 13:23). Eran célebres las viñas de En-gadi (Cnt 1:14), Hesbón, Sibma, Jazer, Eleale (Is 16:8-10; Jer 48:32, 34) y Helbón (Ez 27:18), así como las de Escol.
+
+La Iglesia es comparada a una vid (Sal 80:8), y Cristo dice de sí mismo: "Yo soy la vid" (Jn 15:1). También en una de sus parábolas (Mt 21:33) nuestro Señor compara su Iglesia a una viña que "un padre de familia plantó, y la cercó de vallado", etc.
+
+La Versión Revisada traduce Os 10:1 "Israel es una vid frondosa, que da su fruto", en lugar de "Israel es una vid vacía, da fruto para sí mismo", de la Versión Autorizada.</texto></e>
+
+<e id="3770"><termino>Vinagre</termino><texto>Heb. hometz, gr. oxos, fr. vin aigre; es decir, "vino agrio". La palabra hebrea se traduce "vinegar" [vinagre] en Sal 69:21, profecía que se cumplió en la historia de la crucifixión (Mt 27:34). Era el vino agrio común (posea) que los soldados romanos usaban a diario. Se lo dieron a Cristo, no por burla, sino po
+...
+ con frecuencia tanto en el Antiguo como en el Nuevo Testamento, y las ruinas de viñedos en terrazas muestran que los judíos la cultivaron extensamente. Ya se cultivaba en Palestina antes de que los israelitas tomaran posesión de ella. Los hombres enviados por Moisés trajeron del valle de Escol un racimo de uvas tan grande que "lo trajeron dos en un palo" (Nm 13:23). Eran célebres las viñas de En-gadi (Cnt 1:14), Hesbón, Sibma, Jazer, Eleale (Is 16:8-10; Jer 48:32, 34) y Helbón (Ez 27:18), así como las de Escol.
+
+La Iglesia es comparada a una vid (Sal 80:8), y Cristo dice de sí mismo: "Yo soy la vid" (Jn 15:1). También en una de sus parábolas (Mt 21:33) nuestro Señor compara su Iglesia a una viña que "un padre de familia plantó, y la cercó de vallado", etc.
+
+La Versión Revisada traduce Os 10:1 "Israel es una vid frondosa, que da su fruto", en lugar de "Israel es una vid vacía, da fruto para sí mismo", de la Versión Autorizada.</texto></e>
+
+<e id="3770"><termino>Vinagre</termino><texto>Heb. hometz, gr. oxos, fr. vin aigre; es decir, "vino agrio". La palabra hebrea se traduce "vinegar" [vinagre] en Sal 69:21, profecía que se cumplió en la historia de la crucifixión (Mt 27:34). Era el vino agrio común (posea) que los soldados romanos usaban a diario. Se lo dieron a Cristo, no por burla, sino por compasión, para aliviar su sed. Pr 10:26 muestra que había también un vinagre más fuerte, que no era apto para beber. La comparación "vinegar upon nitre" [el vinagre sobre el jabón] prob

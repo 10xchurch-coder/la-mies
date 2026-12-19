@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0923"><termino>Creta</termino><texto>Hoy llamada Candía, es una de las islas más grandes del Mediterráneo, de unas 140 millas de largo y 35 de ancho. En un tiempo fue una isla muy próspera y populosa, que tenía "cien ciudades". El carácter de sus habitantes se describe en la cita que Pablo hace de "uno de ellos, su propio profeta" (Epiménides) en su epístola a Tito: "Los cretenses, siempre mentirosos, malas bestias, glotones ociosos" (Tit 1:12). El día de Pentecostés había en Jerusalén judíos de Creta (Hch 2:11). Pablo visitó la isla en su viaje a Roma (Hch 27). Más tarde, Pablo dejó allí a Tito (1:5) para que "estableciese ancianos". Algunos han supuesto que fue la patria original de los caftoreos (véase) o filisteos.</texto></e>
+
+<e id="0924"><termino>Carmesí</termino><texto>Véase [133]COLOR.</texto></e>
+
+<e id="0925"><termino>"Crisping-pin" [bolsas]</termino><texto>(Is 3:22; Revised Version inglesa, "satchel" [cartera]). Era algún tipo de adorno femenino, probablemente parecido al ridículo (bolso de mano) moderno. La palabra hebrea harit significa propiamente bolsa, cofrecillo o bolso. En 2 R 5:23 se traduce "bag" [bolsas].</texto></e>
+
+<e id="0926"><termino>Crispo</termino><texto>Rizado. Era el principal de la sinagoga de Corinto (Hch 18:8). Se convirtió y, junto con su familia, fue bautizado por Pablo (1 Co 1:14).</texto></e>
+
+<e id="0927"><termino>Cruz</termino><texto>En el Nuevo Testamento es el instrumento de la crucifixión, y por eso se usa para referirse a la
+...
+R 11:12).
+
+(2.) El nombre hebreo más general para corona es 'atarah, que significa "círculo". Se usa para coronas y adornos de cabeza de diversas clases, incluidas las coronas reales. Así era la corona que David le quitó al rey de Amón (2 S 12:30). La corona que usaban los reyes asirios era una mitra alta, a veces adornada con flores. Hay también esculturas que representan las coronas usadas por los antiguos reyes egipcios y persas. A veces una diadema de dos o tres cintas rodeaba el tocado real. Esto probablemente indicaba que quien la llevaba tenía dominio sobre dos o tres países. En Ap 12:3; 13:1 leemos de "many crowns" [muchas diademas], señal de un dominio extenso.
+
+(3.) La antigua corona persa (Est 1:11; 2:17; 6:8) se llamaba kether, es decir, "una guirnalda", un gorro alto o tiara. A veces se usaban coronas para representar honra y poder (Ez 23:42). Se usaban en las bodas (Cnt 3:11; Is 61:10, "ornaments" [atavió]; Revised Version inglesa, "a garland" [una guirnalda]) y en banquetes y fiestas públicas.
+
+Entre los romanos y los griegos, la corona era símbolo de victoria y de recompensa. La corona o guirnalda que llevaban los vencedores en los juegos olímpicos se hacía con hojas de olivo silvestre; en los juegos píticos, de laurel; en los juegos nemeos, de perejil; y en los juegos ístmicos, de pino. Los romanos otorgaban la "corona cívica" a quien salvaba la vida de un ciudadano. Se hacía con hojas de roble. En contraste con todas estas coronas que se marchitan, los apóst

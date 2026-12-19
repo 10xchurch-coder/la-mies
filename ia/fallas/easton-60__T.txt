@@ -1,0 +1,9 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0775"><termino>Carro</termino><texto>Vehículo usado generalmente con fines bélicos. A veces, aunque rara vez, se habla de él como usado con fines pacíficos.
+
+La primera mención del carro es cuando José, como señal de distinción, fue puesto
+...
+<e id="0775"><termino>Carro</termino><texto>Vehículo usado generalmente con fines bélicos. A veces, aunque rara vez, se habla de él como usado con fines pacíficos.
+
+La primera mención del carro es cuando José, como señal de distinción, fue puesto

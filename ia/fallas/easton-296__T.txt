@@ -1,0 +1,9 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3578"><termino>Tamar</termino><texto>Palmera. (1.) Lugar mencionado por Ezequiel (Ez 47:19; 48:28), en la frontera sudeste de Palestina. Algunos suponen que se trataba de "Tadmor" (véase).
+
+(2.) La nuera de Judá, que estuvo casada con Er, el hijo mayor de este (Gn 38:6). Tras la muerte de su esposo, fue casada con Onán, hermano de Er
+...
+<e id="3578"><termino>Tamar</termino><texto>Palmera. (1.) Lugar mencionado por Ezequiel (Ez 47:19; 48:28), en la frontera sudeste de Palestina. Algunos suponen que se trataba de "Tadmor" (véase).
+
+(2.) La nuera de Judá, que estuvo casada con Er, el hijo mayor de este (Gn 38:6). Tras la muerte de su esposo, fue casada con Onán, hermano de Er

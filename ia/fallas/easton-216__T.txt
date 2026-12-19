@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2602"><termino>Paja</termino><texto>(Gr. karphos, algo seco; de ahí, una partícula de madera o de paja, etc.). Un leve defecto moral se compara con una "mote" [paja] (Mt 7:3-5; Lc 6:41, 42).</texto></e>
+
+<e id="2603"><termino>Polilla</termino><texto>Heb. ash, de una raíz que significa "deshacerse", así como las ropas comidas por la polilla se caen a pedazos (Job 4:19; 13:28; Is 50:9; 51:8; Os 5:12).
+
+Gr. ses, traducido así en Mt 6:19, 20; Lc 12:33. Se alude así a la destrucción de la ropa por las larvas de la polilla de la ropa. Este es el único insecto lepidóptero mencionado en las Escrituras.</texto></e>
+
+<e id="2604"><termino>Mohoso</termino><texto>Se dice de los gabaonitas que "todo el pan que traían para el camino era seco y mohoso" (Jos 9:5, 12). La palabra hebrea traducida aquí "mouldy" [mohoso] (nikuddim) se traduce "cracknels" [tortas] en 1 R 14:3, y designa una especie de torta crujiente. El significado es que el pan de los gabaonitas se había puesto seco y duro, duro como galletas, y así era una prueba de la longitud del viaje que habían recorrido.</texto></e>
+
+<e id="2605"><termino>Monte</termino><texto>Palestina es un país montañoso (Dt 3:25; 11:11; Ez 34:13). Al oeste del Jordán, las montañas se extienden desde el Líbano hasta bien adentro de Galilea y terminan en el Carmelo. El pico aislado del Tabor se eleva desde la llanura alta de Esdraelón, que al sur está cerrada por colinas que se extienden sobre la mayor parte de Samaria. Las montañas de Palestina
+...
+ encontramos una clase de plañideros a quienes se podía contratar para que, con sus fuertes lamentos, dieran las señales externas del dolor (2 Cr 35:25; Jer 9:17; Mt 9:23).
+
+El período de luto por los muertos variaba. Por Jacob fue de setenta días (Gn 50:3); por Aarón (Nm 20:29) y Moisés (Dt 34:8), de treinta días; y por Saúl, solo de siete días (1 S 31:13). En 2 S 3:31-35 tenemos una descripción del gran luto por la muerte de Abner.</texto></e>
+
+<e id="2613"><termino>Ratón</termino><texto>(Heb. akhbar, "excavador veloz"), propiamente el lirón, el ratón de campo (1 S 6:4). En Lv 11:29 e Is 66:17, esta palabra se usa en sentido genérico e incluye el jerbo (Mus jaculus), la rata y el hámster (Cricetus), los cuales, aunque declarados animales inmundos, eran comidos por los árabes y todavía los comen los beduinos. Se dice que no menos de veintitrés especies de este grupo de animales (akhbar = árab. ferah) habitan Palestina. Dios "destruyó" al pueblo de Asdod mediante la terrible plaga de ratones de campo, que son como las langostas en sus efectos destructivos (1 S 6:4, 11, 18). Herodoto, el historiador griego, explica la destrucción del ejército de Senaquerib (2 R 19:35) diciendo que durante la noche miles de ratones invadieron el campamento y royeron las cuerdas de los arcos, las aljabas y los escudos, dejando así indefensos a los asirios. (Véase [424]SENAQUERIB.)</texto></e>
+
+<e id="2614"><termino>Siega</termino><texto>(Heb. gez), traducido en Sal 72:6 "mown grass" [hierba cort

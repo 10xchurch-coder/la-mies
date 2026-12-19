@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3281"><termino>Serafines</termino><texto>Mencionados en Is 6:2, 3, 6, 7. Esta palabra significa "los ardientes", en alusión, según se supone, a su amor ardiente. Se los representa "de pie" por encima del Rey mientras él estaba sentado en su trono, listos para servirle de inmediato. Su forma parece haber sido humana, con el agregado de alas. (Véase [570]ÁNGELES.) En el original, esta palabra se usa en otros lugares solo para las "serpientes ardientes" (Nm 21:6, 8; Dt 8:15; compárese Is 14:29; 30:6) que Dios envió como instrumentos suyos para infligir al pueblo el justo castigo del pecado.</texto></e>
+
+<e id="3282"><termino>Sered</termino><texto>Temor; uno de los hijos de Zabulón (Gn 46:14).</texto></e>
+
+<e id="3283"><termino>Alguaciles</termino><texto>"Sergeants" [alguaciles], Hch 16:35, 38 (Versión Revisada inglesa: "lictors", lictores). Eran oficiales que acompañaban a los magistrados y los asistían en la ejecución de la justicia.</texto></e>
+
+<e id="3284"><termino>Sergio Paulo</termino><texto>"Prudent man" [varón prudente] (Versión Revisada inglesa: "man of understanding", hombre entendido). Era el "deputy" [procónsul] (Versión Revisada inglesa: "proconsul") de Chipre (Hch 13:6-13). Se convirtió al cristianismo por medio de Pablo, quien visitó esta isla en su primera misión a los gentiles.
+
+Recientemente (1887) se descubrió en Roma un notable testimonio de este procónsul. En un mojón limítrofe de Claudio aparece su nombre, entre otros, como uno de los designados (47 
+...
+cípulos y escogió de entre ellos a doce, que desde entonces serían preparados para ser sus apóstoles (Mr 3:14, 15). Tras esta solemne consagración de los doce, descendió de la cumbre del monte a un lugar más llano (Lc 6:17), y allí se sentó y pronunció el "sermón del monte" (Mt 5–7; Lc 6:20-49) ante la multitud reunida. El monte del que aquí se habla era probablemente el conocido con el nombre de "Cuernos de Hattin" (Kurun Hattin), una cresta que se extiende de este a oeste, no lejos de Capernaum. Más tarde se lo llamó "Monte de las Bienaventuranzas".</texto></e>
+
+<e id="3286"><termino>Serpiente</termino><texto>(Heb. nahash; gr. ophis). Se la menciona con frecuencia en las Escrituras. En Siria y Arabia se encuentran más de cuarenta especies. El carácter venenoso de la serpiente se alude en la bendición de Jacob sobre Dan (Gn 49:17; véase Pr 30:18, 19; Stg 3:7; Jer 8:17). (Véase [571]VÍBORA.)
+
+Esta palabra se usa simbólicamente para referirse a un enemigo mortal, astuto y malicioso (Lc 10:19).
+
+La serpiente se menciona por primera vez en relación con la historia de la tentación y caída de nuestros primeros padres (Gn 3). Con acierto se ha observado acerca de esta tentación: "Una serpiente real fue el agente de la tentación, como se desprende claramente de lo que se dice acerca de la característica natural de la serpiente en el primer versículo del capítulo (3:1), y de la maldición pronunciada sobre el animal mismo. Pero que Satanás fue el verdadero tentador, y que usó a la ser

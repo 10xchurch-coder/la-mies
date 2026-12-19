@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1945"><termino>Pozo de Jacob</termino><texto>(Jn 4:5, 6). Este es uno de los pocos sitios de Palestina sobre los cuales no hay disputa. Lo cavó Jacob, de ahí su nombre, en la "parcel of ground" [heredad] que compró a los hijos de Hamor (Gn 33:19). Todavía existe, pero aunque después de lluvias abundantes contiene un poco de agua, ahora suele estar completamente seco. Se encuentra a la entrada del valle entre Ebal y Gerizim, a unas 2 millas al sudeste de Siquem. Tiene unos 9 pies de diámetro y unos 75 pies de profundidad, aunque en tiempos antiguos sin duda era mucho más profundo, probablemente el doble. Cavar un pozo así debió de ser una empresa muy laboriosa y costosa.
+
+"Lamentablemente, el pozo de Jacob no ha escapado a esa veneración religiosa mal entendida que no puede conformarse con dejar su objeto tal como está, sino que necesita construir sobre él un santuario para protegerlo y hacerlo sagrado. Una serie de edificios de diversos estilos y de distintas épocas ha cubierto el terreno, ha obstruido el pozo y ha desfigurado la belleza natural y la sencillez del lugar. Actualmente se han retirado los escombros del pozo; pero todavía hay sobre él una estructura con cúpula, y uno mira hacia abajo por el pozo excavado en la roca viva y ve, a una profundidad de 70 pies, la superficie del agua que brilla con una tenue luz azulada en la oscuridad, mientras nota cómo los bloques de piedra caliza que forman su brocal han sido alisados por el desgaste, o bien surcados por las
+...
+a una de las grandes estacas de madera ("nail" [estaca]) que sujetaban las cuerdas de la tienda, y en su mano derecha el mazo ("hammer" [mazo]) que se usaba para clavarla en la tierra, y acercándose sigilosamente a su huésped dormido, de un solo golpe certero le clavó la estaca por las sienes hasta la tierra (Jue 5:27). Luego condujo a Barac, que venía persiguiéndolo, a su tienda, y le mostró con jactancia lo que había hecho. (Véase [308]SÍSARA; [309]DÉBORA.)</texto></e>
+
+<e id="1949"><termino>Jagur</termino><texto>Lugar de residencia temporal, una ciudad en la frontera sur de Judá (Jos 15:21).</texto></e>
+
+<e id="1950"><termino>Jah</termino><texto>Contracción de Jehová (Sal 68:4).</texto></e>
+
+<e id="1951"><termino>Jahat</termino><texto>Unión. (1.) Hijo de Simei y nieto de Gersón (1 Cr 23:10).
+
+(2.) Uno de los hijos de Selomot, de la familia de Coat (1 Cr 24:22).
+
+(3.) Un levita de la familia de Merari, uno de los supervisores de las reparaciones del templo bajo Josías (2 Cr 34:12).</texto></e>
+
+<e id="1952"><termino>Jahaza</termino><texto>Hollado (llamada también "Jahaza", Jos 13:18; "Jahazah", 21:36; "Jahzah", 1 Cr 6:78 [en todos los casos, Jahaza]), una ciudad donde Sehón fue derrotado, en los límites de Moab y en la tierra de los amonitas al otro lado del Jordán, y al norte del río Arnón (Nm 21:23; Dt 2:32). Estaba situada en la tribu de Rubén, y fue asignada a los levitas meraritas (Jos 13:18; 21:36). Aquí se libró la batalla decisiva en la que Sehón (véase) fue complet

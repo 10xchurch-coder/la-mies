@@ -1,0 +1,27 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0131"><termino>Asuero</termino><texto>En las Escrituras hay tres reyes designados con este nombre. (1.) El padre de Darío el medo, mencionado en Dn 9:1. Probablemente se trataba de Ciáxares I, conocido con este nombre en la historia profana, rey de Media y conquistador de Nínive.
+
+(2.) El rey mencionado en Esd 4:6, probablemente el Cambises de la historia profana, hijo y sucesor de Ciro (529 a.C.).
+
+(3.) El hijo de Darío Histaspes, el rey nombrado en el libro de Ester. Gobernó sobre los reinos de Persia, Media y Babilonia, "desde la India hasta Etiopía". Con toda probabilidad se trataba del Jerjes de la historia profana, que sucedió a su padre Darío (485 a.C.). En la versión de la LXX del libro de Ester aparece el nombre Artajerjes en lugar de Asuero. Reinó durante veintiún años (486-465 a.C.). Invadió Grecia con un ejército de más de 2.000.000 de soldados, según se dice, de los cuales solo 5.000 regresaron con él. Leónidas, con sus famosos 300, detuvo su avance en el paso de las Termópilas, y luego fue derrotado desastrosamente por Temístocles en Salamina. Fue después de su regreso de esta invasión cuando Ester fue elegida como su reina.</texto></e>
+
+<e id="0132"><termino>Ahava</termino><texto>Agua; el río (Esd 8:21) a cuyas orillas se reunieron los exiliados judíos bajo Esdras cuando estaban por regresar de Babilonia a Jerusalén. Con toda probabilidad se trataba de una de las corrientes de Mesopotamia que desembocaban en el Éufrates en algún lugar del noroeste de Bab
+...
+rmano (es decir, "amigo") de unión. (1.) Un hijo de Bela, hijo de Benjamín (1 Cr 8:7).
+
+(2.) Nombre distinto en hebreo, que significa hermano de Judá. Jefe de la tribu de Aser; uno de los designados por Moisés para supervisar la repartición de Canaán entre la tribu (Nm 34:27).</texto></e>
+
+<e id="0138"><termino>Ahías</termino><texto>Hermano (es decir, "amigo") de Jehová. (1.) Uno de los hijos de Bela (1 Cr 8:7, según la Revised Version inglesa). En la Authorized Version se le llama "Ahiah" [RV: Ahías].
+
+(2.) Uno de los cinco hijos de Jerameel, que era bisnieto de Judá (1 Cr 2:25).
+
+(3.) Hijo de Ahitob (1 S 14:3, 18), hermano de Icabod; probablemente el mismo que Ahimelec, que era sumo sacerdote en Nob durante el reinado de Saúl (1 S 22:11). Sin embargo, algunos suponen que Ahimelec era hermano de Ahías y que ambos oficiaban como sumos sacerdotes: Ahías en Gabaa o en Quiriat-jearim, y Ahimelec en Nob.
+
+(4.) Un pelonita, uno de los valientes de David (1 Cr 11:36); llamado también Eliam (2 S 23:34).
+
+(5.) Un levita que tenía a su cargo el tesoro sagrado del templo (1 Cr 26:20).
+
+(6.) Uno de los secretarios de Salomón (1 R 4:3).
+
+(7.) Un profeta de Silo (1 R 11:29; 14:2), llamado el "silonita", en los días de Roboam. Tenemos registradas dos de sus notables profecías: 1 R 11:31-39, que anuncia el desgarramiento de las diez tribus de manos de Salomón; y 1 R 14:6-16, dirigida a la mujer de Jeroboam, que predice la muerte de Abías, el hijo del rey, la destrucción de la casa de Jerobo

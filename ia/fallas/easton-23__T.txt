@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0284"><termino>Arauna</termino><texto>Ágil; también llamado Ornán (1 Cr 21:15). Jebuseo que vivía en Jerusalén antes de que los israelitas la tomaran. El ángel destructor, enviado para castigar a David por su vanidad al hacer un censo del pueblo, fue detenido en su obra de destrucción cerca de una era que pertenecía a Arauna, situada en el monte Moriah. Arauna se la ofreció a David como regalo, junto con los bueyes y los trillos; pero el rey insistió en comprarla por su precio completo (2 S 24:24; 1 Cr 21:24, 25), porque, según la ley de los sacrificios, no podía ofrecer a Dios lo que no le costaba nada. Más tarde, en ese mismo lugar, Salomón edificó el templo (2 S 24:16; 2 Cr 3:1). (Véase [23]ALTAR.)</texto></e>
+
+<e id="0285"><termino>Arba</termino><texto>Cuatro. Gigante, padre de Anac. De él tomó la ciudad de Hebrón su nombre de Quiriat-arba, es decir, la ciudad de Arba (Jos 14:15; 15:13; 21:11; Gn 13:18; 23:2). (Véase [24]HEBRÓN.)</texto></e>
+
+<e id="0286"><termino>Arbatita</termino><texto>Nombre que se da a Abi-albón, o Abiel, como se lo llama en otro lugar, uno de los guerreros de David (2 S 23:31; 1 Cr 11:32). Probablemente se lo llamaba así por ser habitante de Arabá (Jos 15:61), una población del desierto de Judá.</texto></e>
+
+<e id="0287"><termino>Arco (arquitectura)</termino><texto>Término arquitectónico que aparece solamente en Ez 40:16, 21, 22, 26, 29. No hay prueba absoluta de que los israelitas usaran arcos en sus construcciones. El arco se empleó en la c
+...
+xto></e>
+
+<e id="0290"><termino>Arquero</termino><texto>El que tira con arco (1 Cr 10:3). Este arte era de gran antigüedad (Gn 21:20; 27:3). Saúl fue herido por los arqueros filisteos (1 S 31:3). La expresión «quebrar el arco» (Os 1:5; Jer 49:35) equivale a quitarle a alguien su poder, mientras que «fortalecer el arco» es símbolo de su aumento (Gn 49:24). Los arqueros persas eran famosos entre los antiguos (Is 13:18; Jer 49:35; 50:9, 14, 29, 42). (Véase [26]ARCO.)</texto></e>
+
+<e id="0291"><termino>Arquevita</termino><texto>Uno de los pueblos que los asirios establecieron en Samaria (Esd 4:9); los hombres de Erec.</texto></e>
+
+<e id="0292"><termino>Arqui</termino><texto>Ciudad situada en el límite entre Efraín y Benjamín (Jos 16:2), entre Bet-el y Bet-horón la de abajo.</texto></e>
+
+<e id="0293"><termino>Arquipo</termino><texto>Jefe de la caballería. «Compañero de milicia» de Pablo (Flm 1:2), a quien este exhorta a renovar su actividad (Col 4:17). Era miembro de la familia de Filemón, probablemente su hijo.</texto></e>
+
+<e id="0294"><termino>Arquita</termino><texto>Designación habitual de Husai (2 S 15:32; 17:5, 14; 1 Cr 27:33), que era natural de Arqui. Era «el amigo del rey», es decir, ocupaba bajo David un cargo similar al de nuestro moderno consejero privado.</texto></e>
+
+<e id="0295"><termino>Arturo</termino><texto>Guardián de la Osa. Nombre que los antiguos daban a la estrella más brillante de la constelación del Boyero. En la Versión Autorizada (King James), «Arcturus»

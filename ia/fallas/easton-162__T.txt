@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2006"><termino>Joaquín</termino><texto>Sucedió a su padre Joacim (599 a.C.) cuando tenía apenas ocho años de edad, y reinó cien días (2 Cr 36:9). También se lo llama Jeconías (Jer 24:1; 27:20, etc.) y Conías (22:24; 37:1). Lo sucedió su tío Matanías = Sedequías (véase). Fue el último heredero directo de la corona judía. Nabucodonosor lo llevó cautivo a Babilonia junto con la flor de la nobleza, todos los hombres principales de Jerusalén y una gran parte de la población general, unos trece mil en total (2 R 24:12-16; Jer 52:28). Después de treinta y siete años de prisión (Jer 52:31, 33), Evil-merodac lo puso en libertad y le permitió ocupar un lugar en la casa del rey y sentarse a su mesa, recibiendo "una ración cada día, todos los días de su vida, hasta el día de su muerte" (52:32-34).</texto></e>
+
+<e id="2007"><termino>Joiada</termino><texto>Conocido de Jehová. (1.) Padre de Benaía, que fue uno de los principales guerreros de David (2 S 8:18; 20:23).
+
+(2.) El sumo sacerdote en tiempos de la usurpación del trono de Judá por Atalía. Se casó con Josaba, o Josabet, hija del rey Joram (2 Cr 22:11), y tomó parte activa junto con su esposa en la preservación y la crianza de Joás cuando Atalía mató a toda la familia real de Judá.
+
+Los planes que adoptó para restituir a Joás en el trono de sus antepasados se describen en 2 R 11:2; 12:2; 2 Cr 22:11; 23:24. Estuvo entre los principales benefactores del reino, y al morir fue sepultado en la ciudad de David entre los reyes de Judá
+...
+erra.
+
+Más adelante, Eliseo volvió a favorecer a Joram cuando estalló una guerra entre los sirios e Israel, y de un modo notable puso fin a esa guerra sin derramamiento de sangre (2 R 6:23). Pero Joram, confiado en su propio poder, cayó en la idolatría y atrajo sobre sí y sobre su tierra otra invasión siria, que causó gran sufrimiento y angustia en Samaria (2 R 6:24-33). Por una notable intervención providencial la ciudad fue salvada de la destrucción total, y los sirios fueron puestos en fuga (2 R 7:6-15).
+
+Joram fue herido en una batalla contra los sirios en Ramot, y tuvo que volver a Jezreel (2 R 8:29; 9:14, 15), y poco después el ejército proclamó rey de Israel a su jefe Jehú y le retiró su lealtad a Joram (2 R 9). Joram fue atravesado por una flecha del arco de Jehú en la heredad de Jezreel que Acab le había quitado a Nabot, y allí murió (2 R 9:21-29).
+
+(5.) Hijo mayor y sucesor de Josafat, rey de Judá. Reinó solo como rey de Judá ocho años (892-885 a.C.), habiendo estado previamente asociado durante algunos años con su padre (2 Cr 21:5, 20; 2 R 8:16). Su esposa fue Atalía, hija de Acab y Jezabel. Su hija Josaba se casó con el sumo sacerdote Joiada. Cayó en una idolatría grosera y atrajo sobre sí y sobre su reino la ira de Jehová. Los edomitas se rebelaron contra su yugo, y los filisteos, los árabes y los cusitas invadieron la tierra y se llevaron un gran botín, junto con las mujeres de Joram y todos sus hijos, excepto Ocozías. Murió de una muerte dolorosa a causa de una

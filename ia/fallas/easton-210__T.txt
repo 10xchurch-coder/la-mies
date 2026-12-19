@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2534"><termino>Midín</termino><texto>Medidas; una de las seis ciudades "en el desierto", al oeste del mar Muerto, mencionada junto con En-gadi (Jos 15:61).</texto></e>
+
+<e id="2535"><termino>Madián</termino><texto>Contienda; cuarto hijo de Abraham y Cetura, padre de los madianitas (Gn 25:2; 1 Cr 1:32).</texto></e>
+
+<e id="2536"><termino>Madianita</termino><texto>Tribu árabe descendiente de Madián. Habitaban principalmente el desierto al norte de la península de Arabia. La península del Sinaí era el lugar de pastoreo de sus rebaños. Eran prácticamente los gobernantes de Arabia, por ser la tribu dominante. Como todos los árabes, eran un pueblo nómada. Desde temprano se dedicaron a actividades comerciales. A una de sus caravanas fue vendido José (Gn 37:28, 36). La siguiente mención de ellos está relacionada con la huida de Moisés de Egipto (Éx 2:15-21). Aquí, en Madián, Moisés llegó a ser siervo y luego yerno de Reuel o Jetro, el sacerdote. Después del Éxodo, los madianitas fueron amistosos con los israelitas mientras estos solo atravesaban sus tierras de pastoreo periféricas al oeste del Arabá; pero cuando, habiendo pasado el extremo sur de Edom, entraron en la tierra de Madián propiamente dicha, se unieron con Balac, rey de Moab, en una conspiración contra ellos (Nm 22:4-7). Balaam, a quien habían mandado llamar para maldecir a Israel, al fracasar por completo en ese intento, fue despedido por el rey de Moab; no obstante, se quedó todavía entre los madianitas y los indu
+...
+portuaria y antigua capital de Jonia, a unas 36 millas al sur de Éfeso. En su viaje de Grecia a Siria, Pablo hizo escala en este puerto y pronunció ante los ancianos ("presbíteros", v. 28) de Éfeso aquel noble y conmovedor discurso registrado en Hch 20:15-35. El sitio de Mileto se encuentra hoy a unas 10 millas de la costa. (Véase EFESIOS, EPÍSTOLA [403]A LOS).</texto></e>
+
+<e id="2548"><termino>Leche</termino><texto>(1) Hebreo halabh, "leche nueva", leche en su estado fresco (Jue 4:19). Se la menciona con frecuencia junto con la miel (Éx 3:8; 13:5; Jos 5:6; Is 7:15, 22; Jer 11:5). Las ovejas (Dt 32:14), las cabras (Pr 27:27) y los camellos (Gn 32:15), además de las vacas, dan su leche para uso del hombre. La leche se usa figuradamente como señal de abundancia (Gn 49:12; Ez 25:4; Jl 3:18). También es símbolo de los rudimentos de la doctrina (1 Co 3:2; He 5:12, 13) y de la palabra de Dios no adulterada (1 P 2:2).
+
+(2) Hebreo hem'ah, traducido siempre "butter" [mantequilla] en la Versión Autorizada. Significa "mantequilla", pero también, con más frecuencia, "crema" o quizá, como piensan algunos, "leche cuajada", como la que Abraham sirvió a los ángeles (Gn 18:8) y la que Jael dio a Sísara (Jue 5:25). En este estado la leche era usada por los viajeros (2 S 17:29). Si se guardaba el tiempo suficiente, adquiría un poder levemente embriagante o soporífero.
+
+Esta palabra hebrea también se usa a veces para la leche en general (Dt 32:14; Job 20:17).</texto></e>
+
+<e id="2549"><termino>

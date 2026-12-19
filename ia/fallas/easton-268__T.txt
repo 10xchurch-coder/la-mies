@@ -1,0 +1,27 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3178"><termino>Sacrificio</termino><texto>La ofrenda de sacrificios debe considerarse una institución divina. No se originó en el hombre. Dios mismo la estableció como el modo en que el hombre culpable había de ofrecerle un culto aceptable. El lenguaje y la idea del sacrificio impregnan toda la Biblia.
+
+Se ofrecían sacrificios en la época antediluviana. El Señor vistió a Adán y a Eva con pieles de animales que, con toda probabilidad, habían sido ofrecidos en sacrificio (Gn 3:21). Abel ofreció un sacrificio "de los primogénitos de sus ovejas" (4:4; He 11:4). También se hacía una distinción entre animales limpios e inmundos, que hay toda razón para creer que tenía relación con la ofrenda de sacrificios (Gn 7:2, 8), porque los animales no fueron dados al hombre como alimento sino hasta después del Diluvio.
+
+La misma práctica continúa a lo largo de la época patriarcal (Gn 8:20; 12:7; 13:4, 18; 15:9-11; 22:1-18, etc.). En el período mosaico de la historia del Antiguo Testamento, Dios prescribió leyes precisas acerca de las distintas clases de sacrificios que debían ofrecerse y de la manera en que debía hacerse la ofrenda. La ofrenda de sacrificios establecidos llegó a ser, en efecto, un rasgo prominente y distintivo de todo ese período (Éx 12:3-27; Lv 23:5-8; Nm 9:2-14). (Véase [543]ALTAR.)
+
+Aprendemos de la Epístola a los Hebreos que los sacrificios no tenían en sí mismos ningún valor ni eficacia. Eran solamente "la sombra de los bienes venideros", y dirigían la mirada de 
+...
+y Bernabé, en su primer viaje misionero, predicaron la palabra en una de las sinagogas judías, de las cuales parece que había varias en ese lugar. Hoy se llama Famagusta.</texto></e>
+
+<e id="3185"><termino>Salatiel</termino><texto>A quien pedí a Dios; hijo de Jeconías (Mt 1:12; 1 Cr 3:17); también llamado hijo de Neri (Lc 3:27). La explicación probable de la aparente discrepancia es que era hijo de Neri, descendiente de Natán, y por lo tanto heredero del trono de David a la muerte de Jeconías (comp. Jer 22:30).</texto></e>
+
+<e id="3186"><termino>Salca</termino><texto>Errante; ciudad de Basán asignada a la media tribu de Manasés (Dt 3:10; Jos 12:5; 13:11), identificada con Salkhad, unas 56 millas al este del Jordán.</texto></e>
+
+<e id="3187"><termino>Salem</termino><texto>Paz; comúnmente se supone que es otro nombre de Jerusalén (Gn 14:18; Sal 76:2; He 7:1, 2).</texto></e>
+
+<e id="3188"><termino>Salim</termino><texto>Pacífico; lugar cercano a Enón (véase), al oeste del Jordán, donde Juan bautizaba (Jn 3:23). Probablemente era el Shalem mencionado en Gn 33:18, unas 7 millas al sur de Enón, en la cabecera del gran Wady Far'ah, que formaba el límite norte de Judea en el valle del Jordán.</texto></e>
+
+<e id="3189"><termino>Salai</termino><texto>Cestero. (1.) Un benjamita (Neh 11:8).
+
+(2.) Un sacerdote en los días de Josué y Zorobabel (Neh 12:20).</texto></e>
+
+<e id="3190"><termino>Salú</termino><texto>Pesado. (1.) Un sacerdote (Neh 12:7).
+
+(2.) Un benjamita (1 Cr 9:7; Neh 11:7).</

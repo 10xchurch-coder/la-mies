@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2125"><termino>Judá, Reino de</termino><texto>Cuando se produjo la división en Siquem, al principio solo la tribu de Judá siguió a la casa de David. Pero muy poco después la tribu de Benjamín se unió a la tribu de Judá, y Jerusalén llegó a ser la capital del nuevo reino (Jos 18:28), que se llamó reino de Judá. Su extensión era muy pequeña: tenía aproximadamente el tamaño del condado escocés de Perth.
+
+Durante los primeros sesenta años, los reyes de Judá procuraron restablecer su autoridad sobre el reino de las otras diez tribus, de modo que hubo un estado de guerra perpetua entre ellos. Durante los ochenta años siguientes no hubo guerra abierta entre ambos. En general mantuvieron una alianza amistosa y cooperaron contra sus enemigos comunes, especialmente contra Damasco. Después del fin del reino de Israel, Judá tuvo durante aproximadamente otro siglo y medio una existencia algo accidentada, hasta su derrocamiento final con la destrucción del templo (588 a. C.) por Nabuzaradán, capitán de la guardia de Nabucodonosor (2 R 25:8-21).
+
+El reino mantuvo una existencia independiente durante trescientos ochenta y nueve años. Ocupaba una superficie de 3.435 millas cuadradas. (Véase ISRAEL, REINO DE.)</texto></e>
+
+<e id="2126"><termino>Judá, Tribu de</termino><texto>Judá y sus tres hijos sobrevivientes descendieron con Jacob a Egipto (Gn 46:12; Éx 1:2). En la época del Éxodo, cuando volvemos a encontrar a la familia de Judá, había aumentado hasta llegar a 74.000 varones (Nm 1:2
+...
+ el suelo rocoso de abajo".
+
+No sabemos por qué un hombre así fue elegido para ser apóstol, pero está escrito que "Jesús sabía desde el principio [...] quién le había de entregar" (Jn 6:64). Tampoco puede darse una respuesta satisfactoria a la pregunta sobre los motivos que llevaron a Judas a traicionar a su Maestro. "De los motivos que se han señalado, no hace falta que nos empeñemos en fijar uno solo como el que simplemente lo impulsó. El crimen es, en la mayoría de los casos, el resultado de cien motivos que se precipitan con furia desconcertante por la mente del criminal".
+
+(3.) Un judío de Damasco (Hch 9:11), a cuya casa fue enviado Ananías. La calle llamada "Straight" [Derecha], en la que estaba situada, se identifica con la moderna "calle de los bazares", donde todavía se señala la llamada "casa de Judas".
+
+(4.) Un maestro cristiano, de sobrenombre Barsabás. Fue enviado desde Jerusalén a Antioquía junto con Pablo y Bernabé con la decisión del concilio (Hch 15:22, 27, 32). Era "profeta" y "varón principal entre los hermanos".</texto></e>
+
+<e id="2129"><termino>Judas («Jude»)</termino><texto>= Judas. Entre los apóstoles hubo dos que llevaron este nombre:
+
+(1) Judas (Jud 1:1; Mt 13:55; Jn 14:22; Hch 1:13), llamado también Lebeo o Tadeo (Mt 10:3; Mr 3:18); y (2) Judas Iscariote (Mt 10:4; Mr 3:19). El que es llamado "hermano de Jacobo" (Lc 6:16) puede ser el mismo que el Judas de sobrenombre Lebeo. Lo único que se registra acerca de él está en Jn 14:22.</texto></e>
+
+<e id="

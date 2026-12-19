@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2961"><termino>Pisga</termino><texto>Una parte; cumbre de un monte en la tierra de Moab, en el territorio de Rubén, donde Balac ofreció sacrificios (Nm 21:20; 23:14) y desde donde Moisés contempló la tierra prometida (Dt 3:27). Es probablemente el actual Jebel Siaghah. (Véase [491]NEBO.)</texto></e>
+
+<e id="2962"><termino>Pisidia</termino><texto>Región de Asia Menor, al norte de Panfilia. La atraviesa la cordillera del Tauro. Antioquía, una de sus ciudades principales, fue visitada dos veces por Pablo (Hch 13:14; 14:21-24).</texto></e>
+
+<e id="2963"><termino>Pisón</termino><texto>Babilonio, «la corriente», «el de cauce ancho»; una de las "four heads" [cuatro brazos] en que se dividía el río que regaba el huerto del Edén (Gn 2:11). Algunos lo identifican con el actual Fasis; otros, con el Halys; otros, con el Jorak o Acampis; otros, con el Jaab, el Indo, el Ganges, etc.</texto></e>
+
+<e id="2964"><termino>Pozo</termino><texto>Hoyo en la tierra (Éx 21:33, 34), cisterna para agua (Gn 37:24; Jer 14:3), fosa (41:9), sepulcro (Sal 30:3). Se usa como figura del mal (Sal 9:15) y es el nombre dado al lugar invisible de tormento (Ap 20:1, 3). Los "slime-pits" [pozos de asfalto] del valle de Sidim eran pozos que producían asfalto (Gn 14:10).</texto></e>
+
+<e id="2965"><termino>Brea</termino><texto>(Gn 6:14). Asfalto o betún en estado blando, llamado "slime" [asfalto] (Gn 11:3; 14:10; Éx 2:3), que se hallaba en pozos cerca del mar Muerto (véase). Se usaba para diversos fines, como r
+...
+</texto></e>
+
+<e id="2966"><termino>Cántaro</termino><texto>Vasija para contener líquidos. En Oriente los cántaros solían llevarse sobre la cabeza o los hombros (Gn 24:15-20; Jue 7:16, 19; Mr 14:13).</texto></e>
+
+<e id="2967"><termino>Pitón</termino><texto>Egipcio, Pa-Tum, «casa de Tum», el dios sol. Una de las ciudades del "treasure" [de almacenaje] que los israelitas edificaron para el faraón Ramsés II (Éx 1:11). Probablemente era la Patumos del historiador griego Heródoto. Actualmente se la ha identificado satisfactoriamente con Tell el-Maskhuta, a unas 12 millas al oeste de Ismailía y a 20 al este de Tel el-Kebir, en la orilla sur del actual canal de Suez. Allí se descubrieron recientemente (1883) las ruinas de lo que se supone que eran graneros, junto con otras evidencias que muestran que esta era una gran "ciudad de almacenaje". Sus inmensos montículos de ruinas muestran que fue construida con ladrillos, y en parte también con ladrillos sin paja. Algunos suponen que Sucot (Éx 12:37) era el nombre secular de esta ciudad, y Pitón su nombre sagrado. Este fue el primer lugar donde se detuvieron los israelitas en su éxodo. Se ha sostenido (Dr. Lansing) que estas ciudades de "almacenaje" «eran ciudades de residencia, moradas reales, como las que siempre se complacieron en construir los faraones de antaño, los reyes de Israel y nuestros jedives modernos, dando así ocupación a la fuerza muscular sobrante de sus pueblos esclavizados y haciéndose un nombre».</texto></e>
+
+<e id="2

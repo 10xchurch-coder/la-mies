@@ -1,0 +1,20 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3169"><termino>Día de reposo (sábado)</termino><texto>(Heb. verbo shabbath, que significa "descansar del trabajo"), el día de descanso. Se lo menciona por primera vez como instituido en el Paraíso, cuando el hombre estaba en inocencia (Gn 2:2). "El día de reposo fue hecho por causa del hombre", como un día de descanso y renovación para el cuerpo y de bendición para el alma.
+
+Se lo menciona después en relación con el don del maná a los hijos de Israel en el desierto (Éx 16:23); y más tarde, cuando se dio la ley desde el Sinaí (20:11), se le ordenó solemnemente al pueblo: "Acuérdate del día de reposo para santificarlo". Así se habla de él como de una institución que ya existía.
+
+En la ley mosaica se establecieron normas estrictas acerca de su observancia (Éx 35:2, 3; Lv 23:3; 26:34). Estas eran propias de aquella dispensación.
+
+En la historia posterior de los judíos se hacen frecuentes referencias a la santidad del día de reposo (Is 56:2, 4, 6, 7; 58:13, 14; Jer 17:20-22; Neh 13:19). En tiempos posteriores lo pervirtieron con sus tradiciones. Nuestro Señor lo rescató de esas perversiones y les recordó su verdadera naturaleza y propósito (Mt 12:10-13; Mr 2:27; Lc 13:10-17).
+
+El día de reposo, instituido originalmente para el hombre en su creación, es de obligación permanente y universal. Las necesidades físicas del hombre requieren un día de reposo. Está constituido de tal manera que su bienestar corporal necesita por lo menos un día de cada siete para descansar del traba
+...
+l, según la ley de Moisés, la tierra debía permanecer sin cultivar (Lv 25:2-7; comp. Éx 23:10, 11, 12; Lv 26:34, 35). Lo que creciera por sí solo durante ese año no era para el dueño de la tierra, sino para el pobre, el extranjero y los animales del campo. Todas las deudas, excepto las de los extranjeros, debían ser perdonadas (Dt 15:1-11). Hay pocas menciones de la observancia de este año en la historia bíblica. Parece haber sido muy descuidado (2 Cr 36:20, 21).</texto></e>
+<e id="3172"><termino>Sabeos</termino><texto>Descendientes de Seba (Gn 10:7); africanos (Is 43:3). Eran "hombres de elevada estatura" y se dedicaban al comercio (Is 45:14). Se predijo su conversión al Señor (Sal 72:10). Esta palabra, en Ez 23:42, debería leerse, como en el margen de la Authorized Version y en la Revised Version, "drunkards" ("borrachos"). En Job 1:15 se menciona otra tribu, al parecer dada a la guerra.</texto></e>
+<e id="3173"><termino>Sabta</termino><texto>Descanso, el tercer hijo de Cus (Gn 10:7; 1 Cr 1:9).</texto></e>
+<e id="3174"><termino>Sabteca</termino><texto>El quinto hijo de Cus (íd.).</texto></e>
+<e id="3175"><termino>Sacar</termino><texto>Salario. (1.) Uno de los valientes de David (1 Cr 11:35); llamado también Sarar (2 S 23:33).
+
+(2.) Hijo de Obed-edom geteo, y portero del templo (1 Cr 26:4).</texto></e>
+<e id="3176"><termino>Sacabuche (arpa)</termino><texto>"Sackbut" [RV: "arpa"] (cald. sabkha; gr. sambuke), instrumento sirio de cuerdas parecido a un arpa (Dn 3:5, 7, 10, 15);

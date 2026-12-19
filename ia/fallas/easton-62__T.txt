@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0811"><termino>Quiún</termino><texto>Aparece solo en Am 5:26 (margen de la Revised Version inglesa: "shrine", 'santuario'). La LXX tradujo la palabra por Rhephan, que se corrompió en Remphan, tal como la usó Esteban (Hch 7:43; pero la Revised Version: "Rephan"). Probablemente con este nombre se alude al planeta Saturno. Los astrólogos representaban a este planeta como funesto en sus influencias, y por eso los fenicios le ofrecían sacrificios humanos, especialmente de niños.</texto></e>
+
+<e id="0812"><termino>Cloé</termino><texto>Verdor. Una mujer cristiana (1 Co 1:11), algunos de cuya casa habían informado a Pablo del estado de división de la iglesia de Corinto. No se sabe nada de ella.</texto></e>
+
+<e id="0813"><termino>Corasán</termino><texto>Horno humeante. Uno de los lugares "donde David había estado con sus hombres" (1 S 30:30, 31). Probablemente es idéntico a Asán (Jos 15:42; 19:7), una ciudad simeonita en el Neguev, es decir, el sur, perteneciente a Judá. Según otra lectura, la palabra debería ser "Bor-asán".</texto></e>
+
+<e id="0814"><termino>Corazín</termino><texto>Mencionada junto con Betsaida y Capernaúm como una de las ciudades en las que se hicieron los "milagros" de nuestro Señor, y que fue condenada al ay por haber desaprovechado privilegios señalados (Mt 11:21; Lc 10:13). Por consenso general se la ha identificado con la moderna Kerazeh, a unas 2 1/2 millas subiendo por el Wady Kerazeh desde Capernaúm, es decir, Tell Hum.</texto></e>
+
+<e id="0815"><term
+...
+de del templo (1 R 11:13). Cristo es el "chosen" [escogido] de Dios (Is 42:1); y los apóstoles son "chosen" [ordenados] para su obra (Hch 10:41). Con respecto a aquellos que no aprovechan sus oportunidades, se dice que "muchos son llamados, mas pocos escogidos" (Mt 20:16). (Véase ELECCIÓN.)</texto></e>
+
+<e id="0816"><termino>Cozeba</termino><texto>(1 Cr 4:22), la misma que Quezib y Aczib, un lugar en las tierras bajas de Judá (Gn 38:5; Jos 15:44).</texto></e>
+
+<e id="0817"><termino>Cristo</termino><texto>Ungido. Es la traducción griega de la palabra hebrea vertida "Mesías" (véase), el título oficial de nuestro Señor, que aparece quinientas catorce veces en el Nuevo Testamento. Denota que él fue ungido o consagrado para su gran obra redentora como Profeta, Sacerdote y Rey de su pueblo. Él es Jesús el Cristo (Hch 17:3; 18:5; Mt 22:42), el Ungido. Así habla de él Isaías (61:1), y también Daniel (9:24-26), quien lo llama "el Mesías Príncipe".
+
+El Mesías es la misma persona que "la simiente de la mujer" (Gn 3:15), "la simiente de Abraham" (Gn 22:18), el "Profeta como Moisés" (Dt 18:15), "el sacerdote según el orden de Melquisedec" (Sal 110:4), "la vara del tronco de Isaí" (Is 11:1, 10), el "Emanuel", el hijo de la virgen (Is 7:14), "el renuevo de Jehová" (Is 4:2) y "el ángel del pacto" (Mal 3:1). Este es aquel "de quien escribió Moisés en la ley, así como los profetas". La Escritura del Antiguo Testamento está llena de declaraciones proféticas acerca del Gran Libertador y de la ob

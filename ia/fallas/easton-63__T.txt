@@ -1,0 +1,18 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0821"><termino>Crónicas, Libros de</termino><texto>Los dos libros eran originalmente uno solo. En el hebreo masorético llevaban el título Dibre hayyamim, es decir, «Hechos de los Días». Jerónimo tradujo este título en su versión latina como «Chronicon», y de ahí viene «Chronicles» [Crónicas]. En la versión de la Septuaginta el libro está dividido en dos y lleva el título Paraleipomena, es decir, «cosas omitidas» o «suplementos», porque contiene muchas cosas omitidas en los Libros de los Reyes.
+
+El contenido de estos libros se agrupa en cuatro secciones. (1.) Los primeros nueve capítulos del Libro I contienen poco más que una lista de genealogías en la línea de Israel hasta el tiempo de David. (2.) El resto del primer libro contiene una historia del reinado de David. (3.) Los primeros nueve capítulos del Libro II contienen la historia del reinado de Salomón. (4.) Los capítulos restantes del segundo libro contienen la historia del reino separado de Judá hasta el tiempo del regreso del exilio babilónico.
+
+Hay todo fundamento para concluir que la composición de Crónicas fue posterior al exilio babilónico, probablemente entre el 450 y el 435 a.C. El contenido de este libro doble, tanto en su materia como en su forma, concuerda estrechamente con esta idea. El final del libro registra la proclamación de Ciro que permitía a los judíos regresar a su propia tierra, y esta constituye el pasaje inicial del Libro de Esdras, que debe considerarse una continuación de Crónicas. La for
+...
+de el nacimiento de Abraham hasta el Éxodo. Según el hebreo, abarca quinientos cinco años. La dificultad aquí está en los cuatrocientos treinta años mencionados en Éx 12:40, 41; Gá 3:17. Algunos consideran que estos años se cuentan a partir del pacto con Abraham (Gn 15), que se hizo poco después de su estadía en Egipto; otros, con más probabilidad, cuentan estos años desde que Jacob descendió a Egipto. (Véase [115]ÉXODO.)
+
+En los tiempos modernos, los sistemas de cronología bíblica que se han adoptado son principalmente los de Ussher y Hales. El primero sigue el hebreo, y el segundo principalmente la Septuaginta. El sistema del arzobispo Ussher (muerto en 1656) se llama la cronología corta. Es el que aparece en el margen de la Versión Autorizada, pero en realidad no tiene autoridad alguna y es bastante incierto.
+
+| Ussher Hales | a.C. a.C. | Creación 4004 5411 | Diluvio 2348 3155 | Abram sale de Harán 1921 2078 | Éxodo 1491 1648 | Destrucción del | Templo 588 586
+
+Para mostrar de un vistazo las diferentes ideas acerca de la fecha de la creación, puede ser interesante notar lo siguiente: desde la Creación hasta 1894.
+
+Según Ussher, 5898; Hales, 7305; Zunz (cómputo hebreo), 5882; Septuaginta (Perowne), 7305; rabínico, 5654; Panodoro, 7387; Aniano, 7395; constantinopolitano, 7403; Eusebio, 7093; Escalígero, 5844; Dionisio (de quien tomamos nuestra era cristiana), 7388; Máximo, 7395; Sincelo y Teófanes, 7395; Julio Africano, 7395; Jackson, 7320.</texto></e>
+<e id="0824"><termino>

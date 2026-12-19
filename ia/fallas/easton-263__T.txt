@@ -1,0 +1,18 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3114"><termino>Resurrección de los muertos</termino><texto>Será simultánea, tanto de los justos como de los injustos (Dn 12:2; Jn 5:28, 29; Ro 2:6-16; 2 Ts 1:6-10). Las cualidades del cuerpo resucitado serán diferentes de las del cuerpo puesto en la tumba (1 Co 15:53, 54; Fil 3:21); pero, no obstante, se conservará su identidad. Seguirá siendo el mismo cuerpo (1 Co 15:42-44) el que se levante de nuevo.
+
+En cuanto a la naturaleza del cuerpo resucitado, (1) será espiritual (1 Co 15:44), es decir, un cuerpo adaptado al uso del alma en su estado glorificado y a todas las condiciones del estado celestial; (2) glorioso, incorruptible y poderoso (54);
+
+(3) semejante al cuerpo glorificado de Cristo (Fil 3:21); y (4) inmortal (Ap 21:4).
+
+La resurrección de Cristo asegura e ilustra la de su pueblo. «(1.) Porque su resurrección sella y consuma su poder redentor; y la redención de nuestras personas implica la redención de nuestros cuerpos (Ro 8:23). (2.) Por causa de nuestra unión federal y vital con Cristo (1 Co 15:21, 22; 1 Ts 4:14). (3.) Por causa de su Espíritu que mora en nosotros, haciendo de nuestros cuerpos miembros suyos (1 Co 6:15; Ro 8:11). (4.) Porque Cristo, por pacto, es Señor así de los vivos como de los muertos (Ro 14:9). Esta misma unión federal y vital del cristiano con Cristo hace igualmente que la resurrección del creyente sea semejante a la de Cristo, a la vez que consecuencia de ella (1 Co 15:49; Fil 3:21; 1 Jn 3:2)». Hodge, Outlines of Theology.</texto></e>
+
+...
+rmino><texto>Un descubrimiento, un sacar a la luz lo que antes había estado totalmente oculto o solo se había visto oscuramente. A Dios le ha placido, de diversas maneras y en distintas épocas (He 1:1), hacer una revelación sobrenatural de sí mismo y de sus propósitos y planes, la cual, bajo la dirección de su Espíritu, ha sido puesta por escrito. (Véase PALABRA DE [532]DIOS.) Las Escrituras no son meramente el «registro» de la revelación; son la revelación misma en forma escrita, a fin de preservar y propagar con exactitud la verdad.
+
+La revelación y la inspiración son diferentes. La revelación es la comunicación sobrenatural de la verdad a la mente; la inspiración (véase) asegura al maestro o escritor la infalibilidad al comunicar esa verdad a otros. Convierte a quien la recibe en portavoz o profeta de Dios, en tal sentido que todo lo que él afirma como verdadero, ya sea hecho, doctrina o principio moral, es verdadero, infaliblemente verdadero.</texto></e>
+
+<e id="3119"><termino>Apocalipsis, libro del</termino><texto>= El Apocalipsis, el libro final y el único libro profético del canon del Nuevo Testamento. El autor de este libro fue, sin duda, el apóstol Juan. Su nombre aparece cuatro veces en el libro mismo (1:1, 4, 9; 22:8), y hay toda razón para concluir que el «Juan» aquí mencionado era el apóstol. En un manuscrito de alrededor del siglo XII se lo llama «Juan el teólogo», pero no puede asignarse ninguna razón para esta denominación.
+
+La fecha de redacción de este libro

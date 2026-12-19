@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0414"><termino>Tejón</termino><texto>Esta palabra se encuentra en Éx 25:5; 26:14; 35:7, 23; 36:19; 39:34; Nm 4:6, etc. El tabernáculo estaba cubierto con pieles de tejones; también se hacía con ellas el calzado de las mujeres (Ez 16:10). Nuestros traductores parecen haber sido inducidos a error por la semejanza en el sonido entre el hebreo tachash y el latín taxus, "tejón". Los revisores han sustituido correctamente esa expresión por "seal skins" (pieles de foca). Los árabes de la península del Sinaí aplican el nombre tucash a las focas y a los dugongos, que son comunes en el mar Rojo y cuyas pieles se usan mucho como cuero y para hacer sandalias. Aunque el tejón es común en Palestina y podría encontrarse en el desierto, su pequeño cuero habría sido inútil como cubierta para una tienda. El dugongo, muy abundante en las aguas poco profundas de las costas del mar Rojo, es un animal marino de 12 a 30 pies de largo, algo intermedio entre una ballena y una foca, que nunca sale del agua, pero que se captura con mucha facilidad. Se alimenta de algas marinas, y los naturalistas lo conocen como Halicore tabernaculi.</texto></e>
+
+<e id="0415"><termino>Bolsa</termino><texto>(1.) Una bolsa de forma cónica en la que Naamán ató dos piezas de plata para Giezi (2 R 5:23). La misma palabra hebrea aparece en otro lugar solo en Is 3:22, donde se traduce "crisping-pins" [bolsas], pero designa los bolsitos de mano (o, según la R.V., "satchels", es decir, bolsos) que llevaban las mujeres he
+...
+rim</termino><texto>Jóvenes; lugar al este de Jerusalén (2 S 3:16; 19:16), sobre el camino hacia el valle del Jordán. Aquí residía Simei, quien profirió viles injurias contra David y les arrojó polvo y piedras a él y a su comitiva cuando descendían por las laderas orientales del monte de los Olivos hacia el Jordán (16:5); y aquí se escondieron Jonatán y Ahimaas (17:18).
+
+Con excepción de Simei, Azmavet, uno de los valientes de David, es el único otro nativo del lugar que se menciona (2 S 23:31; 1 Cr 11:33).</texto></e>
+
+<e id="0417"><termino>Bayit</termino><texto>Casa; probablemente una ciudad de Moab que tenía un célebre templo de ídolos (Is 15:2). También se ha considerado que designa simplemente el templo del ídolo de Moab, en contraposición al "lugar alto".</texto></e>
+
+<e id="0418"><termino>Cocer (pan)</termino><texto>En la antigüedad, la tarea de preparar el pan solía encomendarse a las mujeres o a los esclavos de la familia (Gn 18:6; Lv 26:26; 1 S 8:13); pero en una época posterior encontramos mencionada una clase de panaderos públicos (Os 7:4, 6; Jer 37:21).
+
+El pan tenía generalmente la forma de tortas largas o redondas (Éx 29:23; 1 S 2:36), de un espesor tan delgado que se partían con facilidad (Is 58:7; Mt 14:19; 26:26; Hch 20:11). Por lo general se usaban hornos comunes; otras veces se llenaba hasta la mitad una vasija con piedritas calientes y se extendía la masa sobre ellas. De ahí que leamos de "cakes baken on the coals" [una torta cocida sobre las ascuas] (1 R

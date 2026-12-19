@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1402"><termino>Gabata</termino><texto>Gab Baitha, es decir, «la loma de la casa» = «el monte del templo», sobre una parte del cual se construyó la fortaleza Antonia. Este «monte del templo» estaba cubierto con un «enlosado» de mosaico (gr. lithostroton, es decir, «pavimentado con piedra»). Sobre este «enlosado», fuera de la sala del «pretorio» (véase), el lugar del juicio, se colocaba un tribunal (bema) (Jn 18:28; 19:13).</texto></e>
+
+<e id="1403"><termino>Gabriel</termino><texto>Héroe de Dios; se usa como nombre propio para designar al ángel que fue enviado a Daniel (Dn 8:16) para explicarle la visión del carnero y del macho cabrío, y para comunicarle la predicción de las setenta semanas (Dn 9:21-27).
+
+También anunció el nacimiento de Juan el Bautista (Lc 1:11) y el del Mesías (Lc 1:26). Él se describe a sí mismo con estas palabras: «Yo soy Gabriel, que estoy delante de Dios» (Lc 1:19).</texto></e>
+
+<e id="1404"><termino>Gad</termino><texto>Fortuna; suerte. (1.) Séptimo hijo de Jacob, que tuvo con Zilpa, la sierva de Lea, y hermano de Aser (Gn 30:11-13; 46:16, 18). En la Versión Autorizada de Gn 30:11, las palabras «A troop cometh: and she called» [Vino la ventura; y llamó], etc., deberían traducirse más bien «Con fortuna [Versión Revisada: "Afortunada"]: y llamó», etc., o bien «Viene la fortuna», etc.
+
+Durante la marcha por el desierto, la tribu de Gad tenía su lugar junto con Simeón y Rubén en el lado sur del tabernáculo (Nm 2:14). Las tribus de Rubén y Gad siguiero
+...
+d de Galaad, una región de gran belleza y fertilidad (Dt 3:12), limitada al este por el desierto de Arabia, al oeste por el Jordán (Jos 13:27) y al norte por el río Jaboc. Así, incluía todo el valle del Jordán hacia el norte hasta el mar de Galilea, donde se angostaba hasta casi terminar en punta.
+
+Esta tribu era feroz y belicosa; eran «hombres de guerra muy valientes para pelear, diestros con escudo y pavés; sus rostros eran como rostros de leones, y eran ligeros como las gacelas sobre las montañas» (1 Cr 12:8; 5:19-22). Barzilai (2 S 17:27) y Elías (1 R 17:1) pertenecían a esta tribu. Fue llevada en cautiverio por Tilgat-pilneser al mismo tiempo que las demás tribus del reino del norte (1 Cr 5:26), y en tiempos de Jeremías (Jer 49:1) sus ciudades estaban habitadas por los amonitas.
+
+(2.) Profeta que se unió a David en el «lugar fuerte», y por cuyo consejo David lo abandonó y se fue al bosque de Haret (1 Cr 29:29; 2 Cr 29:25; 1 S 22:5). Muchos años después se lo menciona en relación con el castigo impuesto por haber censado al pueblo (2 S 24:11-19; 1 Cr 21:9-19). Escribió un libro llamado los «Hechos de David» (1 Cr 29:29) y colaboró en la organización de los servicios musicales de la «casa de Dios» (2 Cr 29:25). Llevaba el título de «vidente del rey» (2 S 24:11, 13; 1 Cr 21:9).</texto></e>
+
+<e id="1405"><termino>Gadara</termino><texto>Capital de la provincia romana de Perea. Estaba situada en la cima de un monte, a unas 6 millas al sudeste del mar de Galilea. Marcos (Mr 5:1

@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2583"><termino>Moab</termino><texto>La simiente del padre, o, según otros, la tierra deseable. Hijo mayor de Lot (Gn 19:37), de nacimiento incestuoso.
+
+(2.) Se usa para designar al pueblo de Moab (Nm 22:3-14; Jue 3:30; 2 S 8:2; Jer 48:11, 13).
+
+(3.) La tierra de Moab (Jer 48:24), llamada también el "country of Moab" ["campos de Moab"] (Rt 1:2, 6; 2:6), al este del Jordán y del mar Muerto, y al sur del Arnón (Nm 21:13, 26). En un sentido más amplio incluía toda la región que habían ocupado los amorreos. Lleva el nombre moderno de Kerak.
+
+En los campos de Moab, frente a Jericó (Nm 22:1; 26:63; Jos 13:32), los hijos de Israel tuvieron su último campamento antes de entrar en la tierra de Canaán. En ese tiempo estaba en poder de los amorreos (Nm 21:22). "Subió Moisés de los campos de Moab al monte Nebo, a la cumbre del Pisga", y "murió allí [...] en la tierra de Moab, conforme al dicho de Jehová" (Dt 34:5, 6). "Ciertamente, aunque no tuviéramos ninguna otra cosa que nos interesara en la tierra de Moab, el hecho de que fue desde la cumbre del Pisga, su altura más noble, donde este, el más poderoso de los profetas, contempló con vista no oscurecida la Tierra Prometida; que fue aquí en el Nebo, su monte más elevado, donde murió su muerte solitaria; que fue aquí, en el valle frente a Bet-peor, donde halló su misterioso sepulcro, basta para que guardemos su recuerdo como un tesoro en nuestro corazón".</texto></e>
+
+<e id="2584"><termino>Moabita</termino><texto>Designación de una 
+...
+antes, la lengua moabita en que está escrita la inscripción es idéntica al hebreo. La forma de las letras aquí usadas proporciona información muy importante e interesante acerca de la historia de la formación del alfabeto, así como, de paso, acerca de las artes de la vida civilizada de aquellos tiempos en la tierra de Moab.
+
+Este antiguo monumento, que registra las heroicas luchas del rey Mesa con Omri y Acab, fue erigido alrededor del año 900 a.C. Aquí "tenemos la misma losa en la que los obreros del mundo antiguo grabaron la historia de su propio tiempo, y en la que los ojos de sus contemporáneos leyeron, hace miles de años, el relato de acontecimientos de los cuales ellos mismos habían sido testigos". Es la inscripción más antigua escrita en caracteres alfabéticos y, por lo tanto, aparte de su valor en el ámbito de las antigüedades hebreas, tiene una gran importancia lingüística.</texto></e>
+
+<e id="2586"><termino>Molada</termino><texto>Nacimiento. Ciudad en el sur de Judá que le tocó a Simeón (Jos 15:21-26; 19:2). Ha sido identificada con la moderna el-Milh, 10 millas al este de Beerseba.</texto></e>
+
+<e id="2587"><termino>Topo</termino><texto>En heb. tinshameth (Lv 11:30), probablemente designa alguna especie de lagarto (traducido en la Versión Revisada inglesa "camaleón"). En Lv 11:18 y Dt 14:16 se traduce en la Versión Autorizada "swan" ["calamón"] (Versión Revisada inglesa, "búho cornudo").
+
+El heb. holed (Lv 11:29), traducido "weasel" ["comadreja"], era probablemente

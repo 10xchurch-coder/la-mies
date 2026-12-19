@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1359"><termino>Flores</termino><texto>Se mencionan muy pocas especies de flores en la Biblia, aunque abundaban en Palestina. Se ha calculado que en Siria occidental y Palestina se encuentran de dos mil a dos mil quinientas plantas, de las cuales unas quinientas probablemente son flores silvestres británicas. Con frecuencia se alude a su belleza (Cnt 2:12; Mt 6:28). Se las menciona como emblema de la naturaleza pasajera de la vida humana (Job 14:2; Sal 103:15; Is 28:1; 40:6; Stg 1:10). Se habla de huertos que contenían flores y hierbas aromáticas (Cnt 4:16; 6:2).</texto></e>
+
+<e id="1360"><termino>Flauta</termino><texto>Instrumento musical, probablemente compuesto de varios tubos, mencionado en Dn 3:5, 7, 10, 15.
+
+En Mt 9:23, 24 se menciona a los que tocaban la flauta, aquí llamados "minstrels" [los que tocaban flautas] (pero en la Revised Version inglesa, "flute-players", es decir, "flautistas").
+
+Las flautas eran de uso común entre los antiguos egipcios.</texto></e>
+
+<e id="1361"><termino>Mosca</termino><texto>Heb. zebub (Ec 10:1; Is 7:18). Esta mosca era una plaga tan molesta que los fenicios invocaban contra ella la ayuda de su dios Baal-zebub (véase). El profeta Isaías (7:18) alude a cierta mosca venenosa que se creía que se encontraba en los confines de Egipto, y que sería llamada por el Señor. Existen moscas venenosas en muchas partes de África; por ejemplo, las diferentes clases de tsetsé.
+
+Heb. arob, nombre dado a los insectos enviados como plaga sobre la tierr
+...
+muia. Los comentaristas judíos consideraban que la palabra hebrea estaba aquí relacionada con la palabra 'arab, que significa "mezclado", y en consecuencia suponían que la plaga consistía en una multitud mezclada de animales, bestias, reptiles e insectos. Pero no cabe duda de que "el 'arab" designa una sola especie definida. Algunos intérpretes la identifican con la Blatta orientalis, la cucaracha, una especie de escarabajo. Estos insectos "infligen mordeduras muy dolorosas con sus mandíbulas; roen y destruyen la ropa, los muebles de la casa, el cuero y artículos de toda clase, y consumen o dejan inservibles todos los comestibles".</texto></e>
+
+<e id="1362"><termino>Espuma</termino><texto>(Os 10:7), traducción de ketseph, que propiamente significa ramitas o astillas (como se traduce en la LXX y en el margen de la Revised Version inglesa). Por lo tanto, la expresión de Oseas puede leerse: "como una astilla sobre la superficie del agua", lo que denota la impotencia del trozo de madera frente a la corriente irresistible.</texto></e>
+
+<e id="1363"><termino>Forraje</termino><texto>Heb. belil (Job 6:5), que significa propiamente una mezcla o mescolanza (lat. farrago), "compuesta de diversas clases de grano, como trigo, cebada, arvejas y otros semejantes, todo mezclado, que luego se sembraba o se daba al ganado" (Job 24:6, donde la Versión Autorizada dice "corn" [pasto] y la Revised Version, "provender" ["forraje"]; Is 30:24, "provender" [grano]).</texto></e>
+
+<e id="1364"><termino>

@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2043"><termino>Jerusa</termino><texto>Posesión, o poseída; es decir, "por un marido". Esposa de Uzías y madre del rey Jotam (2 R 15:33).</texto></e>
+
+<e id="2044"><termino>Jesaías</termino><texto>Liberación de Jehová. (1.) Levita coatita, padre de Joram, de la familia de Eliezer (1 Cr 26:25); llamado también Isías (24:21).
+
+(2.) Uno de los hijos de Jedutún (1 Cr 25:3, 15).
+
+(3.) Uno de los tres hijos de Hananías (1 Cr 3:21).
+
+(4.) Hijo de Atalías (Esd 8:7).
+
+(5.) Levita de la familia de Merari (8:19).</texto></e>
+
+<e id="2045"><termino>Jesana</termino><texto>Ciudad del reino de Israel (2 Cr 13:19).</texto></e>
+
+<e id="2046"><termino>Jesarela</termino><texto>Recto para con Dios. Jefe de la séptima división de los músicos levitas (1 Cr 25:14).</texto></e>
+
+<e id="2047"><termino>Jesebeab</termino><texto>Asiento de su padre. Jefe de la decimocuarta división de los sacerdotes (1 Cr 24:13).</texto></e>
+
+<e id="2048"><termino>Jeser</termino><texto>Rectitud. El primero de los tres hijos de Caleb y Azuba (1 Cr 2:18).</texto></e>
+
+<e id="2049"><termino>Jesimón</termino><texto>La desolación. Probablemente una tierra alta y desolada al sur del mar Muerto (Nm 21:20; 23:28; 1 S 23:19, 24); o, más bien, no se trata de un nombre propio en absoluto, sino simplemente de "la desolación" o "el desierto", la región que se domina desde la meseta de Zif (véase).</texto></e>
+
+<e id="2050"><termino>Jesúa</termino><texto>(1.) Jefe del noveno turno sacerdotal (Esd 2:36); llamado también Jesúa (1
+...
+iño Jesús, donde permanecieron hasta la muerte de este rey (Mt 2:13-23); entonces regresaron y se establecieron en Nazaret, en la Baja Galilea (2:23; comp. Lc 4:16; Jn 1:46, etc.). A los doce años subió a Jerusalén con sus padres para la Pascua. Allí, en el templo, "en medio de los doctores de la ley", todos los que lo oían "se maravillaban de su inteligencia y de sus respuestas" (Lc 2:41, etc.).
+
+Transcurren dieciocho años de los cuales no tenemos ningún registro, salvo que regresó a Nazaret y "crecía en sabiduría y en estatura, y en gracia para con Dios y los hombres" (Lc 2:52).
+
+Comenzó su ministerio público cuando tenía unos treinta años. Generalmente se calcula que se extendió por unos tres años. "Cada uno de estos años tuvo rasgos propios y particulares. (1.) El primer año puede llamarse el año de la oscuridad, tanto porque los registros que tenemos de él son muy escasos, como porque durante ese tiempo parece haber ido saliendo solo lentamente a la luz pública. Lo pasó en su mayor parte en Judea. (2.) El segundo año fue el año del favor popular, durante el cual el país llegó a conocerlo plenamente; su actividad era incesante y su fama resonaba a lo largo y a lo ancho de la tierra. Lo pasó casi por completo en Galilea. (3.) El tercero fue el año de la oposición, cuando el favor popular fue menguando. Sus enemigos se multiplicaron y lo atacaron con cada vez mayor obstinación, y al fin cayó víctima de su odio. Los primeros seis meses de este último año los pasó en Galilea,

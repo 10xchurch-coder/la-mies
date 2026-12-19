@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0697"><termino>Camello</termino><texto>Del hebreo gamal, "retribuir" o "recompensar", como el camello lo hace con el cuidado de su amo. Hay dos especies distintas de camellos, que tienen, sin embargo, las características comunes de ser "rumiantes sin cuernos, sin hocico, con fosas nasales que forman hendiduras oblicuas, el labio superior dividido, de movimiento independiente y extensible, las plantas de los pies córneas, con dos dedos cubiertos por uñas, las extremidades largas, el abdomen recogido, mientras que el cuello, largo y delgado, se curva hacia arriba y hacia abajo, al revés que el del caballo, que es arqueado".
+
+(1.) El camello bactriano se distingue por tener dos jorobas. Es originario de las altas mesetas de Asia Central.
+
+(2.) El camello árabe o dromedario, del griego dromos, "corredor" (Is 60:6; Jer 2:23), tiene una sola joroba y es originario de Asia occidental o de África.
+
+El camello se usó desde temprano tanto para montar como bestia de carga (Gn 24:64; 37:25), y en la guerra (1 S 30:17; Is 21:7). Se menciona el camello entre el ganado que Faraón le dio a Abraham (Gn 12:16). Su carne no debía comerse, porque estaba clasificado entre los animales inmundos (Lv 11:4; Dt 14:7). El siervo de Abraham montó en un camello cuando fue a buscar esposa para Isaac (Gn 24:10, 11). Jacob tenía camellos como parte de su riqueza (30:43), como también los tenía Abraham (24:35). Le envió a su hermano Esaú un presente de treinta camellas de leche (32:15). Parece que se 
+...
+12 en línea recta desde Tiberias. Se la llama "Caná de Galilea" para distinguirla de Caná de Aser (Jos 19:28).</texto></e>
+
+<e id="0702"><termino>Canaán</termino><texto>(1.) El cuarto hijo de Cam (Gn 10:6). Sus descendientes estuvieron bajo maldición como consecuencia de la transgresión de su padre (9:22-27). Su hijo mayor, Sidón, fue el padre de los sidonios y de los fenicios. Tuvo once hijos, que fueron los fundadores de otras tantas tribus (10:15-18).
+
+(2.) El país que derivó su nombre del anterior. El nombre, tal como lo usaron primero los fenicios, designaba solamente la llanura costera sobre la que estaba edificada Sidón. Pero en tiempos de Moisés y de Josué designaba todo el país al oeste del Jordán y del mar Muerto (Dt 11:30). En Jos 5:12 la LXX dice "tierra de los fenicios" en lugar de "tierra de Canaán".
+
+El nombre significa "las tierras bajas", a diferencia de la tierra de Galaad, al este del Jordán, que era una región montañosa. La extensión y los límites de Canaán se exponen detalladamente en distintas partes de las Escrituras (Gn 10:19; 17:8; Nm 13:29; 34:8). (Véase [92]CANANEOS, [93]PALESTINA.)</texto></e>
+
+<e id="0703"><termino>Cananista</termino><texto>"Canaanite" [cananista], nombre dado al apóstol Simón (Mt 10:4; Mr 3:18). Sin embargo, la palabra aquí no significa un descendiente de Canaán, sino que es una traducción, o más bien casi una transliteración, de la palabra siríaca Kanenyeh (traducida en la R.V. "Cananaen" [cananista]), que designa a la secta jud

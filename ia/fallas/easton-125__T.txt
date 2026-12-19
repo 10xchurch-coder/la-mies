@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1446"><termino>Gedalías</termino><texto>Engrandecido por Jehová. (1.) Hijo de Jedutún (1 Cr 25:3, 9). (2.) Abuelo del profeta Sofonías y padre de Cusi (Sof 1:1). (3.) Uno de los nobles judíos que conspiraron contra Jeremías (Jer 38:1). (4.) Hijo de Ahicam y nieto de Safán, secretario del rey Josías (Jer 26:24). Después de la destrucción de Jerusalén (véase [231]SEDEQUÍAS), Nabucodonosor lo dejó para gobernar el país como tributario suyo (2 R 25:22; Jer 40:5; 52:16). Sin embargo, Ismael, al frente de un grupo de la familia real, "judíos irreconciliables", se levantó contra él y lo mató a él y a "todos los judíos que estaban con él" (Jer 41:2, 3) en Mizpa, unos tres meses después de la destrucción de Jerusalén. Él y su banda también saquearon la ciudad de Mizpa y se llevaron muchos cautivos. No obstante, Johanán lo alcanzó y lo derrotó. Huyó a los amonitas con aquellos de sus seguidores que escaparon (41:15). El pequeño remanente de los judíos huyó entonces a Egipto.</texto></e>
+
+<e id="1447"><termino>Geder</termino><texto>Lugar amurallado (Jos 12:13); quizá el mismo que Gedera o Gedor (15:58).</texto></e>
+
+<e id="1448"><termino>Gedera</termino><texto>La fortaleza; lugar fortificado, ciudad de la llanura (shephelah) de Judá (Jos 15:36). Es un nombre cananeo y fenicio muy común. Es la forma femenina de Geder (12:13); la forma plural es Gederot (15:41). Algunos han identificado este lugar con Jedireh, una ruina a 9 millas de Lida, en dirección a Eleuterópolis, y a 4 millas
+...
+za contemporánea. Is 53:8: "Who shall declare his generation?" [y su generación, ¿quién la contará?] = ¿quién declarará su manera de vivir?, o más bien = su raza, su descendencia, será tan numerosa que nadie podrá declararla.
+
+En Mt 1:17, la palabra significa una sucesión o serie de personas del mismo linaje. Mt 3:7: "Generation of vipers" [¡Generación de víboras!] = cría de víboras. 24:34: "This generation" [esta generación] = las personas que vivían entonces, contemporáneas de Cristo. 1 P 2:9: "A chosen generation" [linaje escogido] = un pueblo escogido.
+
+Los hebreos parecen haber contado el tiempo por generaciones. En tiempos de Abraham una generación era de cien años; así, Gn 15:16: "In the fourth generation" [en la cuarta generación] = en cuatrocientos años (compárese el versículo 13 y Éx 12:40). En Dt 1:35 y 2:14 una generación es un período de treinta y ocho años.</texto></e>
+
+<e id="1456"><termino>Génesis</termino><texto>Los cinco libros de Moisés recibían en conjunto el nombre de Pentateuco, palabra de origen griego que significa "el libro quíntuple". Los judíos los llamaban la Torá, es decir, "la ley". Es probable que la división de la Torá en cinco libros proviniera de los traductores griegos del Antiguo Testamento. Los nombres con que se conocen generalmente estos diversos libros son griegos.
+
+El primer libro del Pentateuco (véase) es llamado por los judíos Bereshith, es decir, "en el principio", porque esta es la primera palabra del libro. Entre los cristianos se

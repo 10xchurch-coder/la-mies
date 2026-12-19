@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1462"><termino>Gerar</termino><texto>Una región; lugar de hospedaje. Ciudad y distrito muy antiguos en la frontera sur de Palestina, gobernados por un rey llamado Abimelec (Gn 10:19; 20:1, 2). Abraham residió aquí, y quizá Isaac nació en este lugar. Ambos patriarcas cometieron aquí el pecado de negar a sus esposas, y ambos hicieron un pacto con el rey antes de partir hacia Beerseba (21:23-34; 26). Parece haber sido una región rica en pastos (2 Cr 14:12-18). Aquí Isaac cosechó ciento por uno y fue bendecido por Dios (Gn 26:12). El «valle de Gerar» (Gn 26:17) era probablemente el actual Wady el-Jerdr.</texto></e>
+
+<e id="1463"><termino>Gergesa</termino><texto>=Gerasa, identificada con la actual Khersa, «en la ribera opuesta a Galilea», cerca del lago. Probablemente este fue el escenario del milagro de Mr 5:1-20, etc. «Desde la base de la gran meseta de Basán, unos 600 metros (2000 pies) o más por encima, el terreno desciende abruptamente, en algunos lugares en forma de precipicio, hasta la orilla. Y al pie de la pendiente un saliente escarpado se extiende hasta el borde del agua. Por él los cerdos enloquecidos se precipitarían de cabeza en el lago y perecerían». Porter, Through Samaria. (Véase [235]GADARA).</texto></e>
+
+<e id="1464"><termino>Gerizim</termino><texto>Monte de Samaria, de unos 900 metros (3000 pies) sobre el nivel del Mediterráneo. Estaba a la izquierda del valle donde se encontraba la antigua ciudad de Siquem (véase), en el camino a Jerusalén. Se alzaba fr
+...
+e id="1466"><termino>Gersón</termino><texto>=Gersón, expulsión. El mayor de los tres hijos de Leví (Gn 46:11; Éx 6:16).
+
+En el desierto, los hijos de Gersón tenían a su cargo los tejidos del tabernáculo cuando era trasladado de un lugar a otro: las cortinas, los velos y las colgaduras de la tienda (Nm 3:21-26). Trece ciudades levíticas tocaron en suerte a los gersonitas (Jos 21:27-33).</texto></e>
+
+<e id="1467"><termino>Gesem</termino><texto>O Gasmu, firmeza. Probablemente jefe de los árabes del sur de Palestina, uno de los enemigos de los judíos después del regreso de Babilonia (Neh 2:19; 6:1, 2). Se unió a Sanbalat y a Tobías para oponerse a la reconstrucción del muro de Jerusalén.</texto></e>
+
+<e id="1468"><termino>Gesur</termino><texto>Puente. Nombre de un distrito o principado de Siria cerca de Galaad, entre el monte Hermón y el lago de Tiberias (2 S 15:8; 1 Cr 2:23). Los gesureos probablemente habitaban la fortaleza rocosa de Argob, la actual Lejah, en el ángulo nordeste de Basán. En tiempos de David la gobernaba Talmai, cuya hija David tomó por esposa; ella fue la madre de Absalón, quien huyó a Gesur después del asesinato de Amnón (2 S 13:37).</texto></e>
+
+<e id="1469"><termino>Gesureos</termino><texto>(1.) Los habitantes de Gesur. Mantuvieron relaciones amistosas con los israelitas al oriente del Jordán (Jos 12:5; 13:11, 13).
+
+(2.) Otro pueblo aborigen de Palestina que habitaba la frontera sudoeste del país. «Geshuri» [los gesureos] en Jos 13:2 debería ser «el gesureo

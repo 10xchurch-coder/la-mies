@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3512"><termino>Piedras preciosas</termino><texto>Se las menciona con frecuencia (1 R 10:2; 2 Cr 3:6; 9:10; Ap 18:16; 21:19). En la Biblia aparecen unos veinte nombres distintos de esta clase de piedras. Se las usa en sentido figurado para denotar valor, belleza y durabilidad (Cnt 5:14; Is 54:11, 12; Lm 4:7).</texto></e>
+
+<e id="3513"><termino>Lapidación</termino><texto>Forma de castigo (Lv 20:2; 24:14; Dt 13:10; 17:5; 22:21) prescrita para ciertos delitos. Fueron apedreados Acán (Jos 7:25), Nabot (1 R 21), Esteban (Hch 7:59) y Pablo (Hch 14:19; 2 Co 11:25).</texto></e>
+
+<e id="3514"><termino>Cigüeña</termino><texto>En hebreo, hasidah, que significa «bondad», lo que indica el carácter de esta ave, conocida por el afecto que tiene a sus crías. Figura en la lista de aves que la ley levítica prohibía comer (Lv 11:19; Dt 14:18). Se parece a la grulla, pero es de mayor tamaño. En Palestina se encuentran dos especies: la blanca, que anda en parejas dispersas por todo el país, y la negra, que vive en lugares pantanosos y en grandes bandadas. Llegan a Palestina periódicamente, en sus migraciones (alrededor del 22 de marzo). Jeremías alude a esto (Jer 8:7). En el tiempo señalado vuelven con infalible sagacidad a sus antiguos parajes y vuelven a ocupar sus viejos nidos. «Existe un relato bien documentado de la abnegación de una cigüeña que, durante el incendio de la ciudad de Delft, después de intentar repetidas veces y sin éxito llevarse a sus crías, prefirió quedarse y perecer 
+...
+ de la ciudad, flanqueadas por majestuosas hileras de columnas. Las más perfectas que se conservan hoy son las de Palmira y Gerasa, donde todavía están en pie largas hileras de columnas.» (Through Samaria, etc.)</texto></e>
+
+<e id="3520"><termino>Azotes</termino><texto>Como castigo no debían exceder de cuarenta (Dt 25:1-3), y de ahí surgió la costumbre de limitarlos a treinta y nueve (2 Co 11:24). Pablo reclamó el privilegio de ciudadano romano en cuanto a la aplicación de azotes (Hch 16:37, 38; 22:25-29). Nuestro Señor fue azotado (Mt 27:26).</texto></e>
+
+<e id="3521"><termino>Suscripciones</termino><texto>Las suscripciones (notas finales) de las epístolas de Pablo no forman parte del original. En su forma actual se atribuyen a Eutalio, un obispo del siglo V. Algunas de ellas son evidentemente incorrectas.</texto></e>
+
+<e id="3522"><termino>Ejidos</termino><texto>Las inmediaciones de una ciudad o población (Nm 35:3, 7; Ez 45:2). En 2 R 23:11, la palabra hebrea que se usa allí (parvarim) no aparece en ningún otro lugar. La Revised Version la traduce «recintos». Algunos suponen que la forma singular de esta palabra hebrea (parvar) es la misma que Parbar (véase), que aparece dos veces en 1 Cr 26:18.</texto></e>
+
+<e id="3523"><termino>Sucot</termino><texto>Cabañas. (1.) El primer campamento de los israelitas después de salir de Ramesés (Éx 12:37); el nombre civil de Pitón (véase).
+
+(2.) Ciudad al este del Jordán, identificada con Tell Dar'ala, un montículo alto, un cúmulo de esc

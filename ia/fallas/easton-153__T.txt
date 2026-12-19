@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1864"><termino>Idolatría</termino><texto>Adoración de imágenes, u honra divina tributada a cualquier objeto creado. Pablo describe el origen de la idolatría en Ro 1:21-25: los hombres abandonaron a Dios y se hundieron en la ignorancia y la corrupción moral (1:28).
+
+Las formas de la idolatría son: (1.) El fetichismo, o la adoración de árboles, ríos, colinas, piedras, etc.
+
+(2.) La adoración de la naturaleza, es decir, la adoración del sol, la luna y las estrellas, como supuestos poderes de la naturaleza.
+
+(3.) La adoración de héroes, es decir, la adoración de antepasados difuntos o de héroes.
+
+En las Escrituras se considera que la idolatría es de origen pagano y que fue introducida entre los hebreos por el contacto con las naciones paganas. La primera alusión a la idolatría se encuentra en el relato de Raquel cuando robó los teraphim de su padre (Gn 31:19), que eran vestigios de la adoración de otros dioses por parte de los antepasados de Labán, que "habitaron antiguamente al otro lado del río" (Jos 24:2). Durante su larga estadía en Egipto, los hebreos cayeron en la idolatría, y pasó mucho tiempo antes de que fueran librados de ella (Jos 24:14; Ez 20:7). Muchas señales del desagrado de Dios cayeron sobre ellos a causa de este pecado.
+
+La idolatría aprendida en Egipto probablemente fue erradicada del pueblo durante los cuarenta años de peregrinación; pero cuando los judíos entraron en Palestina, entraron en contacto con los monumentos y las asociaciones de la idolatría 
+...
+lmacia, nombre que antiguamente se daba a la parte sur del Ilírico (2 Ti 4:10). Pablo la recorrió en su tercer viaje misionero (Ro 15:19). Fue la región más lejana a la que llegó predicando el evangelio de Cristo. Esta referencia al Ilírico concuerda con Hch 20:2, ya que el recorrido del apóstol por aquellas regiones de Macedonia lo habría llevado hasta los límites del Ilírico.</texto></e>
+
+<e id="1872"><termino>Imágenes (cámaras de)</termino><texto>Solo aparece en la frase "chambers of his imagery" [cámaras pintadas de imágenes] (Ez 8:12). (Véase [292]CHAMBER [CÁMARA].)</texto></e>
+
+<e id="1873"><termino>Imla</termino><texto>El que llena, padre del profeta Micaías (2 Cr 18:7, 8).</texto></e>
+
+<e id="1874"><termino>Emanuel</termino><texto>Dios con nosotros. En el Antiguo Testamento aparece solamente en Is 7:14 y 8:8. La mayoría de los intérpretes cristianos han considerado estas palabras como una profecía directa y exclusiva de nuestro Salvador, interpretación confirmada por las palabras del evangelista Mateo (1:23).</texto></e>
+
+<e id="1875"><termino>Imer</termino><texto>Locuaz. (1.) Jefe del decimosexto turno sacerdotal (1 Cr 24:14). (2.) Jer 20:1. (3.) Esd 2:37; Neh 7:40. (4.) Esd 2:59; Neh 7:61. (5.) Padre de Sadoc (Neh 3:29).</texto></e>
+
+<e id="1876"><termino>Inmortalidad</termino><texto>Perpetuidad de la existencia. La doctrina de la inmortalidad se enseña en el Antiguo Testamento. Está claramente implícita en los escritos de Moisés (Gn 5:22, 24; 25:8; 37:35; 47:9; 49:

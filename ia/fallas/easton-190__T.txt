@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2282"><termino>Libna</termino><texto>Transparencia; blancura. (1.) Una de las estaciones de los israelitas en el desierto (Nm 33:20, 21).
+
+(2.) Una de las ciudades reales de los cananeos que tomó Josué (Jos 10:29-32; 12:15). Llegó a ser una de las ciudades levíticas de la tribu de Judá (21:13) y estaba fuertemente fortificada. Senaquerib la sitió (2 R 19:8; Is 37:8). Era el lugar natal de Hamutal, la reina de Josías (2 R 23:31). Estaba cerca de Laquis y ha sido identificada con la moderna Arak el-Menshiyeh.</texto></e>
+
+<e id="2283"><termino>Libni</termino><texto>Blanco. Uno de los dos hijos de Gersón, hijo de Leví (Éx 6:17; Nm 3:18, 21). (Véase LAADÁN.)</texto></e>
+
+<e id="2284"><termino>Libia</termino><texto>El país de los ludim (Gn 10:13), en el norte de África. Es una extensa franja de tierra a lo largo del Mediterráneo, al oeste de Egipto (Hch 2:10). Cirene era una de sus cinco ciudades.</texto></e>
+
+<e id="2285"><termino>Piojos</termino><texto>(Heb. kinnim). Son las criaturas empleadas en la tercera plaga enviada sobre Egipto (Éx 8:16-18). Fueron producidos milagrosamente del polvo de la tierra. "Los entomólogos Kirby y Spence colocan a estos insectos, diminutos pero repugnantes, en la primerísima fila de los que causan daño al hombre. Han reunido una terrible lista de ejemplos de los estragos causados por esta plaga y por otras plagas parasitarias estrechamente emparentadas." La plaga de piojos se menciona en Sal 105:31.
+
+Algunos han supuesto que la palabra no d
+...
+"><termino>Libni</termino><texto>Blanco. Uno de los dos hijos de Gersón, hijo de Leví (Éx 6:17; Nm 3:18, 21). (Véase LAADÁN.)</texto></e>
+
+<e id="2284"><termino>Libia</termino><texto>El país de los ludim (Gn 10:13), en el norte de África. Es una extensa franja de tierra a lo largo del Mediterráneo, al oeste de Egipto (Hch 2:10). Cirene era una de sus cinco ciudades.</texto></e>
+
+<e id="2285"><termino>Piojos</termino><texto>(Heb. kinnim). Son las criaturas empleadas en la tercera plaga enviada sobre Egipto (Éx 8:16-18). Fueron producidos milagrosamente del polvo de la tierra. "Los entomólogos Kirby y Spence colocan a estos insectos, diminutos pero repugnantes, en la primerísima fila de los que causan daño al hombre. Han reunido una terrible lista de ejemplos de los estragos causados por esta plaga y por otras plagas parasitarias estrechamente emparentadas." La plaga de piojos se menciona en Sal 105:31.
+
+Algunos han supuesto que la palabra no denota propiamente piojos, sino mosquitos. Otros, con mayor probabilidad, entienden que se refiere a la "garrapata", que es mucho más grande que los piojos.</texto></e>
+
+<e id="2286"><termino>Mentira</termino><texto>Violación intencional de la verdad. Las Escrituras condenan enfáticamente las mentiras (Jn 8:44; 1 Ti 1:9, 10; Ap 21:27; 22:15). Se mencionan mentiras dichas por hombres buenos, como Abraham (Gn 12:12, 13; 20:2), Isaac (26:7) y Jacob (27:24). También mintieron las parteras hebreas (Éx 1:15-19), Mical (1 S 19:14) y David (1 S 20

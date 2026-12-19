@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0392"><termino>Baal-hermón</termino><texto>Señor del Hermón. (1.) Ciudad cercana al monte Hermón, habitada por los efraimitas (1 Cr 5:23). Probablemente idéntica a Baal-gad (Jos 11:17).
+
+(2.) Monte al oriente del Líbano (Jue 3:3). Probablemente sea el mismo monte Hermón, o uno de sus tres picos.</texto></e>
+<e id="0393"><termino>Baali</termino><texto>Mi señor. El profeta (Os 2:16) le reprocha a la iglesia judía que aplique este título a Jehová, en lugar del título más afectuoso Ishi, que significa "mi marido".</texto></e>
+<e id="0394"><termino>Baalim</termino><texto>Plural de Baal; imágenes del dios Baal (Jue 2:11; 1 S 7:4).</texto></e>
+<e id="0395"><termino>Baalis</termino><texto>Rey de los amonitas en tiempos del cautiverio babilónico (Jer 40:14). Contrató a Ismael para que matara a Gedalías, a quien habían puesto como gobernador sobre las ciudades de Judá.</texto></e>
+<e id="0396"><termino>Baal-meón</termino><texto>Señor de la morada. Ciudad de Rubén (Nm 32:38), llamada también Bet-meón (Jer 48:23) y Bet-baal-meón (Jos 13:17). Se supone que fue el lugar de nacimiento de Eliseo. Se la identifica con la actual M'ain, unas 3 millas al sudeste de Hesbón.</texto></e>
+<e id="0397"><termino>Baal-peor</termino><texto>Señor de la abertura. Dios de los moabitas (Nm 25:3; 31:16; Jos 22:17), adorado con ritos obscenos. Se lo llamaba así por el monte Peor, donde se celebraba este culto: el Baal de Peor. Los israelitas cayeron en la adoración de este ídolo (Nm 25:3, 5, 18; Dt 4:3
+...
+robablemente el nombre alude a la palmera de Débora (Jue 4:5).</texto></e>
+<e id="0401"><termino>Baal-zebub</termino><texto>Señor de las moscas. Dios de los filisteos en Ecrón (2 R 1:2, 3, 16). Se le dio este nombre porque se suponía que podía alejar la plaga de moscas, que en esa región era temible. Ocozías lo consultó sobre su recuperación.</texto></e>
+<e id="0402"><termino>Baal-zefón</termino><texto>Baal del norte. Ciudad egipcia a orillas del golfo de Suez (Éx 14:2; Nm 33:7), frente a la cual acamparon los hijos de Israel antes de cruzar el mar Rojo. Probablemente deba identificarse con el actual Jebel Deraj o Kulalah, en la costa occidental del golfo de Suez. La Baal-zapuna de los egipcios era un lugar de culto.</texto></e>
+<e id="0403"><termino>Baana</termino><texto>Hijo de aflicción. (1.) Uno de los proveedores de Salomón (1 R 4:12).
+
+(2.) Hijo de Husai, otro de los proveedores de Salomón (1 R 4:16).
+
+(3.) Padre de Sadoc (Neh 3:4).</texto></e>
+<e id="0404"><termino>Baana</termino><texto>Hijo de aflicción. (1.) Uno de los dos hijos de Rimón beerotita, capitán del ejército de Saúl. Él y su hermano Recab asesinaron a Is-boset (2 S 4:2), y por eso David los mató y colgó sus cuerpos mutilados sobre el estanque de Hebrón (2 S 4:5, 6, 12).
+
+(2.) Padre de Heled, uno de los treinta valientes de David (2 S 23:29; 1 Cr 11:30).</texto></e>
+<e id="0405"><termino>Baasa</termino><texto>Valentía. Tercer rey del reino separado de Israel y fundador de su segunda dinastía (1 R 15; 16; 2 

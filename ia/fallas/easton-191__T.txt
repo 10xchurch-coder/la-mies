@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2298"><termino>Dintel</termino><texto>(1.) Heb. mashkoph, cubierta saliente (Éx 12:22, 23; v. 7, "upper door post" [dintel], pero la Revised Version inglesa (R.V.) dice "lintel" [dintel]); la pieza superior de una puerta, que se les mandó a los israelitas marcar con la sangre del cordero pascual.
+
+(2.) Heb. kaphtar. Am 9:1; Sof 2:14 (la R.V. traduce correctamente "chapiters" [capiteles], como en el margen de la Authorized Version, A.V.).</texto></e>
+
+<e id="2299"><termino>Leones</termino><texto>El más poderoso de todos los animales carnívoros. Aunque hoy no se encuentran en Palestina, en tiempos antiguos debieron de ser muy numerosos allí. Tenían sus guaridas en los bosques (Jer 5:6; 12:8; Am 3:4), en las cuevas de los montes (Cnt 4:8; Nah 2:12) y en los cañaverales de las orillas del Jordán (Jer 49:19; 50:44; Zac 11:3).
+
+En el Antiguo Testamento se usan no menos de seis palabras diferentes para el león. (1.) Gor (es decir, "el que mama"), el cachorro de león (Gn 49:9; Jer 51:38, etc.). (2.) Kephir (es decir, "velludo"), el leoncillo (Jue 14:5; Job 4:10; Sal 91:13; 104:21), término que también se usa en sentido figurado para referirse a enemigos crueles (Sal 34:10; 35:17; 58:6; Jer 2:15). (3.) 'Ari (es decir, el que "despedaza"), que designa al león en general, sin referencia a la edad ni al sexo (Nm 23:24; 2 S 17:10, etc.). (4.) Shahal (el "rugidor"), el león adulto (Job 4:10; Sal 91:13; Pr 26:13; Os 5:14). (5.) Laish, llamado así por su fuerza y su valentía (Job 4:11
+...
+igna al león en general, sin referencia a la edad ni al sexo (Nm 23:24; 2 S 17:10, etc.). (4.) Shahal (el "rugidor"), el león adulto (Job 4:10; Sal 91:13; Pr 26:13; Os 5:14). (5.) Laish, llamado así por su fuerza y su valentía (Job 4:11; Pr 30:30; Is 30:6). La capital del Dan del norte recibió su nombre de esta palabra. (6.) Labi, de una raíz que significa "rugir", el león o la leona adultos (Gn 49:9; Nm 23:24; 24:9; Ez 19:2; Nah 2:11).
+
+El león de Palestina era propiamente de la variedad asiática, que se distingue de la variedad africana, que es más grande. Con todo, no solo atacaba los rebaños en presencia del pastor, sino que también asolaba ciudades y aldeas (2 R 17:25, 26) y devoraba a los hombres (1 R 13:24, 25). A veces los pastores, sin ayuda de nadie, se enfrentaban a los leones y los mataban (1 S 17:34, 35; Am 3:12). Sansón agarró a un leoncillo con las manos y "lo despedazó como quien despedaza un cabrito" (Jue 14:5, 6). La fuerza (Jue 14:18), el valor (2 S 17:10) y la ferocidad (Gn 49:9) del león eran proverbiales.</texto></e>
+
+<e id="2300"><termino>Labio</termino><texto>Además de su sentido literal (Is 37:29, etc.), en el original (saphah) se usa metafóricamente para referirse a un borde u orilla, como de una copa (1 R 7:26), de una vestidura (Éx 28:32), de una cortina (26:4), del mar (Gn 22:17), del Jordán (2 R 2:13). "Abrir los labios" es comenzar a hablar (Job 11:5); "refrenar los labios" es guardar silencio (Sal 40:9; 1 P 3:10). El "fruto de labios" (He 13:15

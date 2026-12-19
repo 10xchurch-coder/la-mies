@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1075"><termino>Vestido</termino><texto>(1.) Materiales empleados. El más antiguo y sencillo fue un delantal de hojas de higuera cosidas (Gn 3:7); luego, pieles de animales (3:21). El vestido de Elías era probablemente la piel de una oveja (2 R 1:8). Los hebreos conocieron desde temprano el arte de tejer pelo para hacer tela (Éx 26:7; 35:6), con la cual se hacía el cilicio de los que estaban de luto. Este era el material de la túnica de Juan el Bautista (Mt 3:4). También se tejía lana para hacer vestidos (Lv 13:47; Dt 22:11; Ez 34:3; Job 31:20; Pr 27:26). Los israelitas probablemente aprendieron el arte de tejer lino cuando estuvieron en Egipto (1 Cr 4:21). El lino fino se usaba en las vestiduras del sumo sacerdote (Éx 28:5), y también lo usaban los ricos (Gn 41:42; Pr 31:22; Lc 16:19). Estaba prohibido el uso de material mezclado, como lana y lino (Lv 19:19; Dt 22:11).
+
+(2.) Color. El color predominante era el blanco natural del material empleado, que a veces se volvía más puro mediante el arte del lavador o batanero (Sal 104:1, 2; Is 63:3; Mr 9:3). Los hebreos conocían el arte de teñir (Gn 37:3, 23). Se adoptaban diversos modos de ornamentación en el proceso del tejido (Éx 28:6; 26:1, 31; 35:25), y mediante el bordado (Jue 5:30; Sal 45:13). Las vestiduras teñidas se importaban de países extranjeros, particularmente de Fenicia (Sof 1:8). Las vestiduras de púrpura y de escarlata eran señal de los ricos (Lc 16:19; 2 S 1:24).
+
+(3.) Forma. Las vestiduras de los hombres y d
+...
+éase VINO.)</texto></e>
+
+<e id="1079"><termino>Dromedario</termino><texto>(Is 60:6), especie africana o arábiga de camello que tiene una sola joroba, mientras que el camello bactriano tiene dos. Se distingue del camello solo como un caballo de silla adiestrado se distingue de un caballo de tiro. Es notable por su velocidad (Jer 2:23). Los camellos se mencionan con frecuencia en los tiempos patriarcales (Gn 12:16; 24:10; 30:43; 31:17, etc.). Se usaban para transportar cargas (Gn 37:25; Jue 6:5) y para montar (Gn 24:64). El pelo del camello se cae por sí solo en la primavera, y se teje para hacer telas y prendas toscas (Mt 3:4). (Véase CAMELLO.)</texto></e>
+
+<e id="1080"><termino>Hidropesía</termino><texto>Se menciona solamente en Lc 14:2. El hombre que la padecía fue sanado por Cristo en el día de reposo.</texto></e>
+
+<e id="1081"><termino>Escoria</termino><texto>Las impurezas de la plata separadas del mineral en el proceso de fundición (Pr 25:4; 26:23; Sal 119:119). También se usa para denotar el metal vil mismo, probablemente antes de ser fundido, en Is 1:22, 25.</texto></e>
+
+<e id="1082"><termino>Sequía</termino><texto>Desde mediados de mayo hasta aproximadamente mediados de agosto la tierra de Palestina está seca. Es entonces el "drought of summer" [sequedad de verano] (Gn 31:40; Sal 32:4), y la tierra sufre (Dt 28:23; Sal 102:4), conservándose la vegetación solo por el rocío (Hag 1:11). (Véase ROCÍO.)</texto></e>
+
+<e id="1083"><termino>Ahogar</termino><texto>(Éx 15:4; Am 

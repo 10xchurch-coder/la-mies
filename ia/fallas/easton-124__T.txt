@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1428"><termino>Huertos</termino><texto>Mencionados en las Escrituras: el de Edén (Gn 2:8, 9); el huerto de legumbres de Acab (1 R 21:2); el huerto real (2 R 21:18); el huerto real en Susa (Est 1:5); el huerto de José de Arimatea (Jn 19:41); el de Getsemaní (Jn 18:1).
+
+El "huerto del rey", mencionado en 2 R 25:4 y Neh 3:15, estaba cerca del estanque de Siloé.
+
+Los huertos estaban rodeados de setos de espinos (Is 5:5) o de muros de piedra (Pr 24:31). También se construían en ellos "watch-towers" [torre] o "lodges" [cabaña] (Is 1:8; Mr 12:1), donde se sentaban sus guardianes. Por su aislamiento se los usaba con frecuencia como lugares de oración secreta y comunión con Dios (Gn 24:63; Mt 26:30-36; Jn 1:48; 18:1, 2). A veces se sepultaba a los muertos en huertos (Gn 23:19, 20; 2 R 21:18, 26; 1 S 25:1; Mr 15:46; Jn 19:41). (Véase [228]PARAÍSO.)</texto></e>
+
+<e id="1429"><termino>Gareb</termino><texto>Sarnoso; comezón. (1.) Uno de los guerreros de David (2 S 23:38), it
+...
+<e id="1428"><termino>Huertos</termino><texto>Mencionados en las Escrituras: el de Edén (Gn 2:8, 9); el huerto de legumbres de Acab (1 R 21:2); el huerto real (2 R 21:18); el huerto real en Susa (Est 1:5); el huerto de José de Arimatea (Jn 19:41); el de Getsemaní (Jn 18:1).
+
+El "huerto del rey", mencionado en 2 R 25:4 y Neh 3:15, estaba cerca del estanque de Siloé.
+
+Los huertos estaban rodeados de setos de espinos (Is 5:5) o de muros de piedra (Pr 24:31). También se construían en ellos "watch-towers" [torre] o "lodges" [cabaña] (Is 1:8; Mr 12:1), donde se sentaban sus guardianes. Por su aislamiento se los usaba con frecuencia como lugares de oración secreta y comunión con Dios (Gn 24:63; Mt 26:30-36; Jn 1:48; 18:1, 2). A veces se sepultaba a los muertos en huertos (Gn 23:19, 20; 2 R 21:18, 26; 1 S 25:1; Mr 15:46; Jn 19:41). (Véase [228]PARAÍSO.)</texto></e>
+
+<e id="1429"><termino>Gareb</termino><texto>Sarnoso; comezón. (1.) Uno de los guerreros de David (2 S 23:38), it

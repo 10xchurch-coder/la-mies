@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2975"><termino>Poesía</termino><texto>Ha sido bien definida como "el lenguaje medido de la emoción". La poesía hebrea trata casi exclusivamente de la gran cuestión de la relación del hombre con Dios. "Culpa, condenación, castigo, perdón, redención y arrepentimiento son los temas tremendos de esta poesía nacida del cielo".
+
+En las Escrituras hebreas se encuentran tres clases distintas de poesía: (1) la del libro de Job y el Cantar de los Cantares, que es dramática; (2) la del libro de los Salmos, que es lírica; y (3) la del libro de Eclesiastés, que es didáctica y sentenciosa.
+
+La poesía hebrea no tiene nada que se asemeje a la de las naciones occidentales. No tiene ni metro ni rima. Su gran particularidad consiste en la correspondencia mutua de oraciones o cláusulas, llamada paralelismo, o "rima de pensamiento". Se han señalado varias clases de este paralelismo:
+
+(1.) Paralelismo sinonímico o afín, en el que la misma idea se repite con las mismas palabras (Sal 93:3; 94:1; Pr 6:2), o con palabras diferentes (Sal 22, 23, 28, 114, etc.); o en el que se expresa en forma positiva en una cláusula y en forma negativa en la otra (Sal 40:12; Pr 6:26); o en el que la misma idea se expresa en tres cláusulas sucesivas (Sal 40:15, 16); o en un paralelismo doble, en el que la primera y la segunda cláusula corresponden a la tercera y la cuarta (Is 9:1; 61:10, 11).
+
+(2.) Paralelismo antitético, en el que la idea de la segunda cláusula es la contraria de la primera (Sal 20:8; 27:6, 7; 
+...
+ron de Cartago. Pertenece a la familia de árboles del mirto. El secarse del granado se menciona entre los juicios de Dios (Jl 1:12). Se menciona con frecuencia en el Cantar de los Cantares (Cnt 4:3, 13, etc.). El borde del manto azul y del efod del sumo sacerdote estaba adornado con figuras de granadas, alternadas con campanillas de oro (Éx 28:33, 34), como lo estaban también los "capiteles de sobre las dos columnas" (1 R 7:20) que "estaban delante de la casa".</texto></e>
+
+<e id="2978"><termino>Esferas</termino><texto>Los "pommels" [esferas] (2 Cr 4:12, 13), o "bowls" [capiteles redondos] (1 R 7:41), eran bolas o "perillas redondeadas" en la parte superior de los "chapiters" [capiteles] (véase).</texto></e>
+
+<e id="2979"><termino>Poncio Pilato</termino><texto>Véase [500]PILATO.</texto></e>
+
+<e id="2980"><termino>Ponto</termino><texto>Provincia de Asia Menor que se extendía a lo largo de la costa sur del mar Euxino, y que correspondía aproximadamente a la moderna provincia de Trebisonda. En tiempos de los apóstoles era una provincia romana. Había forasteros de esta provincia en Jerusalén en Pentecostés (Hch 2:9), y Pedro dirige su primera epístola, entre otros, a "los expatriados de la dispersión en el Ponto" (1 P 1:1). Evidentemente era lugar de residencia de muchos judíos de la Dispersión. Aquila era natural del Ponto (Hch 18:2).</texto></e>
+
+<e id="2981"><termino>Estanque</termino><texto>Una laguna o depósito para contener agua (heb. berekhah; árabe moderno, birket), una c

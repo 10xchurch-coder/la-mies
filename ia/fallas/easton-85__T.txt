@@ -1,0 +1,16 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1012"><termino>Demetrio</termino><texto>(1.) Platero de Éfeso, cuya ocupación principal era hacer "templecillos de plata de Diana" (q.v.), Hch 19:24, es decir, modelos ya sea del templo de Diana o de la estatua de la diosa. Este oficio les proporcionaba a él y a sus compañeros de oficio "no poca ganancia", pues estos templecillos se vendían con facilidad entre los incontables miles que acudían a este templo desde todas partes de Asia Menor. Este comercio se vio seriamente amenazado por el avance del evangelio, y por eso Demetrio incitó a los artesanos que trabajaban en la fabricación de estos templecillos y provocó un tumulto tan grande que "la ciudad se llenó de confusión".
+
+(2.) Cristiano de quien se dice que tenía "buen testimonio de todos, y aun de la verdad misma" (3 Jn 1:12).</texto></e>
+<e id="1013"><termino>Demonio</termino><texto>Véase [156]DAEMON.</texto></e>
+<e id="1014"><termino>Guarida</termino><texto>Guarida de fieras (Sal 10:9; 104:22; Job 37:8); cueva de un reptil venenoso (Is 11:8); escondite secreto "en las cuevas y en las cavernas de la tierra" (He 11:38); refugio de ladrones (Mt 21:13; Mr 11:17). Daniel fue echado en "el foso de los leones" (Dn 6:16, 17). Algunos descubrimientos recientes entre las ruinas de Babilonia han revelado que la práctica de castigar a los transgresores de la ley arrojándolos en un foso de leones era común.</texto></e>
+<e id="1015"><termino>Diputado</termino><texto>En 1 R 22:47, "deputy" [gobernador] significa un prefecto; a
+...
+1:38); refugio de ladrones (Mt 21:13; Mr 11:17). Daniel fue echado en "el foso de los leones" (Dn 6:16, 17). Algunos descubrimientos recientes entre las ruinas de Babilonia han revelado que la práctica de castigar a los transgresores de la ley arrojándolos en un foso de leones era común.</texto></e>
+<e id="1015"><termino>Diputado</termino><texto>En 1 R 22:47, "deputy" [gobernador] significa un prefecto; alguien puesto sobre otros. La misma palabra hebrea se traduce "officer" [gobernador]; es decir, jefe de la intendencia nombrado por Salomón (1 R 4:5, etc.).
+
+En Est 8:9; 9:3 (R.V., "governor" [gobernador]), "deputy" [capitán] designa a un prefecto persa "de este lado", es decir, en la región al oeste del Éufrates. Es la palabra moderna bajá.
+
+En Hch 13:7, 8, 12; 18:12, "deputy" [procónsul] designa a un procónsul; es decir, al gobernador de una provincia romana que recibía su nombramiento del senado. Las provincias romanas eran de dos clases: (1) senatoriales y (2) imperiales. El nombramiento de un gobernador para las primeras estaba en manos del senado, y este llevaba el título de procónsul (gr. anthupatos). El nombramiento de un gobernador para las segundas estaba en manos del emperador, y este llevaba el título de propretor (gr. antistrategos).</texto></e>
+<e id="1016"><termino>Derbe</termino><texto>Pequeña ciudad en la parte oriental de la meseta de Licaonia, a unas 20 millas de Listra. Pablo pasó por Derbe en su ruta de Cilicia a Iconio, durante su segundo viaje misionero

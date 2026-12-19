@@ -1,0 +1,5 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1489"><termino>Gilo</termino><texto>Destierro, una ciudad en la parte sudoeste de la región montañosa de Judá (Jos 15:51). Fue el lugar natal o de residencia del traidor Ahitofel "el gilonita" (Jos 15:51
+...
+<e id="1489"><termino>Gilo</termino><texto>Destierro, una ciudad en la parte sudoeste de la región montañosa de Judá (Jos 15:51). Fue el lugar natal o de residencia del traidor Ahitofel "el gilonita" (Jos 15:51

@@ -1,0 +1,31 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0123"><termino>Agricultura</termino><texto>Labrar la tierra (Gn 2:15; 4:2, 3, 12) y criar ganado eran las principales ocupaciones en la antigüedad. Los egipcios sobresalían en la agricultura. Y después de que los israelitas tomaron posesión de la Tierra Prometida, sus circunstancias favorecieron en el más alto grado un notable desarrollo de este arte. La agricultura llegó a ser, en efecto, la base de la mancomunidad mosaica.
+
+El año en Palestina se dividía en seis períodos agrícolas:
+
+I. TIEMPO DE SIEMBRA. Tisri, segunda mitad (comenzando alrededor del equinoccio de otoño). Marchesván. Quisleu, primera mitad. Llegada de la lluvia temprana = primeros chaparrones del otoño.
+
+II. TIEMPO DE INMADUREZ. Quisleu, segunda mitad. Tebet. Sebat, primera mitad.
+
+III. ESTACIÓN FRÍA. Sebat, segunda mitad. Adar. [Veadar.] Nisán, primera mitad. Llegada de la lluvia tardía (Dt 11:14; Jer 5:24; Os 6:3; Zac 10:1; Stg 5:7; Job 29:23).
+
+IV. TIEMPO DE COSECHA. Nisán, segunda mitad. (Comenzando alrededor del equinoccio de primavera. Cebada verde. Pascua.) Ijar. Siván, primera mitad. Trigo maduro. Pentecostés.
+
+V. VERANO (ausencia total de lluvia). Siván, segunda mitad. Tamuz. Ab, primera mitad.
+
+VI. ESTACIÓN CALUROSA. Ab, segunda mitad. Elul. Tisri, primera mitad. Recolección de los frutos.
+
+Los seis meses que van desde mediados de Tisri hasta mediados de Nisán se ocupaban en las labores de cultivo, y el resto del año principalmente en la recolección de los frutos. El extenso y fácilmente or
+...
+ó (59 d.C.) su discurso registrado en Hch 26. Su vida privada fue muy disoluta. Murió (el último de su linaje) en Roma, a la edad de unos setenta años, en el año 100 d.C.</texto></e>
+
+<e id="0126"><termino>Calentura</termino><texto>Traducción de "ague" [calentura] en Lv 26:16 (R.V.: "fever" [fiebre]) de la palabra hebrea kaddah'ath, que significa "encendimiento", es decir, una fiebre inflamatoria o ardiente. En Dt 28:22 la palabra se traduce "fever" [calentura].</texto></e>
+
+<e id="0127"><termino>Agur</termino><texto>Recolector; el compilador, mencionado como autor de los dichos de Pr 30. No se sabe nada de él más allá de lo que allí se registra.</texto></e>
+
+<e id="0128"><termino>¡Ah!</termino><texto>Exclamación de dolor o pesar (Sal 35:25; Is 1:4, 24; Jer 1:6; 22:18; Mr 15:29).</texto></e>
+
+<e id="0129"><termino>¡Ajá!</termino><texto>Exclamación de burla (Sal 35:21; 40:15; 70:3). En Is 44:16 expresa sorpresa gozosa, como también en Job 39:25, R.V.</texto></e>
+
+<e id="0130"><termino>Acab</termino><texto>Hermano del padre. (1.) Hijo de Omri, a quien sucedió como séptimo rey de Israel. Su historia está registrada en 1 R 16-22. Su esposa fue Jezabel (véase), que ejerció sobre él una influencia muy perversa. Al culto de los becerros introducido por Jeroboam añadió el culto de Baal. Fue severamente amonestado por Elías (véase) por su maldad. Por esta causa se encendió su ira contra el profeta, y procuró matarlo. Emprendió tres campañas contra Ben-adad II, rey de Damasco. En las d

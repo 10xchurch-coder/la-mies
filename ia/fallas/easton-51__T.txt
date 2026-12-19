@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="0690"><termino>Caleb</termino><texto>Perro. (1.) Uno de los tres hijos de Hezrón, de la tribu de Judá. También se lo llama Quelubai (1 Cr 2:9). Sus descendientes se enumeran en los vv. 18-20 y 42-49.
+
+(2.) Un "hijo de Hur, primogénito de Efrata" (1 Cr 2:50). Algunos leerían todo el pasaje así: "Estos [es decir, los de la lista de los vv. 42-49] fueron los hijos de Caleb. Los hijos de Hur, primogénito de Efrata, fueron Sobal, etc." Así, Hur sería el nombre del hijo y no del padre de Caleb (v. 19).
+
+(3.) El hijo de Jefone (Nm 13:6; 32:12; Jos 14:6, 14). Fue uno de los que Moisés envió a reconocer la tierra en el segundo año después del Éxodo. Era uno de los jefes de familia de la tribu de Judá. Él y Josué hijo de Nun fueron los únicos dos de todo el grupo que animaron al pueblo a subir y tomar posesión de la tierra, y solo ellos fueron preservados cuando se desató una plaga en la que murieron los otros diez espías (Nm 13; 14). Todo el pueblo que había sido contado, de veinte años arriba, pereció en el desierto, excepto estos dos. La última noticia que tenemos de Caleb es cuando (teniendo ya ochenta y cinco años) fue a ver a Josué al campamento de Gilgal, después de que el pueblo había tomado posesión de la tierra, y le recordó la promesa que Moisés le había hecho, en virtud de la cual reclamó como herencia cierta porción de la tierra de Quiriat-arba (Jos 14:6-15; 15:13-15; 21:10-12; 1 S 25:2, 3; 30:14). En Jos 14:6, 14 se lo llama "Kenezite" [cenezeo]. Esto puede signifi
+...
+s en tapar las junturas de la cubierta o de los costados de las naves. Los habitantes de Gebal se empleaban en ese trabajo en las naves de Tiro (Ez 27:9, 27; margen: "strengtheners" ["reforzadores"] o "stoppers of chinks" ["tapadores de grietas"]).</texto></e>
+
+<e id="0693"><termino>Llamar</termino><texto>(1.) Clamar pidiendo ayuda, y de ahí, orar (Gn 4:26). Así se dice que los hombres "invocan el nombre del Señor" (Hch 2:21; 7:59; 9:14; Ro 10:12; 1 Co 1:2).
+
+(2.) Dios llama a los hombres cuando los designa para algún oficio especial (Éx 31:2; Is 22:20; Hch 13:2), y cuando los invita a aceptar la gracia que les ofrece (Mt 9:13; 11:28; 22:4).
+
+En el mensaje del evangelio, su llamado se dirige a todos los hombres, tanto a judíos como a gentiles (Mt 28:19; Mr 16:15; Ro 9:24, 25). Pero este llamado universal no está inseparablemente unido a la salvación, aunque deja sin excusa a todos aquellos a quienes llega si lo rechazan (Jn 3:14-19; Mt 22:14).
+
+Un llamamiento eficaz es algo más que el mensaje exterior de la Palabra de Dios a los hombres. Es interior, y es el resultado de la influencia iluminadora y santificadora del Espíritu Santo (Jn 16:14; Hch 26:18; Jn 6:44), que atrae eficazmente a los hombres a Cristo y los dispone y capacita para recibir la verdad (Jn 6:45; Hch 16:14; Ef 1:17).</texto></e>
+
+<e id="0694"><termino>Llamamiento</termino><texto>Una profesión, o, como solemos decir, una vocación (1 Co 7:20). La "hope of your calling" [esperanza de vuestra vocación] en Ef 4:4 

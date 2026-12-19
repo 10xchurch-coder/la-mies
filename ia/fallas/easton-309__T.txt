@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="3746"><termino>Ur</termino><texto>Luz, o la ciudad de la luna, una ciudad "de los caldeos", lugar de nacimiento de Harán (Gn 11:28, 31), la ciudad más grande de Sinar, o Caldea del norte, y el principal centro comercial del país, así como el centro del poder político. Estaba situada cerca de la desembocadura del Éufrates, sobre su ribera occidental, y está representada por los montículos (de ladrillos unidos con betún) de el-Mugheir, es decir, "la embetunada", o "la ciudad del betún", hoy a 150 millas del mar y a unas 6 millas del Éufrates, un poco más arriba del punto donde este recibe el Shat el-Hie, un afluente que viene del Tigris. Antiguamente fue una ciudad marítima, ya que las aguas del golfo Pérsico llegaban hasta allí tierra adentro. Ur era el puerto de Babilonia, desde donde se comerciaba con los habitantes del golfo y con los lejanos países de la India, Etiopía y Egipto. Fue abandonada hacia el año 500 a.C., pero durante mucho tiempo siguió siendo, como Erec, una gran ciudad-cementerio sagrada, como lo demuestra la cantidad de tumbas halladas allí. (Véase [648]ABRAHAM.)
+
+El rey más antiguo de Ur que conocemos es Ur-Ba'u (siervo de la diosa Ba'u), según lee el nombre Hommel, o Ur-Gur, según lo leen otros. Vivió unos dos mil ochocientos años a.C., y participó en la construcción del famoso templo del dios-luna Sin en la misma Ur. La ilustración que aquí se presenta reproduce su inscripción cuneiforme, escrita en lengua sumeria y estampada en cada uno de los lad
+...
+dote en tiempos de Acaz (2 R 16:10-16), por cuya orden construyó un altar idolátrico semejante a uno que el rey había visto en Damasco, para ser colocado en lugar del altar de bronce.
+
+(2.) Uno de los sacerdotes que estaban a la mano derecha del púlpito de Esdras cuando este leyó y explicó la ley (Neh 8:4).
+
+(3.) Un profeta de Quiriat-jearim durante el reinado de Joacim, rey de Judá (Jer 26:20-23). Huyó a Egipto escapando de la crueldad del rey, pero, habiendo sido traído de vuelta, fue decapitado y su cuerpo fue "echado en los sepulcros del vulgo".</texto></e>
+<e id="3750"><termino>Urim</termino><texto>Luces (Vulg. "doctrina"; LXX "revelación"). Véase [651]TUMIM.</texto></e>
+<e id="3751"><termino>Usura</termino><texto>La suma que se pagaba por el uso del dinero, es decir, interés; no, como en el sentido moderno, un interés desmedido. A los judíos se les prohibía cobrar usura (Lv 25:36, 37), aunque solo en sus tratos entre ellos mismos (Dt 23:19, 20). La violación de esta ley se consideraba un gran crimen (Sal 15:5; Pr 28:8; Jer 15:10). Después del Regreso, y más tarde, esta ley fue muy descuidada (Neh 5:7, 10).</texto></e>
+<e id="3752"><termino>Uz</termino><texto>Tierra fértil. (1.) El hijo de Aram y nieto de Sem (Gn 10:23; 1 Cr 1:17).
+
+(2.) Uno de los "dukes" [jefes] horeos en la tierra de Edom (Gn 36:28).
+
+(3.) El hijo mayor de Nacor, hermano de Abraham (Gn 22:21, R.V.).</texto></e>
+<e id="3753"><termino>Uzal</termino><texto>Errante, un descendiente de Joctán (Gn 10:27; 1 

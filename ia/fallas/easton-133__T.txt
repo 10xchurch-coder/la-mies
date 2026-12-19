@@ -1,0 +1,17 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1531"><termino>Evangelios</termino><texto>El hecho central de la predicación cristiana era la noticia de que el Salvador había venido al mundo (Mt 4:23; Ro 10:15). A los primeros predicadores cristianos, que daban a su relato de la persona y misión de Cristo el nombre de evangelion (= buen mensaje), se los llamó evangelistai (= evangelistas) (Ef 4:11; Hch 21:8).
+
+Hay cuatro relatos históricos de la persona y obra de Cristo: "el primero, de Mateo, que anuncia al Redentor como el Rey prometido del reino de Dios; el segundo, de Marcos, que lo declara profeta, 'poderoso en obra y en palabra'; el tercero, de Lucas, de quien podría decirse que presenta a Cristo en el carácter especial de Salvador de los pecadores (Lc 7:36; 15:18); el cuarto, de Juan, que presenta a Cristo como el Hijo de Dios, en quien la deidad y la humanidad se hacen una. La iglesia antigua dio a Mateo el símbolo del león, a Marcos el del hombre, a Lucas el del buey y a Juan el del águila: estos eran los cuatro rostros de los querubines" (Ez 1:10).
+
+Fecha. Todos los Evangelios fueron compuestos en la última parte del primer siglo, y hay claras pruebas históricas de que se usaban y se aceptaban como auténticos antes de que terminara el segundo siglo.
+
+Relación mutua. "Si la extensión de todas las coincidencias se representa con 100, su distribución proporcional será: Mateo, Marcos y Lucas, 53; Mateo y Lucas, 21; Mateo y Marcos, 20; Marcos y Lucas, 6. Atendiendo solo al resultado general, puede decirse que, 
+...
+del primer siglo, y hay claras pruebas históricas de que se usaban y se aceptaban como auténticos antes de que terminara el segundo siglo.
+
+Relación mutua. "Si la extensión de todas las coincidencias se representa con 100, su distribución proporcional será: Mateo, Marcos y Lucas, 53; Mateo y Lucas, 21; Mateo y Marcos, 20; Marcos y Lucas, 6. Atendiendo solo al resultado general, puede decirse que, del contenido de los Evangelios sinópticos [es decir, los tres primeros Evangelios], cerca de dos quintos son comunes a los tres, y que las partes propias de uno u otro de ellos son poco más de un tercio del total."
+
+Origen. ¿Se copiaron los evangelistas unos a otros? Es una opinión bien fundada que los apóstoles proclamaron los Evangelios oralmente antes de ponerlos por escrito, y que cada uno tuvo un origen independiente. (Véase [249]MATEO, EVANGELIO DE.)</texto></e>
+
+<e id="1532"><termino>Calabacera</termino><texto>(1.) La calabacera de Jonás (Jon 4:6-10), que lleva el nombre hebreo kikayon (que solo aparece aquí), era probablemente el kiki de los egipcios, el crotón. Se trata del ricino, la planta del aceite de ricino, una especie de ricinus, la palma Christi, llamada así por la división palmeada de sus hojas. Otros, con mayor probabilidad, la identifican con la cucurbita, el el-keroa de los árabes, una especie de calabaza propia del Oriente. "Se cultiva en gran abundancia en las orillas aluviales del Tigris y en la llanura que se extiende entre el río y las ruinas de Nínive." En

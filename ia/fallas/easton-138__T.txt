@@ -1,0 +1,25 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1602"><termino>Hamat</termino><texto>Fortaleza. Capital de uno de los reinos de la Alta Siria, del mismo nombre, situada sobre el Orontes, en el valle del Líbano, en el límite norte de Palestina (Nm 13:21; 34:8), al pie del Hermón (Jos 13:5), hacia Damasco (Zac 9:2; Jer 49:23). En Am 6:2 se la llama "Hamat la grande", y en 2 Cr 8:3, "Hamat de Soba".
+
+Hamat, hoy Hamah, tenía una población aramea, pero los monumentos hititas descubiertos allí muestran que en algún momento estuvo ocupada por los hititas. Fue una de las conquistas del faraón Tutmosis III. Su rey, Tou o Toi, hizo alianza con David (2 S 8:10), y en el año 740 a.C. Azarías formó una liga con ella contra Asiria. Sin embargo, fue conquistada por los asirios, y sus diecinueve distritos quedaron bajo gobernadores asirios. En el año 720 a.C. se rebeló bajo un tal Yahu-bihdi, cuyo nombre, compuesto con el del Dios de Israel (Yahu), quizás indica que era de origen judío. Pero la rebelión fue sofocada, y los habitantes de Hamat fueron trasladados a Samaria (2 R 17:24, 30), donde siguieron adorando a su dios Asima. Hamah está hermosamente situada sobre el Orontes, a 32 millas al norte de Emesa y a 36 al sur de las ruinas de Assamea.
+
+El reino de Hamat abarcaba la gran llanura que se extiende a ambas orillas del Orontes, desde la fuente cercana a Ribla hasta Assamea por el norte, y desde el Líbano por el oeste hasta el desierto por el este. La "entrada de Hamat" (Nm 34:8), que era el límite norte de Palestina, llevaba 
+...
+e la tribu de Aser, cerca de Sidón (Jos 19:28), identificada con Ain Hamul.
+
+(2.) Ciudad levítica de Neftalí (1 Cr 6:76).</texto></e>
+
+<e id="1610"><termino>Hamot-dor</termino><texto>Fuentes termales. Ciudad levítica de Neftalí (Jos 21:32); probablemente la Hamat de 19:35.</texto></e>
+
+<e id="1611"><termino>Hamón</termino><texto>Véase [259]BAAL-HAMÓN.</texto></e>
+
+<e id="1612"><termino>Hamona</termino><texto>Multitud. Nombre dado en sentido figurado al lugar donde habrían de ocurrir la matanza y la sepultura de las fuerzas de Gog (Ez 39:16).</texto></e>
+
+<e id="1613"><termino>Hamón-gog</termino><texto>Multitud de Gog. Nombre del valle en que serán sepultadas las fuerzas de Gog que hayan sido muertas (Ez 39:11, 15), "el valle de los que pasan al oriente del mar".</texto></e>
+
+<e id="1614"><termino>Hamor</termino><texto>Asno. Heveo a quien Jacob compró la parcela de tierra en la que después fue sepultado José (Gn 33:19). En Hch 7:16 se lo llama "Emmor" [Hamor]. Su hijo Siquem fundó la ciudad de ese nombre, que Simeón y Leví destruyeron por el crimen que él cometió en el asunto de Dina, hija de Jacob (Gn 34:20). Hamor y Siquem también fueron muertos (v. 26).</texto></e>
+
+<e id="1615"><termino>Hamul</termino><texto>Perdonado. Uno de los hijos de Fares, hijo de Judá (1 Cr 2:5). Sus descendientes son llamados hamulitas (Nm 26:21).</texto></e>
+
+<e id="1616"><termino>Hamutal</termino><texto>Pariente del rocío. Hija de Jeremías de Libna, esposa del rey Josías y madre del rey Joacaz (2

@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1819"><termino>Horma</termino><texto>Anatema; es decir, poner bajo "anatema" o consagrar a la destrucción total. Después de que Dios manifestó su ira contra los israelitas por su rebelión y sus murmuraciones cuando los espías volvieron al campamento en Cades, en el desierto de Parán, con un mal informe de la tierra, ellos se arrepintieron rápidamente de su conducta y se obstinaron en subir "a la cumbre del monte", procurando entrar en la Tierra Prometida, pero sin la presencia del Señor, sin el arca del pacto y sin Moisés. Los amalecitas y los cananeos descendieron y "los hirieron y los derrotaron, persiguiéndolos hasta Horma" (Nm 14:45). Este lugar, o quizás la atalaya que lo dominaba, se llamaba originalmente Sefat (Jue 1:17), la actual Sebaiteh. Más tarde (Nm 21:1-3), Arad, rey de los cananeos, al final de la peregrinación, cuando los israelitas acamparon por segunda vez en Cades, "peleó contra Israel, y tomó de él prisioneros". Pero Israel hizo voto al Señor de destruir por completo las ciudades de los cananeos; las "anatematizaron", y por eso el lugar se llamó desde entonces Horma. Sin embargo, este "anatema" no se ejecutó plenamente hasta el tiempo de Josué, quien finalmente conquistó al rey de esa región, de modo que el antiguo nombre Sefat pasó a ser "Horma" (Jos 12:14; Jue 1:17).</texto></e>
+
+<e id="1820"><termino>Cuerno</termino><texto>Las trompetas fueron al principio cuernos perforados en la punta, usados para diversos fines (Jos 6:4, 5).
+
+Se hacían frascos
+...
+anguijuela medicinal (Hirudo medicinalis), además de otras especies de sanguijuelas, es común en las aguas de Siria.</texto></e>
+
+<e id="1827"><termino>Jinete</termino><texto>Heb. ba'al parash, "dueño de un caballo". Los "horsemen" [gente de a caballo] mencionados en Éx 14:9 eran "hombres montados", es decir, hombres que iban en carros. El ejército de Faraón constaba de una fuerza de carros y de infantería. Encontramos, sin embargo, que en un período posterior los egipcios tenían caballería (2 Cr 12:3). (Véase [286]CABALLO.)</texto></e>
+
+<e id="1828"><termino>Hosa</termino><texto>Refugio. (1.) Lugar en el límite de la tribu de Aser (Jos 19:29), un poco al sur de Sidón.
+
+(2.) Levita de la familia de Merari (1 Cr 16:38).</texto></e>
+
+<e id="1829"><termino>Hosanna</termino><texto>¡Salva ahora!, o ¡Salva, te rogamos! (Mt 21:9). Esta era una forma habitual de aclamación en la fiesta de los Tabernáculos. (Comp. Sal 118:25.)</texto></e>
+
+<e id="1830"><termino>Calzas</termino><texto>"Hose" [calzas] (Dn 3:21), una túnica o prenda interior.</texto></e>
+
+<e id="1831"><termino>Oseas</termino><texto>Salvación; hijo de Beeri y autor del libro de profecías que lleva su nombre. Pertenecía al reino de Israel. "Su origen israelita está atestiguado por su dicción peculiar, áspera y arameizante, que apunta a la parte norte de Palestina; por el íntimo conocimiento que muestra de las localidades de Efraín (5:1; 6:8, 9; 12:12; 14:6, etc.); por pasajes como 1:2, donde al reino se lo llama 'la tierra

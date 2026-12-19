@@ -1,0 +1,23 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2812"><termino>Engastes</termino><texto>Palabra del inglés antiguo, "ouches" [engastes], que denota cavidades o encajes en los que se engarzaban las piedras preciosas (Éx 28:11).</texto></e>
+
+<e id="2813"><termino>Horno</termino><texto>Heb. tannur (Os 7:4). En las ciudades parece haber habido hornos públicos. Había una calle en Jerusalén (Jer 37:21) llamada "calle de los Panaderos" (el único caso en que se ha conservado el nombre de una calle de Jerusalén). Las palabras "tower of the furnaces" [torre de los Hornos] (Neh 3:11; 12:38) significan más propiamente "torre de los hornos de pan" (heb. tannurim). Estos se parecían a los hornos que se usan entre nosotros.
+
+Había otros hornos privados de distintas clases. Algunos eran como grandes tinajas de barro o de cobre, que se calentaban por dentro con leña (1 R 17:12; Is 44:15; Jer 7:18) o con hierba (Mt 6:30). Cuando el fuego se había consumido, se colocaban dentro pequeños trozos de masa, o se extendían en capas delgadas por la parte de afuera, y así se cocían. (Véase [455]HORNO.)
+
+También se hacían fosos con el mismo propósito, revestidos de cemento. Se usaban de la misma manera.
+
+Piedras calentadas, o arena calentada por un fuego amontonado encima de ella, y también sartenes planas de hierro, servían como hornos para preparar el pan. (Véase Gn 18:6; 1 R 19:6.)</texto></e>
+
+<e id="2814"><termino>Búho</termino><texto>(1.) Heb. bath-haya'anah, "hija de la voracidad" o "del grito". Figura en la lista de aves inmundas (Lv 1
+...
+s de Palestina. Es la Athene persica, el ave de Minerva, símbolo de la antigua Atenas.
+
+(4.) Heb. kippoz, el "great owl" [búho] (Is 34:15); Versión Revisada, "serpiente flecha"; LXX y Vulgata, "erizo", porque leen en el texto kippod en lugar de kippoz. No hay razón para dudar de la exactitud de la traducción de la Versión Autorizada. Tristram dice: "La palabra [es decir, kippoz] es muy posiblemente una imitación del grito del autillo (Scops giu), que es muy común entre ruinas, cuevas y viejas murallas de ciudades... Es un ave migratoria, que regresa a Palestina en la primavera".
+
+(5.) Heb. lilith, "screech owl" [lechuza] (Is 34:14; margen y Versión Revisada, "monstruo nocturno"). La palabra hebrea viene de una raíz que significa "noche". Es evidente que con esta palabra se alude a alguna especie de búho. Puede ser el cárabo (Syrnium aluco), que es común en Egipto y en muchas partes de Palestina. Este versículo de Isaías es "descriptivo de una desolación total y perpetua, de una tierra que habría de estar llena de ruinas y habitada por los animales que suelen hacer de tales ruinas su morada".</texto></e>
+
+<e id="2815"><termino>Buey</termino><texto>Heb. bakar, "ganado"; "ganado vacuno" (Gn 12:16; 34:28; Job 1:3, 14; 42:12, etc.). No se le debía poner bozal cuando trillaba el grano (Dt 25:4). Nuestro Señor se refirió a él en su reprensión a los fariseos (Lc 13:15; 14:5).</texto></e>
+
+<e id="2816"><termino>Aguijada de bueyes</termino><texto>Se menciona solamente en Jue 3:31, como

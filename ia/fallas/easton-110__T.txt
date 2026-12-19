@@ -1,0 +1,21 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1283"><termino>Éxodo, Libro de</termino><texto>Éxodo es el nombre que se da en la LXX al segundo libro del Pentateuco (véase). Significa "partida" o "salida". Este nombre se adoptó en la traducción latina, y de allí pasó a otros idiomas. Los hebreos, según su costumbre, lo llamaban por sus primeras palabras, Ve-eleh shemoth (es decir, "y estos son los nombres").
+
+Contiene: (1.) Un relato del aumento y crecimiento de los israelitas en Egipto (cap. 1). (2.) Los preparativos para su salida de Egipto (2–12:36). (3.) Sus viajes desde Egipto hasta el Sinaí (12:37–19:2). (4.) La entrega de la ley y el establecimiento de las instituciones con las que se completó la organización del pueblo, la teocracia, "un reino de sacerdotes, y gente santa" (19:3–cap. 40).
+
+El tiempo que abarca este libro, desde la muerte de José hasta la erección del tabernáculo en el desierto, es de unos ciento cuarenta y cinco años, suponiendo que los cuatrocientos treinta años (12:40) se cuentan desde el tiempo de las promesas hechas a Abraham (Gá 3:17).
+
+La autoría de este libro, como la de los demás libros del Pentateuco, debe atribuirse a Moisés. La voz unánime de la tradición y todas las evidencias internas respaldan ampliamente esta opinión.</texto></e>
+
+<e id="1284"><termino>Exorcista</termino><texto>(Hch 19:13). "En aquella época escéptica, y por lo tanto supersticiosa, abundaban los exorcistas profesionales. Muchos de estos exorcistas profesionales eran judíos de mala reputación, como Simón en Sa
+...
+3:16), "eyes full of adultery" [ojos llenos de adulterio] (2 P 2:14), "the lust of the eyes" [los deseos de los ojos] (1 Jn 2:16). Se advierte a los cristianos contra el "eye-service" [servir al ojo] (Ef 6:6; Col 3:22). A veces se castigaba a los hombres sacándoles los ojos (1 S 11:2; Sansón, Jue 16:21; Sedequías, 2 R 25:7).
+
+A la costumbre de pintarse los ojos se alude en 2 R 9:30, R.V.; Jer 4:30; Ez 23:40, costumbre que todavía prevalece extensamente entre las mujeres de Oriente.</texto></e>
+
+<e id="1287"><termino>Ezekias [Ezequías]</termino><texto>Forma helenizada de "Hezekiah" [Ezequías] (Mt 1:9, 10).</texto></e>
+
+<e id="1288"><termino>Ezequiel</termino><texto>Dios fortalecerá. (1.) 1 Cr 24:16, "Jehezekel" [Hezequiel].
+
+(2.) Uno de los profetas mayores, hijo del sacerdote Buzi (Ez 1:3). Fue uno de los exiliados judíos que se establecieron en Tel-abib, a orillas del Quebar, "en la tierra de los caldeos". Probablemente fue llevado cautivo junto con Joaquín (1:2; 2 R 24:14-16) hacia el 597 a.C. Su llamado profético le llegó "en el quinto año de la deportación del rey Joaquín" (594 a.C.). Tenía una casa en el lugar de su exilio, donde perdió a su esposa, en el noveno año de su exilio, por algún golpe repentino e imprevisto (Ez 8:1; 24:18). Ocupaba un lugar destacado entre los exiliados, y los ancianos lo consultaban con frecuencia (8:1; 11:25; 14:1; 20:1). Su ministerio se extendió a lo largo de veintitrés años (29:17), 595-573 a.C., durante parte de los cuales fue contemporá

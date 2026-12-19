@@ -1,0 +1,15 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="1851"><termino>Cáscara</termino><texto>En Nm 6:4 (heb. zag) significa el "hollejo" de la uva. En 2 R 4:42 (heb. tsiqlon) significa un "saco" para el grano, como se traduce en la Revised Version. En Lc 15:16, en la parábola del Hijo Pródigo, designa las vainas del algarrobo, o Ceratonia siliqua. Por la suposición, aunque errónea, de que Juan el Bautista se alimentaba de las vainas de este árbol, se lo llama "pan de San Juan" y "árbol de la langosta". Este árbol está "en febrero cubierto de innumerables flores colgantes de color rojo púrpura, que maduran en abril y mayo en grandes cosechas de vainas de 6 a 10 pulgadas de largo, planas, pardas, angostas y curvadas como un cuerno (de ahí el nombre griego keratia, que significa 'cuernitos'), de sabor algo dulce cuando todavía están verdes. Se recogen enormes cantidades de ellas para la venta en diversas ciudades y para la exportación". "Se comían como alimento, aunque solamente los más pobres entre los pobres, en el tiempo de nuestro Señor". La semilla se llama "gera", nombre que se usa para la menor de las pesas hebreas; veinte de ellas hacían un siclo.</texto></e>
+
+<e id="1852"><termino>Himno</termino><texto>Aparece solamente en Ef 5:19 y Col 3:16. El verbo "sing an hymn" [cantar el himno] aparece en Mt 26:30 y Mr 14:26. La misma palabra griega se traduce "sing praises" en Hch 16:25 [cantaban himnos] (Revised Version, "sing hymns") y en He 2:12 [te alabaré]. Generalmente se supone que el "himno" que nuestro Señor cantó co
+...
+e>
+
+<e id="1859"><termino>Icabod</termino><texto>Cuando la noticia de la desastrosa derrota de los israelitas en la batalla contra los filisteos cerca de Mizpa llegó a Silo, la mujer de Finees "estaba encinta, cercana al alumbramiento; y oyendo el rumor que el arca de Dios había sido tomada, y muertos su suegro y su marido, se inclinó y dio a luz" (1 S 4:19-22). En su gran angustia no hizo caso de "las que estaban junto a ella", sino que llamó al niño que nació "Icabod", es decir, sin gloria, diciendo: "¡Traspasada es la gloria de Israel!"; y con esa palabra en los labios expiró.</texto></e>
+
+<e id="1860"><termino>Iconio</termino><texto>La capital de la antigua Licaonia. Fue visitada por primera vez por Pablo y Bernabé, que venían de Antioquía de Pisidia, durante el primer viaje misionero del apóstol (Hch 13:50, 51). Allí fueron perseguidos por los judíos y, expulsados de la ciudad, huyeron a Listra. Más tarde volvieron a Iconio y animaron a la iglesia que se había fundado allí (14:21, 22). Probablemente Pablo la visitó otra vez durante su tercer viaje misionero, junto con Silas (18:23). Es la actual Konieh, al pie del monte Tauro, a unas 120 millas tierra adentro desde el Mediterráneo.</texto></e>
+
+<e id="1861"><termino>Idala</termino><texto>Lazos(?), ciudad cercana a la frontera occidental de Zabulón (Jos 19:15). Se la ha identificado con la actual Jeida, en el valle del Cisón.</texto></e>
+
+<e id="1862"><termino>Iddo</termino><texto>(1.) Oportuno (1 Cr 6:21). Un levita gers

@@ -1,0 +1,19 @@
+tipo=succeeded stop=max_tokens error=None
+
+<e id="2789"><termino>Cebolla</termino><texto>En el desierto, los israelitas añoraban "las cebollas y los ajos de Egipto" (Nm 11:5). Era el betsel de los hebreos, el Allium cepe de los botánicos, del cual se dice que actualmente crecen en Palestina unas treinta o cuarenta especies. La "onion" [cebolla] es "el puerro no dividido" (unio, unus, 'uno').</texto></e>
+
+<e id="2790"><termino>Ono</termino><texto>Ciudad de Benjamín, en el "valle de Ono" (1 Cr 8:12; Esd 2:33); hoy Kefr Ana, a 5 millas al norte de Lida y a unas 30 millas al noroeste de Jerusalén. Como no lograron con sus intentos disuadir a Nehemías de reedificar los muros de Jerusalén, Sanbalat y Tobías recurrieron a una estratagema: fingiendo desear una entrevista con él, lo invitaron a reunirse con ellos en Ono. Cuatro veces hicieron el pedido, y todas las veces Nehemías se negó a ir. Su propósito era tomarlo prisionero.</texto></e>
+
+<e id="2791"><termino>Uña aromática</termino><texto>Uña; garra; pezuña (heb. sheheleth; Éx 30:34). "Onycha" [uña aromática] es una palabra latina aplicada al opérculo, es decir, la garra o uña del estrombo o caracol alado, un univalvo común en el mar Rojo. Al quemarse, los opérculos de estos moluscos despiden un olor fuerte "como de castóreo". Era uno de los ingredientes del incienso sagrado.</texto></e>
+
+<e id="2792"><termino>Ónice</termino><texto>Uña; garra; pezuña (heb. shoham). Piedra preciosa que adornaba el pectoral del sumo sacerdote y las hombreras del efod (Éx 28:9-12, 20; 35:27;
+...
+so sagrado.</texto></e>
+
+<e id="2792"><termino>Ónice</termino><texto>Uña; garra; pezuña (heb. shoham). Piedra preciosa que adornaba el pectoral del sumo sacerdote y las hombreras del efod (Éx 28:9-12, 20; 35:27; Job 28:16; Ez 28:13). Se encontraba en la tierra de Havila (Gn 2:12). La LXX traduce la palabra hebrea por smaragdos, esmeralda. Algunos piensan que se trata del sardónice. Pero el ónice se diferencia del sardónice en que este último tiene dos capas (negra y blanca), mientras que el primero tiene tres (negra, blanca y roja).</texto></e>
+
+<e id="2793"><termino>Lugar abierto</termino><texto>"Open place" [entrada de Enaim] (Gn 38:14, 21; margen: Enaim); probablemente el mismo lugar que Enam (Jos 15:34), una ciudad de la llanura o Sefela.</texto></e>
+
+<e id="2794"><termino>Ofel</termino><texto>Colina; montículo. El promontorio largo, angosto y redondeado en la ladera sur de la colina del templo, entre el valle de Tiropeón y el del Cedrón (2 Cr 27:3; 33:14; Neh 3:26, 27). Estaba rodeado por un muro propio, y después del cautiverio fue ocupado por los sirvientes del templo (Nethinim). Los ingenieros del Fondo para la Exploración de Palestina descubrieron este muro en el ángulo sudeste del área del templo. Está a 4 pies por debajo de la superficie actual. En 2 R 5:24 esta palabra se traduce "tower" [lugar secreto] (Versión Revisada, "hill", 'colina'), y probablemente designa alguna elevación cercana a la casa de Eliseo.</texto></e>
+
+<e id="2795"><termino>Ofir</termino><texto

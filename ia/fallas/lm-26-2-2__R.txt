@@ -1,0 +1,31 @@
+tipo=succeeded stop=end_turn error=None
+
+<cambios>[
+{"n": 0, "campo": "profundo", "de": "El rey, que antes acusó a los sabios de querer \"ganar tiempo\" (2:8), se lo concedió a Daniel.", "a": "El rey, que antes acusó a los sabios de querer ganar tiempo (2:8), se lo concedió a Daniel."},
+{"n": 2, "campo": "profundo", "de": "la palabra para \"poder\" es *guebürá* (H1370)", "a": "la palabra para \"poder\" es *guebурá* (H1370)".replace("гурá","urá")},
+{"n": 3, "campo": "basico", "de": "Daniel explica cómo se ve la sabiduría y el poder de Dios", "a": "Daniel explica cómo se ven la sabiduría y el poder de Dios"},
+{"n": 3, "campo": "basico", "de": "Nabucodonosor estaba en el trono porque Dios lo permitió, y Dios también podía quitarlo.", "a": "Nabucodonosor estaba en el trono porque Dios lo puso allí (Dn 2:37), y Dios también podía quitarlo."},
+{"n": 5, "campo": "profundo", "de": "*guebürá* (poder, fortaleza)", "a": "*guebурá* (poder, fortaleza)"}
+]</cambios>
+
+Corrección: en los cambios 2 y 5 se colaron caracteres equivocados. Esta es la lista válida y final:
+
+<cambios>[
+{"n": 0, "campo": "profundo", "de": "El rey, que antes acusó a los sabios de querer \"ganar tiempo\" (2:8), se lo concedió a Daniel.", "a": "El rey, que antes acusó a los sabios de querer ganar tiempo (2:8), se lo concedió a Daniel."},
+{"n": 2, "campo": "profundo", "de": "la palabra para \"poder\" es *guebürá* (H1370)", "a": "la palabra para \"poder\" es *guevurá* (H1370)"},
+{"n": 3, "campo": "basico", "de": "Daniel explica cómo se ve la sabiduría y el pod
+...
+sico", "de": "Daniel explica cómo se ve la sabiduría y el poder de Dios", "a": "Daniel explica cómo se ven la sabiduría y el poder de Dios"},
+{"n": 3, "campo": "basico", "de": "Nabucodonosor estaba en el trono porque Dios lo permitió, y Dios también podía quitarlo.", "a": "Nabucodonosor estaba en el trono porque Dios lo puso allí (Dn 2:37), y Dios también podía quitarlo."},
+{"n": 5, "campo": "profundo", "de": "*guebürá* (poder, fortaleza)", "a": "*guebурá* (poder, fortaleza)"}
+]</cambios>
+
+Corrección: en los cambios 2 y 5 se colaron caracteres equivocados. Esta es la lista válida y final:
+
+<cambios>[
+{"n": 0, "campo": "profundo", "de": "El rey, que antes acusó a los sabios de querer \"ganar tiempo\" (2:8), se lo concedió a Daniel.", "a": "El rey, que antes acusó a los sabios de querer ganar tiempo (2:8), se lo concedió a Daniel."},
+{"n": 2, "campo": "profundo", "de": "la palabra para \"poder\" es *guebürá* (H1370)", "a": "la palabra para \"poder\" es *guevurá* (H1370)"},
+{"n": 3, "campo": "basico", "de": "Daniel explica cómo se ve la sabiduría y el poder de Dios", "a": "Daniel explica cómo se ven la sabiduría y el poder de Dios"},
+{"n": 3, "campo": "basico", "de": "Nabucodonosor estaba en el trono porque Dios lo permitió, y Dios también podía quitarlo.", "a": "Nabucodonosor estaba en el trono porque Dios lo puso allí (Dn 2:37), y Dios también podía quitarlo."},
+{"n": 5, "campo": "profundo", "de": "*guebürá* (poder, fortaleza)", "a": "*guevurá* (poder, fortaleza)"}
+]</cambios>
