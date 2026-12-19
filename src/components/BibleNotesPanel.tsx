@@ -1,50 +1,105 @@
-// La hoja de notas al lado de la Biblia (tablets): se escribe con el teclado o a mano (Apple Pencil, lápiz o el dedo).
+// La hoja de notas al lado de la Biblia (tablets): se escribe a mano (Apple Pencil, lápiz o el dedo) o con el teclado.
 // Una hoja por capítulo. Se guarda sola unos segundos después de cada cambio y al cambiar de capítulo.
+// Arriba queda limpio: las herramientas se abren tocando la barrita (o el dibujito de la herramienta) y se esconden solas al escribir.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, PanResponder, Platform, Pressable, Text, TextInput, View, type GestureResponderEvent } from 'react-native';
-import Svg, { Line, Path } from 'react-native-svg';
+import { Alert, Modal, PanResponder, Platform, Pressable, ScrollView, Text, TextInput, View, type GestureResponderEvent } from 'react-native';
+import Svg, { Circle, Line, Path } from 'react-native-svg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Feather } from '@expo/vector-icons';
-import { INK_COLORS, INK_SIZES, isEmptyPage, loadPage, savePage, strokePath, type BiblePage, type Ink, type InkStroke } from '@/lib/biblePages';
+import { loadPage, savePage } from '@/lib/biblePages';
+import { DEFAULT_PAPER, HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, PAPER_COLORS, PAPER_GAPS, cleanPaper, strokePath, toolStyle,
+  type BiblePage, type InkStroke, type InkTool, type Paper, type PaperLines } from '@/lib/inkPath';
+import { ColorWheel } from '@/components/ColorWheel';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
 type Look = { bg: string; text: string; muted: string; accent: string; line: string; dark: boolean };
 type Mode = 'mano' | 'teclado';
-type Tool = 'lapiz' | 'borrador';
+type Tool = InkTool | 'borrador';
 
-const PAPER = '#FFFDF7';
-const RULE = '#E6E1D3';
+const PAPER_KEY = 'lamies.notas.hoja';
+const PEN_KEY = 'lamies.notas.lapices';
+const TOOLS: { id: Tool; label: () => string }[] = [
+  { id: 'pluma', label: () => tx('Pluma') },
+  { id: 'lapiz', label: () => tx('Lápiz') },
+  { id: 'marcador', label: () => tx('Marcador') },
+  { id: 'resaltador', label: () => tx('Resaltador') },
+  { id: 'borrador', label: () => tx('Borrador') },
+];
+type Pens = Record<InkTool, { c: string; s: number }>;
+const DEFAULT_PENS: Pens = {
+  pluma: { c: INK_COLORS[0], s: INK_SIZES[0] }, lapiz: { c: '#4A4F57', s: INK_SIZES[1] },
+  marcador: { c: INK_COLORS[1], s: INK_SIZES[1] }, resaltador: { c: HIGHLIGHT_COLORS[0], s: INK_SIZES[1] },
+};
 
 function ask(title: string, text: string, yes: string, go: () => void) {
   if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(`${title}\n\n${text}`)) go(); return; }
   Alert.alert(title, text, [{ text: tx('Cancelar'), style: 'cancel' }, { text: yes, style: 'destructive', onPress: go }]);
 }
 
-/** Los trazos ya terminados: se dibujan una sola vez (no en cada movimiento del lápiz). */
-const Strokes = React.memo(function Strokes({ strokes, k }: { strokes: InkStroke[]; k: number }) {
+/** Un trazo con el estilo de su herramienta. El lápiz lleva una segunda línea finita corrida para que se vea "granulado". */
+function StrokeView({ s, k, color }: { s: InkStroke; k: number; color: string }) {
+  const st = toolStyle(s.t, s.s * k);
+  const d = strokePath(s.p, k);
   return (
     <>
-      {strokes.map((s, i) => (
-        <Path key={i} d={strokePath(s.p, k)} stroke={s.c} strokeWidth={s.s * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      ))}
+      <Path d={d} stroke={color} strokeOpacity={st.opacity} strokeWidth={st.width} strokeLinecap={st.cap} strokeLinejoin="round" fill="none" />
+      {s.t === 'lapiz' ? <Path d={d} stroke={color} strokeOpacity={0.25} strokeWidth={Math.max(0.8, st.width * 0.45)} strokeLinecap="round" strokeLinejoin="round" fill="none" translateX={0.7} translateY={0.5} /> : null}
     </>
   );
+}
+
+/** Los trazos ya terminados: se dibujan una sola vez (no en cada movimiento). El resaltador va abajo de todo. */
+const Strokes = React.memo(function Strokes({ strokes, k, mapColor }: { strokes: InkStroke[]; k: number; mapColor: (c: string) => string }) {
+  const under = strokes.filter((s) => s.t === 'resaltador');
+  const over = strokes.filter((s) => s.t !== 'resaltador');
+  return <>{[...under, ...over].map((s, i) => <StrokeView key={i} s={s} k={k} color={mapColor(s.c)} />)}</>;
 });
+
+/** El dibujito de cada herramienta: una raya de muestra con su estilo y el color que tiene. */
+function ToolIcon({ tool, color, ink, size = 44 }: { tool: Tool; color: string; ink: string; size?: number }) {
+  if (tool === 'borrador') return <Feather name="delete" size={size * 0.48} color={ink} />;
+  const st = toolStyle(tool, tool === 'resaltador' ? 3 : tool === 'marcador' ? 3.2 : 3.4);
+  return (
+    <Svg width={size} height={size * 0.7}>
+      <Path d={`M${size * 0.12} ${size * 0.45} Q${size * 0.32} ${size * 0.1} ${size * 0.5} ${size * 0.35} T${size * 0.88} ${size * 0.25}`}
+        stroke={color} strokeOpacity={tool === 'resaltador' ? 0.6 : st.opacity} strokeWidth={tool === 'resaltador' ? 11 : st.width} strokeLinecap={st.cap} fill="none" />
+    </Svg>
+  );
+}
 
 export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: { book: number; chapter: number; title: string; look: Look; left?: boolean; onClose: () => void }) {
   const [page, setPage] = useState<BiblePage | null>(null);
   const [error, setError] = useState('');
   const [state, setState] = useState<'' | 'guardando' | 'guardado' | 'error'>('');
   const [mode, setMode] = useState<Mode>('mano');
-  const [tool, setTool] = useState<Tool>('lapiz');
-  const [color, setColor] = useState(INK_COLORS[0]);
-  const [size, setSize] = useState(INK_SIZES[0]);
+  const [tool, setTool] = useState<Tool>('pluma');
+  const [pens, setPens] = useState<Pens>(DEFAULT_PENS);
+  const [custom, setCustom] = useState<string[]>([]);
+  const [paper, setPaper] = useState<Paper>(DEFAULT_PAPER);
+  const [tray, setTray] = useState(false);
+  const [paperOpen, setPaperOpen] = useState(false);
+  const [wheelOpen, setWheelOpen] = useState(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [live, setLive] = useState<number[]>([]);
   const history = useRef<InkStroke[][]>([]);
+  const future = useRef<InkStroke[][]>([]);
   const latest = useRef<BiblePage | null>(null);
   const dirty = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // La hoja (líneas, espacio, color) y las lapiceras se recuerdan en el teléfono para todas las hojas.
+  useEffect(() => {
+    AsyncStorage.getItem(PAPER_KEY).then((r) => r && setPaper(cleanPaper(JSON.parse(r)))).catch(() => undefined);
+    AsyncStorage.getItem(PEN_KEY).then((r) => {
+      if (!r) return;
+      const o = JSON.parse(r) as { pens?: Partial<Pens>; custom?: string[] };
+      setPens((p) => ({ ...p, ...(o.pens ?? {}) }));
+      if (Array.isArray(o.custom)) setCustom(o.custom.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c)).slice(0, 6));
+    }).catch(() => undefined);
+  }, []);
+  const savePaper = (p: Paper) => { setPaper(p); AsyncStorage.setItem(PAPER_KEY, JSON.stringify(p)).catch(() => undefined); };
+  const savePens = (p: Pens, c = custom) => { setPens(p); setCustom(c); AsyncStorage.setItem(PEN_KEY, JSON.stringify({ pens: p, custom: c })).catch(() => undefined); };
 
   useEffect(() => {
     let alive = true;
@@ -66,7 +121,6 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
     setState('guardando');
     savePage(p).then(() => setState('guardado')).catch(() => { dirty.current = true; setState('error'); });
   }, []);
-  // Al cambiar de capítulo o cerrar la hoja, se guarda lo que falta.
   useEffect(() => () => flush(), [flush]);
 
   const change = useCallback((next: BiblePage) => {
@@ -76,19 +130,22 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
   }, [flush]);
 
   // Los trazos se guardan en el tamaño de la hoja en que se escribieron; si la hoja cambia de ancho (girar la tablet), se escalan.
-  const ink: Ink = page?.ink ?? { w: box.w || 1, strokes: [] };
-  const k = box.w && ink.w ? box.w / ink.w : 1;
-  const strokes = ink.strokes;
+  const strokes = page?.ink?.strokes ?? [];
+  const k = box.w && page?.ink?.w ? box.w / page.ink.w : 1;
 
   const setStrokes = (next: InkStroke[], remember = true) => {
-    if (!page) return;
-    if (remember) { history.current.push(strokes); if (history.current.length > 40) history.current.shift(); }
-    change({ ...page, ink: { w: page.ink?.w || box.w || 1, strokes: next } });
+    const p = latest.current;
+    if (!p) return;
+    if (remember) { history.current.push(p.ink?.strokes ?? []); if (history.current.length > 60) history.current.shift(); future.current = []; }
+    change({ ...p, ink: { w: p.ink?.w || box.w || 1, strokes: next } });
   };
+  const undo = () => { const prev = history.current.pop(); if (prev) { future.current.push(strokes); setStrokes(prev, false); } };
+  const redo = () => { const nx = future.current.pop(); if (nx) { history.current.push(strokes); setStrokes(nx, false); } };
 
+  const pen = tool === 'borrador' ? null : pens[tool];
   // Para el pan responder (se crea una sola vez): siempre lo último.
-  const st = useRef({ tool, color, size, k, strokes, setStrokes });
-  st.current = { tool, color, size, k, strokes, setStrokes };
+  const st = useRef({ tool, pen, k, strokes, setStrokes });
+  st.current = { tool, pen, k, strokes, setStrokes };
   const pts = useRef<number[]>([]);
   const frame = useRef<number | null>(null);
 
@@ -108,6 +165,7 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
     onMoveShouldSetPanResponder: () => true,
     onPanResponderTerminationRequest: () => false,
     onPanResponderGrant: (e) => {
+      setTray(false);
       const [x, y] = at(e);
       if (st.current.tool === 'borrador') { eraseAt(x, y); return; }
       pts.current = [x, y]; setLive([x, y]);
@@ -121,112 +179,236 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
       if (frame.current == null) frame.current = requestAnimationFrame(() => { frame.current = null; setLive([...pts.current]); });
     },
     onPanResponderRelease: () => {
-      if (st.current.tool === 'borrador') return;
-      const { k: kk, color: c, size: s, strokes: ss, setStrokes: set } = st.current;
+      const { tool: t, pen: pn, k: kk, strokes: ss, setStrokes: set } = st.current;
+      if (t === 'borrador' || !pn) return;
       const p = pts.current.map((v) => Math.round((v / kk) * 10) / 10);
       pts.current = []; setLive([]);
-      if (p.length >= 2) set([...ss, { c, s: s / kk, p }]);
+      if (p.length >= 2) set([...ss, { c: pn.c, s: pn.s / kk, p, t }]);
     },
     onPanResponderTerminate: () => { pts.current = []; setLive([]); },
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), []);
 
-  const undo = () => { const prev = history.current.pop(); if (prev) setStrokes(prev, false); };
-  const clearAll = () => ask(tx('Borrar lo escrito a mano'), tx('Se borra todo lo que escribiste a mano en este capítulo. Lo escrito con el teclado queda.'), tx('Borrar'), () => setStrokes([]));
+  const clearAll = () => ask(tx('Borrar lo escrito a mano'), tx('Se borra todo lo que escribiste a mano en este capítulo. Lo escrito con el teclado queda.'), tx('Borrar'), () => { setStrokes([]); setPaperOpen(false); });
 
-  const paper = look.dark ? '#24282D' : PAPER;
-  const rule = look.dark ? '#3A3F45' : RULE;
-  const ink0 = look.dark ? '#F2F2F2' : INK_COLORS[0];
-  const shown = (c: string) => (c === INK_COLORS[0] ? ink0 : c);
+  // Colores de la hoja y de la tinta según el fondo: en la hoja oscura, la tinta negra se ve blanca.
+  const paperDark = paper.bg === '#24282D';
+  const rule = PAPER_COLORS.find((c) => c.id === paper.bg)?.rule ?? '#E6E1D3';
+  const mapColor = useCallback((c: string) => (paperDark && c === INK_COLORS[0] ? '#F2F2F2' : c), [paperDark]);
+  const inkText = paperDark ? '#F2F2F2' : '#1F2328';
+  const ui = look.text;
+  const chrome = look.dark ? '#1B1E22' : '#F3F1EA';
+  const raised = look.dark ? '#2A2E33' : '#FFFFFF';
 
-  const tab = (m: Mode, icon: React.ComponentProps<typeof Feather>['name'], label: string) => (
-    <Pressable onPress={() => { if (m === 'mano') flush(); setMode(m); }} accessibilityRole="button" accessibilityState={{ selected: mode === m }}
-      style={{ flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, borderRadius: 10, backgroundColor: mode === m ? (look.dark ? '#FFFFFF22' : '#FFFFFF') : 'transparent' }}>
-      <Feather name={icon} size={15} color={look.text} />
-      <Text style={{ fontSize: 14, fontWeight: '800', color: look.text }}>{label}</Text>
+  const setPen = (patch: Partial<{ c: string; s: number }>) => { if (tool !== 'borrador') savePens({ ...pens, [tool]: { ...pens[tool], ...patch } }); };
+  const palette = tool === 'resaltador' ? HIGHLIGHT_COLORS : INK_COLORS;
+
+  const iconBtn = (icon: React.ComponentProps<typeof Feather>['name'], label: string, onPress: () => void, disabled?: boolean, on?: boolean) => (
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled, selected: on }} hitSlop={4}
+      style={{ width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.3 : 1, backgroundColor: on ? (look.dark ? '#FFFFFF22' : '#00000010') : 'transparent' }}>
+      <Feather name={icon} size={19} color={ui} />
     </Pressable>
   );
-  const toolBtn = (icon: React.ComponentProps<typeof Feather>['name'], label: string, on: boolean, onPress: () => void, disabled?: boolean) => (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on, disabled }} hitSlop={4}
-      style={{ width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? (look.dark ? '#FFFFFF2A' : '#00000012') : 'transparent', opacity: disabled ? 0.35 : 1 }}>
-      <Feather name={icon} size={18} color={look.text} />
-    </Pressable>
-  );
-
-  const drawn = useMemo(() => strokes.map((s) => (s.c === INK_COLORS[0] ? { ...s, c: ink0 } : s)), [strokes, ink0]);
-  const rows = box.h ? Math.floor(box.h / 34) : 0;
   const status = state === 'guardando' ? tx('Guardando…') : state === 'guardado' ? tx('Guardado') : state === 'error' ? tx('Sin guardar: revisá la conexión') : '';
 
+  // La hoja con sus líneas (renglones, puntos o cuadros).
+  const gap = paper.gap;
+  const paperLines = box.w ? (() => {
+    const rows = Math.floor(box.h / gap), cols = Math.floor(box.w / gap);
+    if (paper.lines === 'renglones') return Array.from({ length: rows }, (_, i) => <Line key={`r${i}`} x1={0} x2={box.w} y1={(i + 1) * gap} y2={(i + 1) * gap} stroke={rule} strokeWidth={1} />);
+    if (paper.lines === 'cuadros') return [
+      ...Array.from({ length: rows }, (_, i) => <Line key={`r${i}`} x1={0} x2={box.w} y1={(i + 1) * gap} y2={(i + 1) * gap} stroke={rule} strokeWidth={1} />),
+      ...Array.from({ length: cols }, (_, i) => <Line key={`c${i}`} y1={0} y2={box.h} x1={(i + 1) * gap} x2={(i + 1) * gap} stroke={rule} strokeWidth={1} />),
+    ];
+    if (paper.lines === 'puntos') {
+      const out: React.ReactNode[] = [];
+      for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) out.push(<Circle key={`${r}-${c}`} cx={c * gap} cy={r * gap} r={1.4} fill={rule} />);
+      return out;
+    }
+    return null;
+  })() : null;
+
+  // Muestra chiquita de una hoja para el menú "Hoja".
+  const linesThumb = (l: PaperLines) => (
+    <Svg width={56} height={40}>
+      {l === 'renglones' || l === 'cuadros' ? [10, 20, 30].map((y) => <Line key={y} x1={4} x2={52} y1={y} y2={y} stroke="#B9BEC5" strokeWidth={1} />) : null}
+      {l === 'cuadros' ? [14, 28, 42].map((x) => <Line key={x} y1={4} y2={36} x1={x} x2={x} stroke="#B9BEC5" strokeWidth={1} />) : null}
+      {l === 'puntos' ? [10, 20, 30].flatMap((y) => [12, 24, 36, 48].map((x) => <Circle key={`${x}-${y}`} cx={x} cy={y} r={1.5} fill="#9AA0A8" />)) : null}
+    </Svg>
+  );
+  const choice = (key: string, on: boolean, onPress: () => void, children: React.ReactNode, label: string) => (
+    <Pressable key={key} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on }}
+      style={{ alignItems: 'center', gap: 6, padding: 8, borderRadius: 12, borderWidth: on ? 2 : 1, borderColor: on ? colors.blue : colors.border, backgroundColor: on ? colors.blueSoft : colors.bg, minWidth: 78 }}>
+      {children}
+      <Text style={{ fontSize: 12, fontWeight: on ? '800' : '600', color: colors.text }}>{label}</Text>
+    </Pressable>
+  );
+
   return (
-    <View style={{ flex: 1, backgroundColor: look.dark ? '#1B1E22' : '#F3F1EA', ...(left ? { borderRightWidth: 1, borderRightColor: look.line } : { borderLeftWidth: 1, borderLeftColor: look.line }) }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6 }}>
-        <Feather name="edit-3" size={18} color={look.accent} />
-        <View style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ fontSize: 16, fontWeight: '800', color: look.text }}>{tx('Mis notas · {place}', { place: title })}</Text>
-          {status ? <Text style={{ fontSize: 12, color: state === 'error' ? colors.red : look.muted }}>{status}</Text> : null}
+    <View style={{ flex: 1, backgroundColor: chrome, ...(left ? { borderRightWidth: 1, borderRightColor: look.line } : { borderLeftWidth: 1, borderLeftColor: look.line }) }}>
+      {/* Arriba, una sola fila limpia: título, deshacer/rehacer, a mano o teclado, la hoja y cerrar. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, paddingLeft: 14, paddingRight: 6, paddingTop: 8, paddingBottom: 4 }}>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text numberOfLines={1} style={{ fontSize: 16, fontWeight: '800', color: ui }}>{tx('Mis notas · {place}', { place: title })}</Text>
+          <Text numberOfLines={1} style={{ fontSize: 12, color: state === 'error' ? colors.red : look.muted }}>{status || ' '}</Text>
         </View>
-        <Pressable onPress={() => { flush(); onClose(); }} accessibilityRole="button" accessibilityLabel={tx('Cerrar las notas')} hitSlop={8} style={{ width: 38, height: 38, alignItems: 'center', justifyContent: 'center' }}>
-          <Feather name="x" size={22} color={look.muted} />
-        </Pressable>
-      </View>
-      <View style={{ flexDirection: 'row', marginHorizontal: 14, padding: 3, borderRadius: 12, backgroundColor: look.dark ? '#FFFFFF12' : '#0000000D' }}>
-        {tab('mano', 'pen-tool', tx('A mano'))}
-        {tab('teclado', 'type', tx('Con teclado'))}
+        {mode === 'mano' ? iconBtn('corner-up-left', tx('Deshacer'), undo, !history.current.length) : null}
+        {mode === 'mano' ? iconBtn('corner-up-right', tx('Rehacer'), redo, !future.current.length) : null}
+        {iconBtn(mode === 'mano' ? 'type' : 'pen-tool', mode === 'mano' ? tx('Escribir con teclado') : tx('Escribir a mano'), () => { flush(); setMode(mode === 'mano' ? 'teclado' : 'mano'); setTray(false); })}
+        {iconBtn('sliders', tx('La hoja: líneas, espacio y color'), () => setPaperOpen(true))}
+        {iconBtn('x', tx('Cerrar las notas'), () => { flush(); onClose(); })}
       </View>
 
-      {error ? (
-        <Text style={{ margin: 16, fontSize: 15, color: colors.red }}>{error}</Text>
-      ) : !page ? (
-        <Text style={{ margin: 16, fontSize: 15, color: look.muted }}>{tx('Abriendo tu hoja…')}</Text>
-      ) : mode === 'teclado' ? (
-        <TextInput value={page.body} onChangeText={(t) => change({ ...page, body: t.slice(0, 20000) })} onBlur={flush} multiline
-          placeholder={tx('Escribí lo que Dios te muestra en este capítulo…')} placeholderTextColor={look.muted} textAlignVertical="top"
-          style={{ flex: 1, margin: 14, padding: 16, borderRadius: 14, backgroundColor: paper, color: look.text, fontSize: 17, lineHeight: 26 }} />
-      ) : (
+      {mode === 'mano' ? (
         <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4, paddingHorizontal: 12, paddingTop: 10 }}>
-            {toolBtn('edit-2', tx('Lápiz'), tool === 'lapiz', () => setTool('lapiz'))}
-            {toolBtn('delete', tx('Borrador: tocá un trazo para borrarlo'), tool === 'borrador', () => setTool('borrador'))}
-            <View style={{ width: 1, height: 24, backgroundColor: look.line, marginHorizontal: 4 }} />
-            {INK_COLORS.map((c) => (
-              <Pressable key={c} onPress={() => { setColor(c); setTool('lapiz'); }} accessibilityRole="button" accessibilityLabel={tx('Color')} accessibilityState={{ selected: color === c }} hitSlop={3}
-                style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: color === c && tool === 'lapiz' ? 2 : 0, borderColor: look.text }}>
-                <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: shown(c) }} />
-              </Pressable>
-            ))}
-            <View style={{ width: 1, height: 24, backgroundColor: look.line, marginHorizontal: 4 }} />
-            {INK_SIZES.map((s) => (
-              <Pressable key={s} onPress={() => { setSize(s); setTool('lapiz'); }} accessibilityRole="button" accessibilityLabel={s === INK_SIZES[0] ? tx('Punta fina') : s === INK_SIZES[1] ? tx('Punta mediana') : tx('Punta gruesa')}
-                accessibilityState={{ selected: size === s }} hitSlop={3}
-                style={{ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: size === s ? (look.dark ? '#FFFFFF2A' : '#00000012') : 'transparent' }}>
-                <View style={{ width: s + 4, height: s + 4, borderRadius: 99, backgroundColor: look.text }} />
-              </Pressable>
-            ))}
-            <View style={{ flex: 1 }} />
-            {toolBtn('rotate-ccw', tx('Deshacer'), false, undo, !history.current.length)}
-            {toolBtn('trash-2', tx('Borrar todo lo escrito a mano'), false, clearAll, !strokes.length)}
-          </View>
+          <View style={{ flex: 1 }}>
+          {/* La barrita: muestra la herramienta de ahora; al tocarla se abren todas. */}
+          <Pressable onPress={() => setTray((v) => !v)} accessibilityRole="button" accessibilityLabel={tray ? tx('Esconder las herramientas') : tx('Mostrar las herramientas')} accessibilityState={{ expanded: tray }}
+            style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 12, height: 36, borderRadius: 18, backgroundColor: raised, borderWidth: 1, borderColor: look.line, marginTop: 2 }}>
+            <ToolIcon tool={tool} color={pen ? mapColor(pen.c) : ui} ink={ui} size={38} />
+            <Text style={{ fontSize: 13, fontWeight: '800', color: ui }}>{TOOLS.find((t) => t.id === tool)!.label()}</Text>
+            <Feather name={tray ? 'chevron-up' : 'chevron-down'} size={16} color={look.muted} />
+          </Pressable>
+          {tray ? (
+            // Flota arriba de la hoja (no la empuja): así lo escrito no se corre al abrir o cerrar las herramientas.
+            <View style={{ position: 'absolute', top: 44, left: 12, right: 12, zIndex: 10, padding: 10, gap: 10, borderRadius: 16, backgroundColor: raised, borderWidth: 1, borderColor: look.line,
+              shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                {TOOLS.map((t) => {
+                  const on = tool === t.id;
+                  return (
+                    <Pressable key={t.id} onPress={() => setTool(t.id)} accessibilityRole="button" accessibilityLabel={t.label()} accessibilityState={{ selected: on }}
+                      style={{ flex: 1, alignItems: 'center', gap: 2, paddingVertical: 4, borderRadius: 12, backgroundColor: on ? (look.dark ? '#FFFFFF1A' : '#0000000C') : 'transparent' }}>
+                      <View style={{ height: 30, justifyContent: 'center' }}><ToolIcon tool={t.id} color={t.id === 'borrador' ? ui : mapColor(pens[t.id as InkTool].c)} ink={ui} size={44} /></View>
+                      <Text style={{ fontSize: 11, fontWeight: on ? '800' : '600', color: ui }}>{t.label()}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {pen ? (
+                <>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: 'center', gap: 8 }}>
+                    {[...palette, ...custom].map((c) => (
+                      <Pressable key={c} onPress={() => setPen({ c })} accessibilityRole="button" accessibilityLabel={tx('Color')} accessibilityState={{ selected: pen.c === c }} hitSlop={2}
+                        style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: pen.c === c ? 2.5 : 0, borderColor: ui }}>
+                        <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: mapColor(c), borderWidth: 1, borderColor: '#00000018' }} />
+                      </Pressable>
+                    ))}
+                    <Pressable onPress={() => setWheelOpen(true)} accessibilityRole="button" accessibilityLabel={tx('Elegir cualquier color')} hitSlop={2}
+                      style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: look.line }}>
+                      <Feather name="plus" size={17} color={ui} />
+                    </Pressable>
+                  </ScrollView>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: look.muted, width: 52 }}>{tx('Grosor')}</Text>
+                    {INK_SIZES.map((s) => {
+                      const w = toolStyle(tool as InkTool, s).width;
+                      return (
+                        <Pressable key={s} onPress={() => setPen({ s })} accessibilityRole="button" accessibilityLabel={tx('Grosor {n}', { n: INK_SIZES.indexOf(s) + 1 })} accessibilityState={{ selected: pen.s === s }}
+                          style={{ flex: 1, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: pen.s === s ? (look.dark ? '#FFFFFF1A' : '#0000000C') : 'transparent' }}>
+                          <View style={{ width: '60%', height: Math.min(18, Math.max(2, w)), borderRadius: 9, backgroundColor: mapColor(pen.c), opacity: toolStyle(tool as InkTool, s).opacity }} />
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </>
+              ) : (
+                <Text style={{ fontSize: 13, color: look.muted }}>{tx('Pasá el borrador por un trazo para borrarlo entero.')}</Text>
+              )}
+            </View>
+          ) : null}
+
           <View onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...pan.panHandlers}
-            style={[{ flex: 1, margin: 14, marginTop: 8, borderRadius: 14, backgroundColor: paper, overflow: 'hidden' }, Platform.OS === 'web' ? ({ touchAction: 'none', cursor: tool === 'borrador' ? 'cell' : 'crosshair', userSelect: 'none' } as object) : null]}>
+            style={[{ flex: 1, margin: 12, marginTop: 8, borderRadius: 14, backgroundColor: paper.bg, overflow: 'hidden', borderWidth: 1, borderColor: look.line },
+              Platform.OS === 'web' ? ({ touchAction: 'none', cursor: tool === 'borrador' ? 'cell' : 'crosshair', userSelect: 'none' } as object) : null]}>
             {box.w ? (
               <Svg width={box.w} height={box.h} pointerEvents="none">
-                {Array.from({ length: rows }, (_, i) => <Line key={i} x1={0} x2={box.w} y1={(i + 1) * 34} y2={(i + 1) * 34} stroke={rule} strokeWidth={1} />)}
-                <Strokes strokes={drawn} k={k} />
-                {live.length ? <Path d={strokePath(live)} stroke={shown(color)} strokeWidth={size} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
+                {paperLines}
+                <Strokes strokes={strokes} k={k} mapColor={mapColor} />
+                {live.length && pen ? <StrokeView s={{ c: pen.c, s: pen.s, p: live, t: tool as InkTool }} k={1} color={mapColor(pen.c)} /> : null}
               </Svg>
             ) : null}
-            {!strokes.length && !live.length && box.w ? (
+            {!strokes.length && !live.length && box.w && page ? (
               <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: '40%', alignItems: 'center', paddingHorizontal: 30 }}>
-                <Feather name="pen-tool" size={26} color={look.muted} />
-                <Text style={{ marginTop: 8, fontSize: 15, color: look.muted, textAlign: 'center' }}>{tx('Escribí acá con el lápiz o con el dedo.')}</Text>
+                <Feather name="pen-tool" size={26} color={paperDark ? '#9AA0A8' : '#8A8F98'} />
+                <Text style={{ marginTop: 8, fontSize: 15, color: paperDark ? '#9AA0A8' : '#8A8F98', textAlign: 'center' }}>{tx('Escribí acá con el lápiz o con el dedo.')}</Text>
               </View>
             ) : null}
+            {!page ? <Text style={{ margin: 16, fontSize: 15, color: error ? colors.red : '#8A8F98' }}>{error || tx('Abriendo tu hoja…')}</Text> : null}
           </View>
+          </View>
+          {page?.body.trim() ? (
+            <Pressable onPress={() => setMode('teclado')} accessibilityRole="button">
+              <Text numberOfLines={1} style={{ marginHorizontal: 16, marginBottom: 10, marginTop: -4, fontSize: 13, color: look.muted }}>{tx('Con teclado: {text}', { text: page.body.trim() })}</Text>
+            </Pressable>
+          ) : null}
         </>
+      ) : !page ? (
+        <Text style={{ margin: 16, fontSize: 15, color: error ? colors.red : look.muted }}>{error || tx('Abriendo tu hoja…')}</Text>
+      ) : (
+        <TextInput value={page.body} onChangeText={(t) => change({ ...page, body: t.slice(0, 20000) })} onBlur={flush} multiline
+          placeholder={tx('Escribí lo que Dios te muestra en este capítulo…')} placeholderTextColor={paperDark ? '#9AA0A8' : '#8A8F98'} textAlignVertical="top"
+          style={{ flex: 1, margin: 12, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: look.line, backgroundColor: paper.bg, color: inkText, fontSize: 17, lineHeight: 26 }} />
       )}
-      {page && !isEmptyPage(page) && mode === 'mano' && page.body.trim() ? (
-        <Text numberOfLines={2} style={{ marginHorizontal: 16, marginBottom: 10, fontSize: 13, color: look.muted }}>{tx('Con teclado: {text}', { text: page.body.trim() })}</Text>
-      ) : null}
+
+      {/* La hoja: líneas, espacio y color de fondo. */}
+      <Modal visible={paperOpen} transparent animationType="fade" onRequestClose={() => setPaperOpen(false)}>
+        <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', alignItems: 'center', justifyContent: 'center', padding: 20 }} onPress={() => setPaperOpen(false)} accessibilityLabel={tx('Cerrar')}>
+          <Pressable onPress={() => undefined} style={{ width: '100%', maxWidth: 460, backgroundColor: colors.bg, borderRadius: 20, padding: 18, gap: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, fontSize: 18, fontWeight: '800', color: colors.text }}>{tx('La hoja')}</Text>
+              <Pressable onPress={() => setPaperOpen(false)} accessibilityRole="button" accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={22} color={colors.muted} /></Pressable>
+            </View>
+            <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('LÍNEAS')}</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {([['nada', tx('Sin líneas')], ['renglones', tx('Renglones')], ['puntos', tx('Puntos')], ['cuadros', tx('Cuadrícula')]] as [PaperLines, string][]).map(([l, label]) =>
+                choice(l, paper.lines === l, () => savePaper({ ...paper, lines: l }), linesThumb(l), label))}
+            </View>
+            {paper.lines !== 'nada' ? (
+              <>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('ESPACIO')}</Text>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {PAPER_GAPS.map((g, i) => (
+                    <Pressable key={g} onPress={() => savePaper({ ...paper, gap: g })} accessibilityRole="button" accessibilityState={{ selected: paper.gap === g }}
+                      style={{ flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center', borderWidth: paper.gap === g ? 2 : 1, borderColor: paper.gap === g ? colors.blue : colors.border, backgroundColor: paper.gap === g ? colors.blueSoft : colors.bg }}>
+                      <Text style={{ fontSize: 14, fontWeight: paper.gap === g ? '800' : '600', color: colors.text }}>{[tx('Angosto'), tx('Normal'), tx('Ancho')][i]}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </>
+            ) : null}
+            <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('COLOR DE LA HOJA')}</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+              {PAPER_COLORS.map((c) => (
+                <Pressable key={c.id} onPress={() => savePaper({ ...paper, bg: c.id })} accessibilityRole="button" accessibilityLabel={tx(c.label)} accessibilityState={{ selected: paper.bg === c.id }}
+                  style={{ alignItems: 'center', gap: 4, width: 58 }}>
+                  <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.id, borderWidth: paper.bg === c.id ? 3 : 1, borderColor: paper.bg === c.id ? colors.blue : colors.border }} />
+                  <Text style={{ fontSize: 11, color: colors.text }}>{tx(c.label)}</Text>
+                </Pressable>
+              ))}
+            </View>
+            {strokes.length ? (
+              <Pressable onPress={clearAll} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 }}>
+                <Feather name="trash-2" size={18} color={colors.red} />
+                <Text style={{ fontSize: 15, fontWeight: '700', color: colors.red }}>{tx('Borrar todo lo escrito a mano')}</Text>
+              </Pressable>
+            ) : null}
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* Cualquier color, con la misma rueda que se usa para resaltar versículos. */}
+      <Modal visible={wheelOpen} transparent animationType="fade" onRequestClose={() => setWheelOpen(false)}>
+        <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', alignItems: 'center', justifyContent: 'center', padding: 20 }} onPress={() => setWheelOpen(false)} accessibilityLabel={tx('Cerrar')}>
+          <Pressable onPress={() => undefined} style={{ width: '100%', maxWidth: 380, backgroundColor: colors.bg, borderRadius: 20, padding: 18, gap: 12 }}>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{tx('Elegí un color')}</Text>
+            {wheelOpen && pen ? (
+              <ColorWheel ink underline={false} start={pen.c.toLowerCase()} dark={look.dark} textColor={colors.text} bg={paper.bg}
+                onPick={(c) => { const next = [c, ...custom.filter((x) => x !== c)].slice(0, 6); savePens({ ...pens, [tool]: { ...pens[tool as InkTool], c } }, next); setWheelOpen(false); }} />
+            ) : null}
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   );
 }

@@ -21,15 +21,17 @@ type Props = {
   textColor: string;
   bg: string;
   onPick: (hex: string) => void;
+  /** Para escribir a mano: muestra una raya del color y empieza con el color tal cual. */
+  ink?: boolean;
 };
 
-export function ColorWheel({ underline, start, dark, textColor, bg, onPick }: Props) {
+export function ColorWheel({ underline, start, dark, textColor, bg, onPick, ink }: Props) {
   const SIZE = 240;
   const R = SIZE / 2;
   const first = start && /^#[0-9a-f]{6}$/.test(start) ? hexToHsv(start) : { h: 210, s: 0.6, v: 1 };
   const [h, setH] = useState(first.h);
   const [s, setS] = useState(first.s);
-  const [v, setV] = useState(underline ? BEST_LEVEL.underline : BEST_LEVEL.highlight);
+  const [v, setV] = useState(ink ? (first.v || 0.85) : underline ? BEST_LEVEL.underline : BEST_LEVEL.highlight);
   const [barW, setBarW] = useState(260);
   const barRef = useRef(260);
 
@@ -79,16 +81,20 @@ export function ColorWheel({ underline, start, dark, textColor, bg, onPick }: Pr
       </View>
 
       <View style={{ alignSelf: 'stretch', padding: 14, borderRadius: 12, backgroundColor: bg, borderWidth: 1, borderColor: colors.border }}>
-        <Text style={{ fontSize: 17, lineHeight: 26, color: textColor }}>
-          <Text style={look ?? undefined}>{tx('Porque de tal manera amó Dios al mundo')}</Text>
-        </Text>
+        {ink ? (
+          <View style={{ height: 26, justifyContent: 'center' }}><View style={{ height: 6, borderRadius: 3, backgroundColor: hex }} /></View>
+        ) : (
+          <Text style={{ fontSize: 17, lineHeight: 26, color: textColor }}>
+            <Text style={look ?? undefined}>{tx('Porque de tal manera amó Dios al mundo')}</Text>
+          </Text>
+        )}
       </View>
 
       <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch' }}>
-        <Pressable onPress={() => setV(underline ? BEST_LEVEL.underline : BEST_LEVEL.highlight)} accessibilityRole="button"
+        {ink ? null : <Pressable onPress={() => setV(underline ? BEST_LEVEL.underline : BEST_LEVEL.highlight)} accessibilityRole="button"
           style={{ flex: 1, height: 46, borderRadius: 23, borderWidth: 1.5, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('Intensidad ideal')}</Text>
-        </Pressable>
+        </Pressable>}
         <Pressable onPress={() => onPick(hex)} accessibilityRole="button"
           style={{ flex: 1.4, height: 46, borderRadius: 23, backgroundColor: colors.green, alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFF' }}>{tx('Usar este color')}</Text>
