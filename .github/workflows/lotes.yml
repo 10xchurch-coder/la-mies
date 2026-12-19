@@ -44,7 +44,7 @@ jobs:
         env:
           LOTE_URL: https://kntylzdronpglqqgroqv.supabase.co/functions/v1/lote-ia
           SUPABASE_PUBLISHABLE: sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c
-          TOPE_USD: ${{ inputs.tope || vars.LOTES_TOPE || '720' }}
+          TOPE_USD: ${{ inputs.tope || vars.LOTES_TOPE || '400' }}
         run: |
           python3 scripts/ia/lotes.py --solo "${{ inputs.solo }}" --ids "${{ inputs.ids }}"
       - name: Guardar

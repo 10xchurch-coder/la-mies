@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 IA = os.path.join(ROOT, 'ia')
 MODEL = 'claude-opus-5-5'
 PRICE_IN, PRICE_OUT = 2.0, 10.0          # USD por millón de tokens, Batch API de Opus 5.5
-TOPE_USD = float(os.environ.get('TOPE_USD', '720'))
+TOPE_USD = float(os.environ.get('TOPE_USD', '400'))
 MAX_LOTE_BYTES = 6_000_000                # cada lote que se manda (pasa por la función de Supabase)
 MAX_LOTE_REQ = 2000
 
