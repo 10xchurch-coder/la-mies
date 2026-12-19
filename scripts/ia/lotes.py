@@ -564,6 +564,8 @@ def est_cost(r):
     if cid.startswith('lm-') and cid.endswith('__T'):
         m = re.search(r'Pasaje: .*? \d+:(\d+)-(\d+)', p['messages'][0]['content'])
         tout = (int(m.group(2)) - int(m.group(1)) + 1) * 750 if m else 6000
+    elif cid.endswith('__R'):
+        tout = 1500 if cid.startswith('lm-') else p['max_tokens'] * 0.2  # la revisión solo devuelve lo que cambia
     else:
         tout = p['max_tokens'] * 0.45
     return (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
