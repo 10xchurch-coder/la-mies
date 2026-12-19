@@ -272,9 +272,10 @@ def dict_units(kind):
         out, cur, cw, k = [], [], 0, 0
         for r in rows:
             w = words(r[2])
-            if cur and cw + w > 1500: out.append((f'easton-{k}', cur)); k += 1; cur, cw = [], 0
+            # Partes chicas (600 palabras): en español el texto sale más largo y con 1.500 se cortaba (max_tokens).
+            if cur and cw + w > 600: out.append((f'eas2-{k}', cur)); k += 1; cur, cw = [], 0
             cur.append(r); cw += w
-        if cur: out.append((f'easton-{k}', cur))
+        if cur: out.append((f'eas2-{k}', cur))
         return out
     lang = kind[-1]
     d = json.load(open(os.path.join(ROOT, f'scripts/ia/fuentes/strong-{lang}.json')))
@@ -349,7 +350,7 @@ def build_T(job, unit):
         src = {k: {'termino': t, 'texto': x} for k, t, x in items}
         user = ('Entradas del Diccionario Bíblico de Easton (1897). Devolvé TODAS las entradas, cada una así (sin JSON):\n'
                 '<e id="ID"><termino>nombre en español</termino><texto>traducción completa</texto></e>\n\n' + json.dumps(src, ensure_ascii=False))
-        mx = min(16000, int(sum(words(x) for _, _, x in items) * 2.6) + 1500)
+        mx = min(16000, int(sum(words(x) for _, _, x in items) * 3.8) + 2500)
         return req(cid + '__T', DIC_SISTEMA, user, mx)
     src = {k: {f: v.get(f, '') for f in ('lemma', 'derivation', 'strongs_def', 'kjv_def')} for k, v in items}
     user = ('Entradas del diccionario de Strong (1890/1894). Para cada número devolvé <json>{"NÚMERO": {"def": "strongs_def en español", '
