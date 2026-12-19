@@ -53,7 +53,7 @@ export const MARK_COLORS: { id: string; label: string; light: string; dark: stri
 /** Un color elegido libremente se guarda como "#rrggbb". */
 export const isCustomColor = (color: string | null | undefined): boolean => !!color && /^#[0-9a-f]{6}$/.test(color);
 /** Mezcla un color con blanco (claro) o negro (oscuro) para que el texto se siga leyendo encima. */
-function blend(hex: string, toward: number, amount: number): string {
+export function blend(hex: string, toward: number, amount: number): string {
   const n = parseInt(hex.slice(1), 16);
   const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (toward - v) * amount));
   return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('');

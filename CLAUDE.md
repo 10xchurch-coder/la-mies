@@ -146,4 +146,6 @@ native changes (new native module, permission or plugin), and then build both st
 - Polling goes through `useFocusedInterval` (`src/lib/useFocusedInterval.ts`): it runs only while the screen is on view. Don't add a bare
   `setInterval` that asks the server. The Iglesia tab asks for the slow things at most every 20 seconds.
 - The error screen has "Volver al inicio" (reopens the app at home) next to "Reintentar".
+- Color-coded study Bible (Dec 10, 2026): built, but **in preview, only Benjamin (network owner) sees it**. 16 topics, 848 passages with notes.
+  How to edit it and how to open it to everyone: `docs/BIBLIA_ESTUDIO.md`. Don't open it to everyone until he says so.
 - More notes for each area are in `docs/` (Spanish).

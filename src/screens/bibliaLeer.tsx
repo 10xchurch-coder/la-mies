@@ -14,6 +14,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import { Feather } from '@expo/vector-icons';
 import { BibleRefsSheet } from '@/components/BibleRefsSheet';
+import { BibleStudySheet } from '@/components/BibleStudySheet';
+import { chapterStudy, studyBg, studyOfVerses, topicName } from '@/lib/bibleEstudio';
+import { useStudyBible } from '@/lib/bibleEstudioAccess';
+import { numberingDiffers } from '@/lib/bibleStudy';
 import { BibleWordsSheet, wordsTitle } from '@/components/BibleWordsSheet';
 import { Button } from '@/components/ui';
 import { myBiblePlan, type BiblePlanRow } from '@/lib/api';
@@ -70,6 +74,10 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   // Las ayudas de estudio que la iglesia dejó prendidas (referencias, palabras originales, notas, imagen, audio).
   const { on: fOn } = useFeatures();
   const [refsOpen, setRefsOpen] = useState(false);
+  // La Biblia de estudio por colores (por ahora, en vista previa): los versículos de cada tema van pintados con su color.
+  const studyAllowed = useStudyBible();
+  const [studyShow, setStudyShow] = useState(true);
+  const [studyOpen, setStudyOpen] = useState(false);
   const [wordsOpen, setWordsOpen] = useState(false);
   // Colores elegidos a mano: los últimos usados y la paleta para elegir otro.
   const [recentColors, setRecentColors] = useState<string[]>([]);
@@ -122,6 +130,9 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const twoCols = compareColumns(width, compareCols);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const nextVerses = useMemo(() => (twoPages && nextPlace ? chapterText(version, nextPlace.book, nextPlace.chapter) : []), [twoPages, version, nextPlace?.book, nextPlace?.chapter, bibleReady]);
+  // En la RV1909 hay capítulos que cuentan distinto los versículos: ahí no se pinta, para no marcar el versículo de al lado.
+  const study = useMemo(() => (studyAllowed && studyShow && !(version.id === 'rv1909' && numberingDiffers(book, chapter)) ? chapterStudy(book, chapter) : null),
+    [studyAllowed, studyShow, version.id, book, chapter]);
   const prev = neighbor(book, chapter, -1);
   const next = neighbor(book, chapter, 1);
   const single = chaptersIn(book) === 1;
@@ -159,12 +170,13 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       setCompareId(p.compare);
       setCompareCols(!!p.compareCols);
       setByLine(!!p.byLine);
+      setStudyShow(p.study !== false);
       setLoaded(true);
     });
   }, []);
   useEffect(() => {
-    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined, notesSide: notesSide || undefined, notesLeft: notesLeft || undefined, twoPages: twoPages || undefined });
-  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine, notesSide, notesLeft, twoPages]);
+    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined, notesSide: notesSide || undefined, notesLeft: notesLeft || undefined, twoPages: twoPages || undefined, study: studyShow ? undefined : false });
+  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine, notesSide, notesLeft, twoPages, studyShow]);
   // La letra se baja recién cuando se elige. Mientras tanto se sigue leyendo con la anterior.
   useEffect(() => {
     let alive = true;
@@ -231,6 +243,22 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     }).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Si se abrió en un versículo puntual (una referencia, un tema de la Biblia de estudio), baja hasta él.
+  // El texto corre seguido, así que la altura se calcula por la parte del capítulo que hay antes de ese versículo.
+  const jumpVerse = useRef(start.verse && start.verse > 1 ? start.verse : 0);
+  const versesRef = useRef<string[]>([]);
+  versesRef.current = verses;
+  const tryJump = () => {
+    const v = jumpVerse.current;
+    const { h, content } = view.current;
+    const all = versesRef.current;
+    if (!v || !h || !content || all.length < v || content <= h) return;
+    jumpVerse.current = 0;
+    const total = all.reduce((n, t) => n + t.length + 4, 0);
+    const before = all.slice(0, v - 1).reduce((n, t) => n + t.length + 4, 0);
+    const y = Math.max(0, Math.min(content - h, (before / total) * (content - 140) - h * 0.18));
+    setTimeout(() => scrollRef.current?.scrollTo({ y, animated: false }), 40);
+  };
   const tryRestore = () => {
     const y = restoreY.current;
     const { h, content } = view.current;
@@ -294,6 +322,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     return t ? `${t}\n${verseLink(WEB_URL, version, book, chapter, Math.min(...picked))}` : t;
   };
   const sorted = [...picked].sort((a, b) => a - b);
+  const pickedStudy = study && sorted.length ? studyOfVerses(book, chapter, sorted) : [];
 
   /** Guarda un cambio (color, nota o guardado) en los versículos tocados. Se ve al instante; si falla, vuelve atrás. */
   const apply = (patch: Partial<Pick<BibleMark, 'color' | 'note' | 'saved' | 'underline'>>, on = sorted) => {
@@ -408,6 +437,12 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           <Text style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{second ? `${version.short} + ${second.short}` : version.short}</Text>
         </Pressable>
         <View style={{ flex: 1 }} />
+        {studyAllowed ? (
+          <Pressable onPress={() => router.push('/biblia/temas')} accessibilityRole="button" accessibilityLabel={tx('Biblia de estudio: los temas y sus colores')} hitSlop={6}
+            style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 2 }}>
+            {['#D62839', '#2E9E4F', '#2667D8'].map((c) => <View key={c} style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: c }} />)}
+          </Pressable>
+        ) : null}
         {headBtn('columns', tx('Vista'), tx('Vista: una página, dos páginas, dos versiones o notas al lado'), () => setViewOpen(true), mode !== 'una')}
         {fOn('biblia_buscar') ? headBtn('search', tx('Buscar'), tx('Buscar en la Biblia'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
         {headBtn('type', tx('Letra'), tx('Letra, tamaño y fondo'), () => setMenu(true))}
@@ -417,8 +452,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       {sideOpen && notesLeft ? notesPanel : null}
       <View style={{ flex: 1 }}>
       <ScrollView ref={scrollRef} key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
-        onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); }}
-        onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); tryRestore(); }}
+        onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); tryJump(); }}
+        onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); tryRestore(); tryJump(); }}
         onScroll={(e) => { const y = e.nativeEvent.contentOffset.y; onEndCheck(y); setBibleScroll(book, chapter, y); }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
         {note ? (
           <View style={{ backgroundColor: colors.greenSoft, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 }}>
@@ -449,7 +484,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const n = r.n;
               const on = picked.includes(n);
               const m = marks[n];
-              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark);
+              const tags = study?.[n];
+              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark) ?? (tags ? { backgroundColor: studyBg(tags[0].topic.color, look.dark) } : null);
               const deco = on ? { textDecorationLine: 'underline' as const, textDecorationStyle: 'solid' as const, textDecorationColor: look.accent } : null;
               const fsB = twoCols ? fs : Math.round(fs * 0.9);
               const lhB = twoCols ? lh : Math.round(lh * 0.9);
@@ -458,6 +494,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const cellA = (
                 <Text onPress={press} accessibilityRole={press ? 'button' : undefined} accessibilityLabel={tx('Versículo {n}, {short}. {a}', { n, short: version.short, a: r.a ?? tx('No está en esta Biblia.') })} suppressHighlighting
                   style={[{ fontSize: fs, lineHeight: lh, color: look.text }, twoCols ? { flex: 1 } : null, family()]}>
+                  {tags?.filter((h) => h.first).map((h) => <Text key={h.topic.id} style={{ fontSize: Math.round(fs * 0.8), color: h.topic.color }}>{h.topic.icono}{' '}</Text>)}
                   <Text style={[{ fontSize: fs, fontWeight: '800', color: look.accent }, family(true)]}>{n}{' '}</Text>
                   {!twoCols ? <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800', color: look.accent }}>{version.short}{'  '}</Text> : null}
                   {r.a != null ? <Text style={[bg, deco]}>{r.a}</Text> : <Text style={{ color: look.muted }}>—</Text>}
@@ -492,10 +529,12 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               const n = i + 1;
               const on = picked.includes(n);
               const m = marks[n];
-              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark);
+              const tags = study?.[n];
+              const bg = speaking === n ? { backgroundColor: look.dark ? '#3A4A2A' : '#E4F3D8' } : markStyle(m, look.dark) ?? (tags ? { backgroundColor: studyBg(tags[0].topic.color, look.dark) } : null);
               return (
                 <Text key={n} onPress={() => toggle(n)} accessibilityLabel={tx('Versículo {n}. {t}', { n, t })} suppressHighlighting>
-                  {byLine && k ? '\n' : null}
+                  {byLine && i ? '\n' : null}
+                  {tags?.filter((h) => h.first).map((h) => <Text key={h.topic.id} style={{ fontSize: Math.round(fs * 0.8), color: h.topic.color }}>{h.topic.icono}{'\u00A0'}</Text>)}
                   <Text style={{ fontSize: fs, fontWeight: '800', color: look.accent }}>{n}{'\u00A0'}</Text>
                   <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
@@ -656,6 +695,17 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               <Feather name="x" size={18} color={colors.text} />
             </Pressable>
           </View>
+          {pickedStudy.length ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', width: '100%', maxWidth: 900, alignSelf: 'center' }}>
+              {pickedStudy.filter((h, i, a) => a.findIndex((x) => x.topic.id === h.topic.id) === i).map((h) => (
+                <Pressable key={h.topic.id} onPress={() => setStudyOpen(true)} accessibilityRole="button" accessibilityLabel={tx('Tema: {name}. Tocá para ver la explicación', { name: topicName(h.topic) })}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 11, borderRadius: 999, backgroundColor: h.topic.color }}>
+                  <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{h.topic.icono}</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: '#FFFFFF' }}>{topicName(h.topic, true)}</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
           {fOn('biblia_marcas') ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ width: '100%', maxWidth: 900, alignSelf: 'center' }} contentContainerStyle={{ alignItems: 'center', gap: 10 }}>
               <View style={{ flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: colors.border }}>
@@ -707,6 +757,10 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       <BibleRefsSheet visible={refsOpen} onClose={() => setRefsOpen(false)} version={version} book={book} chapter={chapter} verses={sorted}
         onOpen={(r) => { setRefsOpen(false); router.push({ pathname: '/biblia/leer', params: { libro: String(r.book), cap: String(r.chapter), v: version.id, ver: String(r.verse) } }); }} />
 
+      <BibleStudySheet visible={studyOpen && pickedStudy.length > 0} onClose={() => setStudyOpen(false)} version={version} book={book} chapter={chapter} verses={sorted}
+        onOpen={(r) => { setStudyOpen(false); router.push({ pathname: '/biblia/leer', params: { libro: String(r.book), cap: String(r.chapter), v: version.id, ver: String(r.verse) } }); }}
+        onTopic={(id) => { setStudyOpen(false); router.push({ pathname: '/biblia/tema', params: { id } }); }} />
+
       <BibleWordsSheet visible={wordsOpen} onClose={() => setWordsOpen(false)} version={version} book={book} chapter={chapter} verses={sorted}
         onOpen={(r) => { setWordsOpen(false); router.push({ pathname: '/biblia/leer', params: { libro: String(r.book), cap: String(r.chapter), v: version.id, ver: String(r.verse) } }); }} />
 
@@ -726,6 +780,16 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                 {tx('En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.')}
               </Text>
             </View>
+            {studyAllowed ? (
+              <View style={{ gap: 8 }}>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('BIBLIA DE ESTUDIO POR COLORES')}</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                  {chip(tx('Mostrar los colores'), studyShow, () => setStudyShow(true))}
+                  {chip(tx('Leer sin colores'), !studyShow, () => setStudyShow(false))}
+                  {chip(tx('Ver los temas'), false, () => { setMenu(false); router.push('/biblia/temas'); })}
+                </View>
+              </View>
+            ) : null}
             <View style={{ gap: 8 }}>
               <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('LOS VERSÍCULOS')}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -834,6 +898,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {fOn('biblia_marcas') ? toolTile('bookmark', tx('Mis notas y resaltados'), tx('Todo lo que marcaste y escribiste.'), () => router.push('/biblia/marcas')) : null}
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}
+              {studyAllowed ? toolTile('droplet', tx('Biblia de estudio'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
               {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones o notas.'), () => setViewOpen(true))}
               {toolTile('type', tx('Letra y fondo'), tx('Tamaño, tipo de letra, fondo y espacio.'), () => setMenu(true))}
               {toolTile('info', tx('Acerca de los textos'), tx('De dónde sale cada versión.'), () => router.push('/biblia/textos'))}

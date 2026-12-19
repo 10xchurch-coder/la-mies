@@ -15,7 +15,10 @@ export type BiblePrefs = { version?: string; book: number; chapter: number; size
   /** La hoja de notas a la izquierda (si falta, a la derecha). */
   notesLeft?: boolean;
   /** Tablets: dos páginas, este capítulo y el siguiente. */
-  twoPages?: boolean };
+  twoPages?: boolean;
+
+  /** false: leer sin los colores de la Biblia de estudio. Si falta, se muestran (a quien la tiene). */
+  study?: boolean };
 export const DEFAULT_PREFS: BiblePrefs = { book: 42, chapter: 1, size: 19 };
 export const SIZES = [14, 15, 17, 19, 22, 26, 30];
 
@@ -38,6 +41,7 @@ export async function loadBiblePrefs(): Promise<BiblePrefs> {
       notesSide: p.notesSide === true ? true : undefined,
       notesLeft: p.notesLeft === true ? true : undefined,
       twoPages: p.twoPages === true ? true : undefined,
+      study: p.study === false ? false : undefined,
     };
   } catch {
     return DEFAULT_PREFS;
