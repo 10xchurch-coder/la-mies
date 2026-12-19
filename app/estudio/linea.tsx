@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { RefChip, Fuentes } from '@/components/AyudasUi';
+import { TimelineH } from '@/components/TimelineH';
 import { EPOCAS, anio, epocaDe, eventoNombre, loadEventos, loadLugares, loadNames, loadPersonas, lugarNombre, personaNombre, type Evento, type Lugar, type Persona } from '@/lib/ayudas';
 import { fold } from '@/lib/bibleStudy';
 import { colors } from '@/theme';
@@ -22,6 +23,7 @@ export default function LineaDeTiempo() {
   const [, setNames] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [q, setQ] = useState('');
+  const [modo, setModo] = useState<'h' | 'v'>('h');
   const list = useRef<SectionList<Row>>(null);
 
   useEffect(() => {
@@ -65,6 +67,16 @@ export default function LineaDeTiempo() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bgPage }}>
       <Header title={tx('Línea de tiempo')} subtitle={tx('La historia de la Biblia en orden')} back />
+      <View style={{ flexDirection: 'row', margin: 12, marginBottom: 0, padding: 3, borderRadius: 12, backgroundColor: colors.border, maxWidth: 460, width: '94%', alignSelf: 'center' }}>
+        {([['h', tx('Horizontal'), 'arrow-right'], ['v', tx('Vertical (lista)'), 'arrow-down']] as const).map(([k, t, ic]) => (
+          <Pressable key={k} onPress={() => setModo(k)} accessibilityRole="tab" accessibilityState={{ selected: modo === k }}
+            style={{ flex: 1, flexDirection: 'row', gap: 6, justifyContent: 'center', alignItems: 'center', paddingVertical: 8, borderRadius: 10, backgroundColor: modo === k ? colors.bg : 'transparent' }}>
+            <Feather name={ic} size={15} color={colors.text} />
+            <Text style={{ fontSize: 14, fontWeight: modo === k ? '800' : '600', color: colors.text }}>{t}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {modo === 'h' ? (data ? <TimelineH eventos={data.e} orden={data.orden} personas={personas} lugares={lugares} /> : failed ? <Text style={{ margin: 20, color: colors.red }}>{tx('No se pudo abrir la línea de tiempo. Revisá la conexión.')}</Text> : <ActivityIndicator style={{ marginTop: 40 }} />) : <>
       {bar}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, backgroundColor: colors.bg }}>
         <Feather name="search" size={18} color={colors.muted} />
@@ -139,6 +151,7 @@ export default function LineaDeTiempo() {
             }}
             ListFooterComponent={<View style={{ padding: 16 }}><Fuentes /></View>} />
         )}
+      </>}
     </View>
   );
 }

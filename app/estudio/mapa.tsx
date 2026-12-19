@@ -6,7 +6,7 @@ import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, type Region } from '@/components/map';
 import { RefChip, Fuentes } from '@/components/AyudasUi';
-import { fitRegion, loadLugares, loadNames, lugarNombre, type Lugar } from '@/lib/ayudas';
+import { anio, eventoNombre, fitRegion, loadEventos, loadLugares, loadNames, lugarNombre, type Evento, type Lugar } from '@/lib/ayudas';
 import { bookName } from '@/lib/bible';
 import { fold } from '@/lib/bibleStudy';
 import { colors } from '@/theme';
@@ -30,10 +30,12 @@ export default function MapaBiblico() {
   const [pick, setPick] = useState<number | null>(params.lugar != null ? Number(params.lugar) : null);
   const [books, setBooks] = useState(false);
   const [region, setRegion] = useState<Region>(TIERRA_SANTA);
+  const [ev, setEv] = useState<{ e: Evento[]; orden: number[] } | null>(null);
 
   useEffect(() => {
     loadNames().then(() => setNamesReady((n) => n + 1)).catch(() => {});
     loadLugares().then((d) => (d ? setAll(d) : setFailed(true))).catch(() => setFailed(true));
+    loadEventos().then((d) => d && setEv(d)).catch(() => {});
   }, []);
   useEffect(() => {
     if (all && pick != null && all[pick]) setRegion((r) => ({ latitude: all[pick].la, longitude: all[pick].lo, latitudeDelta: Math.min(r.latitudeDelta, 2.2), longitudeDelta: Math.min(r.longitudeDelta, 2.2) }));
@@ -118,6 +120,21 @@ export default function MapaBiblico() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {(book != null ? sel.l.r.filter((r) => r.startsWith(`${book}.`)) : sel.l.r).slice(0, 18).map((r, k) => <RefChip key={r} r={r} strong={k === 0} />)}
           </View>
+          {(() => {
+            const aqui = ev ? ev.orden.filter((i) => ev.e[i].l.includes(sel.i)).slice(0, 12) : [];
+            return aqui.length ? (
+              <View style={{ gap: 6, marginTop: 4 }}>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.text }}>{tx('Lo que pasó aquí')}</Text>
+                {aqui.map((i) => (
+                  <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ width: 78, fontSize: 12, fontWeight: '800', color: colors.muted }}>{anio(ev!.e[i].y)}</Text>
+                    <Text style={{ flex: 1, fontSize: 14, color: colors.text }}>{eventoNombre(i, ev!.e[i])}</Text>
+                    {ev!.e[i].r[0] ? <RefChip r={ev!.e[i].r[0]} /> : null}
+                  </View>
+                ))}
+              </View>
+            ) : null;
+          })()}
           {sel.l.r.length < sel.l.n ? <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Mostramos las primeras citas. Usá "Buscar" en la Biblia para verlas todas.')}</Text> : null}
         </View>
       ) : (

@@ -240,20 +240,21 @@ export type PolylineProps = {
   lineCap?: string;
   lineJoin?: string;
   tappable?: boolean;
+  lineDashPattern?: number[];
   onPress?: () => void;
 };
 
-export function Polyline({ coordinates, strokeColor = '#1F6B45', strokeWidth = 4, onPress }: PolylineProps) {
+export function Polyline({ coordinates, strokeColor = '#1F6B45', strokeWidth = 4, lineDashPattern, onPress }: PolylineProps) {
   const map = useContext(MapCtx);
   const points = useMemo(() => coordinates.map((c) => [c.latitude, c.longitude] as [number, number]), [coordinates]);
   useEffect(() => {
     if (!map || points.length < 2) return;
-    const line = L.polyline(points, { color: strokeColor, weight: strokeWidth, lineCap: 'round', interactive: !!onPress }).addTo(map);
+    const line = L.polyline(points, { color: strokeColor, weight: strokeWidth, lineCap: 'round', interactive: !!onPress, dashArray: lineDashPattern?.join(' ') }).addTo(map);
     if (onPress) line.on('click', (e) => { L.DomEvent.stopPropagation(e); onPress(); });
     return () => {
       line.remove();
     };
-  }, [map, points, strokeColor, strokeWidth, onPress]);
+  }, [map, points, strokeColor, strokeWidth, onPress, lineDashPattern?.join(' ')]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 

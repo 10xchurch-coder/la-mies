@@ -5,7 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, Polyline, type Region } from '@/components/map';
 import { RefChip, Fuentes } from '@/components/AyudasUi';
-import { VIAJES, fitRegion, loadNames, loadViajesPablo, nombre } from '@/lib/ayudas';
+import { VIAJES, caminoDe, curva, fitRegion, loadNames, loadViajesPablo, nombre } from '@/lib/ayudas';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -31,15 +31,16 @@ export default function Viajes() {
     const ps = pablo?.paradas[String(v.pablo)] ?? [];
     return ps.map((p, j) => ({ name: nombre(`v${v.pablo}-${j}`, p.en), la: p.la, lo: p.lo, ref: p.r }));
   }, [v, pablo]);
-  const lines: { latitude: number; longitude: number }[][] = useMemo(() => {
-    if (!v.pablo) return [stops.map((s) => ({ latitude: s.la, longitude: s.lo }))];
-    return (pablo?.rutas[String(v.pablo)] ?? []).map((seg) => seg.map(([la, lo]) => ({ latitude: la, longitude: lo })));
-  }, [v, pablo, stops]);
+  const lines: { c: { latitude: number; longitude: number }[]; barco: boolean }[] = useMemo(() => {
+    const ll = (pts: [number, number][]) => pts.map(([la, lo]) => ({ latitude: la, longitude: lo }));
+    if (!v.pablo) return caminoDe(v.paradas ?? []).map((t) => ({ c: ll(t.pts), barco: t.barco }));
+    return (pablo?.rutas[String(v.pablo)] ?? []).map((seg) => ({ c: ll(curva(seg as [number, number][], 3)), barco: false }));
+  }, [v, pablo]);
 
   const [region, setRegion] = useState<Region>({ latitude: 31.6, longitude: 35.3, latitudeDelta: 8, longitudeDelta: 8 });
   useEffect(() => {
     setFocus(null);
-    const pts = lines.flat().map((p) => [p.latitude, p.longitude] as [number, number]);
+    const pts = lines.flatMap((l) => l.c).map((p) => [p.latitude, p.longitude] as [number, number]);
     if (pts.length) setRegion(fitRegion(pts));
   }, [key, lines.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const goTo = (i: number) => { setFocus(i); setRegion((r) => ({ latitude: stops[i].la, longitude: stops[i].lo, latitudeDelta: r.latitudeDelta, longitudeDelta: r.longitudeDelta })); };
@@ -55,7 +56,7 @@ export default function Viajes() {
     <View style={{ flex: 1, minHeight: 300, borderRadius: wide ? 16 : 0, overflow: 'hidden', backgroundColor: colors.mapBg }}>
       {v.pablo && !pablo ? <ActivityIndicator style={{ marginTop: 40 }} /> : (
         <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} mapType={Platform.OS === 'ios' ? 'mutedStandard' : 'terrain'}>
-          {lines.map((l, i) => <Polyline key={`${key}-${i}`} coordinates={l} strokeColor={v.color} strokeWidth={4} />)}
+          {lines.map((l, i) => <Polyline key={`${key}-${i}`} coordinates={l.c} strokeColor={v.color} strokeWidth={4} lineDashPattern={l.barco ? [8, 8] : undefined} />)}
           {pins.map(({ s, n }) => (
             <Marker key={`${key}-${s.la}-${s.lo}-${focus}`} coordinate={{ latitude: s.la, longitude: s.lo }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
               onPress={() => goTo(n[0] - 1)} zIndex={focus != null && n.includes(focus + 1) ? 10 : 1}>
