@@ -1,7 +1,7 @@
 // Concordancia: todos los versículos de la Biblia que tienen una palabra, y cuántas veces aparece en cada libro.
 // Se llega tocando una palabra en "Buscar en la Biblia".
 import React, { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Header, Screen } from '@/components/Screen';
 import { BibleHits } from '@/components/BibleHits';
@@ -17,6 +17,7 @@ export default function Concordancia() {
   const version = versionOf(params.v);
   const word = fold(String(params.p ?? '')).split(' ')[0] ?? '';
   const [result, setResult] = useState<SearchResult | null>(null);
+  const [typed, setTyped] = useState('');
   const query: Query = { words: word ? [word] : [], phrase: false };
 
   useEffect(() => {
@@ -41,7 +42,15 @@ export default function Concordancia() {
       <Header title={word ? `“${word}”` : tx('Concordancia')} subtitle={tx('Concordancia · {name}', { name: version.name })} back />
       {result === null ? <Loading /> : (
         <Screen>
-          {!result.verses ? <Empty icon="search" title={tx('Esa palabra no está en esta Biblia')} text={tx('Volvé y tocá otra palabra.')} /> : (
+          {/* Sin palabra (se abrió desde "Herramientas"): se escribe la palabra acá. */}
+          {!word ? (
+            <Card style={{ gap: 10 }}>
+              <Text style={{ fontSize: 15, color: colors.text, lineHeight: 21 }}>{tx('Escribí una palabra para ver todos los versículos donde aparece y cuántas veces está en cada libro.')}</Text>
+              <TextInput value={typed} onChangeText={setTyped} autoFocus placeholder={tx('Por ejemplo: gracia')} placeholderTextColor={colors.muted} returnKeyType="search"
+                onSubmitEditing={() => { const w = typed.trim(); if (w) router.setParams({ p: w }); }}
+                style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, fontSize: 17, color: colors.text }} />
+            </Card>
+          ) : !result.verses ? <Empty icon="search" title={tx('Esa palabra no está en esta Biblia')} text={tx('Volvé y tocá otra palabra.')} /> : (
             <>
               <Card style={{ gap: 12 }}>
                 <Text style={{ fontSize: 15, color: colors.text, lineHeight: 21 }}>

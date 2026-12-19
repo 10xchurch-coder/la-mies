@@ -31,7 +31,7 @@ const Strokes = React.memo(function Strokes({ strokes, k }: { strokes: InkStroke
   );
 });
 
-export function BibleNotesPanel({ book, chapter, title, look, onClose }: { book: number; chapter: number; title: string; look: Look; onClose: () => void }) {
+export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: { book: number; chapter: number; title: string; look: Look; left?: boolean; onClose: () => void }) {
   const [page, setPage] = useState<BiblePage | null>(null);
   const [error, setError] = useState('');
   const [state, setState] = useState<'' | 'guardando' | 'guardado' | 'error'>('');
@@ -158,7 +158,7 @@ export function BibleNotesPanel({ book, chapter, title, look, onClose }: { book:
   const status = state === 'guardando' ? tx('Guardando…') : state === 'guardado' ? tx('Guardado') : state === 'error' ? tx('Sin guardar: revisá la conexión') : '';
 
   return (
-    <View style={{ flex: 1, backgroundColor: look.dark ? '#1B1E22' : '#F3F1EA', borderLeftWidth: 1, borderLeftColor: look.line }}>
+    <View style={{ flex: 1, backgroundColor: look.dark ? '#1B1E22' : '#F3F1EA', ...(left ? { borderRightWidth: 1, borderRightColor: look.line } : { borderLeftWidth: 1, borderLeftColor: look.line }) }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6 }}>
         <Feather name="edit-3" size={18} color={look.accent} />
         <View style={{ flex: 1 }}>

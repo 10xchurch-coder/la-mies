@@ -11,7 +11,11 @@ export type BiblePrefs = { version?: string; book: number; chapter: number; size
   /** true: cada versículo empieza en su renglón. Si falta, el texto corre seguido como en un libro. */
   byLine?: boolean;
   /** Tablets: la hoja de notas abierta al lado de la Biblia. */
-  notesSide?: boolean };
+  notesSide?: boolean;
+  /** La hoja de notas a la izquierda (si falta, a la derecha). */
+  notesLeft?: boolean;
+  /** Tablets: dos páginas, este capítulo y el siguiente. */
+  twoPages?: boolean };
 export const DEFAULT_PREFS: BiblePrefs = { book: 42, chapter: 1, size: 19 };
 export const SIZES = [14, 15, 17, 19, 22, 26, 30];
 
@@ -32,6 +36,8 @@ export async function loadBiblePrefs(): Promise<BiblePrefs> {
       compareCols: p.compareCols === true ? true : undefined,
       byLine: p.byLine === true ? true : undefined,
       notesSide: p.notesSide === true ? true : undefined,
+      notesLeft: p.notesLeft === true ? true : undefined,
+      twoPages: p.twoPages === true ? true : undefined,
     };
   } catch {
     return DEFAULT_PREFS;
