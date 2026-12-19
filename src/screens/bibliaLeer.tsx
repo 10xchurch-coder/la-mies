@@ -31,6 +31,7 @@ import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
 import { ColorWheel } from '@/components/ColorWheel';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { BibleNotesPanel } from '@/components/BibleNotesPanel';
+import { BibleCommentarySheet } from '@/components/BibleCommentarySheet';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
 import { WEB_URL, shareText } from '@/lib/share';
@@ -107,6 +108,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [twoPages, setTwoPages] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [commentOpen, setCommentOpen] = useState<null | 'verso' | 'capitulo'>(null);
   const [nextMarks, setNextMarks] = useState<Record<number, BibleMark>>({});
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
@@ -747,12 +749,16 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             {barBtn('share-2', tx('Compartir'), () => { shareText(text(), `${bookName(book)} ${chapter}`).catch(() => undefined); })}
             {fOn('biblia_marcas') ? barBtn('star', allSaved ? tx('Guardado') : tx('Guardar'), () => apply({ saved: !allSaved })) : null}
             {fOn('biblia_imagen') ? barBtn('image', tx('Imagen'), () => router.push({ pathname: '/biblia/imagen', params: { libro: String(book), cap: String(chapter), vs: sorted.join(','), v: version.id } })) : null}
+            {fOn('biblia_comentarios') ? barBtn('book-open', tx('Comentario'), () => setCommentOpen('verso')) : null}
             {fOn('biblia_referencias') ? barBtn('link', tx('Referencias'), () => setRefsOpen(true)) : null}
             {/* Las palabras originales están unidas palabra por palabra al texto de la King James; en las versiones en español no coinciden. */}
-            {fOn('biblia_originales') && version.id === 'kjv' ? barBtn('book-open', wordsTitle(version), () => setWordsOpen(true)) : null}
+            {fOn('biblia_originales') && version.id === 'kjv' ? barBtn('globe', wordsTitle(version), () => setWordsOpen(true)) : null}
           </ScrollView>
         </View>
       ) : null}
+
+      <BibleCommentarySheet visible={!!commentOpen} onClose={() => setCommentOpen(null)} english={version.id === 'kjv'} bookName={bookNameIn(version, book)} book={book} chapter={chapter}
+        verses={commentOpen === 'verso' ? sorted : []} />
 
       <BibleRefsSheet visible={refsOpen} onClose={() => setRefsOpen(false)} version={version} book={book} chapter={chapter} verses={sorted}
         onOpen={(r) => { setRefsOpen(false); router.push({ pathname: '/biblia/leer', params: { libro: String(r.book), cap: String(r.chapter), v: version.id, ver: String(r.verse) } }); }} />
@@ -895,6 +901,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
               {fOn('biblia_buscar') ? toolTile('search', tx('Buscar'), tx('Una palabra, una frase o una cita.'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
               {fOn('biblia_buscar') ? toolTile('list', tx('Concordancia'), tx('Todos los versículos con una palabra.'), () => router.push({ pathname: '/biblia/concordancia', params: { v: version.id } })) : null}
+              {fOn('biblia_comentarios') ? toolTile('book-open', tx('Comentarios'), tx('Matthew Henry, JFB y John Gill sobre este capítulo.'), () => setCommentOpen('capitulo')) : null}
               {fOn('biblia_marcas') ? toolTile('bookmark', tx('Mis notas y resaltados'), tx('Todo lo que marcaste y escribiste.'), () => router.push('/biblia/marcas')) : null}
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}

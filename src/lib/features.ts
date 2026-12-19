@@ -10,7 +10,7 @@ export type FeatureKey =
   | 'asistencia' | 'asistencia_chips' | 'ausencias' | 'fidelidad'
   | 'culto' | 'preguntas' | 'ninos' | 'clases' | 'grupos' | 'clase_lecciones' | 'clase_versiculos' | 'ministerios'
   | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
-  | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas'
+  | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas' | 'biblia_comentarios'
   | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
   | 'chat' | 'oracion' | 'oracion_respondidas' | 'oracion_hoja' | 'oracion_urgente' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
   | 'directorio' | 'hogares' | 'cumples' | 'anuncios' | 'sugerencias' | 'misioneros' | 'mensajes_pastor' | 'bautismos'
@@ -174,6 +174,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('Armar una imagen linda con un versículo para compartir.'); },
     get hides() { return tx('El botón "Imagen" al tocar un versículo.'); },
     routes: ['/biblia/imagen'] },
+  { key: 'biblia_comentarios', parent: 'biblia', get label() { return tx('Comentarios bíblicos'); }, group: 'La Biblia y crecer',
+    get hint() { return tx('Comentarios clásicos de dominio público (Matthew Henry, Jamieson-Fausset-Brown, John Gill) para cada versículo.'); },
+    get hides() { return tx('El botón "Comentario" al tocar un versículo y "Comentarios" en Más.'); },
+    routes: [] },
   { key: 'biblia_audio', parent: 'biblia', get label() { return tx('Escuchar el capítulo'); }, group: 'La Biblia y crecer',
     get hint() { return tx('El teléfono lee el capítulo en voz alta.'); },
     get hides() { return tx('El botón del parlante en la Biblia.'); },
