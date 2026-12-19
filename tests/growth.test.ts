@@ -58,3 +58,12 @@ test('tiempo para leer el versículo', () => {
   assert.equal(readSeconds(juan316), 5);
   assert.equal(readSeconds('palabra '.repeat(200)), 12);
 });
+
+import { strokePath, isEmptyPage } from '../src/lib/inkPath';
+test('hoja de notas: trazos a mano y hoja vacía', () => {
+  assert.equal(strokePath([]), '');
+  assert.ok(strokePath([0, 0, 10, 10, 20, 0]).startsWith('M0 0 Q10 10'));
+  assert.ok(strokePath([0, 0, 10, 10], 2).endsWith('L20 20'));
+  assert.equal(isEmptyPage({ body: '  ', ink: { w: 400, strokes: [] } }), true);
+  assert.equal(isEmptyPage({ body: '', ink: { w: 400, strokes: [{ c: '#000', s: 2, p: [1, 1] }] } }), false);
+});

@@ -26,6 +26,7 @@ import { BIBLE_FONTS, BIBLE_THEMES, MARK_COLORS, SPACINGS, fontOf, markStyle, sp
 import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
 import { ColorWheel } from '@/components/ColorWheel';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
+import { BibleNotesPanel } from '@/components/BibleNotesPanel';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
 import { WEB_URL, shareText } from '@/lib/share';
@@ -36,7 +37,10 @@ import { tx } from '@/lib/i18n';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 
-export type ReaderStart = { book: number; chapter: number; version?: string; verse?: number };
+export type ReaderStart = { book: number; chapter: number; version?: string; verse?: number; notes?: boolean };
+
+/** Desde este ancho (tablets) se puede abrir la hoja de notas al lado de la Biblia. */
+export const NOTES_SIDE_WIDTH = 760;
 
 /** `embedded`: está en la barra de abajo (sin flecha para volver). */
 export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?: boolean }) {
@@ -90,6 +94,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   // Cómo se acomoda el texto: seguido como en un libro, o cada versículo en su renglón.
   const [byLine, setByLine] = useState(false);
   const { width } = useWindowDimensions();
+  const [notesSide, setNotesSide] = useState(!!start.notes);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
   const [speaking, setSpeaking] = useState(-1);
@@ -116,6 +121,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const isRead = read.has(chapterKey(book, chapter));
 
   // Los colores de lectura: el fondo elegido, o los de la app si quedó en "Automático".
+  const sideOpen = notesSide && width >= NOTES_SIDE_WIDTH && fOn('biblia_marcas');
   const look: BibleTheme = themeOf(themeId) ?? { id: 'auto', label: tx('Automático'), bg: colors.bg, text: colors.text, muted: colors.muted, accent: colors.blueText, line: colors.border, dark: getThemeMode() === 'dark' };
   const font = fontOf(fontReady);
   const fs = Math.round(size * font.scale);
@@ -125,6 +131,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   useEffect(() => {
     loadBiblePrefs().then((p) => {
       setSize(p.size);
+      if (p.notesSide && !start.notes) setNotesSide(true);
       setFontId(fontOf(p.font ?? 'lora').id);
       setThemeId(themeOf(p.theme)?.id ?? 'auto');
       setSpacing(p.spacing ?? 'normal');
@@ -135,8 +142,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     });
   }, []);
   useEffect(() => {
-    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined });
-  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine]);
+    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined, notesSide: notesSide || undefined });
+  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine, notesSide]);
   // La letra se baja recién cuando se elige. Mientras tanto se sigue leyendo con la anterior.
   useEffect(() => {
     let alive = true;
@@ -317,9 +324,19 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           <Text style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{second ? `${version.short} + ${second.short}` : version.short}</Text>
         </Pressable>
         <View style={{ flex: 1 }} />
+        {fOn('biblia_marcas') && width >= NOTES_SIDE_WIDTH ? (
+          <Pressable onPress={() => setNotesSide((v) => !v)} accessibilityRole="button" accessibilityState={{ selected: sideOpen }}
+            accessibilityLabel={sideOpen ? tx('Cerrar las notas al lado') : tx('Notas al lado: escribí a mano o con teclado')}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: sideOpen ? look.accent : (look.dark ? '#FFFFFF14' : '#00000008') }}>
+            <Feather name="edit-3" size={16} color={sideOpen ? (look.dark ? '#111' : '#FFF') : look.text} />
+            <Text style={{ fontSize: 15, fontWeight: '800', color: sideOpen ? (look.dark ? '#111' : '#FFF') : look.text }}>{tx('Notas')}</Text>
+          </Pressable>
+        ) : null}
         {fOn('biblia_buscar') ? plainBtn('search', tx('Buscar en la Biblia'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
         {plainBtn('more-horizontal', tx('Letra, fondo, tamaño y comparar dos versiones'), () => setMenu(true))}
       </View>
+      <View style={{ flex: 1, flexDirection: 'row' }}>
+      <View style={{ flex: 1 }}>
       <ScrollView ref={scrollRef} key={`${book}-${chapter}`} style={{ flex: 1, backgroundColor: look.bg }} scrollEventThrottle={250}
         onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); }}
         onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); tryRestore(); }}
@@ -440,6 +457,13 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
           {roundBtn('chevron-right', tx('Capítulo siguiente'), goNext, false, !next)}
         </View>
       ) : null}
+      </View>
+      {sideOpen ? (
+        <View style={{ width: width >= 1100 ? '46%' : '50%', paddingBottom: embedded ? 0 : insets.bottom }}>
+          <BibleNotesPanel key={`${book}-${chapter}`} book={book} chapter={chapter} title={`${bookNameIn(version, book)} ${chapter}`} look={look} onClose={() => setNotesSide(false)} />
+        </View>
+      ) : null}
+      </View>
 
       {/* La lista de libros: se toca el libro y después el capítulo */}
       <Modal visible={booksOpen} animationType="slide" onRequestClose={() => setBooksOpen(false)}>
