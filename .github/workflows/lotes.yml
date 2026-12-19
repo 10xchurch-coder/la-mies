@@ -37,7 +37,8 @@ jobs:
         id: hay
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f ia/estado.json ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
-          if [ -f ia/PAUSA ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
+          # ia/PAUSA: las corridas automáticas no hacen nada (las manuales sí, con lo que se les pida).
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f ia/PAUSA ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
       - name: Correr los lotes
         if: steps.hay.outputs.no != '1'
         env:
