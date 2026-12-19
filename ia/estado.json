@@ -3,7 +3,7 @@
   {
    "id": "msgbatch_01MYLrYwV6uFGjqQQ7JZhXaF",
    "trabajo": "jfb",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 2,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
@@ -11,7 +11,7 @@
   {
    "id": "msgbatch_01TucAYgdh8ebvrCUH4bdfTX",
    "trabajo": "strong-g",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 1,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
@@ -19,7 +19,7 @@
   {
    "id": "msgbatch_014NhyTZsqz3Uz4fK2iA2snw",
    "trabajo": "easton",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 1,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
@@ -27,7 +27,7 @@
   {
    "id": "msgbatch_01Kefkt9Vi8QojZ6R7x8vs5D",
    "trabajo": "mh",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 15,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
@@ -35,7 +35,7 @@
   {
    "id": "msgbatch_013oKnckduPA8EWzA8TSR4kJ",
    "trabajo": "gill",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 14,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
@@ -43,14 +43,86 @@
   {
    "id": "msgbatch_017ziUAx8jguNLTKhd4sM3xv",
    "trabajo": "lamies",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 3,
    "costo_est": 0,
    "enviado": "2026-12-19 03:57"
+  },
+  {
+   "id": "msgbatch_01HRHei1jFGfTs6W3VtTAGHo",
+   "trabajo": "jfb",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0.04,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01Ez5qFbLhJ7CaJXm8rQVm2f",
+   "trabajo": "strong-g",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0.06,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01KLMqUCuTjzGigcyQnVrgfv",
+   "trabajo": "mh",
+   "estado": "enviado",
+   "pedidos": 13,
+   "costo_est": 0.58,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01M5eeRX1zpbhWCZB9XuzjnX",
+   "trabajo": "gill",
+   "estado": "enviado",
+   "pedidos": 13,
+   "costo_est": 0.59,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01C8qbmrK2SSzYz6ktUFTBVv",
+   "trabajo": "lamies",
+   "estado": "enviado",
+   "pedidos": 3,
+   "costo_est": 0.13,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01RxaCCNzSKWvRLoar4BRf9p",
+   "trabajo": "jfb",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0.04,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_016xHEWcvFobRfA34u4L3Qtg",
+   "trabajo": "easton",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0.04,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01NDJN6AnSsyyz9g43XJZ3dC",
+   "trabajo": "mh",
+   "estado": "enviado",
+   "pedidos": 2,
+   "costo_est": 0.07,
+   "enviado": "2026-12-19 04:07"
+  },
+  {
+   "id": "msgbatch_01USkn6eEfm3pFqLx3BLdbzo",
+   "trabajo": "gill",
+   "estado": "enviado",
+   "pedidos": 1,
+   "costo_est": 0.04,
+   "enviado": "2026-12-19 04:07"
   }
  ],
- "gastado_usd": 0.0,
- "tokens_in": 0,
- "tokens_out": 0,
- "errores": 0
+ "gastado_usd": 1.83,
+ "tokens_in": 163782,
+ "tokens_out": 150374,
+ "errores": 5
 }
