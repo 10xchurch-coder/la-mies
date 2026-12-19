@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 IA = os.path.join(ROOT, 'ia')
 MODEL = 'claude-opus-5-5'
 PRICE_IN, PRICE_OUT = 2.0, 10.0          # USD por millón de tokens, Batch API de Opus 5.5
-TOPE_USD = float(os.environ.get('TOPE_USD', '600'))
+TOPE_USD = float(os.environ.get('TOPE_USD', '665'))
 MAX_LOTE_BYTES = 6_000_000                # cada lote que se manda (pasa por la función de Supabase)
 MAX_LOTE_REQ = 2000
 
@@ -396,9 +396,10 @@ def parse_T(job, text):
         return {m.group(1): m.group(2).strip() for m in re.finditer(r'<seg n="(\d+)">\s*(.*?)\s*</seg>', text, re.S)}
     if job == 'lamies':
         segs = []
-        for m in re.finditer(r'<seg v="(\d+-\d+)">\s*(.*?)\s*</seg>', text, re.S):
+        for m in re.finditer(r'<seg v="(\d+(?:\s*[-–]\s*\d+)?)">\s*(.*?)\s*</seg>', text, re.S):
             bb = re.search(r'<basico>\s*(.*?)\s*</basico>', m.group(2), re.S); pp = re.search(r'<profundo>\s*(.*?)\s*</profundo>', m.group(2), re.S)
-            if bb and pp: segs.append({'v': m.group(1), 'b': bb.group(1).strip(), 'p': pp.group(1).strip()})
+            v = re.sub(r'\s*[–-]\s*', '-', m.group(1)); v = v if '-' in v else f'{v}-{v}'  # "3" → "3-3"
+            if bb and pp: segs.append({'v': v, 'b': bb.group(1).strip(), 'p': pp.group(1).strip()})
         return {'segs': segs}
     if job == 'easton': return parse_tags(text)
     m = re.search(r'<json>\s*(.*?)\s*</json>', text, re.S)
@@ -418,7 +419,17 @@ def parse_R(job, text):
     if job == 'easton': return parse_tags(text) if ('<e ' in text or '<ninguno' in text) else None
     tag = 'cambios' if job in ('jfb', 'mh', 'gill', 'lamies') else 'json'
     m = re.search(rf'<{tag}>\s*(.*?)\s*</{tag}>', text, re.S)
-    return json.loads(m.group(1)) if m else None
+    if not m: return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        if tag != 'cambios': raise
+        # Una lista con algún cambio mal escrito: se aprovechan los que se pueden leer (los demás se pierden; el texto queda como estaba).
+        out = []
+        for chunk in re.findall(r'\{.*?\}(?=\s*,?\s*(?:\{|\]|$))', m.group(1), re.S):
+            try: out.append(json.loads(chunk))
+            except json.JSONDecodeError: pass
+        return out
 
 def complete_T(job, unit, got):
     """¿La respuesta trae todo? (si no, se vuelve a pedir)."""
@@ -575,7 +586,7 @@ def est_cost(r):
 # ---------------------------------------------------------------- principal
 JOBS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
 # Por ahora (19 dic 2026) Benjamin pidió: Strong's, Easton y el comentario La Mies. JFB, Henry y Gill quedan "próximamente".
-ACTIVOS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'mh']  # mh: con lo que sobre, libro por libro (NT primero)
+ACTIVOS = ['lamies']  # 19 dic: Benjamin pidió terminar primero el comentario La Mies; después Easton y Matthew Henry
 
 def units_of(job):
     if job in ('jfb', 'mh', 'gill'): return commentary_units(job)
