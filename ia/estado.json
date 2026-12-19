@@ -507,15 +507,15 @@
   {
    "id": "msgbatch_01YMBsLCNt21DTR6D3bWymj6",
    "trabajo": "lamies",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 3,
    "costo_est": 0.09,
    "enviado": "2026-12-19 22:44"
   }
  ],
- "gastado_usd": 645.95,
- "tokens_in": 54270635,
- "tokens_out": 53741074,
+ "gastado_usd": 646.09,
+ "tokens_in": 54298456,
+ "tokens_out": 53748847,
  "errores": 649,
  "fallas": {
   "easton-259__T": 2,
