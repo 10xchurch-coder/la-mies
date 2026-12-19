@@ -10,7 +10,7 @@ import { tx } from '@/lib/i18n';
 
 export function refLabel(s: string): string {
   const r = parseRef(s);
-  return r ? `${bookName(r.book)} ${r.chapter}:${r.verse}` : '';
+  return r ? `${bookName(r.book)} ${r.chapter}:${r.verse}${r.to && r.to !== r.verse ? `-${r.to}` : ''}` : '';
 }
 
 export function openRef(s: string) {

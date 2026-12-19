@@ -9,7 +9,7 @@ export type Lugar = { en: string; la: number; lo: number; t: string; n: number; 
 export type Persona = { en: string; g: string; n: number; r: string[]; pa?: number[]; ma?: number[]; hi?: number[]; es?: number[]; he?: number[]; na?: number; mu?: number };
 export type Evento = { en: string; y: number | null; d: string; l: number[]; p: number[]; r: string[]; pt: number[] };
 export type Parada = { en: string; la: number; lo: number; r: string };
-export type Ref = { book: number; chapter: number; verse: number };
+export type Ref = { book: number; chapter: number; verse: number; to?: number };
 
 const cache = new Map<string, Promise<unknown>>();
 function get<T>(name: string): Promise<T> {
@@ -40,8 +40,9 @@ export const loadEventos = () => get<{ e: Evento[]; orden: number[] }>('eventos.
 export const loadViajesPablo = () => get<{ rutas: Record<string, [number, number][][]>; paradas: Record<string, Parada[]> }>('viajes-pablo.json');
 
 export function parseRef(s: string): Ref | null {
-  const [b, c, v] = s.split('.').map(Number);
-  return Number.isFinite(b) && c >= 1 ? { book: b, chapter: c, verse: v || 1 } : null;
+  const [main, to] = s.split('-');
+  const [b, c, v] = main.split('.').map(Number);
+  return Number.isFinite(b) && c >= 1 ? { book: b, chapter: c, verse: v || 1, to: to ? Number(to) : undefined } : null;
 }
 
 /** Año para leer: "1491 a. C." / "30 d. C.". */

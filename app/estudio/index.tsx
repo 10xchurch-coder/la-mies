@@ -19,12 +19,12 @@ export default function AyudasEstudio() {
     { icon: 'clock', color: colors.violet, soft: colors.violetSoft, title: tx('Línea de tiempo'), text: tx('Desde la creación hasta la iglesia primitiva: 500 hechos en orden, por épocas.'), go: '/estudio/linea' },
     { icon: 'users', color: colors.pink, soft: colors.pinkSoft, title: tx('Árbol genealógico'), text: tx('Padres, hijos y hermanos de más de 3.000 personas, y el linaje de Jesús.'), go: '/estudio/familia' },
   ];
-  const pronto: Tile[] = [
-    { icon: 'award', color: colors.amber, soft: colors.amberSoft, title: tx('Reyes y profetas'), text: tx('Quién reinaba cuando hablaba cada profeta.') },
-    { icon: 'home', color: colors.amber, soft: colors.amberSoft, title: tx('El tabernáculo y el templo'), text: tx('Cada parte, qué era y cómo señala a Cristo.') },
-    { icon: 'calendar', color: colors.amber, soft: colors.amberSoft, title: tx('Las fiestas de Israel'), text: tx('Las siete fiestas y su cumplimiento en Cristo.') },
-    { icon: 'star', color: colors.amber, soft: colors.amberSoft, title: tx('Milagros y parábolas'), text: tx('Todos los milagros y parábolas de Jesús, con sus citas.') },
-    { icon: 'sunrise', color: colors.amber, soft: colors.amberSoft, title: tx('Profecía y los últimos tiempos'), text: tx('Las 70 semanas de Daniel, el arrebatamiento y el milenio.') },
+  const mas: Tile[] = [
+    { icon: 'award', color: colors.amber, soft: colors.amberSoft, title: tx('Reyes y profetas'), text: tx('Quién reinaba cuando hablaba cada profeta.'), go: '/estudio/reyes' },
+    { icon: 'home', color: colors.orange, soft: colors.amberSoft, title: tx('El tabernáculo'), text: tx('Cada parte, qué era y cómo señala a Cristo.'), go: '/estudio/tabernaculo' },
+    { icon: 'calendar', color: colors.teal, soft: colors.tealSoft, title: tx('Las fiestas de Israel'), text: tx('Las siete fiestas y su cumplimiento en Cristo.'), go: '/estudio/fiestas' },
+    { icon: 'star', color: colors.green, soft: colors.greenSoft, title: tx('Milagros y parábolas'), text: tx('Todos los milagros y parábolas de Jesús, con sus citas.'), go: '/estudio/milagros' },
+    { icon: 'sunrise', color: colors.red, soft: colors.redSoft, title: tx('Profecía y los últimos tiempos'), text: tx('Las 70 semanas de Daniel, el arrebatamiento y el milenio.'), go: '/estudio/profecia' },
   ];
   const card = (t: Tile, ready: boolean) => (
     <Pressable key={t.title} disabled={!ready} onPress={() => t.go && router.push(t.go as never)} accessibilityRole="button"
@@ -48,8 +48,7 @@ export default function AyudasEstudio() {
       <Header title={tx('Ayudas de estudio')} subtitle={tx('La Biblia en mapas, fechas y familias')} back />
       <Screen>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'flex-start' }}>{listos.map((t) => card(t, true))}</View>
-        <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 8 }}>{tx('Lo que viene')}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'flex-start' }}>{pronto.map((t) => card(t, false))}</View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'flex-start' }}>{mas.map((t) => card(t, true))}</View>
         <Fuentes />
       </Screen>
     </View>
