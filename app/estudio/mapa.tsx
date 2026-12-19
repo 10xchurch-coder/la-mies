@@ -69,7 +69,7 @@ export default function MapaBiblico() {
               <View style={{ alignItems: 'center' }}>
                 <View style={{ width: i === pick ? 18 : 11, height: i === pick ? 18 : 11, borderRadius: 9, borderWidth: 2, borderColor: '#fff',
                   backgroundColor: i === pick ? colors.red : l.t === 'water' ? colors.blue : l.t === 'mountain' ? colors.amber : colors.green }} />
-                {i === pick || l.n >= 120 || (book != null && shown.length < 40) ? (
+                {i === pick || (l.n >= 120 && region.latitudeDelta < 9) || (region.latitudeDelta < 2.5 && l.n >= 8) || (book != null && shown.length < 40 && region.latitudeDelta < 9) ? (
                   <Text style={{ marginTop: 2, fontSize: 11, fontWeight: '800', color: '#1A1D1A', backgroundColor: 'rgba(255,255,255,0.85)', paddingHorizontal: 4, borderRadius: 4 }}>{name}</Text>
                 ) : null}
               </View>
@@ -101,7 +101,7 @@ export default function MapaBiblico() {
             <Pressable key={x.i} onPress={() => choose(x.i)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border }}>
               <Feather name="map-pin" size={16} color={colors.green} />
               <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: colors.text }}>{x.name}</Text>
-              <Text style={{ fontSize: 12, color: colors.muted }}>{tx('{n} veces', { n: x.l.n })}</Text>
+              <Text style={{ fontSize: 12, color: colors.muted }}>{x.l.n === 1 ? tx('1 vez') : tx('{n} veces', { n: x.l.n })}</Text>
             </Pressable>
           )) : <Text style={{ color: colors.muted }}>{tx('No encontramos ese lugar.')}</Text>}
         </View>
@@ -112,7 +112,7 @@ export default function MapaBiblico() {
             <Pressable onPress={() => setPick(null)} accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={22} color={colors.muted} /></Pressable>
           </View>
           <Text style={{ fontSize: 14, color: colors.muted }}>
-            {[TIPOS[sel.l.t]?.(), tx('Se nombra {n} veces en la Biblia', { n: sel.l.n })].filter(Boolean).join(' · ')}
+            {[TIPOS[sel.l.t]?.(), sel.l.n === 1 ? tx('Se nombra una vez en la Biblia') : tx('Se nombra {n} veces en la Biblia', { n: sel.l.n })].filter(Boolean).join(' · ')}
           </Text>
           <Text style={{ fontSize: 13, fontWeight: '800', color: colors.text }}>{tx('Dónde aparece')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>

@@ -123,7 +123,7 @@ export default function Familia() {
                   <View style={{ alignSelf: 'center', alignItems: 'center', gap: 8, padding: 16, borderRadius: 16, backgroundColor: colors.bg, borderWidth: 2, borderColor: colors.pink, minWidth: 240, maxWidth: 520 }}>
                     <Text style={{ fontSize: 24, fontWeight: '800', color: colors.text }}>{name(who)}</Text>
                     <Text style={{ fontSize: 13, color: colors.muted, textAlign: 'center' }}>
-                      {[p.na != null ? tx('Nació: {y}', { y: anio(p.na) }) : '', p.mu != null ? tx('Murió: {y}', { y: anio(p.mu) }) : '', tx('Se nombra {n} veces', { n: p.n })].filter(Boolean).join(' · ')}
+                      {[p.na != null ? tx('Nació: {y}', { y: anio(p.na) }) : '', p.mu != null ? tx('Murió: {y}', { y: anio(p.mu) }) : '', p.n === 1 ? tx('Se nombra una vez') : tx('Se nombra {n} veces', { n: p.n })].filter(Boolean).join(' · ')}
                     </Text>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
                       {p.r.slice(0, 6).map((r, k) => <RefChip key={r} r={r} strong={k === 0} />)}

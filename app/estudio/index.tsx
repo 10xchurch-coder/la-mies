@@ -28,14 +28,17 @@ export default function AyudasEstudio() {
   ];
   const card = (t: Tile, ready: boolean) => (
     <Pressable key={t.title} disabled={!ready} onPress={() => t.go && router.push(t.go as never)} accessibilityRole="button"
-      style={({ pressed }) => ({ width: cols === 1 ? '100%' : `${100 / cols - 2}%` as `${number}%`, minHeight: 120, padding: 16, borderRadius: 16,
+      style={({ pressed }) => ({ width: cols === 1 ? '100%' : `${(100 - 2 * (cols - 1)) / cols - 0.5}%` as `${number}%`, minHeight: 120, padding: 16, borderRadius: 16,
         borderWidth: 1, borderColor: colors.border, backgroundColor: pressed ? colors.bgSoft : colors.bg, gap: 8, opacity: ready ? 1 : 0.75 })}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: t.soft, alignItems: 'center', justifyContent: 'center' }}>
           <Feather name={t.icon} size={20} color={t.color} />
         </View>
-        <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: colors.text }}>{t.title}</Text>
-        {ready ? <Feather name="chevron-right" size={20} color={colors.muted} /> : <Text style={{ fontSize: 11, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente')}</Text>}
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text }}>{t.title}</Text>
+          {ready ? null : <Text style={{ fontSize: 12, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente')}</Text>}
+        </View>
+        {ready ? <Feather name="chevron-right" size={20} color={colors.muted} /> : null}
       </View>
       <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>{t.text}</Text>
     </Pressable>
@@ -44,9 +47,9 @@ export default function AyudasEstudio() {
     <View style={{ flex: 1, backgroundColor: colors.bgPage }}>
       <Header title={tx('Ayudas de estudio')} subtitle={tx('La Biblia en mapas, fechas y familias')} back />
       <Screen>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' }}>{listos.map((t) => card(t, true))}</View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'flex-start' }}>{listos.map((t) => card(t, true))}</View>
         <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 8 }}>{tx('Lo que viene')}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' }}>{pronto.map((t) => card(t, false))}</View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'flex-start' }}>{pronto.map((t) => card(t, false))}</View>
         <Fuentes />
       </Screen>
     </View>

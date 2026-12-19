@@ -63,7 +63,9 @@ export default function Viajes() {
                 <View style={{ minWidth: 24, height: 24, paddingHorizontal: 5, borderRadius: 12, backgroundColor: focus != null && n.includes(focus + 1) ? colors.red : v.color, borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{n.join(',')}</Text>
                 </View>
-                <Text style={{ marginTop: 2, fontSize: 11, fontWeight: '800', color: '#1A1D1A', backgroundColor: 'rgba(255,255,255,0.85)', paddingHorizontal: 4, borderRadius: 4 }}>{s.name}</Text>
+                {(focus != null && n.includes(focus + 1)) || region.latitudeDelta < 4.5 || n[0] === 1 || n.includes(stops.length) ? (
+                  <Text style={{ marginTop: 2, fontSize: 11, fontWeight: '800', color: '#1A1D1A', backgroundColor: 'rgba(255,255,255,0.85)', paddingHorizontal: 4, borderRadius: 4 }}>{s.name}</Text>
+                ) : null}
               </View>
             </Marker>
           ))}
