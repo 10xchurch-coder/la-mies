@@ -21,6 +21,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write
 
 concurrency:
   group: lotes-ia
@@ -37,21 +38,13 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f ia/estado.json ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
           if [ -f ia/PAUSA ]; then echo "no=1" >> $GITHUB_OUTPUT; fi
-      - name: Instalar psql
-        if: steps.hay.outputs.no != '1'
-        run: command -v psql || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
       - name: Correr los lotes
         if: steps.hay.outputs.no != '1'
         env:
-          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           LOTE_URL: https://kntylzdronpglqqgroqv.supabase.co/functions/v1/lote-ia
           SUPABASE_PUBLISHABLE: sb_publishable_81akQST1pxlBbECLsn1vSg_ipsZgl0c
           TOPE_USD: ${{ inputs.tope || vars.LOTES_TOPE || '720' }}
         run: |
-          URL=$(printf '%s' "$DB_URL" | tr -d ' \n\r' | sed -E 's#:\[YOUR-PASSWORD\]@#@#; s#^(postgres(ql)?://[^:/@]+):.*@#\1@#')
-          export LOTE_TOKEN=$(psql "$URL" -tAq -c "select token from public.ia_lote_token limit 1")
-          echo "::add-mask::$LOTE_TOKEN"
           python3 scripts/ia/lotes.py --solo "${{ inputs.solo }}" --ids "${{ inputs.ids }}"
       - name: Guardar
         if: steps.hay.outputs.no != '1'

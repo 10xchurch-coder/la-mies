@@ -427,11 +427,18 @@ def assemble(job, units, T, R):
     return 1
 
 # ---------------------------------------------------------------- red
+def lote_token():
+    # En GitHub: un pase nuevo firmado por GitHub (duran pocos minutos). Fuera de GitHub: LOTE_TOKEN.
+    u, t = os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL'), os.environ.get('ACTIONS_ID_TOKEN_REQUEST_TOKEN')
+    if not (u and t): return os.environ['LOTE_TOKEN']
+    r = urllib.request.Request(u + '&audience=lote-ia', headers={'Authorization': 'bearer ' + t})
+    with urllib.request.urlopen(r, timeout=60) as resp: return json.loads(resp.read())['value']
+
 def call(op, body=None, id_=''):
     url = f"{os.environ['LOTE_URL']}?op={op}" + (f'&id={id_}' if id_ else '')
     data = json.dumps(body, ensure_ascii=False).encode() if body is not None else b'{}'
     r = urllib.request.Request(url, data=data, method='POST', headers={
-        'x-lote-token': os.environ['LOTE_TOKEN'], 'apikey': os.environ.get('SUPABASE_PUBLISHABLE', ''), 'content-type': 'application/json'})
+        'x-lote-token': lote_token(), 'apikey': os.environ.get('SUPABASE_PUBLISHABLE', ''), 'content-type': 'application/json'})
     for intento in range(4):
         try:
             with urllib.request.urlopen(r, timeout=600) as resp: return resp.read()
