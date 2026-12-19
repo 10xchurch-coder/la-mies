@@ -667,7 +667,13 @@ def main():
         c = sum(est_cost(r) for r in reqs)
         if a.seco:
             print(f'  (seco) lote {len(reqs)} pedidos ≈ ${c:.2f}'); return
-        res = json.loads(call('crear', {'requests': reqs}))
+        try:
+            res = json.loads(call('crear', {'requests': reqs}))
+        except RuntimeError as e:
+            if 'credit balance is too low' in str(e):
+                print('SIN SALDO: la cuenta de Anthropic no tiene crédito. Se sigue solo cuando se cargue saldo (Billing → Buy credits).')
+                raise SystemExit(0)
+            raise
         bid = res['id']
         os.makedirs(os.path.join(IA, 'lotes'), exist_ok=True)
         open(os.path.join(IA, 'lotes', bid + '.txt'), 'w').write('\n'.join(r['custom_id'] for r in reqs))
