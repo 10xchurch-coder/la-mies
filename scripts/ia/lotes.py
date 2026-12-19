@@ -280,6 +280,35 @@ def dict_units(kind):
     keys = sorted(d, key=lambda s: int(re.sub(r'\D', '', s) or 0))
     return [(f'{kind}-{i // 60}', [(k, d[k]) for k in keys[i:i + 60]]) for i in range(0, len(keys), 60)]
 
+AYU_SISTEMA = """Traducís al español nombres bíblicos para las ayudas de estudio (mapas, línea de tiempo, árbol genealógico) de una app
+bautista. Te doy, para cada ID, el nombre en inglés (KJV) y el versículo donde aparece en la Reina-Valera Gómez (RVG).
+- Personas y lugares: escribí el nombre EXACTAMENTE como aparece en ese versículo de la RVG (misma ortografía y tildes). Si en el
+  versículo no está, usá la forma de la Reina-Valera 1960. Si el inglés trae una aclaración entre paréntesis, traducila
+  (ej.: "Antioch (Syria)" → "Antioquía (Siria)"). Nombres modernos en paréntesis, en español común.
+- Eventos (IDs que empiezan con "e"): un título corto en español claro (2 a 7 palabras), con los nombres como en la Reina-Valera.
+  Ej.: "The Fall" → "La caída", "Jesus' 1st Tour of Galilee" → "Primera gira de Jesús por Galilea".
+Devolvé SOLO <json>{"ID": "nombre en español", ...}</json> con TODOS los IDs."""
+
+AYU_REV = """Revisá nombres bíblicos traducidos al español. Para cada ID tenés el inglés, el versículo RVG y la traducción.
+Corregí SOLO lo que esté mal: ortografía distinta de la Reina-Valera, tildes, nombre equivocado, títulos de eventos poco claros o mal
+traducidos. Respondé SOLO <json>{"ID": "corrección", ...}</json> con los que cambian ({} si todo está bien)."""
+
+def ayudas_units():
+    d = json.load(open(os.path.join(ROOT, 'scripts/ia/fuentes/ayudas.json')))
+    keys = list(d)
+    return [(f'ayudas-{i // 120}', [(k, d[k]) for k in keys[i:i + 120]]) for i in range(0, len(keys), 120)]
+
+def ayudas_src(items):
+    out = {}
+    for k, v in items:
+        line = ''
+        if v.get('ref'):
+            b, c, vv = map(int, v['ref'].split('.'))
+            try: line = rvg(b)[c - 1][vv - 1]
+            except (IndexError, KeyError): line = ''
+        out[k] = {'en': v['en'], 'rvg': f"{BOOKS[int(v['ref'].split('.')[0])]} {v['ref'].split('.', 1)[1].replace('.', ':')}: {line}" if v.get('ref') else ''}
+    return out
+
 # ---------------------------------------------------------------- pedidos
 def req(cid, system, user, max_tokens):
     return {'custom_id': cid, 'params': {'model': MODEL, 'max_tokens': max_tokens,
@@ -313,6 +342,8 @@ def build_T(job, unit):
                 f'\n\nEscribí el comentario de {BOOKS[b]} {c}:{v1}-{v2}, todos los versículos.')
         return req(cid + '__T', LAMIES_SISTEMA, user, 20000)
     cid, items = unit
+    if job == 'ayudas':
+        return req(cid + '__T', AYU_SISTEMA, json.dumps(ayudas_src(items), ensure_ascii=False), 8000)
     if job == 'easton':
         src = {k: {'termino': t, 'texto': x} for k, t, x in items}
         user = ('Entradas del Diccionario Bíblico de Easton (1897). Devolvé <json>{"ID": {"termino": "nombre en español", '
@@ -341,6 +372,10 @@ def build_R(job, unit, draft):
                 '\n\nTEXTO KJV:\n' + '\n'.join(verse_lines(b, c, vs, kjv)) + f'\n\nCOMENTARIO:\n{com}')
         return req(cid + '__R', LAMIES_REV, user, 10000)
     cid, items = unit
+    if job == 'ayudas':
+        src = ayudas_src(items)
+        both = {k: {**src[k], 'es': draft.get(k, '')} for k in src}
+        return req(cid + '__R', AYU_REV, json.dumps(both, ensure_ascii=False), 4000)
     src = ({k: {'termino': t, 'texto': x} for k, t, x in items} if job == 'easton'
            else {k: {f: v.get(f, '') for f in ('derivation', 'strongs_def', 'kjv_def')} for k, v in items})
     user = 'INGLÉS:\n' + json.dumps(src, ensure_ascii=False) + '\n\nTRADUCCIÓN:\n' + json.dumps(draft, ensure_ascii=False)
@@ -401,6 +436,7 @@ def apply_R(job, draft, fixes):
     out = dict(draft)
     for k, v in (fixes or {}).items():
         if k in out and isinstance(v, dict): out[k] = {**out[k], **v}
+        elif k in out and isinstance(v, str) and v.strip(): out[k] = v.strip()
     return out
 
 # ---------------------------------------------------------------- lo hecho
@@ -452,6 +488,10 @@ def assemble(job, units, T, R):
     if not all(u[0] in R for u in units): return 0
     merged = {}
     for u in units: merged.update(apply_R(job, T[u[0]], R[u[0]]))
+    if job == 'ayudas':
+        dest = os.path.join(ROOT, 'public/ayudas/nombres-es.json')
+        json.dump(merged, open(dest, 'w'), ensure_ascii=False, separators=(',', ':'))
+        return 1
     name = {'easton': 'easton-es', 'strong-g': 'strong-es-g', 'strong-h': 'strong-es-h'}[job]
     dest = os.path.join(ROOT, f'public/diccionario/{name}.json')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -499,13 +539,14 @@ def est_cost(r):
     return (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
 
 # ---------------------------------------------------------------- principal
-JOBS = ['strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
+JOBS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
 # Por ahora (19 dic 2026) Benjamin pidió: Strong's, Easton y el comentario La Mies. JFB, Henry y Gill quedan "próximamente".
-ACTIVOS = ['strong-g', 'strong-h', 'easton', 'lamies']
+ACTIVOS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies']
 
 def units_of(job):
     if job in ('jfb', 'mh', 'gill'): return commentary_units(job)
     if job == 'lamies': return lamies_units()
+    if job == 'ayudas': return ayudas_units()
     return dict_units(job)
 
 def main():
