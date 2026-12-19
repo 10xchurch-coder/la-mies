@@ -472,6 +472,8 @@ def main():
     est_path = os.path.join(IA, 'estado.json')
     est = json.load(open(est_path)) if os.path.exists(est_path) else {'lotes': [], 'gastado_usd': 0.0, 'tokens_in': 0, 'tokens_out': 0, 'errores': 0}
 
+    if not a.seco:
+        print('clave:', call('clave').decode())
     # 1. Bajar los lotes que terminaron
     if not a.seco:
         for lote in est['lotes']:
