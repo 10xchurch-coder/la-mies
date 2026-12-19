@@ -573,7 +573,10 @@ def main():
                 r = json.loads(line); cid, stage = r['custom_id'].rsplit('__', 1)
                 job = lote['trabajo']
                 res = r.get('result', {})
-                if res.get('type') != 'succeeded': est['errores'] += 1; continue
+                fails = est.setdefault('fallas', {})
+                def fail():
+                    est['errores'] += 1; fails[r['custom_id']] = fails.get(r['custom_id'], 0) + 1
+                if res.get('type') != 'succeeded': fail(); continue
                 msg = res['message']; u = msg.get('usage', {})
                 tin = u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) * 1.25 + u.get('cache_read_input_tokens', 0) * 0.1
                 est['tokens_in'] += int(tin); est['tokens_out'] += u.get('output_tokens', 0)
@@ -584,9 +587,9 @@ def main():
                 except Exception:
                     got = None
                 if stage == 'T' and (cid not in units or not complete_T(job, units[cid], got) or msg.get('stop_reason') == 'max_tokens'):
-                    est['errores'] += 1; continue
+                    fail(); continue
                 if stage == 'R' and got is None:
-                    est['errores'] += 1; continue
+                    fail(); continue
                 save_done(job, stage, cid, got)
             lote['estado'] = 'bajado'
             json.dump(est, open(est_path, 'w'), ensure_ascii=False, indent=1)
@@ -605,6 +608,8 @@ def main():
         for u in units:
             cid = u[0]
             if a.ids and not any(cid.startswith(x) for x in a.ids.split(',')): continue
+            # Algo que falló 3 veces no se vuelve a mandar solo (para no gastar en vano): queda anotado en estado.json → "fallas".
+            if est.get('fallas', {}).get(f'{cid}__T', 0) >= 3 or est.get('fallas', {}).get(f'{cid}__R', 0) >= 3: continue
             if cid not in T and f'{cid}__T' not in inflight and a.etapa in ('', 'T'):
                 pend.append((job, build_T(job, u)))
             elif cid in T and cid not in R and f'{cid}__R' not in inflight and a.etapa in ('', 'R'):
