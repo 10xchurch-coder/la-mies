@@ -75,7 +75,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   // Las ayudas de estudio que la iglesia dejó prendidas (referencias, palabras originales, notas, imagen, audio).
   const { on: fOn } = useFeatures();
   const [refsOpen, setRefsOpen] = useState(false);
-  // La Biblia de estudio por colores (por ahora, en vista previa): los versículos de cada tema van pintados con su color.
+  // La Biblia de estudio La Mies, por colores: los versículos de cada tema van pintados con su color.
   const studyAllowed = useStudyBible();
   const [studyShow, setStudyShow] = useState(true);
   const [studyOpen, setStudyOpen] = useState(false);
@@ -907,7 +907,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {fOn('biblia_marcas') ? toolTile('bookmark', tx('Mis notas y resaltados'), tx('Todo lo que marcaste y escribiste.'), () => router.push('/biblia/marcas')) : null}
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}
-              {studyAllowed ? toolTile('droplet', tx('Biblia de estudio'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
+              {studyAllowed ? toolTile('droplet', tx('Biblia de estudio La Mies'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
               {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones o notas.'), () => setViewOpen(true))}
               {toolTile('type', tx('Letra y fondo'), tx('Tamaño, tipo de letra, fondo y espacio.'), () => setMenu(true))}
               {toolTile('info', tx('Acerca de los textos'), tx('De dónde sale cada versión.'), () => router.push('/biblia/textos'))}

@@ -59,6 +59,21 @@ export const BIBLE_SOURCES: BibleSource[] = [
     source: 'STEPBible-Data, STEPBible.github.io/STEPBible-Data (archivos TAHOT, TAGNT, TBESH y TBESG; copia del 2 de noviembre de 2026).',
     credit: 'Palabras originales: STEP Bible (www.STEPBible.org), con datos de Tyndale House, Cambridge. Licencia CC BY 4.0. Fuente: STEPBible.github.io/STEPBible-Data',
   },
+  {
+    get title() { return tx('Biblia de estudio La Mies'); },
+    get what() { return tx('Los temas por colores y sus notas, escritos para La Mies por Iglesia Bautista Victoria (doctrina bautista).'); },
+    get licence() { return tx('Propio de La Mies'); },
+    get detail() { return tx('Las notas y la elección de los pasajes son de La Mies. El texto bíblico que se muestra es el de la Reina Valera Gómez, sin cambiar ninguna palabra.'); },
+    get source() { return tx('Iglesia Bautista Victoria, Posadas (2026).'); },
+  },
+  {
+    get title() { return tx('Ayudas de estudio (mapas, viajes, línea de tiempo, familias)'); },
+    get what() { return tx('Los lugares, personas y hechos de "Ayudas de estudio", con sus coordenadas, fechas y familias.'); },
+    licence: 'CC BY-SA 4.0 / CC BY 4.0',
+    get detail() { return tx('Personas, lugares y hechos: Theographic Bible Metadata (CC BY-SA 4.0). Coordenadas: OpenBible.info Bible Geocoding (CC BY 4.0). Se tradujeron los nombres al español de la Reina-Valera; los datos convertidos se comparten con la misma licencia.'); },
+    source: 'github.com/robertrouse/theographic-bible-metadata y github.com/openbibleinfo/Bible-Geocoding-Data',
+    credit: 'Datos: Theographic Bible Metadata, Robert Rouse (CC BY-SA 4.0); OpenBible.info Bible Geocoding (CC BY 4.0).',
+  },
 ];
 
 /** Textos que NO están en la app porque tienen dueño y hace falta permiso. */

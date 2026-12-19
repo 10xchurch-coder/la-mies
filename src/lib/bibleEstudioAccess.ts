@@ -1,12 +1,11 @@
-// Quién ve la Biblia de estudio por colores.
-// Por ahora está en vista previa: solo la ve el dueño de la red (el pastor Benjamin), para revisarla antes de abrirla a todos.
-// Para abrirla: poner STUDY_PREVIEW en false y sumar la función 'biblia_estudio' en lib/features.ts (así cada iglesia la prende o apaga).
-import { useCentralRole } from './centralData';
+// Quién ve la Biblia de estudio La Mies (por colores).
+// Desde el 19 de diciembre de 2026 está abierta a todas las iglesias; cada iglesia la prende o la apaga con la función 'biblia_estudio'.
+import { useFeatures } from './useFeatures';
 
-export const STUDY_PREVIEW = true;
+export const STUDY_PREVIEW = false;
 
 /** ¿Esta persona ve la Biblia de estudio? */
 export function useStudyBible(): boolean {
-  const role = useCentralRole();
-  return STUDY_PREVIEW ? role === 'owner' : true;
+  const { on } = useFeatures();
+  return on('biblia_estudio');
 }

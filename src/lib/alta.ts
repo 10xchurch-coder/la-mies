@@ -165,7 +165,7 @@ export type PresetKey = 'basico' | 'completa' | 'elijo';
 /** "Lo básico": lo que casi toda iglesia usa desde el primer día (con sus partes más simples). */
 export const BASIC_ON: FeatureKey[] = [
   'asistencia', 'ausencias', 'seguimiento',
-  'biblia', 'biblia_buscar', 'biblia_referencias', 'biblia_originales', 'biblia_marcas', 'biblia_imagen', 'biblia_audio', 'biblia_comentarios', 'biblia_ayudas', 'devocional', 'plan_lectura',
+  'biblia', 'biblia_buscar', 'biblia_referencias', 'biblia_originales', 'biblia_marcas', 'biblia_imagen', 'biblia_audio', 'biblia_comentarios', 'biblia_ayudas', 'biblia_estudio', 'devocional', 'plan_lectura',
   'oracion', 'oracion_respondidas', 'eventos', 'directorio', 'hogares', 'cumples', 'anuncios', 'ofrendar',
 ];
 /** Una iglesia grande, aun empezando por lo básico, casi siempre necesita esto. */

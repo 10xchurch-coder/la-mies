@@ -34,7 +34,7 @@ export default function TemasBiblia() {
   };
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <Header title={tx('Biblia de estudio')} subtitle={tx('Cada tema, un color')} back />
+      <Header title={tx('Biblia de estudio La Mies')} subtitle={tx('Cada tema, un color')} back />
       <Screen>
         <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>
           {tx('Al leer, los versículos de estos temas aparecen pintados con su color y su dibujito. Tocá el versículo para ver la explicación y seguir el tema por toda la Biblia.')}

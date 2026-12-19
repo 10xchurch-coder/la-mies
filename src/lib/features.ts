@@ -10,7 +10,7 @@ export type FeatureKey =
   | 'asistencia' | 'asistencia_chips' | 'ausencias' | 'fidelidad'
   | 'culto' | 'preguntas' | 'ninos' | 'clases' | 'grupos' | 'clase_lecciones' | 'clase_versiculos' | 'ministerios'
   | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
-  | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas' | 'biblia_comentarios' | 'biblia_ayudas'
+  | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas' | 'biblia_comentarios' | 'biblia_ayudas' | 'biblia_estudio'
   | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
   | 'chat' | 'oracion' | 'oracion_respondidas' | 'oracion_hoja' | 'oracion_urgente' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
   | 'directorio' | 'hogares' | 'cumples' | 'anuncios' | 'sugerencias' | 'misioneros' | 'mensajes_pastor' | 'bautismos'
@@ -178,6 +178,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('Comentarios clásicos de dominio público (Matthew Henry, Jamieson-Fausset-Brown, John Gill) para cada versículo.'); },
     get hides() { return tx('El botón "Comentario" al tocar un versículo y "Comentarios" y "Diccionario bíblico" en Más.'); },
     routes: ['/biblia/diccionario'] },
+  { key: 'biblia_estudio', parent: 'biblia', get label() { return tx('Biblia de estudio La Mies'); }, group: 'La Biblia y crecer',
+    get hint() { return tx('Los versículos de cada tema pintados con su color (el evangelio, el bautismo, la seguridad eterna…), con notas.'); },
+    get hides() { return tx('Los colores en la Biblia, los tres puntos de colores arriba y "Biblia de estudio" en Más.'); },
+    routes: ['/biblia/temas', '/biblia/tema'] },
   { key: 'biblia_ayudas', parent: 'biblia', get label() { return tx('Ayudas de estudio'); }, group: 'La Biblia y crecer',
     get hint() { return tx('Mapa bíblico, viajes, línea de tiempo, árbol genealógico, reyes y profetas, el tabernáculo, las fiestas, milagros y parábolas, y profecía.'); },
     get hides() { return tx('"Ayudas de estudio" en Más, en la Biblia.'); },

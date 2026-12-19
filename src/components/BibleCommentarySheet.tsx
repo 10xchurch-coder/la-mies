@@ -33,22 +33,23 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
   const [whole, setWhole] = useState(false);
   const [deep, setDeep] = useState(false);
   const [readEnglish, setReadEnglish] = useState(false);
-  const soon = !english && !SPANISH_READY.includes(author);
-  const lang = english || (soon && readEnglish) ? 'en' : 'es';
+  // En español: se busca el capítulo traducido; si todavía no está, "próximamente" con la opción de leerlo en inglés.
+  const lang = english || readEnglish ? 'en' : 'es';
+  const soon = !english && !readEnglish && author !== 'lamies' && rows !== null && !failed && rows.length === 0;
   const vkey = verses.join(',');
   useEffect(() => { setWhole(false); }, [vkey, book, chapter]);
   useEffect(() => { setAuthor(english ? 'mh' : 'lamies'); }, [english]);
   useEffect(() => { setReadEnglish(false); }, [author]);
 
   useEffect(() => {
-    if (!visible || (soon && !readEnglish)) return;
+    if (!visible) return;
     let alive = true;
     setRows(null); setFailed(false);
     loadCommentary(author, lang, book, chapter)
       .then((r) => alive && setRows(r))
       .catch(() => alive && setFailed(true));
     return () => { alive = false; };
-  }, [visible, author, lang, book, chapter, soon, readEnglish]);
+  }, [visible, author, lang, book, chapter]);
 
   const shown = rows ? entriesFor(rows, whole ? [] : verses) : [];
   const range = verses.length ? (Math.min(...verses) === Math.max(...verses) ? `:${verses[0]}` : `:${Math.min(...verses)}-${Math.max(...verses)}`) : '';
@@ -74,7 +75,7 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
           </View>
           <View style={{ flexDirection: 'row', padding: 3, borderRadius: 12, backgroundColor: colors.border }}>
             {list.map((c) => {
-              const later = !english && !SPANISH_READY.includes(c.id);
+              const later = !english && !SPANISH_READY.includes(c.id) && c.id !== 'mh';
               return (
                 <Pressable key={c.id} onPress={() => setAuthor(c.id)} accessibilityRole="tab" accessibilityState={{ selected: author === c.id }}
                   style={{ flex: 1, paddingVertical: 7, borderRadius: 10, alignItems: 'center', backgroundColor: author === c.id ? colors.bg : 'transparent' }}>
@@ -87,10 +88,10 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
           <Text style={{ fontSize: 13, color: colors.muted }}>{author === 'lamies' ? meta.about() : `${meta.name} (${meta.years}). ${meta.about()}`}</Text>
         </View>
         <ScrollView contentContainerStyle={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 12, paddingBottom: insets.bottom + 24, gap: 18 }}>
-          {soon && !readEnglish ? (
+          {soon ? (
             <View style={{ gap: 12, alignItems: 'flex-start', backgroundColor: colors.amberSoft, borderRadius: 14, padding: 16 }}>
               <Text style={{ fontSize: 16, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente en español')}</Text>
-              <Text style={{ fontSize: 15, color: colors.amberText, lineHeight: 21 }}>{tx('Estamos traduciendo el comentario de {name}. Mientras tanto, podés leerlo en inglés.', { name: meta.name })}</Text>
+              <Text style={{ fontSize: 15, color: colors.amberText, lineHeight: 21 }}>{tx('Este capítulo del comentario de {name} todavía no está traducido. Mientras tanto, podés leerlo en inglés.', { name: meta.name })}</Text>
               <Pressable onPress={() => setReadEnglish(true)} accessibilityRole="button"
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, backgroundColor: colors.bg }}>
                 <Feather name="globe" size={16} color={colors.text} />
@@ -126,7 +127,7 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
                     ) : null}
                   </View>
                 ))}
-              <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{author === 'lamies' ? tx('Comentario La Mies · Iglesia Bautista Victoria.') : tx('Obra de dominio público.')}</Text>
+              <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{author === 'lamies' ? tx('Comentario La Mies · Iglesia Bautista Victoria.') : lang === 'es' ? tx('Obra de dominio público, traducida al español para La Mies con ayuda de inteligencia artificial y revisada.') : tx('Obra de dominio público.')}</Text>
             </>
           )}
         </ScrollView>

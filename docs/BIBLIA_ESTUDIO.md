@@ -1,6 +1,6 @@
 # Biblia de estudio por colores
 
-Fecha: 10 de diciembre de 2026. **Está en vista previa: solo la ve el dueño de la red (el pastor Benjamin).**
+Fecha: 10 de diciembre de 2026. **Abierta a todas las iglesias desde el 19 de diciembre de 2026 (función `biblia_estudio`, nombre "Biblia de estudio La Mies").**
 
 ## Qué es
 
