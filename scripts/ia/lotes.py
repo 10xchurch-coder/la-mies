@@ -236,7 +236,8 @@ def split_long(text, limit=1400):
 def commentary_units(author):
     """Fragmentos de ~1.600 palabras: [(id, libro, cap, [(n, entrada, parte, texto)])]."""
     out = []
-    for b in range(66):
+    # Primero el Nuevo Testamento (Mateo = 39), libro por libro; después el Antiguo.
+    for b in list(range(39, 66)) + list(range(39)):
         for path in sorted(glob.glob(os.path.join(ROOT, f'public/comentarios/en/{author}/{b}/*.json')), key=lambda p: int(os.path.basename(p)[:-5])):
             c = int(os.path.basename(path)[:-5])
             rows = json.load(open(path))['e']
@@ -573,7 +574,7 @@ def est_cost(r):
 # ---------------------------------------------------------------- principal
 JOBS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
 # Por ahora (19 dic 2026) Benjamin pidió: Strong's, Easton y el comentario La Mies. JFB, Henry y Gill quedan "próximamente".
-ACTIVOS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies']
+ACTIVOS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'mh']  # mh: con lo que sobre, libro por libro (NT primero)
 
 def units_of(job):
     if job in ('jfb', 'mh', 'gill'): return commentary_units(job)
