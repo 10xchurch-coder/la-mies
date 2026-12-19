@@ -495,6 +495,14 @@
    "pedidos": 55,
    "costo_est": 1.67,
    "enviado": "2026-12-19 20:56"
+  },
+  {
+   "id": "msgbatch_015A23UP8URsLCbPv29nBPbC",
+   "trabajo": "lamies",
+   "estado": "enviado",
+   "pedidos": 39,
+   "costo_est": 1.21,
+   "enviado": "2026-12-19 22:33"
   }
  ],
  "gastado_usd": 644.35,
