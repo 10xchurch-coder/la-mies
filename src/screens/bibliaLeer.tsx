@@ -60,6 +60,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const { book, chapter } = place;
   const version = versionOf(versionId);
   const [booksOpen, setBooksOpen] = useState(false);
+  const booksScroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const booksScrolled = useRef(false);
   const [bookOpen, setBookOpen] = useState<number | null>(null);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [size, setSize] = useState(DEFAULT_PREFS.size);
@@ -431,7 +433,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             <Feather name="chevron-left" size={26} color={look.text} />
           </Pressable>
         ) : null}
-        <Pressable onPress={() => { setBookOpen(null); setBooksOpen(true); }} accessibilityRole="button" accessibilityLabel={tx('Elegir libro y capítulo. Estás en {name}', { name: `${bookNameIn(version, book)} ${chapter}` })}
+        <Pressable onPress={() => { booksScrolled.current = false; setBookOpen(single ? null : book); setBooksOpen(true); }} accessibilityRole="button" accessibilityLabel={tx('Elegir libro y capítulo. Estás en {name}', { name: `${bookNameIn(version, book)} ${chapter}` })}
           style={{ paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12, backgroundColor: look.dark ? '#FFFFFF14' : '#00000008', flexShrink: 1 }}>
           <Text numberOfLines={1} style={{ fontSize: 15, fontWeight: '800', color: look.text }}>{(single ? bookNameIn(version, book) : `${bookNameIn(version, book)} ${chapter}`).toUpperCase()}</Text>
         </Pressable>
@@ -617,29 +619,14 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             </Pressable>
             <Text style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '800', color: colors.text, marginRight: 44 }}>{tx('Libros')}</Text>
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: insets.bottom + 30, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
-            {/* Arriba, el libro que se está leyendo con sus capítulos: para ir a otro capítulo sin buscar el libro. */}
-            <View style={{ paddingTop: 4, paddingBottom: 14, marginBottom: 6, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('Estás leyendo')}</Text>
-              <Text style={{ fontSize: 22, fontWeight: '800', color: colors.text, paddingVertical: 8 }}>{bookNameIn(version, book).toUpperCase()}</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {Array.from({ length: chaptersIn(book) }, (_x, k) => k + 1).map((c) => {
-                  const here = c === chapter;
-                  return (
-                    <Pressable key={c} onPress={() => open({ book, chapter: c })} accessibilityRole="button" accessibilityLabel={`${bookNameIn(version, book)} ${c}`}
-                      style={{ minWidth: 50, height: 46, paddingHorizontal: 8, borderRadius: 12, backgroundColor: here ? colors.text : colors.input, alignItems: 'center', justifyContent: 'center' }}>
-                      <Text style={{ fontSize: 16, fontWeight: '700', color: here ? colors.bg : colors.text }}>{c}</Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted, marginTop: 18 }}>{tx('Todos los libros')}</Text>
-            </View>
+          {/* La lista abre ya puesta en el libro que se está leyendo (con sus capítulos abiertos), en su lugar de la Biblia:
+              un poco para arriba están los libros de antes, un poco para abajo los de después. */}
+          <ScrollView ref={booksScroll} contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: insets.bottom + 30, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
             {BOOKS.map((_, i) => {
               const isOpen = bookOpen === i;
               const one = chaptersIn(i) === 1;
               return (
-                <View key={i}>
+                <View key={i} onLayout={i === book ? (e) => { if (!booksScrolled.current) { booksScrolled.current = true; const y = Math.max(0, e.nativeEvent.layout.y - 80) /* deja ver el libro de antes: se nota que arriba hay más */; requestAnimationFrame(() => booksScroll.current?.scrollTo({ y, animated: false })); } } : undefined}>
                   {i === OT_COUNT ? <View style={{ height: 1, backgroundColor: colors.border, marginVertical: 10 }} /> : null}
                   <Pressable onPress={() => (one ? open({ book: i, chapter: 1 }) : setBookOpen(isOpen ? null : i))} accessibilityRole="button" accessibilityLabel={bookNameIn(version, i)} style={{ paddingVertical: 13 }}>
                     <Text style={{ fontSize: 20, fontWeight: i === book ? '800' : '500', color: colors.text }}>{bookNameIn(version, i).toUpperCase()}</Text>
