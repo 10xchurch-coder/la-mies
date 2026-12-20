@@ -8,7 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import { PresentSlide } from '@/components/PresentSlide';
 import { useChurchLogo } from '@/components/BrandFooter';
 import { Empty, Loading } from '@/components/ui';
-import { BLACK, fitFont, isNewer, slideWords, type LiveState } from '@/lib/present';
+import { BLACK, fitFont, isNewer, liveWords, type LiveState } from '@/lib/present';
 import { keepScreenOn } from '@/lib/presentAwake';
 import { openPresentLink, type LinkStatus } from '@/lib/presentSync';
 import { Header } from '@/components/Screen';
@@ -131,8 +131,7 @@ export default function Escenario() {
   // Arriba, grande y en blanco: lo que está AHORA en la pantalla de adelante. Abajo, más chico y en amarillo: lo que SIGUE.
   const stage = live.stage;
   const next = stage?.next ?? null;
-  const nowWords = live.mode === 'slide' && live.slide ? slideWords(live.slide as never) : null;
-  const nowText = nowWords?.text ?? null;
+  const nowText = live.mode === 'slide' ? liveWords(live.slide) : null;
   const smallFs = Math.max(11, Math.min(22, height * 0.028));
   const textW = width - pad * 2;
   const bodyH = height - headH - pad * 3;

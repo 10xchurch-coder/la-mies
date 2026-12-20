@@ -412,6 +412,19 @@ export type LiveSlide =
   /** startedAt cambia cada vez que el video tiene que arrancar de nuevo. */
   | { kind: 'video'; url: string; playing: boolean; startedAt: number };
 
+/** Las palabras de lo que está en pantalla, para la vista de escenario (un video o una foto se nombran, no tienen texto). */
+export function liveWords(s: LiveSlide | null | undefined): string | null {
+  if (!s) return null;
+  switch (s.kind) {
+    case 'text': return s.text;
+    case 'notice': return [s.title, s.body].filter(Boolean).join('\n');
+    case 'countdown': return tx('Cuenta regresiva');
+    case 'image': return tx('Foto en pantalla');
+    case 'video': return s.playing ? tx('Video en pantalla') : tx('Video en pausa');
+    default: return null;
+  }
+}
+
 /** Lo que necesita la vista de escenario (los que cantan y el que predica): qué viene después. */
 export type StageInfo = {
   /** El texto de la diapositiva que sigue. null si no hay más. */

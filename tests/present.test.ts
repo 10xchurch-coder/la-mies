@@ -152,3 +152,11 @@ test('parsePassage: alcanza con el principio del nombre del libro', () => {
   assert.equal(parsePassage('juan3:16')?.chapter, 3);
   assert.equal(parsePassage('ju 3:16'), null); // Juan, Judas, Jueces: no se adivina
 });
+
+test('liveWords: un video o una foto no rompen la vista de escenario', async () => {
+  const { liveWords } = await import('../src/lib/present');
+  assert.ok(liveWords({ kind: 'video', url: 'https://x', playing: true, startedAt: 1 }));
+  assert.ok(liveWords({ kind: 'image', url: 'https://x' }));
+  assert.equal(liveWords({ kind: 'text', text: 'Hola', label: null, footer: null }), 'Hola');
+  assert.equal(liveWords(null), null);
+});

@@ -2,7 +2,7 @@
 // la hora, lo que está ahora (grande, en blanco) y lo que sigue (abajo, más chico, en amarillo).
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
-import { fitFont, slideWords, type LiveState } from '@/lib/present';
+import { fitFont, liveWords, type LiveState } from '@/lib/present';
 import { tx } from '@/lib/i18n';
 
 const YELLOW = '#FFD54A';
@@ -19,7 +19,7 @@ export function StageMini({ live, width }: { live: LiveState; width: number; log
   const bodyH = h - clock * 1.25 - pad * 3;
   const stage = live.stage;
   const next = stage?.next ?? null;
-  const nowText = live.mode === 'slide' && live.slide ? slideWords(live.slide as never).text : null;
+  const nowText = live.mode === 'slide' ? liveWords(live.slide) : null;
   const nowH = next ? bodyH * 0.64 : bodyH;
   const nowSize = nowText ? 0.85 * fitFont(nowText, textW * 0.97, Math.max(16, nowH - small * 2), h / 7) : 0;
   const nextSize = next ? 0.85 * Math.min(nowSize ? nowSize * 0.62 : h / 12, fitFont(next, textW * 0.97, Math.max(12, bodyH - nowH - small * 2.4), h / 12)) : 0;
