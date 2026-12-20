@@ -1,0 +1,50 @@
+{
+  "name": "la-mies-escritorio",
+  "productName": "La Mies",
+  "version": "0.2.0",
+  "description": "La Mies para la computadora: la app de la iglesia en su propia ventana, con el modo presentación en el proyector.",
+  "author": "Iglesia Bautista Victoria",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg --universal --publish never",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.hopeforargentina.lamies.desktop",
+    "productName": "La Mies",
+    "copyright": "Iglesia Bautista Victoria",
+    "files": [
+      "main.js",
+      "preload.js",
+      "sin-conexion.html"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "artifactName": "La-Mies-Mac.${ext}"
+    },
+    "dmg": {
+      "title": "La Mies"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "La-Mies-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "La Mies"
+    }
+  }
+}

@@ -33,7 +33,12 @@ import { tx, txLocale } from '@/lib/i18n';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
+const QUICK = 'quick'; // la búsqueda rápida de versículos (no es parte de la lista)
 const LIVE_RED = '#D93025';
+// La Mies para la computadora (carpeta desktop/, se arma con el workflow "Escritorio").
+const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.0/';
+const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
+const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 
 let toldManual = false; // el aviso de "llevala a mano" se muestra una sola vez por sesión
 type ScreenInfo = { label?: string; isPrimary?: boolean; availLeft: number; availTop: number; availWidth: number; availHeight: number; width: number; height: number };
@@ -59,7 +64,11 @@ function openWindow(which: 'salida' | 'escenario', scr: ScreenInfo | null, waite
 /** Abre la pantalla de salida: en la computadora, en otra ventana. Si hay más pantallas conectadas (proyector, teles), pregunta en cuál. */
 async function openOutput(which: 'salida' | 'escenario' = 'salida') {
   if (!isWeb) { router.push(`/presentar/${which}` as Href); return; }
-  const getScreens = (window as unknown as { getScreenDetails?: () => Promise<{ screens: ScreenInfo[]; currentScreen: ScreenInfo }> }).getScreenDetails;
+  // En La Mies para la computadora (Mac y Windows) la app pregunta las pantallas sin pedir permiso al navegador.
+  const desk = (window as unknown as { lamiesDesktop?: { screens: () => Promise<{ current: number; screens: (ScreenInfo & { id: number })[] }> } }).lamiesDesktop;
+  const getScreens = desk
+    ? async () => { const d = await desk.screens(); return { screens: d.screens as ScreenInfo[], currentScreen: (d.screens.find((x) => x.id === d.current) ?? d.screens[0]) as ScreenInfo }; }
+    : (window as unknown as { getScreenDetails?: () => Promise<{ screens: ScreenInfo[]; currentScreen: ScreenInfo }> }).getScreenDetails;
   if (!getScreens) {
     // Safari y Firefox no dejan elegir la pantalla: se abre la ventana y se lleva a mano.
     openWindow(which, null, false);
@@ -225,6 +234,10 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const [planOpen, setPlanOpen] = useState(false);
   const [planBusy, setPlanBusy] = useState(false);
   const [refreshing, setRefreshing] = useState<string | null>(null);
+  // Búsqueda rápida de versículos (como en ProPresenter): se escriben una o varias citas y salen al aire sin tocar la lista.
+  const [quickQ, setQuickQ] = useState('');
+  const [quickPer, setQuickPer] = useState(1);
+  const quickInput = useRef<React.ComponentRef<typeof TextInput>>(null);
   // Lo último de la lista y del nombre, para los cambios que terminan más tarde (subir un archivo, traer los anuncios):
   // así no pisan lo que se cambió mientras tanto.
   const itemsRef = useRef<PresentItem[]>([]);
@@ -310,9 +323,28 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   };
 
   // Los pasajes en una versión que se baja de a un libro (King James) se arman de nuevo cuando el libro llega.
-  const bibleReady = useBibleReady((items ?? []).flatMap((i) => { const r = i.type === 'passage' ? parsePassage(i.ref) : null; return r && i.type === 'passage' ? [[i.version, r.book] as [string, number]] : []; }));
+  const bibleReady = useBibleReady([
+    ...(items ?? []).flatMap((i) => { const r = i.type === 'passage' ? parsePassage(i.ref) : null; return r && i.type === 'passage' ? [[i.version, r.book] as [string, number]] : []; }),
+    ...quickQ.split(/[;\n]+/).flatMap((x) => { const r = parsePassage(x.trim()); return r ? [[versionOf(undefined).id, r.book] as [string, number]] : []; }),
+  ]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const slides = useMemo(() => new Map((items ?? []).map((i) => [i.id, itemSlides(i, versionOf(i.type === 'passage' ? i.version : undefined))])), [items, bibleReady]);
+  const quick = useMemo(() => {
+    const parts = quickQ.split(/[;\n]+/).map((x) => x.trim()).filter(Boolean);
+    const version = versionOf(undefined).id;
+    const ok: PresentItem[] = []; const bad: string[] = [];
+    parts.forEach((ref, k) => {
+      if (!parsePassage(ref)) { bad.push(ref); return; }
+      ok.push({ ...(newItem('passage') as Extract<PresentItem, { type: 'passage' }>), id: `quick-${k}`, ref, version, perSlide: quickPer });
+    });
+    return { items: ok, bad, slides: ok.flatMap((i) => itemSlides(i, versionOf(i.type === 'passage' ? i.version : undefined))) };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quickQ, quickPer, bibleReady]);
+  const slides = useMemo(() => {
+    const m = new Map((items ?? []).map((i) => [i.id, itemSlides(i, versionOf(i.type === 'passage' ? i.version : undefined))]));
+    m.set(QUICK, quick.slides);
+    return m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, bibleReady, quick]);
 
   // --- Hablar con la pantalla y con el control remoto ---
   const link = useRef<PresentLink | null>(null);
@@ -372,11 +404,11 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       out = url && s.kind === 'text' ? { ...s, bg: url, dim: it?.dim ?? 0.5 } : s;
     }
     setLiveAt({ id, slide: index });
-    setSel(id);
+    if (id !== QUICK) setSel(id);
     setPaused(false);
     // Para la vista de escenario: qué parte es y qué diapositiva sigue.
     const list = itemsRef.current;
-    const stage = stageOf(
+    const stage = id === QUICK ? null : stageOf(
       list.map((i) => ({ title: itemTitle(i), slides: slidesRef.current.get(i.id) ?? [], loop: !!autoOf(i)?.loop })),
       { item: list.findIndex((i) => i.id === id), slide: index },
     );
@@ -389,6 +421,13 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     const list = items ?? [];
     const counts = list.map((i) => slides.get(i.id)?.length ?? 0);
     const cur = liveAtRef.current;
+    // Si lo que está al aire es la búsqueda rápida, se pasa dentro de esos versículos.
+    if (cur?.id === QUICK) {
+      const n = slides.get(QUICK)?.length ?? 0;
+      const to = cur.slide + dir;
+      if (to >= 0 && to < n) show(QUICK, to);
+      return;
+    }
     const at = cur ? list.findIndex((i) => i.id === cur.id) : -1;
     let next = step(counts, at >= 0 && cur ? { item: at, slide: cur.slide } : null, dir);
     // Si todavía no hay nada en pantalla, arranca por la parte elegida.
@@ -422,6 +461,8 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
+      // "/" o "V": escribir un versículo para mostrarlo ya.
+      if (k === '/' || k === 'v') { e.preventDefault(); quickInput.current?.focus(); return; }
       const c: RemoteCommand | null =
         k === 'arrowright' || k === 'arrowdown' || k === ' ' || k === 'pagedown' ? 'next'
         : k === 'arrowleft' || k === 'arrowup' || k === 'pageup' ? 'prev'
@@ -541,6 +582,18 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     change(list);
   };
 
+  /** Suma a la lista los pasajes de la búsqueda rápida (después de la parte elegida). */
+  const addQuick = () => {
+    if (!quick.items.length) return;
+    const fresh = quick.items.map((i) => ({ ...i, id: newId() }));
+    const list = [...itemsRef.current];
+    const at = list.findIndex((i) => i.id === sel);
+    list.splice(at >= 0 ? at + 1 : list.length, 0, ...fresh);
+    change(list);
+    setSel(fresh[0].id);
+    setQuickQ('');
+  };
+
   if (missing) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -554,6 +607,18 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
 
   const selected = items.find((i) => i.id === sel) ?? null;
   const previewW = wide ? 320 : Math.min(width - 32, 520);
+
+  // ---------- Lo que sigue ----------
+  const nextPos = (() => {
+    const cur = liveAt;
+    if (cur?.id === QUICK) { const n = slides.get(QUICK)?.length ?? 0; return cur.slide + 1 < n ? { id: QUICK, slide: cur.slide + 1 } : null; }
+    const counts = items.map((i) => slides.get(i.id)?.length ?? 0);
+    const at = cur ? items.findIndex((i) => i.id === cur.id) : -1;
+    const n = step(counts, at >= 0 && cur ? { item: at, slide: cur.slide } : null, 1);
+    return n ? { id: items[n.item].id, slide: n.slide } : null;
+  })();
+  const nextSlide = nextPos ? slides.get(nextPos.id)?.[nextPos.slide] : undefined;
+  const nextItem = nextPos && nextPos.id !== QUICK ? items.find((i) => i.id === nextPos.id) : undefined;
 
   // ---------- Lo que está en pantalla y los botones grandes ----------
   const livePanel = (
@@ -576,6 +641,14 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         <Button title={tx('Negro')} icon="square" variant={live.mode === 'black' ? 'primary' : 'outline'} onPress={() => toggleMode('black')} style={{ flex: 1 }} />
         <Button title={tx('Logo')} icon="home" variant={live.mode === 'logo' ? 'primary' : 'outline'} onPress={() => toggleMode('logo')} style={{ flex: 1 }} />
       </View>
+      {nextSlide ? (
+        <View style={{ gap: 6 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('SIGUE')}{nextItem && nextItem.id !== liveAt?.id ? ` · ${itemTitle(nextItem)}` : ''}</Text>
+          <Pressable onPress={() => show(nextPos!.id, nextPos!.slide)} accessibilityRole="button" accessibilityLabel={tx('Mostrar lo que sigue')} style={{ alignSelf: 'center', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: colors.border, opacity: 0.9 }}>
+            <Thumb slide={nextSlide} width={Math.round(previewW * 0.62)} bg={nextItem?.bg} dim={nextItem?.dim} />
+          </Pressable>
+        </View>
+      ) : null}
       {auto ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text style={{ flex: 1, fontSize: 13, color: colors.muted }}>
@@ -603,9 +676,73 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       <Button title={tx('Abrir vista de escenario')} icon="eye" variant="outline" onPress={() => openOutput('escenario')} />
       <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
         {isWeb
-          ? tx('Se abre otra ventana: llevala al proyector y poné pantalla completa. Teclado: flechas o espacio para pasar, B para negro, L para el logo. La vista de escenario es para los que cantan: muestra lo que sigue y la hora.')
+          ? tx('Se abre otra ventana: llevala al proyector y poné pantalla completa. Teclado: flechas o espacio para pasar, B para negro, L para el logo, V para buscar un versículo. La vista de escenario es para los que cantan: muestra lo que sigue y la hora.')
           : tx('En este aparato la pantalla ocupa todo: tocá la derecha para pasar y la izquierda para volver. Para manejar desde acá y mostrar en otro aparato, abrí la pantalla de salida en el otro. La vista de escenario es para los que cantan: muestra lo que sigue y la hora.')}
       </Text>
+      {isWeb && wide && !(window as unknown as { lamiesDesktop?: unknown }).lamiesDesktop ? (
+        <Pressable onPress={() => { const mac = /Mac/i.test(navigator.userAgent); window.open(mac ? DESKTOP_MAC : DESKTOP_WIN, '_blank'); }} accessibilityRole="link"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: colors.bgSoft }}>
+          <Feather name="download" size={16} color={colors.green} />
+          <Text style={{ flex: 1, fontSize: 12, color: colors.text, lineHeight: 17 }}>
+            <Text style={{ fontWeight: '800' }}>{tx('Bajá La Mies para la computadora')}</Text>
+            {' '}{tx('(Mac o Windows): manda la salida al proyector sola, sin pedir permisos.')}
+          </Text>
+        </Pressable>
+      ) : null}
+    </Card>
+  );
+
+  // ---------- Búsqueda rápida de versículos ----------
+  const quickOn = liveAt?.id === QUICK && live.mode === 'slide';
+  const quickW = wide ? 190 : Math.floor((Math.min(width, 720) - 32 - 32 - 10) / 2);
+  const quickBar = (
+    <Card style={{ gap: 10, borderWidth: quickOn ? 2 : 0, borderColor: LIVE_RED }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 52, paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.bgSoft }}>
+        <Feather name="book-open" size={20} color={colors.green} />
+        <TextInput ref={quickInput} value={quickQ} onChangeText={setQuickQ} autoCorrect={false} autoCapitalize="words"
+          placeholder={tx('Versículo al aire: Juan 3:16-18; Romanos 6:23')} placeholderTextColor="#8B918C" accessibilityLabel={tx('Buscar un versículo para mostrar')}
+          onSubmitEditing={() => { if (quick.slides.length) show(QUICK, 0); }} returnKeyType="go"
+          style={[{ flex: 1, fontSize: 18, fontWeight: '700', color: colors.text }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} />
+        {quickQ ? <Pressable onPress={() => setQuickQ('')} accessibilityLabel={tx('Borrar')} hitSlop={8}><Feather name="x" size={18} color={colors.muted} /></Pressable> : null}
+      </View>
+      {quickQ.trim() ? (
+        <View style={{ gap: 10 }}>
+          {quick.bad.length ? <Text style={{ fontSize: 13, color: colors.red }}>{tx('No encontré: {x}. Escribilo así: Juan 3:16-18', { x: quick.bad.join(', ') })}</Text> : null}
+          {quick.slides.length ? (
+            <>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                <Button small title={quickOn ? tx('Al aire') : tx('Mostrar ya (Enter)')} icon="play" onPress={() => show(QUICK, 0)} />
+                <Button small title={tx('Agregar a la lista')} icon="plus" variant="outline" onPress={addQuick} />
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
+                  <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Versículos por diapositiva')}</Text>
+                  {[1, 2, 3].map((n) => (
+                    <Pressable key={n} onPress={() => setQuickPer(n)} style={{ width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: quickPer === n ? colors.green : colors.bgSoft }}>
+                      <Text style={{ fontWeight: '800', color: quickPer === n ? '#fff' : colors.text }}>{n}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                {quick.slides.map((sl, i) => {
+                  const on = quickOn && liveAt?.slide === i;
+                  return (
+                    <Pressable key={i} onPress={() => show(QUICK, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })} style={{ gap: 4 }}>
+                      <View style={{ borderRadius: 8, overflow: 'hidden', borderWidth: 3, borderColor: on ? LIVE_RED : colors.border }}>
+                        <Thumb slide={sl} width={quickW} />
+                      </View>
+                      <Text style={{ fontSize: 11, fontWeight: '700', color: on ? LIVE_RED : colors.muted, width: quickW }} numberOfLines={1}>
+                        {i + 1}{sl.kind === 'text' && sl.footer ? ` · ${sl.footer}` : ''}{on ? tx(' · EN PANTALLA') : ''}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </>
+          ) : null}
+        </View>
+      ) : (
+        <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Para mostrar un versículo en el momento, sin tocar la lista. Varios: separalos con punto y coma. Tecla rápida: V.')}</Text>
+      )}
     </Card>
   );
 
@@ -773,6 +910,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         <View style={{ flex: 1, flexDirection: 'row', gap: 14, paddingHorizontal: 14, paddingBottom: 14 }}>
           <ScrollView style={{ width: 300, flexGrow: 0 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">
+            {quickBar}
             {detail ?? <Empty icon="monitor" title={tx('Elegí una parte de la lista')} text={tx('A la izquierda está la lista del culto. Agregá una canción o un pasaje para empezar.')} />}
           </ScrollView>
           <ScrollView style={{ width: 360, flexGrow: 0 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">{livePanel}</ScrollView>
@@ -780,6 +918,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       ) : (
         <ScrollView contentContainerStyle={{ padding: 16, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
           {livePanel}
+          {quickBar}
           {playlist}
           {detail}
         </ScrollView>
