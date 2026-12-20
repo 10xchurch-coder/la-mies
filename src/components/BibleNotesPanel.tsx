@@ -12,6 +12,10 @@ import { DEFAULT_PAPER, HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, PAPER_COLORS, P
 import { ColorWheel } from '@/components/ColorWheel';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { router } from 'expo-router';
+import { useAuth } from '@/store/auth';
+import { useFeatures } from '@/lib/useFeatures';
+import { canPreach } from '@/lib/bosquejos';
 
 type Look = { bg: string; text: string; muted: string; accent: string; line: string; dark: boolean };
 type Mode = 'mano' | 'teclado';
@@ -70,6 +74,14 @@ function ToolIcon({ tool, color, ink, size = 44 }: { tool: Tool; color: string; 
 
 export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: { book: number; chapter: number; title: string; look: Look; left?: boolean; onClose: () => void }) {
   const [page, setPage] = useState<BiblePage | null>(null);
+  const { perms } = useAuth();
+  const { on: featureOn } = useFeatures();
+  // Del estudio a la biblioteca: lo escrito con el teclado pasa a un bosquejo nuevo (con el pasaje ya puesto).
+  const toOutline = canPreach(perms) && featureOn('bosquejos') ? () => {
+    const text = (page?.body ?? '').trim();
+    if (!text) { Alert.alert(tx('No hay texto para pasar'), tx('Para pasar tus notas a un bosquejo, escribilas con el teclado (lo escrito a mano no se puede pasar).')); return; }
+    router.push({ pathname: '/bosquejos/[id]', params: { id: 'nuevo', pasaje: title, texto: text } });
+  } : null;
   const [error, setError] = useState('');
   const [state, setState] = useState<'' | 'guardando' | 'guardado' | 'error'>('');
   const [mode, setMode] = useState<Mode>('mano');
@@ -256,6 +268,7 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
         {mode === 'mano' ? iconBtn('corner-up-right', tx('Rehacer'), redo, !future.current.length) : null}
         {iconBtn(mode === 'mano' ? 'type' : 'pen-tool', mode === 'mano' ? tx('Escribir con teclado') : tx('Escribir a mano'), () => { flush(); setMode(mode === 'mano' ? 'teclado' : 'mano'); setTray(false); })}
         {iconBtn('sliders', tx('La hoja: líneas, espacio y color'), () => setPaperOpen(true))}
+        {toOutline ? iconBtn('folder-plus', tx('Pasar a mis bosquejos'), () => { flush(); toOutline(); }) : null}
         {iconBtn('x', tx('Cerrar las notas'), () => { flush(); onClose(); })}
       </View>
 

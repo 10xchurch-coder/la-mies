@@ -44,6 +44,7 @@ import { FAV, layout, moved, resetMenu, setMenu, useMenu } from '@/lib/menuPref'
 import { colors, themed, toneOf, type Tone } from '@/theme';
 import type { Announcement, Ministry, Sermon, UpcomingItem } from '@/types';
 import { tx } from '@/lib/i18n';
+import { canPreach } from '@/lib/bosquejos';
 
 type IconName = React.ComponentProps<typeof Feather>['name'];
 
@@ -195,6 +196,7 @@ export default function Iglesia() {
         { icon: 'video', label: tx('En vivo'), to: '/vivo' as Href, show: true },
         { icon: 'truck', label: tx('Colectivo'), to: '/colectivo' as Href, show: hasRole(profile, 'captain') || can('personas.asistencia') || bus.routes > 0 },
         { icon: 'monitor', label: tx('Modo presentación'), to: '/presentar' as Href, show: canPresent(perms, profile) },
+        { icon: 'folder', label: tx('Mis bosquejos'), to: '/bosquejos' as Href, show: canPreach(perms) },
         { icon: 'list', label: tx('Orden del culto'), to: '/culto' as Href, show: true },
       ],
     },

@@ -9,7 +9,7 @@ export type FeatureKey =
   | 'discipulado' | 'decisiones' | 'bienvenida' | 'tarjeta_visita' | 'clase_miembros'
   | 'asistencia' | 'asistencia_chips' | 'ausencias' | 'fidelidad'
   | 'culto' | 'preguntas' | 'ninos' | 'clases' | 'grupos' | 'clase_lecciones' | 'clase_versiculos' | 'ministerios'
-  | 'predicas' | 'predica_notas' | 'vivo' | 'presentar'
+  | 'predicas' | 'predica_notas' | 'bosquejos' | 'vivo' | 'presentar'
   | 'devocional' | 'devocional_al_abrir' | 'biblia' | 'biblia_buscar' | 'biblia_referencias' | 'biblia_originales' | 'biblia_audio' | 'biblia_imagen' | 'biblia_marcas' | 'biblia_comentarios' | 'biblia_ayudas' | 'biblia_estudio'
   | 'plan_lectura' | 'crecimiento' | 'biblioteca' | 'chicos'
   | 'chat' | 'oracion' | 'oracion_respondidas' | 'oracion_hoja' | 'oracion_urgente' | 'eventos' | 'evento_plan' | 'evento_puerta' | 'evento_credenciales' | 'evento_contador'
@@ -140,6 +140,10 @@ export const FEATURES: Feature[] = [
     get hint() { return tx('Cada hermano completa y guarda sus notas de cada mensaje.'); },
     get hides() { return tx('El botón "Mis notas de prédicas" y las notas dentro de cada mensaje.'); },
     routes: ['/predica/mis-notas'] },
+  { key: 'bosquejos', get label() { return tx('Biblioteca de bosquejos'); }, group: 'Reuniones y enseñanza',
+    get hint() { return tx('Cada predicador guarda sus bosquejos (escritos en la app o subidos en Word o PDF), ordenados por tema, libro y serie, con un buscador.'); },
+    get hides() { return tx('"Mis bosquejos" en la pestaña Iglesia y en la Biblia.'); },
+    routes: ['/bosquejos'] },
   { key: 'vivo', get label() { return tx('Culto en vivo'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('La transmisión del culto, con comentarios y notas.'); },
     get hides() { return tx('"En vivo", el cartel rojo del inicio y el aviso de que empezó.'); },

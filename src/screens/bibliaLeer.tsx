@@ -32,11 +32,13 @@ import { ColorWheel } from '@/components/ColorWheel';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { BibleNotesPanel } from '@/components/BibleNotesPanel';
 import { BibleCommentaryPanel, BibleCommentarySheet } from '@/components/BibleCommentarySheet';
+import { canPreach } from '@/lib/bosquejos';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
 import { WEB_URL, shareText } from '@/lib/share';
 import { loadNarrated, narratedUrl, playNarration, stopNarration } from '@/lib/bibleAudio';
 import { useFeatures } from '@/lib/useFeatures';
+import { useAuth } from '@/store/auth';
 import { colors, getThemeMode } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -76,6 +78,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [marks, setMarksState] = useState<Record<number, BibleMark>>({});
   // Las ayudas de estudio que la iglesia dejó prendidas (referencias, palabras originales, notas, imagen, audio).
   const { on: fOn } = useFeatures();
+  const { perms } = useAuth();
   const [refsOpen, setRefsOpen] = useState(false);
   // La Biblia de estudio La Mies, por colores: los versículos de cada tema van pintados con su color.
   const studyAllowed = useStudyBible();
@@ -917,6 +920,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {fOn('biblia_marcas') ? toolTile('bookmark', tx('Mis notas y resaltados'), tx('Todo lo que marcaste y escribiste.'), () => router.push('/biblia/marcas')) : null}
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}
+              {fOn('bosquejos') && canPreach(perms) ? toolTile('folder', tx('Mis bosquejos'), tx('Tu biblioteca de prédicas: por tema, por libro y con buscador.'), () => router.push('/bosquejos' as never)) : null}
               {studyAllowed ? toolTile('droplet', tx('Biblia de estudio La Mies'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
               {studyAllowed ? toolTile(studyShow ? 'eye-off' : 'eye', studyShow ? tx('Leer sin colores') : tx('Mostrar los colores'), studyShow ? tx('Apaga los colores de la Biblia de estudio. Los volvés a prender acá mismo.') : tx('Prende otra vez los colores de la Biblia de estudio.'), () => setStudyShow(!studyShow)) : null}
               {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones, comentario o notas.'), () => setViewOpen(true))}
