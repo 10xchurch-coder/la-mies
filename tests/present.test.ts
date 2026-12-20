@@ -144,3 +144,11 @@ test('presentación: fondo de las letras y pasajes', async () => {
   const bad = cleanLive({ v: 1, mode: 'slide', stamp: 's', at: 1, slide: { kind: 'text', text: 'a', label: null, footer: null, bg: 'http://x/y.jpg' } });
   assert.equal(bad?.slide && bad.slide.kind === 'text' ? bad.slide.bg : 'x', undefined);
 });
+
+test('parsePassage: alcanza con el principio del nombre del libro', () => {
+  assert.equal(parsePassage('jua 3:16')?.book, 42);
+  assert.equal(parsePassage('rom 6:23')?.book, 44);
+  assert.equal(parsePassage('1 cor 13:4-7')?.from, 4);
+  assert.equal(parsePassage('juan3:16')?.chapter, 3);
+  assert.equal(parsePassage('ju 3:16'), null); // Juan, Judas, Jueces: no se adivina
+});

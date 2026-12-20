@@ -1,5 +1,6 @@
 // Modo presentación: anuncios y eventos de la app convertidos en diapositivas, y el orden del culto convertido en lista.
 // Solo lógica: sin pantalla ni base, para poder probarse sola.
+import { bookName } from './bible';
 import { MAX_CARDS, newItem, parsePassage, type NoticeCard, type PresentItem } from './present';
 import { findRefs, refLabel } from './sermonOutline';
 import { typeInfo as planType, type PlanItem } from './servicePlan';
@@ -125,7 +126,9 @@ export function planToItems(entries: PlanItem[], songs: SongLike[]): PresentItem
       out.push(s ? { ...it, title: s.title, songId: s.id, lyrics: s.lyrics } as PresentItem : { ...it, title } as PresentItem);
     } else if (e.type === 'reading') {
       const raw = (e.ref ?? '').trim();
-      const direct = raw && parsePassage(raw) ? raw : '';
+      // Si se entiende, se guarda con el nombre entero del libro ("Jn 3:16-18" -> "Juan 3:16-18").
+      const pp = raw ? parsePassage(raw) : null;
+      const direct = pp ? `${bookName(pp.book)} ${pp.chapter}${pp.to == null ? '' : `:${pp.from}${pp.to !== pp.from ? `-${pp.to}` : ''}`}` : '';
       const loose = !direct && raw ? findRefs(raw).refs[0] : undefined;
       const ref = direct || (loose ? refLabel(loose).replace('–', '-').replace('…', '') : '');
       if (ref) out.push({ ...newItem('passage'), title, ref } as PresentItem);

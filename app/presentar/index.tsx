@@ -758,7 +758,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
           ) : null}
         </View>
       ) : (
-        <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Para mostrar un versículo en el momento, sin tocar la lista. Varios: separalos con punto y coma. Tecla rápida: V.')}</Text>
+        <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Para mostrar un versículo en el momento, sin tocar la lista. Alcanza con el principio del libro: jua 3:16, rom 6:23, 1 cor 13. Varios: separalos con punto y coma. Tecla rápida: V.')}</Text>
       )}
     </Card>
   );

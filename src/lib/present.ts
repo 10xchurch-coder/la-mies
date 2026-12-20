@@ -1,5 +1,6 @@
 // Modo presentación: la lista del culto, sus diapositivas y lo que se manda a la pantalla.
 // Solo lógica: sin pantalla ni base, para poder probarse sola.
+import { findBookLoose } from './bibleStudy';
 import { bookName, chapterText, chaptersIn, findBook, type BibleVersion } from './bible';
 import { lyricBlocks } from './songs';
 import { parseOutline, refLabel } from './sermonOutline';
@@ -214,9 +215,11 @@ export type PassageRef = { book: number; chapter: number; from: number; to: numb
  */
 export function parsePassage(text: string): PassageRef | null {
   const t = (text ?? '').replace(/\s+/g, ' ').trim();
-  const m = t.match(/^(.+?)\s+(\d+)(?:\s*[:.,]\s*(\d+)(?:\s*[-–—]\s*(\d+))?)?$/);
+  // El libro puede ir entero o solo el principio: "Juan", "jua", "jn", "1 cor", "apoc", "rom" (si no hay dos libros que empiecen igual).
+  const m = t.match(/^(\d?\s?[^\d\s][^\d]*?)\s*(\d+)(?:\s*[:.,]\s*(\d+)(?:\s*[-–—]\s*(\d+))?)?$/);
   if (!m) return null;
-  const book = findBook(m[1]);
+  let book = findBook(m[1].trim());
+  if (book < 0) book = findBookLoose(m[1].trim());
   if (book < 0) return null;
   const a = Number(m[2]);
   if (m[3] === undefined) {
