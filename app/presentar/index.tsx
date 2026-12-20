@@ -40,6 +40,7 @@ const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/downloa
 const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
 const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 
+const opened: Partial<Record<'salida' | 'escenario', Window | null>> = {}; // las ventanas que abrió este operador
 let toldManual = false; // el aviso de "llevala a mano" se muestra una sola vez por sesión
 type ScreenInfo = { label?: string; isPrimary?: boolean; availLeft: number; availTop: number; availWidth: number; availHeight: number; width: number; height: number };
 
@@ -50,14 +51,19 @@ function openWindow(which: 'salida' | 'escenario', scr: ScreenInfo | null, waite
   const feat = scr
     ? `popup=yes,fullscreen=yes,left=${scr.availLeft},top=${scr.availTop},width=${scr.availWidth},height=${scr.availHeight}`
     : 'popup=yes,width=1280,height=720';
-  const w = window.open(`${base}/presentar/${which}`, `lamies-${which}`, feat);
+  // Si ya había una ventana abierta (por ejemplo en la pantalla equivocada, o en pantalla completa), se cierra y se abre otra:
+  // el navegador y la app de la computadora no mueven una ventana que ya está en pantalla completa, y con el mismo nombre
+  // reusan la vieja sin ponerla en la pantalla nueva.
+  const prev = opened[which];
+  if (prev && !prev.closed) { try { prev.close(); } catch { /* ya no está */ } }
+  const w = window.open(`${base}/presentar/${which}`, `lamies-${which}-${Date.now().toString(36)}`, feat);
+  opened[which] = w;
   if (!w) {
     // Si recién se pidió el permiso de pantallas, el navegador pide tocar otra vez.
     if (waited) Alert.alert(tx('Tocá el botón otra vez'), tx('Ya tenemos permiso para ver tus pantallas. Tocá de nuevo y la ventana se abre en la pantalla que elijas.'));
     else Alert.alert(tx('El navegador no dejó abrir la ventana'), tx('Permití las ventanas emergentes para esta página y probá de nuevo.'));
     return;
   }
-  // Si la ventana ya estaba abierta, la mueve a la pantalla elegida.
   if (scr) { try { w.moveTo(scr.availLeft, scr.availTop); w.resizeTo(scr.availWidth, scr.availHeight); w.focus(); } catch { /* el navegador no deja */ } }
 }
 

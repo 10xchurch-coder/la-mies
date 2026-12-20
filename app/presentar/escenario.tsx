@@ -48,6 +48,13 @@ export default function Escenario() {
   const [full, setFull] = useState(false);
   const churchId = church?.id;
 
+  // Si el operador la mandó a otra pantalla (se abre ocupándola toda), probamos pantalla completa sola (igual que la salida).
+  useEffect(() => {
+    if (!isWeb || !window.opener || document.fullscreenElement) return;
+    if (window.outerWidth < window.screen.availWidth - 40) return;
+    try { document.documentElement.requestFullscreen?.().catch(() => undefined); } catch { /* el navegador no deja */ }
+  }, []);
+
   useEffect(() => {
     if (!churchId || !allowed) return;
     const take = (s: LiveState, sameClock: boolean) => {
