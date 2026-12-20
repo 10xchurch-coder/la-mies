@@ -28,14 +28,14 @@ export function StageMini({ live, width }: { live: LiveState; width: number; log
     <View style={{ width, height: h, backgroundColor: '#000', padding: pad, gap: pad * 0.5 }} accessibilityLabel={tx('Vista de escenario')}>
       <Text style={{ color: '#fff', fontSize: clock, lineHeight: clock * 1.2, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{`${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`}</Text>
       <View style={next ? { height: nowH, flexShrink: 0, gap: 1 } : { flex: 1, gap: 1 }}>
-        <Text style={{ color: SOFT, fontSize: small, fontWeight: '800' }} numberOfLines={1}>{mode ?? tx('AHORA')}</Text>
+        <Text style={{ color: SOFT, fontSize: small, fontWeight: '800' }} numberOfLines={1}>{mode ?? (stage?.item ? `${tx('AHORA')} · ${stage.item}${stage.total > 1 ? tx(' · {n} de {total}', { n: stage.n, total: stage.total }) : ''}` : tx('AHORA'))}</Text>
         <View style={{ flex: 1, justifyContent: 'center', overflow: 'hidden' }}>
           {nowText ? <Text style={{ color: '#fff', fontSize: nowSize, lineHeight: nowSize * 1.25, fontWeight: '800' }}>{nowText}</Text> : null}
         </View>
       </View>
       {next ? (
         <View style={{ flex: 1, gap: 1, borderTopWidth: 1, borderTopColor: '#2B332E', paddingTop: 2 }}>
-          <Text style={{ color: YELLOW, fontSize: small, fontWeight: '800' }} numberOfLines={1}>{tx('SIGUE')}</Text>
+          <Text style={{ color: YELLOW, fontSize: small, fontWeight: '800' }} numberOfLines={1}>{stage?.nextLabel ? tx('SIGUE · {replace}', { replace: stage.nextLabel.replace(/^Sigue:\s*/i, '') }) : tx('SIGUE')}</Text>
           <Text style={{ color: YELLOW, fontSize: nextSize, lineHeight: nextSize * 1.25, fontWeight: '700' }}>{next}</Text>
         </View>
       ) : null}
