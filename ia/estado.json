@@ -523,15 +523,15 @@
   {
    "id": "msgbatch_01KWs9b8QEcLnw5hGRTHjLgV",
    "trabajo": "intro",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 66,
    "costo_est": 1.61,
    "enviado": "2026-12-20 06:19"
   }
  ],
- "gastado_usd": 649.82,
- "tokens_in": 54325744,
- "tokens_out": 54117325,
+ "gastado_usd": 651.74,
+ "tokens_in": 54626619,
+ "tokens_out": 54248409,
  "errores": 649,
  "fallas": {
   "easton-259__T": 2,
