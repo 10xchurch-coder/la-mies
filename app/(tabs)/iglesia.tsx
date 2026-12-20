@@ -201,6 +201,7 @@ export default function Iglesia() {
         { icon: 'monitor', label: tx('Modo presentación'), to: '/presentar' as Href, show: canPresent(perms, profile) },
         { icon: 'folder', label: tx('Mis bosquejos'), to: '/bosquejos' as Href, show: canPreach(perms) },
         { icon: 'list', label: tx('Orden del culto'), to: '/culto' as Href, show: true },
+        { icon: 'users', label: tx('Turnos de servicio'), to: '/servir' as Href, show: true },
       ],
     },
     {

@@ -231,6 +231,8 @@ export default function MinisterioDetalle() {
       {tab === 'duties' ? (
         <Screen>
           {isLeader ? <Button title={tx('Agregar turno')} icon="plus" onPress={() => router.push({ pathname: '/ministerio/turno', params: { ministry: id } })} /> : null}
+          {isLeader ? <Button title={tx('Armar el mes (reparte solo)')} icon="shuffle" variant="outline" onPress={() => router.push({ pathname: '/ministerio/planificar', params: { ministry: id } })} /> : null}
+          <Button title={tx('Ver los turnos de toda la iglesia')} icon="calendar" variant="ghost" onPress={() => router.push('/servir' as never)} />
           {Object.keys(dutiesByDate).length ? Object.entries(dutiesByDate).map(([d, list]) => (
             <Card key={d} style={{ padding: 0 }}>
               <Text style={{ padding: 12, paddingBottom: 4, fontSize: 13, fontWeight: '800', color: colors.muted }}>{fmtDateShort(d).toUpperCase()}</Text>

@@ -131,7 +131,7 @@ export const FEATURES: Feature[] = [
   { key: 'ministerios', get label() { return tx('Ministerios y turnos'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('Los grupos de servicio de la iglesia, con su chat y sus turnos.'); },
     get hides() { return tx('"Ministerios", los turnos y el aviso de "mañana servís".'); },
-    routes: ['/ministerios', '/ministerio'] },
+    routes: ['/ministerios', '/ministerio', '/servir'] },
   { key: 'predicas', get label() { return tx('Prédicas'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('Los mensajes de cada semana con su video y su audio.'); },
     get hides() { return tx('"Prédicas" y el cartel de "mañana en la iglesia".'); },
