@@ -36,7 +36,7 @@ const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
 const QUICK = 'quick'; // la búsqueda rápida de versículos (no es parte de la lista)
 const LIVE_RED = '#D93025';
 // La Mies para la computadora (carpeta desktop/, se arma con el workflow "Escritorio").
-const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.0/';
+const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.1/';
 const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
 const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 

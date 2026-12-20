@@ -1,7 +1,7 @@
 {
   "name": "la-mies-escritorio",
   "productName": "La Mies",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "La Mies para la computadora: la app de la iglesia en su propia ventana, con el modo presentación en el proyector.",
   "author": "Iglesia Bautista Victoria",
   "private": true,
@@ -31,7 +31,7 @@
     "mac": {
       "category": "public.app-category.productivity",
       "icon": "build/icon.png",
-      "identity": "-",
+      "identity": null,
       "artifactName": "La-Mies-Mac.${ext}"
     },
     "dmg": {
@@ -45,6 +45,7 @@
       "oneClick": true,
       "perMachine": false,
       "shortcutName": "La Mies"
-    }
+    },
+    "afterPack": "adhoc.js"
   }
 }
