@@ -1,6 +1,7 @@
 // Fotos y archivos: elegir, achicar, subir a Supabase Storage y mostrar con links firmados.
 // Cada archivo vive en una carpeta con el id de la iglesia; la base solo deja leer
 // los de la propia iglesia (ver 0004_church.sql).
+import { isYouTube, ytEmbedUrl } from './youtube';
 import { LOCAL_PREFIX, LOCAL_URL_PREFIX, isLocalMedia, localMediaUrl, removeLocalMedia, saveLocalMedia } from './localMedia';
 import { Alert, Image as RNImage, Platform } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
@@ -317,7 +318,7 @@ export async function pickMissionaryPhotos(churchId: string, max: number): Promi
 /** Borra archivos de misioneros que ya no se usan. Si falla no pasa nada: solo quedan huérfanos. */
 export async function removeMissionaryFiles(paths: (string | null | undefined)[]): Promise<void> {
   for (const p of paths) if (isLocalMedia(p)) removeLocalMedia(p!);
-  const list = paths.filter((p): p is string => !!p && !isLocalMedia(p));
+  const list = paths.filter((p): p is string => !!p && !isLocalMedia(p) && !isYouTube(p));
   if (!list.length) return;
   await supabase.storage.from('missionaries').remove(list).catch(() => undefined);
 }
@@ -376,6 +377,7 @@ const presentUrls = new Map<string, { url: string; until: number }>();
 export async function presentUrl(path: string | null | undefined): Promise<string | null> {
   if (!path) return null;
   // Un video grande guardado en esta computadora: cada ventana lo abre desde acá (ver localMedia.ts).
+  if (isYouTube(path)) return ytEmbedUrl(path);
   if (isLocalMedia(path)) return (await localMediaUrl(path)) ? `${LOCAL_URL_PREFIX}${path.slice(LOCAL_PREFIX.length)}` : null;
   const hit = presentUrls.get(path);
   if (hit && hit.until > Date.now()) return hit.url;

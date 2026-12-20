@@ -2,13 +2,14 @@
 // Para iglesias que no tienen otro programa: letras del Cancionero, pasajes de la Biblia, fotos, videos,
 // cuenta regresiva y música. Se usa desde la computadora y también desde una tablet.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Alert, Image, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Header } from '@/components/Screen';
 import { PresentSlide } from '@/components/PresentSlide';
 import { StageMini } from '@/components/StageMini';
+import { isYouTube, parseYouTube, ytPath, ytThumb } from '@/lib/youtube';
 import { BgField } from '@/components/PresentBgPicker';
 import { bgUrl } from '@/lib/presentBg';
 import { useChurchLogo } from '@/components/BrandFooter';
@@ -400,7 +401,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       const url = await presentUrl(s.media.path).catch(() => null);
       if (mine !== req.current) return;
       if (!url) { Alert.alert(tx('No se pudo abrir el archivo'), tx('Revisá la conexión y probá de nuevo.')); return; }
-      out = s.kind === 'image' ? { kind: 'image', url } : { kind: 'video', url, playing: true, startedAt: Date.now() };
+      out = s.kind === 'image' ? { kind: 'image', url } : { kind: 'video', url, playing: true, startedAt: Date.now(), gain: videoGainRef.current };
     } else if (s.kind === 'countdown') {
       out = { kind: 'countdown', endsAt: Date.now() + s.minutes * 60000, message: s.message };
     } else {
@@ -534,10 +535,11 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     setSound({ ...sound, playing: !sound.playing });
   };
 
-  const setVideo = (part: { playing?: boolean; restart?: boolean }) => {
+  const setVideo = (part: { playing?: boolean; restart?: boolean; gain?: number }) => {
     const s = live.slide;
     if (live.mode !== 'slide' || !s || s.kind !== 'video') return;
-    push({ ...live, slide: { ...s, playing: part.playing ?? true, startedAt: part.restart ? Date.now() : s.startedAt }, stamp: newId(), at: Date.now() });
+    if (part.gain !== undefined) { videoGainRef.current = part.gain; setVideoGain(part.gain); try { localStorage.setItem('lamies-video-gain', String(part.gain)); } catch { /* */ } }
+    push({ ...live, slide: { ...s, playing: part.playing ?? s.playing, startedAt: part.restart ? Date.now() : s.startedAt, gain: part.gain ?? s.gain }, stamp: newId(), at: Date.now() });
   };
 
   // --- Cambios en la lista ---
@@ -601,6 +603,9 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     change(list);
   };
   const [dragId, setDragId] = useState<string | null>(null);
+  // Volumen de los videos (se recuerda en esta computadora). Más de 100% amplifica el sonido del video.
+  const [videoGain, setVideoGain] = useState<number>(() => { try { const v = Number(localStorage.getItem('lamies-video-gain')); return v >= 1 && v <= 4 ? v : 1; } catch { return 1; } });
+  const videoGainRef = useRef(videoGain);
   const [dropAt, setDropAt] = useState<number | null>(null);
 
   /** Suma a la lista los pasajes de la búsqueda rápida (después de la parte elegida). */
@@ -690,6 +695,18 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Button small title={live.slide.playing ? tx('Pausar video') : tx('Seguir video')} icon={live.slide.playing ? 'pause' : 'play'} variant="outline" onPress={() => setVideo({ playing: !(live.slide as { playing: boolean }).playing })} style={{ flex: 1 }} />
           <Button small title={tx('Desde el principio')} icon="rotate-ccw" variant="outline" onPress={() => setVideo({ playing: true, restart: true })} style={{ flex: 1 }} />
+        </View>
+      ) : null}
+      {live.mode === 'slide' && live.slide?.kind === 'video' && !live.slide.url.includes('youtube') ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          <Feather name="volume-2" size={16} color={colors.muted} />
+          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted }}>{tx('Volumen del video')}</Text>
+          {[1, 1.5, 2, 3].map((g) => (
+            <Pressable key={g} onPress={() => setVideo({ gain: g })} accessibilityRole="button" accessibilityState={{ selected: videoGain === g }}
+              style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: videoGain === g ? colors.green : colors.bgSoft }}>
+              <Text style={{ fontSize: 13, fontWeight: '800', color: videoGain === g ? '#fff' : colors.text }}>{`${Math.round(g * 100)}%`}</Text>
+            </Pressable>
+          ))}
         </View>
       ) : null}
       {sound ? (
@@ -822,7 +839,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
           },
           onDrop: (e: { preventDefault: () => void }) => { e.preventDefault(); if (dragId && dropAt !== null) moveTo(dragId, dropAt); setDragId(null); setDropAt(null); },
           onDragEnd: () => { setDragId(null); setDropAt(null); },
-          style: { borderTop: line(i), borderBottom: i === items.length - 1 ? line(i + 1) : '3px solid transparent', cursor: 'grab', opacity: dragId === it.id ? 0.5 : 1, margin: '-3px 0' },
+          style: { display: 'flex', flexDirection: 'column', alignSelf: 'stretch', borderTop: line(i), borderBottom: i === items.length - 1 ? line(i + 1) : '3px solid transparent', cursor: 'grab', opacity: dragId === it.id ? 0.5 : 1, margin: '-3px 0' },
         }, row);
       })}
       {adding ? (
@@ -1029,6 +1046,7 @@ function Thumb({ slide, width, bg, dim }: { slide: Slide; width: number; bg?: Pr
   const s: LiveSlide =
     slide.kind === 'countdown' ? { kind: 'text', text: clock(slide.minutes * 60), label: null, footer: slide.message || null }
     : slide.kind === 'image' ? (url ? { kind: 'image', url } : { kind: 'text', text: tx('Foto'), label: null, footer: slide.media.name })
+    : slide.kind === 'video' && isYouTube(slide.media.path) ? { kind: 'image', url: ytThumb(slide.media.path.split(':')[1]) }
     : slide.kind === 'video' ? { kind: 'text', text: tx('Video'), label: null, footer: slide.media.name }
     : bgU && slide.kind === 'text' ? { ...slide, bg: bgU, dim: dim ?? 0.5 } : slide;
   return <PresentSlide live={{ v: 1, mode: 'slide', slide: s, stamp: 'mini', at: 0 }} width={width} height={Math.round((width * 9) / 16)} />;
@@ -1070,6 +1088,14 @@ function Chips<T extends string | number>({ options, value, onChange }: { option
 /** Subir, cambiar o quitar un archivo (foto, video o audio). */
 function MediaField({ kind, media, churchId, onChange }: { kind: 'image' | 'video' | 'audio'; media: MediaRef | null; churchId: string; onChange: (m: MediaRef | null) => void }) {
   const [busy, setBusy] = useState(false);
+  const [link, setLink] = useState('');
+  const yt = parseYouTube(link);
+  const useLink = () => {
+    if (!yt) { Alert.alert(tx('Ese link no es de YouTube'), tx('Copiá el link del video en YouTube (Compartir → Copiar enlace) y pegalo acá.')); return; }
+    if (media) removePresentFiles([media.path]);
+    onChange({ path: ytPath(yt.id, yt.start), name: tx('Video de YouTube') });
+    setLink('');
+  };
   const word = kind === 'image' ? 'foto' : kind === 'video' ? 'video' : 'audio';
   const pick = async () => {
     setBusy(true);
@@ -1085,6 +1111,18 @@ function MediaField({ kind, media, churchId, onChange }: { kind: 'image' | 'vide
         <Button title={busy ? tx('Subiendo…') : media ? tx('Cambiar {word}', { word }) : tx('Subir {word}', { word })} icon="upload" variant={media ? 'outline' : 'primary'} onPress={pick} loading={busy} style={{ flex: 1 }} />
         {media ? <Button title={tx('Quitar')} variant="danger" onPress={() => { removePresentFiles([media.path]); onChange(null); }} /> : null}
       </View>
+      {kind === 'video' ? (
+        <View style={{ gap: 6, padding: 10, borderRadius: 10, backgroundColor: colors.bgSoft }}>
+          <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>{tx('O un video de YouTube')}</Text>
+          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+            <TextInput value={link} onChangeText={setLink} onSubmitEditing={useLink} placeholder={tx('Pegá el link: https://youtu.be/…')} placeholderTextColor="#8B918C" autoCapitalize="none" autoCorrect={false}
+              accessibilityLabel={tx('Link de YouTube')} style={{ flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontSize: 14, color: colors.text, backgroundColor: colors.bg }} />
+            <Button small title={tx('Usar')} icon="youtube" onPress={useLink} disabled={!link.trim()} />
+          </View>
+          {yt ? <Image source={{ uri: ytThumb(yt.id) }} style={{ width: 160, height: 90, borderRadius: 6 }} /> : null}
+          <Text style={{ fontSize: 11, color: colors.muted, lineHeight: 16 }}>{tx('Necesita internet. Si el link tiene la hora (t=90), empieza desde ahí. Algunos videos no dejan mostrarse fuera de YouTube; puede haber publicidad.')}</Text>
+        </View>
+      ) : null}
       <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
         {kind === 'video'
           ? tx('Usá videos en MP4. Hasta 50 MB se suben a internet. Uno más grande se guarda solo en esta computadora: se ve en las pantallas abiertas desde esta misma computadora. El video se ve en la computadora; en una tablet o un teléfono todavía no.')

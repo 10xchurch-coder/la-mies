@@ -410,7 +410,7 @@ export type LiveSlide =
   | { kind: 'countdown'; endsAt: number; message: string }
   | { kind: 'image'; url: string }
   /** startedAt cambia cada vez que el video tiene que arrancar de nuevo. */
-  | { kind: 'video'; url: string; playing: boolean; startedAt: number };
+  | { kind: 'video'; url: string; playing: boolean; startedAt: number; /** Volumen: 1 = normal, hasta 4 (los videos bajos se suben con la computadora). */ gain?: number };
 
 /** Las palabras de lo que está en pantalla, para la vista de escenario (un video o una foto se nombran, no tienen texto). */
 export function liveWords(s: LiveSlide | null | undefined): string | null {

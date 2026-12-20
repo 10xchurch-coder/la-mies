@@ -6,6 +6,7 @@ import { Feather } from '@expo/vector-icons';
 import { clock, fitFont, type LiveSlide, type LiveState } from '@/lib/present';
 import { tx } from '@/lib/i18n';
 import { LOCAL_URL_PREFIX, localMediaUrl } from '@/lib/localMedia';
+import { ytFromUrl, ytThumb } from '@/lib/youtube';
 
 type Props = {
   live: LiveState;
@@ -52,6 +53,24 @@ function Countdown({ slide, width, height, offset }: { slide: Extract<LiveSlide,
 }
 
 /** El video en la web. Si el navegador no deja arrancar con sonido, arranca mudo y pide un toque. */
+/** Un video de YouTube en la pantalla de salida. Se maneja desde el operador (pausa, desde el principio) por mensajes al reproductor. */
+function YouTubeFrame({ slide }: { slide: Extract<LiveSlide, { kind: 'video' }> }) {
+  const ref = useRef<HTMLIFrameElement | null>(null);
+  const yt = ytFromUrl(slide.url);
+  const send = (func: string, args: unknown[] = []) => {
+    try { ref.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch { /* todavía no cargó */ }
+  };
+  useEffect(() => { send(slide.playing ? 'playVideo' : 'pauseVideo'); }, [slide.playing]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { send('seekTo', [yt?.start ?? 0, true]); send('playVideo'); }, [slide.startedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const origin = typeof window !== 'undefined' ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+  return React.createElement('iframe', {
+    ref, src: `${slide.url}${origin}`, title: 'YouTube',
+    allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture',
+    onLoad: () => { if (!slide.playing) send('pauseVideo'); },
+    style: { width: '100%', height: '100%', border: 0, backgroundColor: '#000' },
+  });
+}
+
 function WebVideo({ slide }: { slide: Extract<LiveSlide, { kind: 'video' }> }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(false);
@@ -80,14 +99,36 @@ function WebVideo({ slide }: { slide: Extract<LiveSlide, { kind: 'video' }> }) {
       el.play().catch(() => undefined);
     });
   }, [slide.playing, slide.startedAt, src]);
-  const unmute = () => { const el = ref.current; if (el) { el.muted = false; setMuted(false); } };
+  // Más fuerte que el 100% del video: el sonido pasa por un amplificador de la computadora (Web Audio).
+  const amp = useRef<{ ctx: AudioContext; gain: GainNode } | null>(null);
+  const gain = typeof slide.gain === 'number' && Number.isFinite(slide.gain) ? Math.min(4, Math.max(0, slide.gain)) : 1;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !src) return;
+    if (gain <= 1 && !amp.current) { el.volume = gain; return; }
+    try {
+      if (!amp.current) {
+        const Ctx = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
+          ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!Ctx) { el.volume = Math.min(1, gain); return; }
+        const ctx = new Ctx();
+        const node = ctx.createGain();
+        ctx.createMediaElementSource(el).connect(node).connect(ctx.destination);
+        amp.current = { ctx, gain: node };
+      }
+      el.volume = 1;
+      amp.current.gain.gain.value = gain;
+      amp.current.ctx.resume().catch(() => undefined);
+    } catch { el.volume = Math.min(1, gain); }
+  }, [gain, src]);
+  const unmute = () => { const el = ref.current; if (el) { el.muted = false; setMuted(false); } amp.current?.ctx.resume().catch(() => undefined); };
   if (missing) {
     return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30 }}><Text style={{ color: '#fff', fontSize: 22, fontWeight: '700', textAlign: 'center' }}>{tx('Este video está guardado en la computadora del que maneja la presentación. Para verlo acá, abrí esta pantalla en esa misma computadora.')}</Text></View>;
   }
   return (
     <View style={{ width: '100%', height: '100%' }}>
       {React.createElement('video', {
-        ref, src: src ?? undefined, playsInline: true, preload: 'auto',
+        ref, src: src ?? undefined, playsInline: true, preload: 'auto', crossOrigin: 'anonymous',
         style: { width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#000' },
       })}
       {muted ? (
@@ -130,7 +171,21 @@ export function PresentSlide({ live, width, height, output, clockOffset = 0, log
     return <View style={box}><Image source={{ uri: s.url }} style={{ width, height }} resizeMode="contain" /></View>;
   }
   if (s.kind === 'video') {
-    if (!output) return <View style={box}><Note icon="film" text={s.playing ? tx('Video en pantalla') : tx('Video en pausa')} height={height} /></View>;
+    const yt = ytFromUrl(s.url);
+    if (!output) {
+      // En las vistas previas: la foto del video de YouTube (o el aviso de video).
+      if (yt) {
+        return (
+          <View style={box}>
+            <Image source={{ uri: ytThumb(yt.id) }} style={{ width, height }} resizeMode="cover" />
+            <View style={{ position: 'absolute', bottom: height * 0.06, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.7)' }}>
+              <Text style={{ color: '#fff', fontSize: Math.max(9, height * 0.07), fontWeight: '800' }}>{s.playing ? tx('YouTube en pantalla') : tx('YouTube en pausa')}</Text>
+            </View>
+          </View>
+        );
+      }
+      return <View style={box}><Note icon="film" text={s.playing ? tx('Video en pantalla') : tx('Video en pausa')} height={height} /></View>;
+    }
     // En la tablet y el teléfono la app todavía no puede reproducir videos: se avisa claro, sin asustar a la iglesia.
     if (Platform.OS !== 'web') {
       return (
@@ -140,7 +195,7 @@ export function PresentSlide({ live, width, height, output, clockOffset = 0, log
         </View>
       );
     }
-    return <View style={box}><WebVideo key={s.url} slide={s} /></View>;
+    return <View style={box}>{yt ? <YouTubeFrame key={s.url} slide={s} /> : <WebVideo key={s.url} slide={s} />}</View>;
   }
   if (s.kind === 'countdown') {
     return <View style={box}><Countdown slide={s} width={width} height={height} offset={clockOffset} /></View>;
