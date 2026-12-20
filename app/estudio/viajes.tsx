@@ -1,19 +1,21 @@
 // Viajes de la Biblia en el mapa: Abraham, el éxodo, la vida de Jesús y los cuatro viajes de Pablo, parada por parada.
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, Polyline, type Region } from '@/components/map';
-import { RefChip, Fuentes } from '@/components/AyudasUi';
+import { FondoChips, RefChip, Fuentes } from '@/components/AyudasUi';
 import { VIAJES, caminoDe, curva, fitRegion, loadNames, loadViajesPablo, nombre } from '@/lib/ayudas';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { fondoProps, useMapaFondo } from '@/lib/mapaFondo';
 
 type Stop = { name: string; la: number; lo: number; ref: string };
 
 export default function Viajes() {
   const params = useLocalSearchParams<{ viaje?: string }>();
   const { width } = useWindowDimensions();
+  const [fondo, setFondo] = useMapaFondo();
   const wide = width >= 900;
   const [key, setKey] = useState(params.viaje && VIAJES.some((v) => v.key === params.viaje) ? params.viaje : 'abraham');
   const [pablo, setPablo] = useState<Awaited<ReturnType<typeof loadViajesPablo>> | null>(null);
@@ -55,7 +57,7 @@ export default function Viajes() {
   const map = (
     <View style={{ flex: 1, minHeight: 300, borderRadius: wide ? 16 : 0, overflow: 'hidden', backgroundColor: colors.mapBg }}>
       {v.pablo && !pablo ? <ActivityIndicator style={{ marginTop: 40 }} /> : (
-        <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} mapType={Platform.OS === 'ios' ? 'mutedStandard' : 'terrain'}>
+        <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} {...fondoProps(fondo)}>
           {lines.map((l, i) => <Polyline key={`${key}-${i}`} coordinates={l.c} strokeColor={v.color} strokeWidth={4} lineDashPattern={l.barco ? [8, 8] : undefined} />)}
           {pins.map(({ s, n }) => (
             <Marker key={`${key}-${s.la}-${s.lo}-${focus}`} coordinate={{ latitude: s.la, longitude: s.lo }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
@@ -72,6 +74,7 @@ export default function Viajes() {
           ))}
         </MapView>
       )}
+      <FondoChips value={fondo} onChange={setFondo} />
     </View>
   );
 

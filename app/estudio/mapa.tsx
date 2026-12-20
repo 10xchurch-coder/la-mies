@@ -1,16 +1,17 @@
 // Mapa bíblico: los lugares de la Biblia en el mapa. Se puede buscar uno, ver los de un libro, y tocar para leer dónde aparece.
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Modal, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, type Region } from '@/components/map';
-import { RefChip, Fuentes } from '@/components/AyudasUi';
+import { FondoChips, RefChip, Fuentes } from '@/components/AyudasUi';
 import { anio, eventoNombre, fitRegion, loadEventos, loadLugares, loadNames, lugarNombre, type Evento, type Lugar } from '@/lib/ayudas';
 import { bookName } from '@/lib/bible';
 import { fold } from '@/lib/bibleStudy';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { fondoProps, useMapaFondo } from '@/lib/mapaFondo';
 
 const TIPOS: Record<string, () => string> = {
   city: () => tx('Ciudad'), region: () => tx('Región'), landmark: () => tx('Lugar'), mountain: () => tx('Monte'),
@@ -21,6 +22,7 @@ const TIERRA_SANTA: Region = { latitude: 31.6, longitude: 35.3, latitudeDelta: 6
 export default function MapaBiblico() {
   const params = useLocalSearchParams<{ lugar?: string; libro?: string }>();
   const { width } = useWindowDimensions();
+  const [fondo, setFondo] = useMapaFondo();
   const wide = width >= 900;
   const [all, setAll] = useState<Lugar[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -64,7 +66,7 @@ export default function MapaBiblico() {
   const map = (
     <View style={{ flex: 1, minHeight: 280, borderRadius: wide ? 16 : 0, overflow: 'hidden', backgroundColor: colors.mapBg }}>
       {all ? (
-        <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} mapType={Platform.OS === 'ios' ? 'mutedStandard' : 'terrain'}>
+        <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} {...fondoProps(fondo)}>
           {shown.map(({ l, i, name }) => (
             <Marker key={`${i}-${i === pick}`} coordinate={{ latitude: l.la, longitude: l.lo }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
               title={name} onPress={() => choose(i)} zIndex={i === pick ? 10 : 1}>
@@ -79,6 +81,7 @@ export default function MapaBiblico() {
           ))}
         </MapView>
       ) : failed ? <Text style={{ margin: 20, color: colors.red }}>{tx('No se pudo abrir el mapa. Revisá la conexión.')}</Text> : <ActivityIndicator style={{ marginTop: 40 }} />}
+      <FondoChips value={fondo} onChange={setFondo} />
     </View>
   );
 

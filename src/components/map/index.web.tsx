@@ -25,6 +25,8 @@ export type MapViewProps = {
   scrollEnabled?: boolean;
   zoomEnabled?: boolean;
   onRegionChangeComplete?: (r: Region) => void;
+  /** Solo en la web: un fondo que el teléfono no tiene (ej. 'physical', el mapa físico para los mapas bíblicos). */
+  webTiles?: 'physical';
   onPress?: (e: { nativeEvent: { coordinate: LatLng } }) => void;
   children?: React.ReactNode;
 };
@@ -47,9 +49,12 @@ const TILES = {
   // Relieve sin nombres modernos (para los mapas bíblicos). Fuera de EE. UU. Esri tiene fotos de este relieve solo hasta
   // el nivel 9; más cerca devuelve "Map data not yet available". Desde ahí se agranda la del nivel 9 (maxNativeZoom).
   terrain: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, USGS, NOAA', maxZoom: 12, maxNativeZoom: 9 },
+  // Mapa físico (desiertos, montes y mar en colores, sin nombres): Esri lo tiene hasta el nivel 8.
+  physical: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, U.S. National Park Service', maxZoom: 12, maxNativeZoom: 8 },
 };
 
 function tileKind(p: MapViewProps): keyof typeof TILES {
+  if (p.webTiles) return p.webTiles;
   if (p.mapType === 'satellite' || p.mapType === 'hybrid') return 'satellite';
   if (p.mapType === 'terrain') return 'terrain';
   if (p.mapType === 'mutedStandard' || (p.customMapStyle && p.customMapStyle.length)) return 'simple';
