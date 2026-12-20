@@ -496,7 +496,7 @@ export function cleanLive(raw: unknown): LiveState | null {
       || (s.kind === 'notice' && typeof s.title === 'string' && typeof s.body === 'string')
       || (s.kind === 'countdown' && typeof s.endsAt === 'number')
       || (s.kind === 'image' && typeof s.url === 'string' && /^https:\/\//.test(s.url))
-      || (s.kind === 'video' && typeof s.url === 'string' && /^https:\/\//.test(s.url));
+      || (s.kind === 'video' && typeof s.url === 'string' && /^(https:\/\/|lamies-local:[a-z0-9]+$)/.test(s.url));
     if (!okSlide) return null;
   }
   let slide: LiveSlide | null = r.mode === 'slide' ? (s as LiveSlide) : null;

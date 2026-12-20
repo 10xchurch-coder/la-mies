@@ -1047,13 +1047,15 @@ function MediaField({ kind, media, churchId, onChange }: { kind: 'image' | 'vide
   };
   return (
     <View style={{ gap: 8 }}>
-      {media ? <Text style={{ fontSize: 14, color: colors.text }}>{tx('Archivo:')} <Text style={{ fontWeight: '700' }}>{media.name}</Text></Text> : null}
+      {media ? <Text style={{ fontSize: 14, color: colors.text }}>{tx('Archivo:')} <Text style={{ fontWeight: '700' }}>{media.name}</Text>{media.path.startsWith('local:') ? tx(' (guardado en esta computadora)') : ''}</Text> : null}
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Button title={busy ? tx('Subiendo…') : media ? tx('Cambiar {word}', { word }) : tx('Subir {word}', { word })} icon="upload" variant={media ? 'outline' : 'primary'} onPress={pick} loading={busy} style={{ flex: 1 }} />
         {media ? <Button title={tx('Quitar')} variant="danger" onPress={() => { removePresentFiles([media.path]); onChange(null); }} /> : null}
       </View>
       <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
-        {tx('Hasta 50 MB.{v1}', { v1: kind === 'video' ? tx(' Usá videos en MP4. El video se ve y se escucha solo cuando la pantalla de salida está abierta en una computadora (en el navegador); en una tablet o un teléfono todavía no.') : kind === 'audio' ? tx(' Usá MP3. Subí solo música que tu iglesia puede usar.') : '' })}
+        {kind === 'video'
+          ? tx('Usá videos en MP4. Hasta 50 MB se suben a internet. Uno más grande se guarda solo en esta computadora: se ve en las pantallas abiertas desde esta misma computadora. El video se ve en la computadora; en una tablet o un teléfono todavía no.')
+          : tx('Hasta 50 MB.{v1}', { v1: kind === 'audio' ? tx(' Usá MP3. Subí solo música que tu iglesia puede usar.') : '' })}
       </Text>
     </View>
   );

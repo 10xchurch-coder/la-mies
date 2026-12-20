@@ -1,6 +1,7 @@
 // Fotos y archivos: elegir, achicar, subir a Supabase Storage y mostrar con links firmados.
 // Cada archivo vive en una carpeta con el id de la iglesia; la base solo deja leer
 // los de la propia iglesia (ver 0004_church.sql).
+import { LOCAL_PREFIX, LOCAL_URL_PREFIX, isLocalMedia, localMediaUrl, removeLocalMedia, saveLocalMedia } from './localMedia';
 import { Alert, Image as RNImage, Platform } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
@@ -315,7 +316,8 @@ export async function pickMissionaryPhotos(churchId: string, max: number): Promi
 
 /** Borra archivos de misioneros que ya no se usan. Si falla no pasa nada: solo quedan huérfanos. */
 export async function removeMissionaryFiles(paths: (string | null | undefined)[]): Promise<void> {
-  const list = paths.filter((p): p is string => !!p);
+  for (const p of paths) if (isLocalMedia(p)) removeLocalMedia(p!);
+  const list = paths.filter((p): p is string => !!p && !isLocalMedia(p));
   if (!list.length) return;
   await supabase.storage.from('missionaries').remove(list).catch(() => undefined);
 }
@@ -351,8 +353,13 @@ export async function pickPresentMedia(churchId: string, kind: 'image' | 'video'
   const res = await DocumentPicker.getDocumentAsync({ type: [...t.types], copyToCacheDirectory: true, multiple: false });
   if (res.canceled || !res.assets?.[0]) return null;
   const a = res.assets[0];
-  if (a.size && a.size > MAX_FILE_BYTES) { tooBig(); return null; }
   const mime = a.mimeType ?? '';
+  // En la computadora, un video de más de 50 MB no se sube: se guarda en esta computadora y se muestra desde acá.
+  const webFile = (a as { file?: File }).file;
+  if (a.size && a.size > MAX_FILE_BYTES && kind === 'video' && Platform.OS === 'web' && webFile && mime.startsWith('video/')) {
+    return { path: await saveLocalMedia(webFile), name: a.name };
+  }
+  if (a.size && a.size > MAX_FILE_BYTES) { tooBig(); return null; }
   if (!mime.startsWith(`${kind}/`)) { Alert.alert(tx('Ese archivo no sirve'), kind === 'image' ? tx('Elegí una foto.') : kind === 'video' ? tx('Elegí un video (MP4 anda en todos lados).') : tx('Elegí un audio (MP3 anda en todos lados).')); return null; }
   return { path: await upload('present', churchId, a.uri, a.name, mime), name: a.name };
 }
@@ -368,6 +375,8 @@ const presentUrls = new Map<string, { url: string; until: number }>();
 /** Link firmado de un archivo de la presentación. Dura 8 horas, para que alcance todo el culto. */
 export async function presentUrl(path: string | null | undefined): Promise<string | null> {
   if (!path) return null;
+  // Un video grande guardado en esta computadora: cada ventana lo abre desde acá (ver localMedia.ts).
+  if (isLocalMedia(path)) return (await localMediaUrl(path)) ? `${LOCAL_URL_PREFIX}${path.slice(LOCAL_PREFIX.length)}` : null;
   const hit = presentUrls.get(path);
   if (hit && hit.until > Date.now()) return hit.url;
   const { data } = await supabase.storage.from('present').createSignedUrl(path, 8 * 3600);

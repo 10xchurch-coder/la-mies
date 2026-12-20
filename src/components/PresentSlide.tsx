@@ -5,6 +5,7 @@ import { Image, Platform, Pressable, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { clock, fitFont, type LiveSlide, type LiveState } from '@/lib/present';
 import { tx } from '@/lib/i18n';
+import { LOCAL_URL_PREFIX, localMediaUrl } from '@/lib/localMedia';
 
 type Props = {
   live: LiveState;
@@ -54,6 +55,16 @@ function Countdown({ slide, width, height, offset }: { slide: Extract<LiveSlide,
 function WebVideo({ slide }: { slide: Extract<LiveSlide, { kind: 'video' }> }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(false);
+  // Un video guardado en esta computadora (no subido): se abre desde acá.
+  const local = slide.url.startsWith(LOCAL_URL_PREFIX);
+  const [src, setSrc] = useState<string | null>(local ? null : slide.url);
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    if (!local) { setSrc(slide.url); return; }
+    let alive = true;
+    localMediaUrl(slide.url).then((u) => { if (!alive) return; if (u) setSrc(u); else setMissing(true); });
+    return () => { alive = false; };
+  }, [slide.url, local]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -68,12 +79,15 @@ function WebVideo({ slide }: { slide: Extract<LiveSlide, { kind: 'video' }> }) {
       setMuted(true);
       el.play().catch(() => undefined);
     });
-  }, [slide.playing, slide.startedAt, slide.url]);
+  }, [slide.playing, slide.startedAt, src]);
   const unmute = () => { const el = ref.current; if (el) { el.muted = false; setMuted(false); } };
+  if (missing) {
+    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30 }}><Text style={{ color: '#fff', fontSize: 22, fontWeight: '700', textAlign: 'center' }}>{tx('Este video está guardado en la computadora del que maneja la presentación. Para verlo acá, abrí esta pantalla en esa misma computadora.')}</Text></View>;
+  }
   return (
     <View style={{ width: '100%', height: '100%' }}>
       {React.createElement('video', {
-        ref, src: slide.url, playsInline: true, preload: 'auto',
+        ref, src: src ?? undefined, playsInline: true, preload: 'auto',
         style: { width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#000' },
       })}
       {muted ? (
