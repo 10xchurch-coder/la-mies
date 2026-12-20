@@ -6,6 +6,10 @@
 const { app, BrowserWindow, Menu, shell, session, screen, ipcMain, powerSaveBlocker } = require('electron');
 const path = require('path');
 
+// Que los videos de la pantalla de salida suenen solos (sin que alguien toque la tele). El sonido sale por donde
+// la computadora tenga elegido (Configuración → Sonido → Salida).
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+
 const APP_URL = 'https://10xchurch-coder.github.io/la-mies/';
 const APP_ORIGIN = new URL(APP_URL).origin;
 const APP_PATH = new URL(APP_URL).pathname;

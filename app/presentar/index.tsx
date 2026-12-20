@@ -37,7 +37,7 @@ const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
 const QUICK = 'quick'; // la búsqueda rápida de versículos (no es parte de la lista)
 const LIVE_RED = '#D93025';
 // La Mies para la computadora (carpeta desktop/, se arma con el workflow "Escritorio").
-const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.2/';
+const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.3/';
 const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
 const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 
@@ -591,6 +591,17 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     [list[i], list[j]] = [list[j], list[i]];
     change(list);
   };
+  /** Arrastrar una parte de la lista (en la computadora): se suelta encima de otra y queda en ese lugar. */
+  const moveTo = (id: string, to: number) => {
+    const list = [...itemsRef.current];
+    const from = list.findIndex((x) => x.id === id);
+    if (from < 0 || from === to) return;
+    const [it] = list.splice(from, 1);
+    list.splice(to > from ? to - 1 : to, 0, it);
+    change(list);
+  };
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dropAt, setDropAt] = useState<number | null>(null);
 
   /** Suma a la lista los pasajes de la búsqueda rápida (después de la parte elegida). */
   const addQuick = () => {
@@ -775,10 +786,11 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         <Text style={{ fontSize: 11, color: saving === 'error' ? colors.red : colors.muted }}>{saving === 'ok' ? tx('Guardado') : saving === 'saving' ? tx('Guardando…') : tx('No se guardó')}</Text>
       </View>
       {!items.length ? <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>{tx('La lista está vacía. Tocá "Agregar" y elegí qué querés mostrar.')}</Text> : null}
+      {items.length > 1 ? <Text style={{ fontSize: 11, color: colors.muted }}>{isWeb ? tx('Para cambiar el orden, arrastrá una parte o usá las flechas.') : tx('Para cambiar el orden, usá las flechas de la parte elegida.')}</Text> : null}
       {items.map((it, i) => {
         const on = it.id === sel;
         const isLive = liveAt?.id === it.id && live.mode === 'slide';
-        return (
+        const row = (
           <Pressable key={it.id} testID="presentar-parte" onPress={() => { setSel(it.id); setEdit(false); }} accessibilityRole="button" accessibilityState={{ selected: on }}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 12, borderWidth: 2, borderColor: isLive ? LIVE_RED : on ? colors.green : colors.border, backgroundColor: on ? colors.greenSoft : colors.bg }}>
             <Text style={{ width: 18, fontSize: 12, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>{i + 1}</Text>
@@ -789,8 +801,29 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
             </View>
             {sound?.id === it.id ? <Feather name="volume-2" size={16} color={colors.green} /> : null}
             {isLive ? <Tag text={tx('En pantalla')} tone="red" /> : null}
+            {on && items.length > 1 ? (
+              <View style={{ flexDirection: 'row' }}>
+                <Pressable onPress={() => shift(it.id, -1)} disabled={i === 0} accessibilityRole="button" accessibilityLabel={tx('Subir en la lista')} hitSlop={6} style={{ padding: 4, opacity: i === 0 ? 0.3 : 1 }}><Feather name="arrow-up" size={18} color={colors.greenText} /></Pressable>
+                <Pressable onPress={() => shift(it.id, 1)} disabled={i === items.length - 1} accessibilityRole="button" accessibilityLabel={tx('Bajar en la lista')} hitSlop={6} style={{ padding: 4, opacity: i === items.length - 1 ? 0.3 : 1 }}><Feather name="arrow-down" size={18} color={colors.greenText} /></Pressable>
+              </View>
+            ) : isWeb && items.length > 1 ? <Feather name="menu" size={16} color={colors.muted} /> : null}
           </Pressable>
         );
+        if (!isWeb) return row;
+        // En la computadora: se puede arrastrar. La línea verde muestra dónde va a quedar.
+        const line = (at: number) => dragId && dropAt === at && dragId !== it.id ? '3px solid #1F6B45' : '3px solid transparent';
+        return React.createElement('div', {
+          key: it.id, draggable: true,
+          onDragStart: (e: { dataTransfer: DataTransfer }) => { setDragId(it.id); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.id); } catch { /* */ } },
+          onDragOver: (e: { preventDefault: () => void; currentTarget: HTMLElement; clientY: number }) => {
+            e.preventDefault();
+            const r = e.currentTarget.getBoundingClientRect();
+            setDropAt(e.clientY > r.top + r.height / 2 ? i + 1 : i);
+          },
+          onDrop: (e: { preventDefault: () => void }) => { e.preventDefault(); if (dragId && dropAt !== null) moveTo(dragId, dropAt); setDragId(null); setDropAt(null); },
+          onDragEnd: () => { setDragId(null); setDropAt(null); },
+          style: { borderTop: line(i), borderBottom: i === items.length - 1 ? line(i + 1) : '3px solid transparent', cursor: 'grab', opacity: dragId === it.id ? 0.5 : 1, margin: '-3px 0' },
+        }, row);
       })}
       {adding ? (
         <View style={{ gap: 8 }}>
