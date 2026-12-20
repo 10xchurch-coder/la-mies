@@ -8,6 +8,7 @@ import { Feather } from '@expo/vector-icons';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Header } from '@/components/Screen';
 import { PresentSlide } from '@/components/PresentSlide';
+import { StageMini } from '@/components/StageMini';
 import { BgField } from '@/components/PresentBgPicker';
 import { bgUrl } from '@/lib/presentBg';
 import { useChurchLogo } from '@/components/BrandFooter';
@@ -36,7 +37,7 @@ const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
 const QUICK = 'quick'; // la búsqueda rápida de versículos (no es parte de la lista)
 const LIVE_RED = '#D93025';
 // La Mies para la computadora (carpeta desktop/, se arma con el workflow "Escritorio").
-const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.1/';
+const DESKTOP_REL = 'https://github.com/10xchurch-coder/la-mies/releases/download/escritorio-v0.2.2/';
 const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
 const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 
@@ -414,10 +415,13 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     setPaused(false);
     // Para la vista de escenario: qué parte es y qué diapositiva sigue.
     const list = itemsRef.current;
-    const stage = id === QUICK ? null : stageOf(
-      list.map((i) => ({ title: itemTitle(i), slides: slidesRef.current.get(i.id) ?? [], loop: !!autoOf(i)?.loop })),
-      { item: list.findIndex((i) => i.id === id), slide: index },
-    );
+    // Los versículos de la búsqueda rápida también le muestran a los de atrás lo que sigue.
+    const stage = id === QUICK
+      ? stageOf([{ title: tx('Versículo'), slides: slidesRef.current.get(QUICK) ?? [], loop: false }], { item: 0, slide: index })
+      : stageOf(
+        list.map((i) => ({ title: itemTitle(i), slides: slidesRef.current.get(i.id) ?? [], loop: !!autoOf(i)?.loop })),
+        { item: list.findIndex((i) => i.id === id), slide: index },
+      );
     const stamp = newId();
     writePos(setId, { id, slide: index, stamp });
     push({ v: 1, mode: 'slide', slide: out, stamp, at: Date.now(), ...(stage ? { stage } : {}) });
@@ -631,7 +635,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     <Card style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: LIVE_RED }} />
-        <Text style={{ flex: 1, fontSize: 13, fontWeight: '800', color: colors.text }}>{tx('EN PANTALLA')}</Text>
+        <Text style={{ flex: 1, fontSize: 13, fontWeight: '800', color: colors.text }}>{tx('ADELANTE · EN PANTALLA')}</Text>
         <Text style={{ fontSize: 12, color: status === 'conectado' ? colors.greenText : colors.muted }}>
           {status === 'conectado' ? tx('Otros aparatos: conectado') : status === 'conectando' ? tx('Conectando…') : tx('Otros aparatos: sin conexión')}
         </Text>
@@ -655,6 +659,13 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
           </Pressable>
         </View>
       ) : null}
+      {/* La pantalla de atrás (vista de escenario), tal como la ven los que cantan y el que predica. */}
+      <View style={{ gap: 6 }}>
+        <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('ATRÁS · VISTA DE ESCENARIO')}</Text>
+        <View style={{ alignSelf: 'center', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: colors.border }}>
+          <StageMini live={live} width={previewW} logoUrl={logo} churchName={churchName} />
+        </View>
+      </View>
       {auto ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text style={{ flex: 1, fontSize: 13, color: colors.muted }}>

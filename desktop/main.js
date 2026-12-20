@@ -25,6 +25,7 @@ const external = (url) => { if (/^(https?:|mailto:|tel:|whatsapp:)/i.test(url)) 
 
 let win = null;
 const outputs = new Set();
+const pendingPlace = []; // a qué pantalla va cada ventana de salida que se está abriendo
 let awake = null; // que la computadora no apague la pantalla mientras haya una salida abierta
 
 const webPreferences = {
@@ -83,6 +84,9 @@ function createWindow() {
         ? screen.getDisplayNearestPoint({ x: left, y: top }) : null;
       const full = !!chosen && chosen.id !== screen.getDisplayMatching(win.getBounds()).id;
       const b = chosen ? chosen.bounds : null;
+      // La pantalla elegida se guarda para ubicar la ventana apenas se crea (ver did-create-window): en la Mac, crearla ya en
+      // pantalla completa la mandaba a veces a la pantalla equivocada.
+      pendingPlace.push({ display: chosen, full });
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
@@ -90,7 +94,6 @@ function createWindow() {
           backgroundColor: '#000000',
           autoHideMenuBar: true,
           ...(b ? { x: b.x, y: b.y, width: b.width, height: b.height } : { width: 1280, height: 720 }),
-          fullscreen: full,
           webPreferences,
         },
       };
@@ -100,14 +103,28 @@ function createWindow() {
     external(url);
     return { action: 'deny' };
   });
-  wc.on('did-create-window', (child) => {
+  wc.on('did-create-window', (child, details) => {
     outputs.add(child);
+    const place = isOutput(details.url) ? pendingPlace.shift() : null;
+    if (place && place.display) {
+      // Primero a la pantalla elegida, después pantalla completa ahí mismo.
+      child.setBounds(place.display.bounds);
+      const goFull = () => {
+        if (!place.full || child.isDestroyed()) return;
+        child.setBounds(place.display.bounds);
+        if (process.platform === 'darwin') child.setSimpleFullScreen(true); // sin la animación ni un escritorio aparte
+        else child.setFullScreen(true);
+      };
+      if (child.isVisible()) setTimeout(goFull, 150); else child.once('show', () => setTimeout(goFull, 150));
+    }
     keepAwake();
     guard(child.webContents);
     child.webContents.setWindowOpenHandler(({ url }) => { external(url); return { action: 'deny' }; });
     // Esc sale de pantalla completa (la ventana no tiene barra en el proyector).
     child.webContents.on('before-input-event', (_e, input) => {
-      if (input.type === 'keyDown' && input.key === 'Escape' && child.isFullScreen()) child.setFullScreen(false);
+      if (input.type !== 'keyDown' || input.key !== 'Escape') return;
+      if (child.isSimpleFullScreen()) child.setSimpleFullScreen(false);
+      else if (child.isFullScreen()) child.setFullScreen(false);
     });
     child.on('closed', () => { outputs.delete(child); keepAwake(); });
   });

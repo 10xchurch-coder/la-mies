@@ -1,7 +1,7 @@
 {
   "name": "la-mies-escritorio",
   "productName": "La Mies",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "La Mies para la computadora: la app de la iglesia en su propia ventana, con el modo presentación en el proyector.",
   "author": "Iglesia Bautista Victoria",
   "private": true,

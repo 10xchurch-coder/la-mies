@@ -50,7 +50,8 @@ export default function Escenario() {
 
   // Si el operador la mandó a otra pantalla (se abre ocupándola toda), probamos pantalla completa sola (igual que la salida).
   useEffect(() => {
-    if (!isWeb || !window.opener || document.fullscreenElement) return;
+    // En La Mies para la computadora la ventana ya se pone sola en pantalla completa, en la pantalla elegida.
+    if (!isWeb || !window.opener || document.fullscreenElement || (window as unknown as { lamiesDesktop?: unknown }).lamiesDesktop) return;
     if (window.outerWidth < window.screen.availWidth - 40) return;
     try { document.documentElement.requestFullscreen?.().catch(() => undefined); } catch { /* el navegador no deja */ }
   }, []);
