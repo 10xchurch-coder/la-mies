@@ -24,6 +24,13 @@ function monthRange(d = new Date()): [string, string] {
   return [isoDate(a), isoDate(b)];
 }
 
+/** "Caja (efectivo)" → "En efectivo"; "Banco" → "En el banco" (si hay más de una cuenta, queda su nombre). */
+function accountLabel(name: string): string {
+  if (/^banco$/i.test(name.trim())) return tx('En el banco');
+  if (/efectivo|^caja$/i.test(name)) return tx('En efectivo');
+  return name;
+}
+
 export default function Finanzas() {
   const router = useRouter();
   const { financeLevel, can, church, refreshProfile } = useAuth();
@@ -54,9 +61,18 @@ export default function Finanzas() {
   const mOut = month.filter(ars).reduce((a, f) => a + f.expense, 0);
   // Fondo General: efectivo y banco por separado, y el total.
   const general = (all ?? []).find((f) => f.kind === 'general' && f.currency !== 'USD');
-  const genAccounts = [...accts.filter((x) => general && x.fund_id === general.fund_id).reduce((m, x) => m.set(x.account, (m.get(x.account) ?? 0) + x.balance), new Map<string, number>()).entries()];
+  const genAccounts = [...accts.filter((x) => general && x.fund_id === general.fund_id).reduce((m, x) => m.set(accountLabel(x.account), (m.get(accountLabel(x.account)) ?? 0) + x.balance), new Map<string, number>()).entries()];
   const genTotal = general?.closing ?? genAccounts.reduce((a, [, v]) => a + v, 0);
   const monthName = new Date().toLocaleDateString(txLocale(), { month: 'long' });
+
+  /** Cuánto de un fondo está en cada cuenta (banco, efectivo). Lo que no tiene cuenta (el saldo inicial) va aparte. */
+  const fundSplit = (fundId: string, closing: number): [string, number][] => {
+    const m = new Map<string, number>();
+    for (const x of accts) if (x.fund_id === fundId) m.set(accountLabel(x.account), (m.get(accountLabel(x.account)) ?? 0) + x.balance);
+    const rest = closing - [...m.values()].reduce((a, v) => a + v, 0);
+    if (Math.abs(rest) > 0.5 && m.size) m.set(tx('Sin indicar'), rest);
+    return [...m.entries()];
+  };
 
   const go = (to: string) => router.push(to as Href);
 
@@ -105,6 +121,21 @@ export default function Finanzas() {
                       <Text style={{ fontSize: 12, color: colors.muted }}>
                         {tx('Este mes +{fmtMoney} · −{fmtMoney2}', { fmtMoney: fmtMoney((m?.income ?? 0) + (m?.transfers_in ?? 0)), fmtMoney2: fmtMoney((m?.expense ?? 0) + (m?.transfers_out ?? 0)) })}
                       </Text>
+                      {/* Dónde está la plata de este fondo: en el banco (transferencias) y en efectivo. */}
+                      {(() => {
+                        const parts = fundSplit(f.fund_id, f.closing);
+                        if (!parts.length) return null;
+                        return (
+                          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                            {parts.map(([n, v]) => (
+                              <View key={n} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 2, paddingHorizontal: 8, borderRadius: 999, backgroundColor: colors.bgSoft }}>
+                                <Feather name={/banco|bank/i.test(n) ? 'credit-card' : /efectivo|caja|cash/i.test(n) ? 'dollar-sign' : 'help-circle'} size={11} color={colors.muted} />
+                                <Text style={{ fontSize: 12, color: colors.text }}><Text style={{ fontWeight: '700' }}>{n}</Text> {fmtMoney(v, f.currency)}</Text>
+                              </View>
+                            ))}
+                          </View>
+                        );
+                      })()}
                     </View>
                     <Text style={{ fontSize: 17, fontWeight: '800', color: f.closing < 0 ? colors.red : colors.text }}>{fmtMoney(f.closing, f.currency)}</Text>
                   </Card>

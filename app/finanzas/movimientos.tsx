@@ -5,7 +5,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Empty, Loading } from '@/components/ui';
-import { finCategories, finEntries, finFunds } from '@/lib/api';
+import { finAccountBalances, finBalances, finCategories, finEntries, finFunds } from '@/lib/api';
 import { fmtDateShort, fmtMoney, isoDate } from '@/lib/format';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/theme';
@@ -32,6 +32,7 @@ export default function Movimientos() {
   const [funds, setFunds] = useState<FinFund[]>([]);
   const [cats, setCats] = useState<FinCategory[]>([]);
   const [showVoid, setShowVoid] = useState(false);
+  const [split, setSplit] = useState<{ bank: number; cash: number; other: number; total: number } | null>(null);
 
   const load = useCallback(() => {
     setRows(null);
@@ -40,6 +41,17 @@ export default function Movimientos() {
     finEntries(`${ym}-01`, last, fund).then(setRows).catch(() => setRows([]));
     finFunds().then(setFunds).catch(() => undefined);
     finCategories().then(setCats).catch(() => undefined);
+    // Cuánto tiene hoy el fondo elegido en el banco y en efectivo.
+    setSplit(null);
+    if (fund) {
+      Promise.all([finAccountBalances(), finBalances()]).then(([acc, bal]) => {
+        const mine = acc.filter((a) => a.fund_id === fund);
+        const bank = mine.filter((a) => /banco|bank/i.test(a.account)).reduce((x, a) => x + a.balance, 0);
+        const cash = mine.filter((a) => !/banco|bank/i.test(a.account)).reduce((x, a) => x + a.balance, 0);
+        const total = bal.find((b) => b.fund_id === fund)?.closing ?? bank + cash;
+        setSplit({ bank, cash, other: total - bank - cash, total });
+      }).catch(() => undefined);
+    }
   }, [ym, fund]);
   useFocusEffect(load);
 
@@ -67,6 +79,22 @@ export default function Movimientos() {
             </Pressable>
           ))}
         </View>
+        {fund && split ? (
+          <Card style={{ gap: 8, backgroundColor: colors.greenSoft, borderColor: colors.greenSoft }}>
+            <Text style={{ fontSize: 13, fontWeight: '800', color: colors.greenText }}>{tx('Saldo de hoy de este fondo')}</Text>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {([[tx('En el banco'), split.bank, 'credit-card'], [tx('En efectivo'), split.cash, 'dollar-sign'], ...(Math.abs(split.other) > 0.5 ? [[tx('Sin indicar'), split.other, 'help-circle']] : []), [tx('Total'), split.total, 'layers']] as [string, number, React.ComponentProps<typeof Feather>['name']][]).map(([n, v, ic], i, arr) => (
+                <View key={n} style={{ flex: 1, gap: 2, paddingLeft: i ? 8 : 0, borderLeftWidth: i ? 1 : 0, borderLeftColor: colors.border }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                    <Feather name={ic} size={12} color={colors.greenText} />
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.greenText }}>{n}</Text>
+                  </View>
+                  <Text style={{ fontSize: i === arr.length - 1 ? 19 : 16, fontWeight: '800', color: v < 0 ? colors.red : colors.text }} numberOfLines={1} adjustsFontSizeToFit>{fmtMoney(v)}</Text>
+                </View>
+              ))}
+            </View>
+          </Card>
+        ) : null}
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Card style={{ flex: 1, padding: 12, gap: 2 }}><Text style={{ fontSize: 12, color: colors.muted }}>{tx('Entró##plata')}</Text><Text style={{ fontSize: 18, fontWeight: '800', color: colors.greenText }}>{fmtMoney(inSum)}</Text></Card>
           <Card style={{ flex: 1, padding: 12, gap: 2 }}><Text style={{ fontSize: 12, color: colors.muted }}>{tx('Salió##plata')}</Text><Text style={{ fontSize: 18, fontWeight: '800', color: colors.red }}>{fmtMoney(outSum)}</Text></Card>
@@ -87,7 +115,7 @@ export default function Movimientos() {
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text, textDecorationLine: e.voided_at ? 'line-through' : 'none' }}>{title}</Text>
                   <Text style={{ fontSize: 12, color: colors.muted }} numberOfLines={1}>
-                    {fmtDateShort(e.on_date)}{!fund && e.kind !== 'transfer' ? ` · ${fname(e.fund_id)}` : ''}{e.counterpart ? ` · ${e.counterpart}` : ''}{e.description ? ` · ${e.description}` : ''}{e.voided_at ? tx(' · ANULADO') : ''}
+                    {fmtDateShort(e.on_date)}{e.kind !== 'transfer' ? (e.method === 'transfer' ? tx(' · Banco') : e.method === 'cash' ? tx(' · Efectivo') : '') : ''}{!fund && e.kind !== 'transfer' ? ` · ${fname(e.fund_id)}` : ''}{e.counterpart ? ` · ${e.counterpart}` : ''}{e.description ? ` · ${e.description}` : ''}{e.voided_at ? tx(' · ANULADO') : ''}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 15, fontWeight: '800', color: s > 0 ? colors.greenText : s < 0 ? colors.red : colors.text }}>
