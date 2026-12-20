@@ -31,7 +31,7 @@ import { addRecentColor, loadRecentColors } from '@/lib/bibleCustomColors';
 import { ColorWheel } from '@/components/ColorWheel';
 import { chapterMarks, setMarks, type BibleMark } from '@/lib/bibleMarks';
 import { BibleNotesPanel } from '@/components/BibleNotesPanel';
-import { BibleCommentarySheet } from '@/components/BibleCommentarySheet';
+import { BibleCommentaryPanel, BibleCommentarySheet } from '@/components/BibleCommentarySheet';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
 import { WEB_URL, shareText } from '@/lib/share';
@@ -106,6 +106,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [byLine, setByLine] = useState(false);
   const { width } = useWindowDimensions();
   const [notesSide, setNotesSide] = useState(!!start.notes);
+  const [commentSide, setCommentSide] = useState(false);
   const [notesLeft, setNotesLeft] = useState(false);
   const [twoPages, setTwoPages] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
@@ -148,11 +149,13 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const pagesOn = twoPages && wide && !!next;
   // En la tablet o la compu, las notas van al costado; en el celular, abajo (la Biblia arriba y la hoja abajo).
   const sideOpen = notesSide && fOn('biblia_marcas') && !pagesOn;
+  const commentOn = commentSide && fOn('biblia_comentarios') && !pagesOn && !sideOpen;
   /** Cómo se ve la pantalla: una página, dos páginas (este capítulo y el siguiente), dos versiones o la Biblia con notas al lado. */
-  const mode: 'una' | 'paginas' | 'versiones' | 'notas' = pagesOn ? 'paginas' : sideOpen ? 'notas' : second ? 'versiones' : 'una';
+  const mode: 'una' | 'paginas' | 'versiones' | 'notas' | 'comentario' = pagesOn ? 'paginas' : sideOpen ? 'notas' : commentOn ? 'comentario' : second ? 'versiones' : 'una';
   const setMode = (m: typeof mode, opts?: { left?: boolean; version?: string }) => {
     setTwoPages(m === 'paginas');
     setNotesSide(m === 'notas');
+    setCommentSide(m === 'comentario');
     if (m === 'notas' && opts?.left != null) setNotesLeft(opts.left);
     if (m === 'versiones') { setCompareId(opts?.version ?? compareId ?? allowedVersions().find((v) => v.id !== version.id)?.id); if (wide) setCompareCols(true); }
     else setCompareId(undefined);
@@ -167,6 +170,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     loadBiblePrefs().then((p) => {
       setSize(p.size);
       if (p.notesSide && !start.notes) setNotesSide(true);
+      if (p.commentSide && !start.notes) setCommentSide(true);
       if (p.notesLeft) setNotesLeft(true);
       if (p.twoPages && !start.notes) setTwoPages(true);
       setFontId(fontOf(p.font ?? 'lora').id);
@@ -180,8 +184,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     });
   }, []);
   useEffect(() => {
-    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined, notesSide: notesSide || undefined, notesLeft: notesLeft || undefined, twoPages: twoPages || undefined, study: studyShow ? undefined : false });
-  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine, notesSide, notesLeft, twoPages, studyShow]);
+    if (loaded) saveBiblePrefs({ version: version.id, book, chapter, size, font: fontId, theme: themeId, spacing, compare: compareId, compareCols: compareCols || undefined, byLine: byLine || undefined, notesSide: notesSide || undefined, notesLeft: notesLeft || undefined, twoPages: twoPages || undefined, commentSide: commentSide || undefined, study: studyShow ? undefined : false });
+  }, [loaded, version.id, book, chapter, size, fontId, themeId, spacing, compareId, compareCols, byLine, notesSide, notesLeft, twoPages, commentSide, studyShow]);
   // La letra se baja recién cuando se elige. Mientras tanto se sigue leyendo con la anterior.
   useEffect(() => {
     let alive = true;
@@ -391,14 +395,15 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const viewCard = (m: typeof mode, title: string, hint: string, parts: string[], can: boolean) => {
     const on = mode === m;
     const part = (k: string, i: number) => (
-      <View key={i} style={{ flex: 1, borderRadius: 4, backgroundColor: k === 'n' ? '#F6E7B8' : k === 'v' ? colors.blueSoft : '#FFFFFF', borderWidth: 1, borderColor: colors.border, padding: 5, gap: 3 }}>
+      <View key={i} style={{ flex: 1, borderRadius: 4, backgroundColor: k === 'n' ? '#F6E7B8' : k === 'v' || k === 'c' ? colors.blueSoft : '#FFFFFF', borderWidth: 1, borderColor: colors.border, padding: 5, gap: 3 }}>
         {k === 'n'
           ? <Feather name="edit-3" size={12} color="#8A6D00" />
+          : k === 'c' ? <Feather name="book-open" size={12} color={colors.blueText} />
           : [0, 1, 2, 3, 4].map((r) => <View key={r} style={{ height: 3, borderRadius: 2, width: r === 4 ? '60%' : '100%', backgroundColor: k === 'v' ? '#9DB8E8' : '#C9CDD2' }} />)}
       </View>
     );
     return (
-      <Pressable key={m} disabled={!can} onPress={() => { setMode(m); if (m === 'una' || m === 'paginas') setViewOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: on, disabled: !can }}
+      <Pressable key={m} disabled={!can} onPress={() => { setMode(m); if (m === 'una' || m === 'paginas' || m === 'comentario') setViewOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: on, disabled: !can }}
         style={{ width: width >= 600 ? '48%' : '100%', flexDirection: 'row', gap: 12, alignItems: 'center', padding: 12, borderRadius: 14, borderWidth: on ? 2 : 1, borderColor: on ? colors.blue : colors.border, backgroundColor: on ? colors.blueSoft : colors.bg, opacity: can ? 1 : 0.45 }}>
         <View style={{ width: 78, height: 54, flexDirection: 'row', gap: 3, padding: 4, borderRadius: 8, backgroundColor: look.dark ? '#2A2E33' : '#EEF0F2' }}>{parts.map(part)}</View>
         <View style={{ flex: 1 }}>
@@ -425,6 +430,12 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     </View>
   );
 
+  const commentPanel = (
+    <View style={wide ? { width: width >= 1100 ? '46%' : '50%', borderLeftWidth: 1, borderLeftColor: look.line, paddingBottom: embedded ? 0 : insets.bottom } : { height: '52%', borderTopWidth: 1, borderTopColor: look.line, paddingBottom: embedded ? 0 : insets.bottom }}>
+      <BibleCommentaryPanel onClose={() => setCommentSide(false)} english={version.id === 'kjv'} bookName={bookNameIn(version, book)} book={book} chapter={chapter} verses={sorted} />
+    </View>
+  );
+
   return (
     <View style={{ flex: 1, backgroundColor: look.bg }}>
       <View style={{ paddingTop: insets.top + 8, paddingBottom: 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1, borderBottomColor: look.line, backgroundColor: look.bg }}>
@@ -448,7 +459,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
             {['#D62839', '#2E9E4F', '#2667D8'].map((c) => <View key={c} style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: c }} />)}
           </Pressable>
         ) : null}
-        {headBtn('columns', tx('Vista'), tx('Vista: una página, dos páginas, dos versiones o notas al lado'), () => setViewOpen(true), mode !== 'una')}
+        {headBtn('columns', tx('Vista'), tx('Vista: una página, dos páginas, dos versiones, comentario o notas al lado'), () => setViewOpen(true), mode !== 'una')}
         {fOn('biblia_buscar') ? headBtn('search', tx('Buscar'), tx('Buscar en la Biblia'), () => router.push({ pathname: '/biblia/buscar', params: { v: version.id } })) : null}
         {headBtn('type', tx('Letra'), tx('Letra, tamaño y fondo'), () => setMenu(true))}
         {headBtn('grid', tx('Más'), tx('Más herramientas de la Biblia'), () => setToolsOpen(true))}
@@ -608,6 +619,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         </View>
       ) : null}
       {sideOpen && (!notesLeft || !wide) ? notesPanel : null}
+      {commentOn ? commentPanel : null}
       </View>
 
       {/* La lista de libros: se toca el libro y después el capítulo */}
@@ -846,6 +858,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {viewCard('una', tx('Una página'), tx('El capítulo solo, a pantalla completa.'), ['b'], true)}
               {viewCard('paginas', tx('Dos páginas'), tx('Como un libro abierto: este capítulo y el siguiente.'), ['b', 'b2'], wide && !!next)}
               {allowedVersions().length > 1 ? viewCard('versiones', tx('Dos versiones'), tx('El mismo capítulo en dos Biblias, versículo por versículo.'), ['b', 'v'], true) : null}
+              {fOn('biblia_comentarios') ? viewCard('comentario', tx('Biblia y comentario'), wide ? tx('El capítulo a un lado y el comentario al otro. Tocá un versículo y el comentario va a ese versículo.') : tx('La Biblia arriba y el comentario abajo. Tocá un versículo y el comentario va a ese versículo.'), ['b', 'c'], true) : null}
               {fOn('biblia_marcas') ? viewCard('notas', tx('Biblia y notas'), wide ? tx('Escribí a mano o con teclado al lado del capítulo.') : tx('La Biblia arriba y tu hoja de notas abajo: con el teclado o con el dedo.'), notesLeft ? ['n', 'b'] : ['b', 'n'], true) : null}
             </View>
             {mode === 'versiones' && second ? (
@@ -869,6 +882,15 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   {chip(tx('A la izquierda'), notesLeft, () => setNotesLeft(true))}
                   {chip(tx('A la derecha'), !notesLeft, () => setNotesLeft(false))}
+                </View>
+              </View>
+            ) : null}
+            {studyAllowed ? (
+              <View style={{ gap: 8, paddingTop: 4 }}>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('BIBLIA DE ESTUDIO POR COLORES')}</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                  {chip(tx('Mostrar los colores'), studyShow, () => setStudyShow(true))}
+                  {chip(tx('Leer sin colores'), !studyShow, () => setStudyShow(false))}
                 </View>
               </View>
             ) : null}
@@ -896,7 +918,8 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {fOn('plan_lectura') ? toolTile('calendar', tx('Plan de lectura'), tx('Leé la Biblia con un plan, día por día.'), () => router.push('/plan-lectura')) : null}
               {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? toolTile('headphones', tx('Escuchar'), tx('Este capítulo leído en voz alta.'), listen) : null}
               {studyAllowed ? toolTile('droplet', tx('Biblia de estudio La Mies'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
-              {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones o notas.'), () => setViewOpen(true))}
+              {studyAllowed ? toolTile(studyShow ? 'eye-off' : 'eye', studyShow ? tx('Leer sin colores') : tx('Mostrar los colores'), studyShow ? tx('Apaga los colores de la Biblia de estudio. Los volvés a prender acá mismo.') : tx('Prende otra vez los colores de la Biblia de estudio.'), () => setStudyShow(!studyShow)) : null}
+              {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones, comentario o notas.'), () => setViewOpen(true))}
               {toolTile('type', tx('Letra y fondo'), tx('Tamaño, tipo de letra, fondo y espacio.'), () => setMenu(true))}
               {toolTile('info', tx('Acerca de los textos'), tx('De dónde sale cada versión.'), () => router.push('/biblia/textos'))}
             </View>

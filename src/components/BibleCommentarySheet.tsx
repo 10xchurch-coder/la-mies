@@ -10,6 +10,7 @@ import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
 type Props = { visible: boolean; onClose: () => void; english: boolean; bookName: string; book: number; chapter: number; verses: number[] };
+type ViewProps = Omit<Props, 'visible'> & { active: boolean; panel?: boolean; text?: string };
 
 function Paras({ text, size = 17 }: { text: string; size?: number }) {
   return (
@@ -23,7 +24,8 @@ function Paras({ text, size = 17 }: { text: string; size?: number }) {
   );
 }
 
-export function BibleCommentarySheet({ visible, onClose, english, bookName, book, chapter, verses }: Props) {
+/** El comentario en sí: lo usan la hoja que sube desde abajo y el panel al lado de la Biblia (vista "Biblia y comentario"). */
+function CommentaryView({ active: visible, onClose, english, bookName, book, chapter, verses, panel, text }: ViewProps) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const list = COMMENTARIES.filter((c) => !(english && c.spanishOnly));
@@ -63,15 +65,14 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
     </Pressable>
   );
 
+  const fg = text ?? colors.text;
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={onClose} accessibilityLabel={tx('Cerrar')} />
-      <View style={{ height: '86%', backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+      <>
         <View style={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 14, gap: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Feather name="book-open" size={20} color={colors.blueText} />
-            <Text style={{ flex: 1, fontSize: 18, fontWeight: '800', color: colors.text }} numberOfLines={1}>{tx('Comentario · {ref}', { ref: `${bookName} ${chapter}${range}` })}</Text>
-            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={24} color={colors.muted} /></Pressable>
+            <Text style={{ flex: 1, fontSize: panel ? 16 : 18, fontWeight: '800', color: fg }} numberOfLines={1}>{tx('Comentario · {ref}', { ref: `${bookName} ${chapter}${range}` })}</Text>
+            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={panel ? tx('Cerrar el comentario') : tx('Cerrar')} hitSlop={10}><Feather name="x" size={24} color={colors.muted} /></Pressable>
           </View>
           <View style={{ flexDirection: 'row', padding: 3, borderRadius: 12, backgroundColor: colors.border }}>
             {list.map((c) => {
@@ -87,7 +88,7 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
           </View>
           <Text style={{ fontSize: 13, color: colors.muted }}>{author === 'lamies' ? meta.about() : `${meta.name} (${meta.years}). ${meta.about()}`}</Text>
         </View>
-        <ScrollView contentContainerStyle={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 12, paddingBottom: insets.bottom + 24, gap: 18 }}>
+        <ScrollView contentContainerStyle={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 12, paddingBottom: (panel ? 0 : insets.bottom) + 24, gap: 18 }}>
           {soon ? (
             <View style={{ gap: 12, alignItems: 'flex-start', backgroundColor: colors.amberSoft, borderRadius: 14, padding: 16 }}>
               <Text style={{ fontSize: 16, fontWeight: '800', color: colors.amberText }}>{tx('Próximamente en español')}</Text>
@@ -131,7 +132,26 @@ export function BibleCommentarySheet({ visible, onClose, english, bookName, book
             </>
           )}
         </ScrollView>
+      </>
+  );
+}
+
+export function BibleCommentarySheet({ visible, ...rest }: Props) {
+  return (
+    <Modal visible={visible} animationType="slide" transparent onRequestClose={rest.onClose}>
+      <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={rest.onClose} accessibilityLabel={tx('Cerrar')} />
+      <View style={{ height: '86%', backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+        <CommentaryView active={visible} {...rest} />
       </View>
     </Modal>
+  );
+}
+
+/** El comentario como una página al lado del capítulo (o abajo, en el teléfono). Sigue los versículos que se tocan. */
+export function BibleCommentaryPanel(props: Omit<Props, 'visible'>) {
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <CommentaryView active panel {...props} />
+    </View>
   );
 }

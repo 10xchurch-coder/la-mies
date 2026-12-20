@@ -16,6 +16,8 @@ export type BiblePrefs = { version?: string; book: number; chapter: number; size
   notesLeft?: boolean;
   /** Tablets: dos páginas, este capítulo y el siguiente. */
   twoPages?: boolean;
+  /** La Biblia y el comentario, uno al lado del otro (en el teléfono, el comentario abajo). */
+  commentSide?: boolean;
 
   /** false: leer sin los colores de la Biblia de estudio. Si falta, se muestran (a quien la tiene). */
   study?: boolean };
@@ -41,6 +43,7 @@ export async function loadBiblePrefs(): Promise<BiblePrefs> {
       notesSide: p.notesSide === true ? true : undefined,
       notesLeft: p.notesLeft === true ? true : undefined,
       twoPages: p.twoPages === true ? true : undefined,
+      commentSide: p.commentSide === true ? true : undefined,
       study: p.study === false ? false : undefined,
     };
   } catch {

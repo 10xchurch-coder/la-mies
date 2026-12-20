@@ -43,9 +43,10 @@ const TILES = {
   standard: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap', maxZoom: 19 },
   // "Simple": el mismo mapa de calles, pero en gris suave (sin clave de API).
   simple: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap', maxZoom: 19, className: 'lamies-simple' },
-  satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, Maxar, Earthstar Geographics', maxZoom: 19 },
-  // Relieve sin nombres modernos (para los mapas bíblicos).
-  terrain: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, USGS, NOAA', maxZoom: 13 },
+  satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, Maxar, Earthstar Geographics', maxZoom: 19, maxNativeZoom: 18 },
+  // Relieve sin nombres modernos (para los mapas bíblicos). Fuera de EE. UU. Esri tiene fotos de este relieve solo hasta
+  // el nivel 9; más cerca devuelve "Map data not yet available". Desde ahí se agranda la del nivel 9 (maxNativeZoom).
+  terrain: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri, USGS, NOAA', maxZoom: 12, maxNativeZoom: 9 },
 };
 
 function tileKind(p: MapViewProps): keyof typeof TILES {
@@ -102,7 +103,9 @@ export function MapView(props: MapViewProps) {
     if (!map) return;
     tiles.current?.remove();
     const t = TILES[kind];
-    tiles.current = L.tileLayer(t.url, { attribution: t.attribution, maxZoom: t.maxZoom, className: (t as { className?: string }).className }).addTo(map);
+    tiles.current = L.tileLayer(t.url, { attribution: t.attribution, maxZoom: t.maxZoom, maxNativeZoom: (t as { maxNativeZoom?: number }).maxNativeZoom, className: (t as { className?: string }).className }).addTo(map);
+    // Que no se pueda acercar más de lo que el mapa tiene (si no, queda en blanco o con el cartel de Esri).
+    map.setMaxZoom(t.maxZoom);
   }, [map, kind]);
 
   // Avisar cuando el usuario mueve el mapa.
