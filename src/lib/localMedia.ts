@@ -34,7 +34,9 @@ export async function saveLocalMedia(file: Blob): Promise<string> {
 const urls = new Map<string, string>();
 /** Un link para ver el archivo en esta ventana. Null si no está en esta computadora. */
 export async function localMediaUrl(pathOrUrl: string): Promise<string | null> {
-  const id = pathOrUrl.replace(LOCAL_PREFIX, '').replace(LOCAL_URL_PREFIX, '');
+  // Ojo con el orden: "lamies-local:" también contiene "local:".
+  const id = pathOrUrl.startsWith(LOCAL_URL_PREFIX) ? pathOrUrl.slice(LOCAL_URL_PREFIX.length)
+    : pathOrUrl.startsWith(LOCAL_PREFIX) ? pathOrUrl.slice(LOCAL_PREFIX.length) : pathOrUrl;
   const hit = urls.get(id);
   if (hit) return hit;
   try {
