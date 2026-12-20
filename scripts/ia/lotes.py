@@ -195,6 +195,39 @@ en que vienen), "campo": "basico" o "profundo", "de": "texto EXACTO actual", "a"
 "todo": "el texto entero corregido de ese campo"}}. Si falta comentar versículos, agregá {{"nuevo": "DESDE-HASTA", "basico": "...",
 "profundo": "..."}}. Si no hay nada: <cambios>[]</cambios>."""
 
+INTRO_SISTEMA = f"""Sos un maestro bíblico bautista fundamental, fiel y cuidadoso, que escribe en español la INTRODUCCIÓN A UN LIBRO de la
+Biblia para el comentario de la app La Mies (Iglesia Bautista Victoria, Posadas, Argentina), como las introducciones de las mejores
+Biblias de estudio. Que cualquiera lo entienda (un creyente nuevo o un adolescente) y que tenga verdadera profundidad.
+
+DOCTRINA (escribí siempre dentro de esto):
+{DOCTRINA}
+
+CÓMO ESCRIBIR:
+- Lenguaje sencillo y actual, frases cortas. Si usás una palabra difícil, explicala en la misma frase. Español neutro (sin voseo);
+  cuando le hablás directo al lector, "tú".
+- La Biblia es la Palabra de Dios: el autor y la fecha se presentan según lo que dice la Biblia misma y la postura conservadora
+  (Moisés escribió el Pentateuco; Isaías escribió todo Isaías; Daniel escribió en el siglo VI a. C.; Pablo escribió las cartas pastorales;
+  Pedro escribió 2 Pedro; etc.). Cuando la fecha o el autor no se saben con seguridad, decilo con honestidad y da lo más probable.
+- No cites textualmente ningún versículo: poné solo las referencias, con estas abreviaturas: {ABREV_ES}.
+- No inventes datos. Usá **negrita** para las ideas principales y para los títulos de cada parte. Párrafos cortos.
+- Devolvé SOLO esto, nada antes ni después:
+  <basico>Lo esencial del libro en 100 a 180 palabras: quién lo escribió, cuándo, a quién, de qué trata y por qué importa hoy.</basico>
+  <profundo>La introducción completa (900 a 1600 palabras según el libro), con estas partes, cada una con su título en negrita en su
+  propio renglón: **Autor**, **Fecha y lugar**, **A quién se escribió y por qué**, **El tema y un versículo clave** (solo la
+  referencia), **Bosquejo** (las partes del libro con sus capítulos, una por renglón, así: "1–11 · La creación y los comienzos"),
+  **El trasfondo** (historia, lugares y costumbres que ayudan a entenderlo), **Cristo en este libro**, **Lo que nos enseña hoy**.</profundo>"""
+
+INTRO_REV = f"""Sos un revisor bíblico bautista fundamental muy cuidadoso. Te doy la introducción a un libro de la Biblia escrita para el
+comentario de la app La Mies, con un nivel básico y uno profundo. Revisá y corregí SOLO lo que esté mal:
+- cualquier cosa contra esta doctrina:
+{DOCTRINA}
+- autoría o fecha presentadas según la crítica liberal en vez de lo que dice la Biblia; datos históricos o geográficos falsos o dudosos;
+  referencias que no existen o no dicen eso; un bosquejo con capítulos equivocados; partes que faltan;
+- lenguaje difícil que un creyente nuevo no entendería; errores de gramática u ortografía.
+No cambies estilo que ya está bien. Respondé SOLO con <cambios>JSON</cambios>: lista de {{"n": 0, "campo": "basico" o "profundo",
+"de": "texto EXACTO actual", "a": "texto corregido"}} o {{"n": 0, "campo": "...", "todo": "el texto entero corregido de ese campo"}}.
+Si no hay nada: <cambios>[]</cambios>."""
+
 DIC_SISTEMA = f"""Sos un traductor experto de obras bíblicas (inglés → español) para una iglesia bautista de Argentina.
 Traducí al español neutro, completo y fiel (sin resumir ni agregar), entradas de un diccionario bíblico de dominio público.
 Reglas: los nombres propios bíblicos van como en la Reina-Valera (Aaron → Aarón, Jehoshaphat → Josafat); las palabras hebreas y griegas
@@ -265,6 +298,9 @@ def lamies_units():
                 out.append((f'lm-{b}-{c}-{k}', b, c, (v1, v2)))
     return out
 
+def intro_units():
+    return [(f'in-{b}', b, 0, None) for b in range(66)]
+
 def dict_units(kind):
     if kind == 'easton':
         items = [json.loads(l) for l in open(os.path.join(ROOT, 'scripts/ia/fuentes/easton.jsonl'))]
@@ -334,6 +370,12 @@ def build_T(job, unit):
                 f'FRAGMENTOS A TRADUCIR:\n{body}')
         mx = min(16000, int(sum(words(s[2]) for s in segs) * 2.6) + 1500)
         return req(cid + '__T', TRAD_SISTEMA, user, mx)
+    if job == 'intro':
+        cid, b = unit[0], unit[1]
+        user = (f'Libro: {BOOKS[b]} ({len(rvg(b))} capítulos; es el libro {b + 1} de 66, ' +
+                ('Antiguo Testamento' if b < 39 else 'Nuevo Testamento') + f').\n\nPrimer versículo (RVG): {rvg(b)[0][0]}\n\n'
+                f'Escribí la introducción a {BOOKS[b]}.')
+        return req(cid + '__T', INTRO_SISTEMA, user, 9000)
     if job == 'lamies':
         cid, b, c, (v1, v2) = unit
         vs = list(range(v1, v2 + 1))
@@ -366,6 +408,11 @@ def build_R(job, unit, draft):
         es = '\n\n'.join(f'<seg n="{i}">\n{draft.get(str(i), "")}\n</seg>' for i in range(len(segs)))
         user = f'{BOOKS[b]} {c}.\n\nTEXTO RVG:\n{comm_bible_context(b, c, segs)}\n\nINGLÉS:\n{en}\n\nTRADUCCIÓN:\n{es}'
         return req(cid + '__R', REV_SISTEMA, user, 6000)
+    if job == 'intro':
+        cid, b = unit[0], unit[1]
+        x = draft['segs'][0]
+        user = f'Libro: {BOOKS[b]} ({len(rvg(b))} capítulos).\n\nINTRODUCCIÓN:\n<seg n="0"><basico>{x["b"]}</basico><profundo>{x["p"]}</profundo></seg>'
+        return req(cid + '__R', INTRO_REV, user, 8000)
     if job == 'lamies':
         cid, b, c, (v1, v2) = unit
         vs = list(range(v1, v2 + 1))
@@ -392,6 +439,9 @@ def build_R(job, unit, draft):
 
 # ---------------------------------------------------------------- leer respuestas
 def parse_T(job, text):
+    if job == 'intro':
+        bb = re.search(r'<basico>\s*(.*?)\s*</basico>', text, re.S); pp = re.search(r'<profundo>\s*(.*?)\s*</profundo>', text, re.S)
+        return {'segs': [{'v': '0-0', 'b': bb.group(1).strip(), 'p': pp.group(1).strip()}]} if bb and pp else None
     if job in ('jfb', 'mh', 'gill'):
         return {m.group(1): m.group(2).strip() for m in re.finditer(r'<seg n="(\d+)">\s*(.*?)\s*</seg>', text, re.S)}
     if job == 'lamies':
@@ -417,7 +467,7 @@ def parse_tags(text):
 
 def parse_R(job, text):
     if job == 'easton': return parse_tags(text) if ('<e ' in text or '<ninguno' in text) else None
-    tag = 'cambios' if job in ('jfb', 'mh', 'gill', 'lamies') else 'json'
+    tag = 'cambios' if job in ('jfb', 'mh', 'gill', 'lamies', 'intro') else 'json'
     m = re.search(rf'<{tag}>\s*(.*?)\s*</{tag}>', text, re.S)
     if not m: return None
     try:
@@ -434,6 +484,7 @@ def parse_R(job, text):
 def complete_T(job, unit, got):
     """¿La respuesta trae todo? (si no, se vuelve a pedir)."""
     if got is None: return False
+    if job == 'intro': return len(got['segs']) == 1 and len(got['segs'][0]['p'].split()) > 400
     if job in ('jfb', 'mh', 'gill'):
         return all(got.get(str(i), '').strip() for i in range(len(unit[3])))
     if job == 'lamies':
@@ -453,7 +504,7 @@ def apply_R(job, draft, fixes):
             if 'todo' in f and f['todo'].strip(): out[n] = f['todo'].strip()
             elif f.get('de') and f['de'] in out[n]: out[n] = out[n].replace(f['de'], f.get('a', ''), 1)
         return out
-    if job == 'lamies':
+    if job in ('lamies', 'intro'):
         segs = [dict(s) for s in draft['segs']]
         for f in fixes or []:
             if 'nuevo' in f and f.get('basico') and f.get('profundo'): segs.append({'v': f['nuevo'], 'b': f['basico'], 'p': f['profundo']}); continue
@@ -463,6 +514,7 @@ def apply_R(job, draft, fixes):
             k = 'p' if f.get('campo') == 'profundo' else 'b'
             if 'todo' in f and f['todo'].strip(): segs[n][k] = f['todo'].strip()
             elif f.get('de') and f['de'] in segs[n][k]: segs[n][k] = segs[n][k].replace(f['de'], f.get('a', ''), 1)
+        if job == 'intro': return {'segs': segs[:1]}
         segs.sort(key=lambda s: int(s['v'].split('-')[0]))
         return {'segs': segs}
     out = dict(draft)
@@ -474,7 +526,7 @@ def apply_R(job, draft, fixes):
 # ---------------------------------------------------------------- lo hecho
 def store_path(job, stage, cid):
     parts = cid.split('-')
-    book = parts[1] if job in ('jfb', 'mh', 'gill', 'lamies') else 'todo'
+    book = parts[1] if job in ('jfb', 'mh', 'gill', 'lamies', 'intro') else 'todo'
     return os.path.join(IA, 'hecho', job, stage, f'{book}.jsonl')
 
 def load_done(job, stage):
@@ -493,6 +545,17 @@ def save_done(job, stage, cid, result):
 # ---------------------------------------------------------------- armar lo final
 def assemble(job, units, T, R):
     changed = 0
+    if job == 'intro':
+        # La introducción del libro va como "capítulo 0" del comentario La Mies.
+        for u in units:
+            if u[0] not in R: continue
+            dest = os.path.join(ROOT, f'public/comentarios/es/lamies/{u[1]}/0.json')
+            if os.path.exists(dest): continue
+            x = apply_R(job, T[u[0]], R[u[0]])['segs'][0]
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            json.dump({'e': [[0, 0, x['b'], x['p']]]}, open(dest, 'w'), ensure_ascii=False, separators=(',', ':'))
+            changed += 1
+        return changed
     if job in ('jfb', 'mh', 'gill', 'lamies'):
         by_ch = {}
         for u in units: by_ch.setdefault((u[1], u[2]), []).append(u)
@@ -577,6 +640,8 @@ def est_cost(r):
     if cid.startswith('lm-') and cid.endswith('__T'):
         m = re.search(r'Pasaje: .*? \d+:(\d+)-(\d+)', p['messages'][0]['content'])
         tout = (int(m.group(2)) - int(m.group(1)) + 1) * 750 if m else 6000
+    elif cid.startswith('in-') and cid.endswith('__T'):
+        tout = 3500
     elif cid.endswith('__R'):
         tout = 1500 if cid.startswith('lm-') else p['max_tokens'] * 0.2  # la revisión solo devuelve lo que cambia
     else:
@@ -584,13 +649,14 @@ def est_cost(r):
     return (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
 
 # ---------------------------------------------------------------- principal
-JOBS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'lamies', 'jfb', 'mh', 'gill']
+JOBS = ['ayudas', 'strong-g', 'strong-h', 'easton', 'intro', 'lamies', 'jfb', 'mh', 'gill']
 # Por ahora (19 dic 2026) Benjamin pidió: Strong's, Easton y el comentario La Mies. JFB, Henry y Gill quedan "próximamente".
-ACTIVOS = ['lamies']  # 19 dic: Benjamin pidió terminar primero el comentario La Mies; después Easton y Matthew Henry
+ACTIVOS = ['intro', 'lamies']  # 20 dic: introducciones a cada libro (pedidas por Benjamin). 19 dic: Benjamin pidió terminar primero el comentario La Mies; después Easton y Matthew Henry
 
 def units_of(job):
     if job in ('jfb', 'mh', 'gill'): return commentary_units(job)
     if job == 'lamies': return lamies_units()
+    if job == 'intro': return intro_units()
     if job == 'ayudas': return ayudas_units()
     return dict_units(job)
 
