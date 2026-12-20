@@ -8,6 +8,7 @@ import { Feather } from '@expo/vector-icons';
 import { COMMENTARIES, SPANISH_READY, entriesFor, loadCommentary, paragraphs, type CommentaryEntry, type CommentaryId } from '@/lib/commentaries';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
+import { CommentaryHelps } from './CommentaryHelps';
 
 type Props = { visible: boolean; onClose: () => void; english: boolean; bookName: string; book: number; chapter: number; verses: number[] };
 type ViewProps = Omit<Props, 'visible'> & { active: boolean; panel?: boolean; text?: string };
@@ -35,6 +36,9 @@ function CommentaryView({ active: visible, onClose, english, bookName, book, cha
   const [whole, setWhole] = useState(false);
   const [deep, setDeep] = useState(false);
   const [readEnglish, setReadEnglish] = useState(false);
+  // La introducción al libro (comentario La Mies): está guardada como el "capítulo 0".
+  const [intro, setIntro] = useState(false);
+  const showIntro = intro && author === 'lamies' && !english;
   // En español: se busca el capítulo traducido; si todavía no está, "próximamente" con la opción de leerlo en inglés.
   const lang = english || readEnglish ? 'en' : 'es';
   const soon = !english && !readEnglish && author !== 'lamies' && rows !== null && !failed && rows.length === 0;
@@ -42,21 +46,22 @@ function CommentaryView({ active: visible, onClose, english, bookName, book, cha
   useEffect(() => { setWhole(false); }, [vkey, book, chapter]);
   useEffect(() => { setAuthor(english ? 'mh' : 'lamies'); }, [english]);
   useEffect(() => { setReadEnglish(false); }, [author]);
+  useEffect(() => { setIntro(false); }, [book]);
 
   useEffect(() => {
     if (!visible) return;
     let alive = true;
     setRows(null); setFailed(false);
-    loadCommentary(author, lang, book, chapter)
+    loadCommentary(author, lang, book, showIntro ? 0 : chapter)
       .then((r) => alive && setRows(r))
       .catch(() => alive && setFailed(true));
     return () => { alive = false; };
-  }, [visible, author, lang, book, chapter]);
+  }, [visible, author, lang, book, chapter, showIntro]);
 
-  const shown = rows ? entriesFor(rows, whole ? [] : verses) : [];
+  const shown = rows ? (showIntro ? rows : entriesFor(rows, whole ? [] : verses)) : [];
   const range = verses.length ? (Math.min(...verses) === Math.max(...verses) ? `:${verses[0]}` : `:${Math.min(...verses)}-${Math.max(...verses)}`) : '';
   const meta = COMMENTARIES.find((c) => c.id === author)!;
-  const label = (a: number, b: number) => (a === 0 ? tx('Introducción') : a === b || !b ? `${bookName} ${chapter}:${a}` : `${bookName} ${chapter}:${a}-${b}`);
+  const label = (a: number, b: number) => (showIntro ? tx('Introducción a {name}', { name: bookName }) : a === 0 ? tx('Introducción') : a === b || !b ? `${bookName} ${chapter}:${a}` : `${bookName} ${chapter}:${a}-${b}`);
   const twoLevels = author === 'lamies';
   const chip = (on: boolean, t: string, go: () => void) => (
     <Pressable key={t} onPress={go} accessibilityRole="button" accessibilityState={{ selected: on }}
@@ -71,7 +76,7 @@ function CommentaryView({ active: visible, onClose, english, bookName, book, cha
         <View style={{ width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 18, paddingTop: 14, gap: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Feather name="book-open" size={20} color={colors.blueText} />
-            <Text style={{ flex: 1, fontSize: panel ? 16 : 18, fontWeight: '800', color: fg }} numberOfLines={1}>{tx('Comentario · {ref}', { ref: `${bookName} ${chapter}${range}` })}</Text>
+            <Text style={{ flex: 1, fontSize: panel ? 16 : 18, fontWeight: '800', color: fg }} numberOfLines={1}>{showIntro ? tx('Introducción a {name}', { name: bookName }) : tx('Comentario · {ref}', { ref: `${bookName} ${chapter}${range}` })}</Text>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={panel ? tx('Cerrar el comentario') : tx('Cerrar')} hitSlop={10}><Feather name="x" size={24} color={colors.muted} /></Pressable>
           </View>
           <View style={{ flexDirection: 'row', padding: 3, borderRadius: 12, backgroundColor: colors.border }}>
@@ -103,16 +108,19 @@ function CommentaryView({ active: visible, onClose, english, bookName, book, cha
             <>
               {verses.length || twoLevels ? (
                 <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-                  {verses.length ? [chip(!whole, tx('Estos versículos'), () => setWhole(false)), chip(whole, tx('Todo el capítulo'), () => setWhole(true))] : null}
+                  {twoLevels && !english ? chip(showIntro, tx('Introducción al libro'), () => setIntro(!intro)) : null}
+                  {verses.length && !showIntro ? [chip(!whole, tx('Estos versículos'), () => setWhole(false)), chip(whole, tx('Todo el capítulo'), () => setWhole(true))] : null}
                   {twoLevels ? [chip(!deep, tx('Lo básico'), () => setDeep(false)), chip(deep, tx('Estudio a fondo'), () => setDeep(true))] : null}
                 </View>
               ) : null}
+              {/* El mapa del capítulo (o del libro) y las ayudas: arriba cuando se lee todo; abajo cuando se eligieron versículos. */}
+              {!english && (showIntro || whole || !verses.length) ? <CommentaryHelps book={book} chapter={chapter} whole={showIntro} /> : null}
               {failed ? <Text style={{ fontSize: 15, color: colors.red }}>{tx('No se pudo abrir el comentario. Revisá la conexión.')}</Text>
                 : !rows ? <ActivityIndicator style={{ marginTop: 30 }} />
                 : !rows.length && author === 'lamies' ? (
                   <View style={{ gap: 8, backgroundColor: colors.blueSoft, borderRadius: 14, padding: 16 }}>
                     <Text style={{ fontSize: 16, fontWeight: '800', color: colors.blueText }}>{tx('Se está escribiendo')}</Text>
-                    <Text style={{ fontSize: 15, color: colors.blueText, lineHeight: 21 }}>{tx('El comentario de este capítulo todavía no está listo. Va a aparecer acá en cuanto se termine.')}</Text>
+                    <Text style={{ fontSize: 15, color: colors.blueText, lineHeight: 21 }}>{showIntro ? tx('La introducción a este libro todavía no está lista. Va a aparecer acá en cuanto se termine.') : tx('El comentario de este capítulo todavía no está listo. Va a aparecer acá en cuanto se termine.')}</Text>
                   </View>
                 )
                 : !shown.length ? <Text style={{ fontSize: 15, color: colors.muted }}>{tx('Este autor no tiene un comentario aparte para estos versículos. Tocá "Todo el capítulo" para ver lo que escribió del capítulo.')}</Text>
@@ -128,6 +136,7 @@ function CommentaryView({ active: visible, onClose, english, bookName, book, cha
                     ) : null}
                   </View>
                 ))}
+              {!english && !showIntro && !whole && verses.length ? <CommentaryHelps book={book} chapter={chapter} whole={false} /> : null}
               <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center' }}>{author === 'lamies' ? tx('Comentario La Mies · Iglesia Bautista Victoria.') : lang === 'es' ? tx('Obra de dominio público, traducida al español para La Mies con ayuda de inteligencia artificial y revisada.') : tx('Obra de dominio público.')}</Text>
             </>
           )}
