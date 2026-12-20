@@ -350,6 +350,11 @@ export default function PersonaDetalle() {
     rows.push({ k: tx('Bautismo'), v: isBaptized ? (c.baptized_on && c.baptized_here !== false ? fmtDateOnly(c.baptized_on) : tx('Sí')) : tx('Todavía no (después de creer en Cristo)') });
   }
   if (isMember && c.member_since) rows.push({ k: tx('Miembro desde'), v: fmtDateOnly(c.member_since) });
+  // Cuándo se cargó en La Mies (para encontrar a alguien que se agregó en el culto de hoy).
+  if (c.created_at) {
+    const added = new Date(c.created_at);
+    rows.push({ k: tx('Agregado a La Mies'), v: tx('{date} a las {time}', { date: `${dayName(added.getDay())} ${fmtDateOnly(isoDate(added))}`, time: fmtTime(added) }) });
+  }
   if (c.dni && !isMember) rows.push({ k: 'DNI', v: c.dni });
   if (isVisitor) {
     rows.push({ k: tx('Vino a la iglesia'), v: attendances.length ? tx('{n} {pl} · última {fmtDateOnly}', { n: attendances.length, pl: attendances.length === 1 ? tx('vez') : 'veces', fmtDateOnly: fmtDateOnly(attendances[0].attended_on) }) : tx('Todavía no') });

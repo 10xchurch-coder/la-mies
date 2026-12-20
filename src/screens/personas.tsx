@@ -17,6 +17,8 @@ import { tx } from '@/lib/i18n';
 type Scope = 'street' | 'visitor' | 'member' | 'all';
 type Filter = 'all' | 'mine' | 'promised' | 'very' | 'week';
 type MemberFilter = 'all' | 'unbaptized';
+/** Cómo se ordena la lista. null = lo de siempre (la calle, los más nuevos; los demás, A a Z). */
+type Sort = 'new' | 'old' | 'az';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -30,6 +32,7 @@ export default function Personas() {
   const [mfilter, setMfilter] = useState<MemberFilter>('all');
   const [route, setRoute] = useState<string>('all');
   const [q, setQ] = useState('');
+  const [sortBy, setSortBy] = useState<Sort | null>(null);
   const { isWide } = useLayout();
   const cols = isWide ? 2 : 1;
 
@@ -42,6 +45,7 @@ export default function Personas() {
 
   const me = session?.user.id;
   const groupName = useMemo(() => new Map(groups.map((g) => [g.id, g.name])), [groups]);
+  const sort: Sort = sortBy ?? (scope === 'street' ? 'new' : 'az');
   const shown = useMemo(() => {
     const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
     const s = norm(q.trim());
@@ -63,8 +67,8 @@ export default function Personas() {
         if (s && !norm(`${c.name} ${c.address_hint ?? ''} ${c.address ?? ''} ${c.phone ?? ''}`).includes(s)) return false;
         return true;
       })
-      .sort((a, b) => (scope === 'street' ? b.created_at.localeCompare(a.created_at) : a.name.localeCompare(b.name)));
-  }, [rows, scope, filter, mfilter, route, q, me]);
+      .sort((a, b) => (sort === 'new' ? b.created_at.localeCompare(a.created_at) : sort === 'old' ? a.created_at.localeCompare(b.created_at) : a.name.localeCompare(b.name)));
+  }, [rows, scope, filter, mfilter, route, q, me, sortBy]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const counts = useMemo(() => ({
     street: rows.filter((c) => c.status === 'contact').length,
@@ -94,6 +98,12 @@ export default function Personas() {
         <View style={styles.search}>
           <Feather name="search" size={20} color={colors.muted} />
           <TextInput value={q} onChangeText={setQ} placeholder={tx('Buscar por nombre, calle o teléfono')} placeholderTextColor="#8B918C" style={{ flex: 1, fontSize: 15, color: colors.text }} accessibilityLabel={tx('Buscar')} />
+        </View>
+        {/* Ordenar: para encontrar a alguien que se cargó hoy y no recordás el nombre, "Más nuevos" lo pone arriba. */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <Feather name="bar-chart-2" size={16} color={colors.muted} style={{ transform: [{ rotate: '90deg' }] }} />
+          <Text style={{ fontSize: 13, fontWeight: '700', color: colors.muted }}>{tx('Ordenar:')}</Text>
+          <Choice options={[{ value: 'new', label: tx('Más nuevos') }, { value: 'old', label: tx('Más viejos') }, { value: 'az', label: tx('A a Z') }]} value={sort} onChange={(v) => setSortBy(v as Sort)} />
         </View>
         {scope === 'street' ? (
           <Choice
@@ -147,7 +157,8 @@ export default function Personas() {
                 {c.group_id && groupName.get(c.group_id) ? <Tag text={groupName.get(c.group_id) as string} tone="gray" /> : null}
                 {c.profile_id ? <Tag text={tx('Usa la app')} tone="gray" /> : null}
               </View>
-              {c.status === 'contact' ? <Text style={{ fontSize: 12, color: colors.muted }}>{c.address_hint ?? tx('Sin calle')} · {fmtRelativeDay(c.created_at)}</Text> : null}
+              {c.status === 'contact' ? <Text style={{ fontSize: 12, color: colors.muted }}>{c.address_hint ?? tx('Sin calle')} · {fmtRelativeDay(c.created_at)}</Text>
+                : sort !== 'az' ? <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Agregado {when}', { when: fmtRelativeDay(c.created_at) })}</Text> : null}
             </View>
             <Feather name="chevron-right" size={20} color={colors.muted} />
           </Pressable>
