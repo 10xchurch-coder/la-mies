@@ -535,12 +535,14 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     setSound({ ...sound, playing: !sound.playing });
   };
 
+  const setVideoRef = useRef<(p: { gain?: number }) => void>(() => undefined);
   const setVideo = (part: { playing?: boolean; restart?: boolean; gain?: number }) => {
     const s = live.slide;
     if (live.mode !== 'slide' || !s || s.kind !== 'video') return;
     if (part.gain !== undefined) { videoGainRef.current = part.gain; setVideoGain(part.gain); try { localStorage.setItem('lamies-video-gain', String(part.gain)); } catch { /* */ } }
     push({ ...live, slide: { ...s, playing: part.playing ?? s.playing, startedAt: part.restart ? Date.now() : s.startedAt, gain: part.gain ?? s.gain }, stamp: newId(), at: Date.now() });
   };
+  setVideoRef.current = setVideo;
 
   // --- Cambios en la lista ---
   const add = (type: PresentItemType) => {
@@ -604,8 +606,16 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   };
   const [dragId, setDragId] = useState<string | null>(null);
   // Volumen de los videos (se recuerda en esta computadora). Más de 100% amplifica el sonido del video.
-  const [videoGain, setVideoGain] = useState<number>(() => { try { const v = Number(localStorage.getItem('lamies-video-gain')); return v >= 1 && v <= 4 ? v : 1; } catch { return 1; } });
+  const [videoGain, setVideoGain] = useState<number>(() => { try { const v = Number(localStorage.getItem('lamies-video-gain')); return Number.isFinite(v) && v >= 0 && v <= 4 && localStorage.getItem('lamies-video-gain') !== null ? v : 1; } catch { return 1; } });
   const videoGainRef = useRef(videoGain);
+  const gainTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Mover el deslizador: el número cambia ya; a la pantalla se manda como mucho 6 veces por segundo. */
+  const setVideoGainLive = (g: number) => {
+    setVideoGain(g);
+    videoGainRef.current = g;
+    if (gainTimer.current) return;
+    gainTimer.current = setTimeout(() => { gainTimer.current = null; setVideoRef.current({ gain: videoGainRef.current }); }, 150);
+  };
   const [dropAt, setDropAt] = useState<number | null>(null);
 
   /** Suma a la lista los pasajes de la búsqueda rápida (después de la parte elegida). */
@@ -698,15 +708,31 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         </View>
       ) : null}
       {live.mode === 'slide' && live.slide?.kind === 'video' && !live.slide.url.includes('youtube') ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <Feather name="volume-2" size={16} color={colors.muted} />
-          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted }}>{tx('Volumen del video')}</Text>
-          {[1, 1.5, 2, 3].map((g) => (
-            <Pressable key={g} onPress={() => setVideo({ gain: g })} accessibilityRole="button" accessibilityState={{ selected: videoGain === g }}
-              style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: videoGain === g ? colors.green : colors.bgSoft }}>
-              <Text style={{ fontSize: 13, fontWeight: '800', color: videoGain === g ? '#fff' : colors.text }}>{`${Math.round(g * 100)}%`}</Text>
-            </Pressable>
-          ))}
+        <View style={{ gap: 6 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Feather name={videoGain === 0 ? 'volume-x' : 'volume-2'} size={16} color={colors.muted} />
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: '700', color: colors.muted }}>{tx('Volumen del video')}</Text>
+            <Text style={{ fontSize: 14, fontWeight: '800', color: videoGain > 1 ? colors.orange : colors.text }}>{`${Math.round(videoGain * 100)}%`}</Text>
+          </View>
+          {isWeb ? (
+            // Deslizador: de 0 a 400%. Más de 100% amplifica el sonido del video.
+            React.createElement('input', {
+              type: 'range', min: 0, max: 400, step: 5, value: Math.round(videoGain * 100),
+              'aria-label': tx('Volumen del video'),
+              onChange: (e: { target: { value: string } }) => setVideoGainLive(Number(e.target.value) / 100),
+              style: { width: '100%', accentColor: '#1F6B45', height: 28, cursor: 'pointer' },
+            })
+          ) : (
+            <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
+              {[0.5, 1, 1.5, 2, 3].map((g) => (
+                <Pressable key={g} onPress={() => setVideoGainLive(g)} accessibilityRole="button" accessibilityState={{ selected: videoGain === g }}
+                  style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: videoGain === g ? colors.green : colors.bgSoft }}>
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: videoGain === g ? '#fff' : colors.text }}>{`${Math.round(g * 100)}%`}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+          {videoGain > 2 ? <Text style={{ fontSize: 11, color: colors.muted }}>{tx('Muy alto puede sonar distorsionado.')}</Text> : null}
         </View>
       ) : null}
       {sound ? (
