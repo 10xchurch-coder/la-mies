@@ -515,15 +515,23 @@
   {
    "id": "msgbatch_01X7d1GKuTrAzDre7zda2Pn9",
    "trabajo": "intro",
-   "estado": "enviado",
+   "estado": "bajado",
    "pedidos": 66,
    "costo_est": 2.54,
    "enviado": "2026-12-20 03:18"
+  },
+  {
+   "id": "msgbatch_01KWs9b8QEcLnw5hGRTHjLgV",
+   "trabajo": "intro",
+   "estado": "enviado",
+   "pedidos": 66,
+   "costo_est": 1.61,
+   "enviado": "2026-12-20 06:19"
   }
  ],
- "gastado_usd": 646.09,
- "tokens_in": 54298456,
- "tokens_out": 53748847,
+ "gastado_usd": 649.82,
+ "tokens_in": 54325744,
+ "tokens_out": 54117325,
  "errores": 649,
  "fallas": {
   "easton-259__T": 2,
