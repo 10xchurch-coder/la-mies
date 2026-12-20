@@ -511,6 +511,14 @@
    "pedidos": 3,
    "costo_est": 0.09,
    "enviado": "2026-12-19 22:44"
+  },
+  {
+   "id": "msgbatch_01X7d1GKuTrAzDre7zda2Pn9",
+   "trabajo": "intro",
+   "estado": "enviado",
+   "pedidos": 66,
+   "costo_est": 2.54,
+   "enviado": "2026-12-20 03:18"
   }
  ],
  "gastado_usd": 646.09,
