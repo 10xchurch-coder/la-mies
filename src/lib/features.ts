@@ -87,7 +87,7 @@ export const FEATURES: Feature[] = [
   { key: 'asistencia', get label() { return tx('Asistencia a las reuniones'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('Tomar asistencia en cada reunión y marcar las fechas en que no hubo reunión.'); },
     get hides() { return tx('"Tomar asistencia", "Asistencia del día" y todo lo que sale de la asistencia.'); },
-    routes: ['/asistencia', '/suspender', '/escritorio/asistencia'] },
+    routes: ['/asistencia', '/suspender', '/escritorio/asistencia', '/hubo'] },
   { key: 'ausencias', parent: 'asistencia', get label() { return tx('Para atender (los que faltaron)'); }, group: 'Reuniones y enseñanza',
     get hint() { return tx('La lista de los que faltaron, para llamarlos o visitarlos, y el aviso de cada semana.'); },
     get hides() { return tx('"Faltaron", el aviso semanal de ausencias y esos cuadros del escritorio.'); },

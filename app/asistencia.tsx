@@ -3,7 +3,7 @@
 // Si la reunión no se hizo, se marca "no hubo": esa fecha no cuenta para la fidelidad ni para las ausencias.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { Face } from '@/components/Face';
@@ -38,6 +38,8 @@ function defaultPick(services: ChurchService[]): { service: ChurchService | null
 
 export default function Asistencia() {
   const router = useRouter();
+  // Desde "¿Hubo o no hubo?" se abre en una reunión y una fecha: ?servicio=<id>&fecha=AAAA-MM-DD
+  const { servicio, fecha } = useLocalSearchParams<{ servicio?: string; fecha?: string }>();
   const insets = useSafeAreaInsets();
   const [services, setServices] = useState<ChurchService[]>([]);
   const [service, setService] = useState<ChurchService | null>(null);
@@ -64,8 +66,9 @@ export default function Asistencia() {
     listServices().then((s) => {
       setServices(s);
       const p = defaultPick(s);
-      setService(p.service);
-      setDate(p.date);
+      const asked = servicio ? s.find((x) => x.id === servicio) : undefined;
+      setService(asked ?? p.service);
+      setDate(asked && fecha ? fecha : p.date);
     }).catch(() => setRows([]));
   }, []);
 
@@ -95,8 +98,9 @@ export default function Asistencia() {
     const today = new Date();
     const back = (today.getDay() - service.dow + 7) % 7;
     for (let i = 0; i < 8; i++) out.push(isoDate(addDays(today, -back - 7 * i)));
+    if (fecha && service.id === servicio && !out.includes(fecha)) out.push(fecha);
     return out;
-  }, [service]);
+  }, [service, servicio, fecha]);
 
   useEffect(() => {
     if (dates.length && !dates.includes(date)) setDate(dates[0]);

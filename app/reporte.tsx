@@ -131,7 +131,7 @@ export default function Reporte() {
                       <View style={{ flex: 1 }}>
                         <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }}>{x.name}</Text>
                         <Text style={{ fontSize: 12, color: colors.muted }}>
-                          {x.days ? tx('{days} {pl} · {absent} faltaron', { days: x.days, pl: x.days === 1 ? tx('día') : tx('días'), absent: x.absent }) : tx('Sin asistencia tomada')}{x.enrolled ? tx(' · {enrolled} anotados', { enrolled: x.enrolled }) : ''}
+                          {x.days ? tx('{days} {pl} · {absent} faltaron', { days: x.days, pl: x.days === 1 ? tx('día') : tx('días'), absent: x.absent }) : x.cancelled ? tx('No hubo') : tx('Sin asistencia tomada')}{x.enrolled ? tx(' · {enrolled} anotados', { enrolled: x.enrolled }) : ''}
                         </Text>
                       </View>
                       <Text style={{ fontSize: 18, fontWeight: '800', color: x.days ? colors.text : colors.muted }}>{x.days ? x.present : '–'}</Text>

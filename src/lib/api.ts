@@ -238,6 +238,18 @@ export async function setCancelled(p: { serviceId?: string | null; eventId?: str
   ok(await supabase.rpc('set_cancelled', { p_service: p.serviceId ?? null, p_event: p.eventId ?? null, p_date: p.date, p_cancelled: p.cancelled, p_note: p.note ?? null }));
 }
 
+export type ActivityCheck = { kind: 'service' | 'class' | 'event'; item_id: string; name: string; on_date: string };
+
+/** Reuniones, clases y evangelismo que pasaron sin nada cargado (para preguntar "¿hubo o no hubo?"). */
+export async function activityChecks(): Promise<ActivityCheck[]> {
+  return ok(await supabase.rpc('activity_checks')) ?? [];
+}
+
+/** held: true = sí hubo, false = no hubo (queda suspendida), null = borrar la respuesta. */
+export async function answerActivity(kind: ActivityCheck['kind'], id: string, date: string, held: boolean | null): Promise<void> {
+  ok(await supabase.rpc('answer_activity', { p_kind: kind, p_id: id, p_date: date, p_held: held }));
+}
+
 export async function attendanceSheet(date: string, serviceId: string): Promise<SheetRow[]> {
   return ok(await supabase.rpc('attendance_sheet', { p_date: date, p_service: serviceId })) ?? [];
 }

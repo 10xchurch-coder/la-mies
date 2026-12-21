@@ -21,7 +21,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UpcomingList } from '@/components/Upcoming';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 import { dailyFor, dailySocial, setDailyLike, teamLive, liveState, listAnnouncements, listClasses, listMinistries, ministryMembers, myBiblePlan, myUpcoming, readingStreak, type BiblePlanRow } from '@/lib/api';
-import { pastorUnread, prayerUrgentToday, setPrayed, type UrgentPrayer } from '@/lib/api';
+import { activityChecks, pastorUnread, prayerUrgentToday, setPrayed, type UrgentPrayer } from '@/lib/api';
 import { dmUnread } from '@/lib/dm';
 import { planStatus } from '@/lib/biblePlan';
 import { parseReading } from '@/lib/bible';
@@ -66,6 +66,7 @@ export default function Iglesia() {
   // Pedidos de oración urgentes de hoy: van arriba de todo.
   const [urgent, setUrgent] = useState<UrgentPrayer[]>([]);
   const [takesAttendance, setTakesAttendance] = useState(false);
+  const [huboLeft, setHuboLeft] = useState(0);
   const [daily, setDaily] = useState<DailyContent | null>(null);
   const [streak, setStreak] = useState(0);
   const [biblePlan, setBiblePlan] = useState<BiblePlanRow | null>(null);
@@ -138,6 +139,8 @@ export default function Iglesia() {
     const domingo = isoDate(addDays(hoy, (7 - hoy.getDay()) % 7));
     myUpcoming(7).then((rows) => setUpcoming(rows.filter((r) => r.on_date <= domingo))).catch(() => undefined);
     prayerUrgentToday().then(setUrgent).catch(() => setUrgent([]));
+    // ¿Hubo o no hubo? Reuniones, clases o salidas que pasaron sin nada cargado (solo lo ve quien puede responder).
+    activityChecks().then((r) => setHuboLeft(r.length)).catch(() => setHuboLeft(0));
     dailyFor(null).then((d) => {
       setDaily(d);
       const first = dailyDate.current !== (d?.on_date ?? null);
@@ -430,6 +433,19 @@ export default function Iglesia() {
           </Pressable>
         )) : null}
         {menu.top ? menuBlock : null}
+        {on('asistencia') && huboLeft > 0 ? (
+          <Pressable onPress={() => router.push('/hubo' as Href)} accessibilityRole="button">
+            <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.amberSoft, borderColor: colors.amberSoft }}>
+              <Feather name="help-circle" size={22} color={colors.amberText} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, fontWeight: '800', color: colors.amberText }}>{tx('¿HUBO O NO HUBO?')}</Text>
+                <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{huboLeft === 1 ? tx('1 actividad sin asistencia') : tx('{n} actividades sin asistencia', { n: huboLeft })}</Text>
+                <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Tocá para marcar si hubo o no hubo.')}</Text>
+              </View>
+              <Feather name="chevron-right" size={20} color={colors.muted} />
+            </Card>
+          </Pressable>
+        ) : null}
         {on('predicas') && tomorrow ? (
           <Pressable onPress={() => router.push(`/predica/${tomorrow.id}` as Href)} accessibilityRole="button">
             <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.violetSoft, borderColor: colors.violetSoft }}>
