@@ -15,6 +15,7 @@ export default function AyudasEstudio() {
   const cols = width >= 900 ? 3 : width >= 560 ? 2 : 1;
   const listos: Tile[] = [
     { icon: 'map', color: colors.green, soft: colors.greenSoft, title: tx('Mapa bíblico'), text: tx('Más de 1.200 lugares de la Biblia. Tocá uno y mirá dónde aparece.'), go: '/estudio/mapa' },
+    { icon: 'globe', color: colors.red, soft: colors.redSoft, title: tx('Atlas bíblico'), text: tx('Elegí una época y mirá qué reinos e imperios gobernaban: Egipto, Asiria, Babilonia, Persia, Grecia y Roma.'), go: '/estudio/atlas' },
     { icon: 'navigation', color: colors.blue, soft: colors.blueSoft, title: tx('Viajes'), text: tx('Abraham, Jacob, el éxodo, Jonás, el regreso de Babilonia, la vida de Jesús y los viajes de Pablo, por los caminos de la época.'), go: '/estudio/viajes' },
     { icon: 'clock', color: colors.violet, soft: colors.violetSoft, title: tx('Línea de tiempo'), text: tx('Horizontal o en lista: épocas, hechos y cuánto vivió cada uno, para ver quién vivió al mismo tiempo que quién.'), go: '/estudio/linea' },
     { icon: 'users', color: colors.pink, soft: colors.pinkSoft, title: tx('Árbol genealógico'), text: tx('Padres, hijos y hermanos de más de 3.000 personas, y el linaje de Jesús.'), go: '/estudio/familia' },
