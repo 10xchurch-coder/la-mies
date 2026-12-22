@@ -189,7 +189,7 @@ export const FEATURES: Feature[] = [
   { key: 'biblia_ayudas', parent: 'biblia', get label() { return tx('Ayudas de estudio'); }, group: 'La Biblia y crecer',
     get hint() { return tx('Mapa bíblico, viajes, línea de tiempo, árbol genealógico, reyes y profetas, el tabernáculo, las fiestas, milagros y parábolas, y profecía.'); },
     get hides() { return tx('"Ayudas de estudio" en Más, en la Biblia.'); },
-    routes: ['/estudio', '/estudio/mapa', '/estudio/atlas', '/estudio/viajes', '/estudio/linea', '/estudio/familia', '/estudio/reyes', '/estudio/tabernaculo', '/estudio/fiestas', '/estudio/milagros', '/estudio/profecia'] },
+    routes: ['/estudio', '/estudio/mapa', '/estudio/atlas', '/estudio/tamanos', '/estudio/viajes', '/estudio/linea', '/estudio/familia', '/estudio/reyes', '/estudio/tabernaculo', '/estudio/fiestas', '/estudio/milagros', '/estudio/profecia'] },
   { key: 'biblia_audio', parent: 'biblia', get label() { return tx('Escuchar el capítulo'); }, group: 'La Biblia y crecer',
     get hint() { return tx('El teléfono lee el capítulo en voz alta.'); },
     get hides() { return tx('El botón del parlante en la Biblia.'); },

@@ -5,6 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, type Region } from '@/components/map';
+import { TRADICION } from '@/data/tradicion';
 import { FondoChips, RefChip, Fuentes } from '@/components/AyudasUi';
 import { anio, eventoNombre, fitRegion, loadEventos, loadLugares, loadNames, lugarNombre, type Evento, type Lugar } from '@/lib/ayudas';
 import { bookName } from '@/lib/bible';
@@ -61,7 +62,9 @@ export default function MapaBiblico() {
   }, [book, shown.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const sel = pick != null && idx[pick] ? idx[pick] : null;
 
-  const choose = (i: number) => { setPick(i); setQ(''); };
+  const [trad, setTrad] = useState<string | null>(null);
+  const tradSel = TRADICION.find((t) => t.key === trad) ?? null;
+  const choose = (i: number) => { setPick(i); setTrad(null); setQ(''); };
 
   const map = (
     <View style={{ flex: 1, minHeight: 280, borderRadius: wide ? 16 : 0, overflow: 'hidden', backgroundColor: colors.mapBg }}>
@@ -79,6 +82,19 @@ export default function MapaBiblico() {
               </View>
             </Marker>
           ))}
+          {book == null || book === 0 ? TRADICION.map((t) => (
+            <Marker key={`t-${t.key}-${t.key === trad}`} coordinate={{ latitude: t.la, longitude: t.lo }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
+              title={t.name} onPress={() => { setTrad(t.key); setPick(null); }} zIndex={t.key === trad ? 11 : 3}>
+              <View style={{ alignItems: 'center' }}>
+                <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: '#fff', backgroundColor: t.key === trad ? colors.red : colors.violet, alignItems: 'center', justifyContent: 'center' }}>
+                  <Feather name="star" size={12} color="#fff" />
+                </View>
+                {region.latitudeDelta < 14 || t.key === trad ? (
+                  <Text style={{ marginTop: 2, fontSize: 11, fontWeight: '800', color: '#1A1D1A', backgroundColor: 'rgba(255,255,255,0.85)', paddingHorizontal: 4, borderRadius: 4 }}>{t.name}</Text>
+                ) : null}
+              </View>
+            </Marker>
+          )) : null}
         </MapView>
       ) : failed ? <Text style={{ margin: 20, color: colors.red }}>{tx('No se pudo abrir el mapa. Revisá la conexión.')}</Text> : <ActivityIndicator style={{ marginTop: 40 }} />}
       <FondoChips value={fondo} onChange={setFondo} />
@@ -109,6 +125,17 @@ export default function MapaBiblico() {
               <Text style={{ fontSize: 12, color: colors.muted }}>{x.l.n === 1 ? tx('1 vez') : tx('{n} veces', { n: x.l.n })}</Text>
             </Pressable>
           )) : <Text style={{ color: colors.muted }}>{tx('No encontramos ese lugar.')}</Text>}
+        </View>
+      ) : tradSel ? (
+        <View style={{ gap: 8, backgroundColor: colors.bg, borderRadius: 16, padding: 16, borderWidth: 2, borderColor: colors.violet }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Feather name="star" size={18} color={colors.violet} />
+            <Text style={{ flex: 1, fontSize: 20, fontWeight: '800', color: colors.text }}>{tradSel.name}</Text>
+            <Pressable onPress={() => setTrad(null)} accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={20} color={colors.muted} /></Pressable>
+          </View>
+          <Text style={{ fontSize: 13, fontWeight: '800', color: colors.violet }}>{tx('Ubicación de tradición: no está comprobada')}</Text>
+          <Text style={{ fontSize: 15, color: colors.text, lineHeight: 22 }}>{tradSel.about}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{tradSel.refs.map((r, k) => <RefChip key={r} r={r} strong={k === 0} />)}</View>
         </View>
       ) : sel ? (
         <View style={{ gap: 10, backgroundColor: colors.bg, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: colors.border }}>

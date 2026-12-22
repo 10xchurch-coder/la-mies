@@ -38,6 +38,9 @@ import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibl
 import { WEB_URL, shareText } from '@/lib/share';
 import { loadNarrated, narratedUrl, playNarration, stopNarration } from '@/lib/bibleAudio';
 import { useFeatures } from '@/lib/useFeatures';
+import { medidasEn, type Trozo } from '@/lib/medidas';
+import { MedidaSheet } from '@/components/MedidaSheet';
+import { ChapterExtras } from '@/components/ChapterExtras';
 import { useAuth } from '@/store/auth';
 import { colors, getThemeMode } from '@/theme';
 import { tx } from '@/lib/i18n';
@@ -78,6 +81,18 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [marks, setMarksState] = useState<Record<number, BibleMark>>({});
   // Las ayudas de estudio que la iglesia dejó prendidas (referencias, palabras originales, notas, imagen, audio).
   const { on: fOn } = useFeatures();
+  // Medidas, monedas y horas: se subrayan con puntitos y al tocarlas se ve cuánto es hoy.
+  const [medida, setMedida] = useState<{ text: string; medida: NonNullable<Trozo['medida']> } | null>(null);
+  const medidasOn = fOn('biblia_ayudas');
+  const conMedidas = (text: string, lang: 'es' | 'en') => {
+    if (!medidasOn) return text;
+    const parts = medidasEn(text, lang);
+    if (parts.length === 1) return text;
+    return parts.map((p, i) => (p.medida
+      ? <Text key={i} onPress={() => setMedida({ text: p.text, medida: p.medida! })} suppressHighlighting
+          style={{ textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: look.accent }}>{p.text}</Text>
+      : p.text));
+  };
   const { perms } = useAuth();
   const [refsOpen, setRefsOpen] = useState(false);
   // La Biblia de estudio La Mies, por colores: los versículos de cada tema van pintados con su color.
@@ -474,6 +489,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         onLayout={(e) => { view.current.h = e.nativeEvent.layout.height; onEndCheck(0); tryRestore(); tryJump(); }}
         onContentSizeChange={(_, hgt) => { view.current.content = hgt; onEndCheck(0); tryRestore(); tryJump(); }}
         onScroll={(e) => { const y = e.nativeEvent.contentOffset.y; onEndCheck(y); setBibleScroll(book, chapter, y); }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 18, paddingBottom: insets.bottom + 120, width: '100%', maxWidth: second && width >= COMPARE_WIDE ? 1180 : 760, alignSelf: 'center' }}>
+        {medidasOn && verses.length ? <ChapterExtras key={`x-${book}-${chapter}`} book={book} chapter={chapter} verses={verses} look={look} english={version.id === 'kjv'} /> : null}
         {note ? (
           <View style={{ backgroundColor: colors.greenSoft, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 }}>
             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.greenText }}>{note}</Text>
@@ -516,7 +532,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   {tags?.filter((h) => h.first).map((h) => <Text key={h.topic.id} style={{ fontSize: Math.round(fs * 0.8), color: h.topic.color }}>{h.topic.icono}{' '}</Text>)}
                   <Text style={[{ fontSize: fs, fontWeight: '800', color: look.accent }, family(true)]}>{n}{' '}</Text>
                   {!twoCols ? <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800', color: look.accent }}>{version.short}{'  '}</Text> : null}
-                  {r.a != null ? <Text style={[bg, deco]}>{r.a}</Text> : <Text style={{ color: look.muted }}>—</Text>}
+                  {r.a != null ? <Text style={[bg, deco]}>{conMedidas(r.a, version.id === 'kjv' ? 'en' : 'es')}</Text> : <Text style={{ color: look.muted }}>—</Text>}
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
                   {m?.saved ? <Text style={{ color: look.accent }}>{' ★'}</Text> : null}
                 </Text>
@@ -526,7 +542,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   style={[{ fontSize: fsB, lineHeight: lhB, color: look.muted }, twoCols ? { flex: 1 } : { marginTop: Math.round(fs * 0.12) }, family()]}>
                   {twoCols ? <Text style={[{ fontSize: fsB, fontWeight: '800' }, family(true)]}>{n}{' '}</Text>
                     : <Text style={{ fontSize: Math.round(fs * 0.6), fontWeight: '800' }}>{second.short}{'  '}</Text>}
-                  {r.b != null ? <Text style={[bg, deco]}>{r.b}</Text> : <Text>—</Text>}
+                  {r.b != null ? <Text style={[bg, deco]}>{conMedidas(r.b, second.id === 'kjv' ? 'en' : 'es')}</Text> : <Text>—</Text>}
                 </Text>
               );
               return (
@@ -555,7 +571,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
                   {byLine && i ? '\n' : null}
                   {tags?.filter((h) => h.first).map((h) => <Text key={h.topic.id} style={{ fontSize: Math.round(fs * 0.8), color: h.topic.color }}>{h.topic.icono}{'\u00A0'}</Text>)}
                   <Text style={{ fontSize: fs, fontWeight: '800', color: look.accent }}>{n}{'\u00A0'}</Text>
-                  <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{t}</Text>
+                  <Text style={[bg, on ? { textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: look.accent } : null]}>{conMedidas(t, version.id === 'kjv' ? 'en' : 'es')}</Text>
                   {m?.note ? <Text style={{ color: look.accent }}>{' ✎'}</Text> : null}
                   {m?.saved ? <Text style={{ color: look.accent }}>{' ★'}</Text> : null}
                   {' '}
@@ -760,6 +776,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
         </View>
       ) : null}
 
+      <MedidaSheet value={medida} onClose={() => setMedida(null)} />
       <BibleCommentarySheet visible={!!commentOpen} onClose={() => setCommentOpen(null)} english={version.id === 'kjv'} bookName={bookNameIn(version, book)} book={book} chapter={chapter}
         verses={commentOpen === 'verso' ? sorted : []} />
 

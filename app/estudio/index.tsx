@@ -21,6 +21,7 @@ export default function AyudasEstudio() {
     { icon: 'users', color: colors.pink, soft: colors.pinkSoft, title: tx('Árbol genealógico'), text: tx('Padres, hijos y hermanos de más de 3.000 personas, y el linaje de Jesús.'), go: '/estudio/familia' },
   ];
   const mas: Tile[] = [
+    { icon: 'maximize', color: colors.green, soft: colors.greenSoft, title: tx('Tamaño real'), text: tx('El arca de Noé, Goliat, el templo y más, al lado de cosas de hoy.'), go: '/estudio/tamanos' },
     { icon: 'award', color: colors.amber, soft: colors.amberSoft, title: tx('Reyes y profetas'), text: tx('Quién reinaba cuando hablaba cada profeta.'), go: '/estudio/reyes' },
     { icon: 'home', color: colors.orange, soft: colors.amberSoft, title: tx('El tabernáculo'), text: tx('Cada parte, qué era y cómo señala a Cristo.'), go: '/estudio/tabernaculo' },
     { icon: 'calendar', color: colors.teal, soft: colors.tealSoft, title: tx('Las fiestas de Israel'), text: tx('Las siete fiestas y su cumplimiento en Cristo.'), go: '/estudio/fiestas' },

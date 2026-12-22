@@ -3,7 +3,7 @@
 // Los hechos de cada época salen de la línea de tiempo (eventos.json) que ya usa la app.
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { MapView, Marker, Polygon, type Region } from '@/components/map';
@@ -28,9 +28,10 @@ export default function Atlas() {
   const { width } = useWindowDimensions();
   const wide = width >= 900;
   const [fondo, setFondo] = useMapaFondo();
-  const [i, setI] = useState(0);
+  const { epoca } = useLocalSearchParams<{ epoca?: string }>();
+  const [i, setI] = useState(() => Math.max(0, EPOCAS.findIndex((e) => e.key === epoca)));
   const ep = EPOCAS[i];
-  const [region, setRegion] = useState<Region>(regionOf(EPOCAS[0]));
+  const [region, setRegion] = useState<Region>(regionOf(EPOCAS[Math.max(0, EPOCAS.findIndex((e) => e.key === epoca))]));
   const [pick, setPick] = useState<string | null>(null);
   const [evPick, setEvPick] = useState<number | null>(null);
   const [lug, setLug] = useState<Lugar[] | null>(null);
