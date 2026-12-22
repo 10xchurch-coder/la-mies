@@ -221,7 +221,7 @@ export function HomeDeck({ verse, height, events = true }: { verse: React.ReactN
   }), [fly]);
 
   const open = (c: DeckCard) => {
-    if (c.eventId) router.push({ pathname: '/evento/[id]', params: { id: c.eventId, fecha: c.date } } as unknown as Href);
+    if (c.eventId) router.push({ pathname: '/evento/[id]', params: c.kind === 'custom' ? { id: c.eventId } : { id: c.eventId, fecha: c.date } } as unknown as Href);
     else if (c.kind !== 'custom') router.push('/eventos' as Href);
   };
 

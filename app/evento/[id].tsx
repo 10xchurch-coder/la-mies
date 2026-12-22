@@ -58,7 +58,9 @@ export default function Evento() {
   useEffect(() => { if (id && session?.user.id) myShifts(id, session.user.id).then(setShifts).catch(() => undefined); }, [id, session?.user.id]);
   const mayPlan = staff || teamMember;
 
-  const on = fecha ?? (ev ? isoDate(new Date(ev.starts_at)) : '');
+  // La fecha de esta vez. Si llega una fecha que no es del evento (por ejemplo "hoy" desde una tarjeta del inicio),
+  // se usa la del evento: si no, las inscripciones quedaban guardadas en otro día y nadie las veía (dic 2026).
+  const on = ev ? occurrenceDate(ev, fecha) : (fecha ?? '');
 
   const load = useCallback(() => {
     getEvent(id).then(async (e) => {
@@ -343,4 +345,17 @@ export default function Evento() {
       </Screen>
     </View>
   );
+}
+
+/** La fecha válida de este evento: la que llegó si corresponde, si no la del evento. */
+function occurrenceDate(ev: { starts_at: string; ends_at?: string | null; weekly?: boolean | null; yearly?: boolean | null }, fecha?: string): string {
+  const start = isoDate(new Date(ev.starts_at));
+  const end = ev.ends_at ? isoDate(new Date(ev.ends_at)) : start;
+  if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return start;
+  if (ev.weekly) return fecha >= start && new Date(`${fecha}T12:00:00`).getDay() === new Date(`${start}T12:00:00`).getDay() ? fecha : start;
+  if (ev.yearly) {
+    const md = fecha.slice(5);
+    return md >= start.slice(5) && md <= (end.slice(5) >= start.slice(5) ? end.slice(5) : '12-31') ? fecha : `${fecha.slice(0, 4)}${start.slice(4)}`;
+  }
+  return fecha >= start && fecha <= end ? fecha : start;
 }
