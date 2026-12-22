@@ -14,4 +14,7 @@ export const TRADICION: LugarTradicion[] = [
   { key: 'arca', la: 39.7019, lo: 44.2983, refs: ['0.8.4'],
     get name() { return tx('El arca de Noé (tradición)'); },
     get about() { return tx('"Y reposó el arca… sobre los montes de Ararat" (Génesis 8:4). La Biblia nombra una región de montañas (el antiguo reino de Urartu), no un monte exacto. La tradición la ubica en el monte Ararat, en Turquía (5.137 m). No está comprobado.'); } },
+  { key: 'babel', la: 32.54, lo: 44.42, refs: ['0.11.9'],
+    get name() { return tx('La torre de Babel (tradición)'); },
+    get about() { return tx('Se edificó "en la tierra de Sinar" (Génesis 11:2), el sur de Mesopotamia. La tradición la relaciona con Babilonia, que tenía una gran torre escalonada. El lugar exacto no está comprobado.'); } },
 ];
