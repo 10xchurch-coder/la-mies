@@ -23,7 +23,9 @@ export default function AyudasEstudio() {
   const mas: Tile[] = [
     { icon: 'maximize', color: colors.green, soft: colors.greenSoft, title: tx('Tamaño real'), text: tx('El arca de Noé, Goliat, el templo y más, al lado de cosas de hoy.'), go: '/estudio/tamanos' },
     { icon: 'award', color: colors.amber, soft: colors.amberSoft, title: tx('Reyes y profetas'), text: tx('Quién reinaba cuando hablaba cada profeta.'), go: '/estudio/reyes' },
-    { icon: 'home', color: colors.orange, soft: colors.amberSoft, title: tx('El tabernáculo'), text: tx('Cada parte, qué era y cómo señala a Cristo.'), go: '/estudio/tabernaculo' },
+    { icon: 'home', color: colors.orange, soft: colors.amberSoft, title: tx('El tabernáculo'), text: tx('En 3D, cómo se armaba, cada pieza dibujada y el campamento de Israel.'), go: '/estudio/tabernaculo' },
+    { icon: 'columns', color: colors.amber, soft: colors.amberSoft, title: tx('Los templos'), text: tx('El templo de Salomón y el que conoció Jesús, en 3D, parte por parte.'), go: '/estudio/templos' },
+    { icon: 'map-pin', color: colors.red, soft: colors.redSoft, title: tx('Recorridos'), text: tx('La última semana de Jesús en Jerusalén (antes y hoy), Galilea y la Navidad, parada por parada y con voz.'), go: '/estudio/recorridos' },
     { icon: 'calendar', color: colors.teal, soft: colors.tealSoft, title: tx('Las fiestas de Israel'), text: tx('Las siete fiestas y su cumplimiento en Cristo.'), go: '/estudio/fiestas' },
     { icon: 'star', color: colors.green, soft: colors.greenSoft, title: tx('Milagros y parábolas'), text: tx('Todos los milagros y parábolas de Jesús, con sus citas.'), go: '/estudio/milagros' },
     { icon: 'sunrise', color: colors.red, soft: colors.redSoft, title: tx('Profecía y los últimos tiempos'), text: tx('Las 70 semanas de Daniel, el arrebatamiento y el milenio.'), go: '/estudio/profecia' },
