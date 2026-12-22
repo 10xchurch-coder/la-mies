@@ -36,7 +36,9 @@ export default function Viajes() {
   const lines: { c: { latitude: number; longitude: number }[]; barco: boolean }[] = useMemo(() => {
     const ll = (pts: [number, number][]) => pts.map(([la, lo]) => ({ latitude: la, longitude: lo }));
     if (!v.pablo) return caminoDe(v.paradas ?? []).map((t) => ({ c: ll(t.pts), barco: t.barco }));
-    return (pablo?.rutas[String(v.pablo)] ?? []).map((seg) => ({ c: ll(curva(seg as [number, number][], 3)), barco: false }));
+    // Los tramos por mar (en barco) van punteados, como en los demás viajes.
+    const mar = pablo?.mar?.[String(v.pablo)] ?? [];
+    return (pablo?.rutas[String(v.pablo)] ?? []).map((seg, i) => ({ c: ll(curva(seg as [number, number][], 3)), barco: mar[i] === 1 }));
   }, [v, pablo]);
 
   const [region, setRegion] = useState<Region>({ latitude: 31.6, longitude: 35.3, latitudeDelta: 8, longitudeDelta: 8 });

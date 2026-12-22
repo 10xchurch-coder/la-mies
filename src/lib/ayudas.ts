@@ -37,7 +37,7 @@ export const eventoNombre = (i: number, e: Evento) => nombre(`e${i}`, e.en);
 export const loadLugares = () => get<Lugar[]>('lugares.json');
 export const loadPersonas = () => get<Persona[]>('personas.json');
 export const loadEventos = () => get<{ e: Evento[]; orden: number[] }>('eventos.json');
-export const loadViajesPablo = () => get<{ rutas: Record<string, [number, number][][]>; paradas: Record<string, Parada[]> }>('viajes-pablo.json');
+export const loadViajesPablo = () => get<{ rutas: Record<string, [number, number][][]>; mar?: Record<string, number[]>; paradas: Record<string, Parada[]> }>('viajes-pablo.json');
 
 export function parseRef(s: string): Ref | null {
   const [main, to] = s.split('-');
@@ -84,7 +84,8 @@ export type Viaje = { key: string; color: string; get name(): string; get about(
 const CRECIENTE_A_CANAAN: Pt[] = [[36.6, 38.1], [36.2, 37.16], [35.13, 36.75], [34.55, 36.6], [33.51, 36.29], [33.02, 35.57], [32.62, 35.4]]; // Harán → Alepo → Hamat → Damasco → Hazor
 const EUFRATES_ARRIBA: Pt[] = [[31.3, 45.6], [32.0, 44.9], [32.54, 44.42], [33.4, 43.2], [34.0, 42.1], [34.55, 40.89], [35.3, 40.1], [35.95, 39.0], [36.6, 38.6]]; // Ur → Babilonia → Mari → río arriba
 const JORDAN_ABAJO: Pt[] = [[32.6, 35.45], [32.5, 35.53], [32.2, 35.55], [31.95, 35.52]]; // del valle de Jezreel por el Jordán hasta Jericó
-const COSTA_A_EGIPTO: Pt[] = [[31.5, 34.45], [31.25, 34.0], [31.12, 33.4], [31.0, 32.6]]; // Gaza → costa → Pelusio (camino de los filisteos)
+// Gaza → El Arish → al sur de la laguna de Bardawil → Pelusio: el "camino de la tierra de los filisteos", siempre por tierra.
+const COSTA_A_EGIPTO: Pt[] = [[31.48, 34.5], [31.26, 34.27], [31.08, 33.82], [30.98, 33.4], [30.93, 32.95], [30.98, 32.55]];
 
 export const VIAJES: Viaje[] = [
   { key: 'abraham', color: '#2F7D5B', get name() { return tx('El viaje de Abraham'); }, get about() { return tx('De Ur de los caldeos a Canaán, por fe (Génesis 11–13; Hebreos 11:8). Siguió el río Éufrates y la "media luna fértil", no el desierto.'); },
@@ -94,7 +95,7 @@ export const VIAJES: Viaje[] = [
       { name: 'Siquem', la: 32.2137, lo: 35.2817, ref: '0.12.6', via: CRECIENTE_A_CANAAN },
       { name: 'Betel', la: 31.9296, lo: 35.2272, ref: '0.12.8', via: [[32.05, 35.27]] },
       { name: tx('Egipto'), la: 30.8, lo: 31.8, ref: '0.12.10', via: [[31.53, 35.1], [31.24, 34.79], [31.0, 34.2], ...COSTA_A_EGIPTO.slice(2)] },
-      { name: 'Betel', la: 31.9296, lo: 35.2272, ref: '0.13.3', via: [...[...COSTA_A_EGIPTO].reverse().slice(0, 2), [31.0, 34.2], [31.24, 34.79], [31.53, 35.1], [31.75, 35.2]] },
+      { name: 'Betel', la: 31.9296, lo: 35.2272, ref: '0.13.3', via: [...[...COSTA_A_EGIPTO].reverse().slice(0, 4), [31.0, 34.2], [31.24, 34.79], [31.53, 35.1], [31.75, 35.2]] },
       { name: 'Hebrón', la: 31.5326, lo: 35.0998, ref: '0.13.18', via: [[31.75, 35.2]] },
       { name: 'Beerseba', la: 31.2449, lo: 34.8406, ref: '0.21.31', via: [[31.4, 34.98]] },
       { name: tx('Monte Moriah'), la: 31.7781, lo: 35.2354, ref: '0.22.2', via: [[31.4, 34.98], [31.53, 35.1], [31.7, 35.2]] },
@@ -124,7 +125,7 @@ export const VIAJES: Viaje[] = [
       { name: tx('Cruce del mar Rojo'), la: 29.95, lo: 32.6, ref: '1.14.21' },
       { name: 'Mara', la: 29.43, lo: 32.88, ref: '1.15.23', via: [[29.75, 32.72]] },
       { name: 'Elim', la: 29.28, lo: 32.98, ref: '1.15.27' },
-      { name: 'Refidim', la: 28.7, lo: 33.62, ref: '1.17.1', via: [[29.0, 33.1], [28.85, 33.3], [28.75, 33.45]] },
+      { name: 'Refidim', la: 28.7, lo: 33.62, ref: '1.17.1', via: [[29.1, 33.22], [28.92, 33.38], [28.78, 33.5]] },
       { name: tx('Monte Sinaí'), la: 28.5392, lo: 33.975, ref: '1.19.1', via: [[28.6, 33.8]] },
       { name: 'Haserot', la: 28.98, lo: 34.43, ref: '3.33.17', via: [[28.72, 34.2]] },
       { name: 'Cades', la: 30.6475, lo: 34.4214, ref: '3.13.26', via: [[29.4, 34.55], [29.9, 34.5], [30.3, 34.45]] },
@@ -137,12 +138,13 @@ export const VIAJES: Viaje[] = [
       { name: tx('Cruce del Jordán'), la: 31.84, lo: 35.55, ref: '5.3.16' },
       { name: 'Jericó', la: 31.8711, lo: 35.4442, ref: '5.6.2' },
     ]; } },
-  { key: 'jonas', color: '#5B6470', get name() { return tx('El viaje de Jonás'); }, get about() { return tx('Huyó en barco hacia Tarsis, el pez lo devolvió a tierra y fue a Nínive, la capital de Asiria (Jonás 1–3).'); },
+  { key: 'jonas', color: '#5B6470', get name() { return tx('El viaje de Jonás'); }, get about() { return tx('Huyó en barco hacia Tarsis, el pez lo devolvió a tierra y fue a Nínive, la capital de Asiria (Jonás 1–3). La Biblia no dice en qué playa lo dejó el pez: se marca cerca de Jope.'); },
     get paradas(): ParadaFija[] { return [
       { name: 'Gat-hefer', la: 32.74, lo: 35.32, ref: '11.14.25' },
-      { name: 'Jope', la: 32.0544, lo: 34.7522, ref: '31.1.3', via: [[32.5, 35.0], [32.3, 34.85]] },
+      { name: 'Jope', la: 32.0544, lo: 34.7522, ref: '31.1.3', via: [[32.5, 35.05], [32.25, 34.95]] },
       { name: tx('Hacia Tarsis (en barco)'), la: 33.2, lo: 32.4, ref: '31.1.4', barco: true, via: [[32.4, 34.0]] },
-      { name: 'Nínive', la: 36.359, lo: 43.153, ref: '31.3.3', via: [[32.6, 34.9], [32.9, 35.2], [33.02, 35.57], [33.51, 36.29], [34.55, 36.6], [35.13, 36.75], [36.2, 37.16], [36.7, 38.3], [36.8, 40.0], [36.6, 41.5], [36.45, 42.5]] },
+      { name: tx('El pez lo vomita en tierra'), la: 32.1, lo: 34.82, ref: '31.2.10', barco: true, via: [[32.6, 33.6]] },
+      { name: 'Nínive', la: 36.359, lo: 43.153, ref: '31.3.3', via: [[32.6, 35.05], [32.9, 35.25], [33.02, 35.57], [33.51, 36.29], [34.55, 36.6], [35.13, 36.75], [36.2, 37.16], [36.7, 38.3], [36.8, 40.0], [36.6, 41.5], [36.45, 42.5]] },
     ]; } },
   { key: 'regreso', color: '#8A6D1F', get name() { return tx('El regreso de Babilonia'); }, get about() { return tx('Esdras sale de Babilonia con el pueblo y llega a Jerusalén en cuatro meses (Esdras 7–8). Bordearon el desierto siguiendo el Éufrates.'); },
     get paradas(): ParadaFija[] { return [
@@ -150,12 +152,12 @@ export const VIAJES: Viaje[] = [
       { name: tx('Río Ahava'), la: 32.9, lo: 43.9, ref: '14.8.15' },
       { name: 'Jerusalén', la: 31.778, lo: 35.2354, ref: '14.8.32', via: [[33.4, 43.2], [34.0, 42.1], [34.55, 40.89], [35.3, 40.1], [35.95, 39.0], [36.2, 37.6], [35.13, 36.75], [34.55, 36.6], [33.51, 36.29], [33.02, 35.57], [32.6, 35.45], [32.2, 35.55], [31.87, 35.44]] },
     ]; } },
-  { key: 'jesus', color: '#C2185B', get name() { return tx('La vida de Jesús'); }, get about() { return tx('Los lugares principales de su vida y ministerio, en orden. Para ir de Galilea a Judea muchos bajaban por el valle del Jordán.'); },
+  { key: 'jesus', color: '#C2185B', get name() { return tx('La vida de Jesús'); }, get about() { return tx('Los lugares principales de su vida y ministerio, en orden. Para ir de Galilea a Judea muchos bajaban por el valle del Jordán. La Biblia no dice por dónde fueron a Egipto (Mateo 2:14): aquí va por tierra, por el camino de la costa, el más usado.'); },
     get paradas(): ParadaFija[] { return [
       { name: 'Nazaret', la: 32.7019, lo: 35.3033, ref: '41.1.26' },
       { name: 'Belén', la: 31.7054, lo: 35.2024, ref: '41.2.4', via: [...JORDAN_ABAJO, [31.87, 35.44], [31.8, 35.3], [31.77, 35.23]] },
       { name: tx('Egipto'), la: 30.8, lo: 31.8, ref: '39.2.14', via: [[31.6, 34.9], ...COSTA_A_EGIPTO] },
-      { name: 'Nazaret', la: 32.7019, lo: 35.3033, ref: '39.2.23', via: [...[...COSTA_A_EGIPTO].reverse(), [31.8, 34.65], [32.3, 34.87], [32.55, 35.0]] },
+      { name: 'Nazaret', la: 32.7019, lo: 35.3033, ref: '39.2.23', via: [...[...COSTA_A_EGIPTO].reverse(), [31.8, 34.8], [32.3, 34.98], [32.55, 35.08]] },
       { name: tx('Río Jordán (su bautismo)'), la: 31.837, lo: 35.55, ref: '39.3.13', via: [[32.6, 35.45], [32.5, 35.53], [32.2, 35.55]] },
       { name: tx('El desierto (la tentación)'), la: 31.82, lo: 35.4, ref: '39.4.1' },
       { name: 'Caná', la: 32.7469, lo: 35.3392, ref: '42.2.1', via: [[31.95, 35.52], [32.2, 35.55], [32.5, 35.53], [32.7, 35.5]] },
