@@ -2,7 +2,9 @@
 /** Un trazo a mano: color, grosor y los puntos (x, y, x, y, ...) en píxeles de una hoja de ancho `w`. */
 export type InkStroke = { c: string; s: number; p: number[]; /** Con qué se escribió (si falta, pluma). */ t?: InkTool };
 export type InkTool = 'pluma' | 'lapiz' | 'marcador' | 'resaltador';
-export type Ink = { w: number; strokes: InkStroke[] };
+/** pk: el dibujo de Apple (PencilKit, en base64) hecho en iPad; img: su foto en el almacenamiento, para verlo en otros aparatos. */
+export type Ink = { w: number; strokes: InkStroke[]; pk?: string; img?: string; iw?: number; ih?: number };
+export const hasInk = (i: Ink | null | undefined) => !!i && (i.strokes.length > 0 || !!i.pk);
 export type BiblePage = { book: number; chapter: number; body: string; ink: Ink | null; updated_at?: string };
 
 export const INK_COLORS = ['#1F2328', '#1D5FBF', '#C62828', '#1F6B45', '#E0A100', '#7B3FA0', '#E86A1A', '#8A8F98'];
@@ -43,7 +45,7 @@ export function cleanPaper(p: unknown): Paper {
 }
 
 export function isEmptyPage(p: Pick<BiblePage, 'body' | 'ink'>): boolean {
-  return !p.body.trim() && !(p.ink && p.ink.strokes.length);
+  return !p.body.trim() && !hasInk(p.ink);
 }
 
 /** Un trazo como camino SVG suave (curvas entre los puntos del medio), escalado a la hoja de ancho `w`. */

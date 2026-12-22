@@ -3,8 +3,8 @@ import { supabase, localUser } from './supabase';
 import { tx } from './i18n';
 
 import { type BiblePage } from './inkPath';
-export { INK_COLORS, INK_SIZES, isEmptyPage, strokePath, type BiblePage, type Ink, type InkStroke } from './inkPath';
-import { isEmptyPage } from './inkPath';
+export { INK_COLORS, INK_SIZES, hasInk, isEmptyPage, strokePath, type BiblePage, type Ink, type InkStroke } from './inkPath';
+import { hasInk, isEmptyPage } from './inkPath';
 
 export async function loadPage(book: number, chapter: number): Promise<BiblePage> {
   const r = await supabase.from('bible_pages').select('book, chapter, body, ink, updated_at').eq('book', book).eq('chapter', chapter).maybeSingle();
@@ -22,7 +22,7 @@ export async function savePage(p: BiblePage): Promise<void> {
     if (r.error) throw r.error;
     return;
   }
-  const r = await supabase.from('bible_pages').upsert({ profile_id: me, book: p.book, chapter: p.chapter, body: p.body, ink: p.ink && p.ink.strokes.length ? p.ink : null, updated_at: new Date().toISOString() },
+  const r = await supabase.from('bible_pages').upsert({ profile_id: me, book: p.book, chapter: p.chapter, body: p.body, ink: hasInk(p.ink) ? p.ink : null, updated_at: new Date().toISOString() },
     { onConflict: 'profile_id,book,chapter' });
   if (r.error) throw r.error;
 }
@@ -31,6 +31,27 @@ export async function savePage(p: BiblePage): Promise<void> {
 export async function myPages(): Promise<{ book: number; chapter: number; body: string; hasInk: boolean; updated_at: string }[]> {
   const r = await supabase.from('bible_pages').select('book, chapter, body, ink, updated_at').order('updated_at', { ascending: false }).limit(500);
   if (r.error) throw r.error;
-  return ((r.data ?? []) as (BiblePage & { updated_at: string })[]).map((p) => ({ book: p.book, chapter: p.chapter, body: p.body, hasInk: !!p.ink?.strokes?.length, updated_at: p.updated_at }));
+  return ((r.data ?? []) as (BiblePage & { updated_at: string })[]).map((p) => ({ book: p.book, chapter: p.chapter, body: p.body, hasInk: hasInk(p.ink), updated_at: p.updated_at }));
 }
 
+
+/** La foto de lo escrito con el Apple Pencil (para verla en el teléfono, la compu o Android). Devuelve el camino con versión. */
+export async function savePageImage(book: number, chapter: number, pngBase64: string): Promise<string> {
+  const { data } = await localUser();
+  const me = data.user?.id;
+  if (!me) throw new Error(tx('Sin sesión'));
+  const bin = atob(pngBase64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const path = `${me}/${book}-${chapter}.png`;
+  const r = await supabase.storage.from('hojas').upload(path, bytes, { contentType: 'image/png', upsert: true });
+  if (r.error) throw r.error;
+  return `${path}?v=${Date.now()}`;
+}
+
+/** Link para mostrar esa foto (vale una hora). */
+export async function pageImageUrl(img: string): Promise<string | null> {
+  const [path] = img.split('?');
+  const { data } = await supabase.storage.from('hojas').createSignedUrl(path, 3600);
+  return data?.signedUrl ? `${data.signedUrl}&${img.split('?')[1] ?? ''}` : null;
+}

@@ -2,7 +2,7 @@
   "expo": {
     "name": "La Mies",
     "slug": "la-mies",
-    "version": "0.7.2",
+    "version": "0.7.3",
     "orientation": "default",
     "scheme": "lamies",
     "icon": "./assets/icon.png",
@@ -29,7 +29,8 @@
       },
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "runtimeVersion": "0.7.3"
     },
     "android": {
       "package": "com.hopeforargentina.lamies",

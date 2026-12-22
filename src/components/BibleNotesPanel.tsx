@@ -2,11 +2,12 @@
 // Una hoja por capítulo. Se guarda sola unos segundos después de cada cambio y al cambiar de capítulo.
 // Arriba queda limpio: las herramientas se abren tocando la barrita (o el dibujito de la herramienta) y se esconden solas al escribir.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Modal, PanResponder, Platform, Pressable, ScrollView, Text, TextInput, View, type GestureResponderEvent } from 'react-native';
+import { Alert, Image, Modal, PanResponder, Platform, Pressable, ScrollView, Text, TextInput, View, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Feather } from '@expo/vector-icons';
-import { loadPage, savePage } from '@/lib/biblePages';
+import { loadPage, pageImageUrl, savePage, savePageImage } from '@/lib/biblePages';
+import { PencilCanvas, pencilKitReady, type PencilRef } from '@/components/PencilCanvas';
 import { DEFAULT_PAPER, HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, PAPER_COLORS, PAPER_GAPS, cleanPaper, strokePath, toolStyle,
   type BiblePage, type InkStroke, type InkTool, type Paper, type PaperLines } from '@/lib/inkPath';
 import { ColorWheel } from '@/components/ColorWheel';
@@ -149,10 +150,84 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
     const p = latest.current;
     if (!p) return;
     if (remember) { history.current.push(p.ink?.strokes ?? []); if (history.current.length > 60) history.current.shift(); future.current = []; }
-    change({ ...p, ink: { w: p.ink?.w || box.w || 1, strokes: next } });
+    change({ ...p, ink: { ...(p.ink ?? {}), w: p.ink?.w || box.w || 1, strokes: next } });
   };
   const undo = () => { const prev = history.current.pop(); if (prev) { future.current.push(strokes); setStrokes(prev, false); } };
   const redo = () => { const nx = future.current.pop(); if (nx) { history.current.push(strokes); setStrokes(nx, false); } };
+
+  // ---- iPad: la hoja de Apple (PencilKit). Lo de antes (trazos de la hoja común) se ve abajo, como estaba.
+  const pk = pencilKitReady;
+  const pkRef = useRef<PencilRef>(null);
+  const [pkReady, setPkReady] = useState(false);
+  const [pkHas, setPkHas] = useState(false);
+  const pkKey = useRef('');
+  const pkQuiet = useRef(false);
+  const pkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const imgTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const boxRef = useRef(box);
+  boxRef.current = box;
+
+  // Al abrir un capítulo: se carga su dibujo en la hoja de Apple y aparece la barra de herramientas.
+  useEffect(() => {
+    if (!pk || !pkReady || mode !== 'mano' || !page) return;
+    const key = `${page.book}-${page.chapter}`;
+    if (pkKey.current === key) { pkRef.current?.showToolPicker(); return; }
+    pkKey.current = key;
+    pkQuiet.current = true;
+    const data = page.ink?.pk;
+    const done = () => { setTimeout(() => { pkQuiet.current = false; }, 400); pkRef.current?.showToolPicker(); };
+    pkRef.current?.clear();
+    setPkHas(!!data);
+    if (data) pkRef.current?.loadBase64Data(data).then(done, done); else done();
+  }, [pk, pkReady, mode, page]);
+  // La hoja de Apple tarda un momento en estar lista después de aparecer.
+  const pkShown = pk && !!page && mode === 'mano';
+  useEffect(() => {
+    if (!pkShown) { setPkReady(false); pkKey.current = ''; return; }
+    const t = setTimeout(() => setPkReady(true), 350);
+    return () => clearTimeout(t);
+  }, [pkShown]);
+  useEffect(() => () => { pkRef.current?.hideToolPicker(); }, []);
+
+  const pkSaveImage = useCallback(() => {
+    if (imgTimer.current) clearTimeout(imgTimer.current);
+    imgTimer.current = setTimeout(async () => {
+      const p = latest.current;
+      if (!p?.ink?.pk || !pkRef.current) return;
+      try {
+        const png = await pkRef.current.getBase64PngData({ scale: 1 });
+        const img = await savePageImage(p.book, p.chapter, png);
+        const now = latest.current;
+        if (now && now.book === p.book && now.chapter === p.chapter && now.ink?.pk) change({ ...now, ink: { ...now.ink, img, iw: boxRef.current.w, ih: boxRef.current.h } });
+      } catch { /* la foto es solo para otros aparatos: si falla, se intenta en el próximo cambio */ }
+    }, 5000);
+  }, [change]);
+
+  const pkChanged = useCallback(() => {
+    if (pkQuiet.current) return;
+    setPkHas(true);
+    if (pkTimer.current) clearTimeout(pkTimer.current);
+    pkTimer.current = setTimeout(async () => {
+      const p = latest.current;
+      if (!p || !pkRef.current) return;
+      const data = await pkRef.current.getBase64Data().catch(() => null);
+      if (data == null) return;
+      // Un dibujo vacío de Apple ocupa unos pocos bytes: si se borró todo, la hoja queda sin dibujo.
+      const empty = data.length < 300;
+      if (empty) setPkHas(false);
+      const ink = { ...(p.ink ?? { w: boxRef.current.w || 1, strokes: [] }), pk: empty ? undefined : data, img: empty ? undefined : p.ink?.img };
+      change({ ...p, ink });
+      if (!empty) pkSaveImage();
+    }, 1200);
+  }, [change, pkSaveImage]);
+
+  // En el teléfono, Android o la compu: la foto de lo que se escribió en el iPad.
+  const [imgUrl, setImgUrl] = useState<string | null>(null);
+  const img = !pk ? page?.ink?.img : undefined;
+  useEffect(() => {
+    setImgUrl(null);
+    if (img) pageImageUrl(img).then(setImgUrl).catch(() => setImgUrl(null));
+  }, [img]);
 
   const pen = tool === 'borrador' ? null : pens[tool];
   // Para el pan responder (se crea una sola vez): siempre lo último.
@@ -201,7 +276,7 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), []);
 
-  const clearAll = () => ask(tx('Borrar lo escrito a mano'), tx('Se borra todo lo que escribiste a mano en este capítulo. Lo escrito con el teclado queda.'), tx('Borrar'), () => { setStrokes([]); setPaperOpen(false); });
+  const clearAll = () => ask(tx('Borrar lo escrito a mano'), tx('Se borra todo lo que escribiste a mano en este capítulo. Lo escrito con el teclado queda.'), tx('Borrar'), () => { setStrokes([]); if (pk) pkRef.current?.clear(); setPaperOpen(false); });
 
   // Colores de la hoja y de la tinta según el fondo: en la hoja oscura, la tinta negra se ve blanca.
   const paperDark = paper.bg === '#24282D';
@@ -264,25 +339,25 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
           <Text numberOfLines={1} style={{ fontSize: 16, fontWeight: '800', color: ui }}>{tx('Mis notas · {place}', { place: title })}</Text>
           <Text numberOfLines={1} style={{ fontSize: 12, color: state === 'error' ? colors.red : look.muted }}>{status || ' '}</Text>
         </View>
-        {mode === 'mano' ? iconBtn('corner-up-left', tx('Deshacer'), undo, !history.current.length) : null}
-        {mode === 'mano' ? iconBtn('corner-up-right', tx('Rehacer'), redo, !future.current.length) : null}
-        {iconBtn(mode === 'mano' ? 'type' : 'pen-tool', mode === 'mano' ? tx('Escribir con teclado') : tx('Escribir a mano'), () => { flush(); setMode(mode === 'mano' ? 'teclado' : 'mano'); setTray(false); })}
+        {mode === 'mano' ? iconBtn('corner-up-left', tx('Deshacer'), pk ? () => pkRef.current?.undo() : undo, pk ? false : !history.current.length) : null}
+        {mode === 'mano' ? iconBtn('corner-up-right', tx('Rehacer'), pk ? () => pkRef.current?.redo() : redo, pk ? false : !future.current.length) : null}
+        {iconBtn(mode === 'mano' ? 'type' : 'pen-tool', mode === 'mano' ? tx('Escribir con teclado') : tx('Escribir a mano'), () => { flush(); if (mode === 'mano') pkRef.current?.hideToolPicker(); setMode(mode === 'mano' ? 'teclado' : 'mano'); setTray(false); })}
         {iconBtn('sliders', tx('La hoja: líneas, espacio y color'), () => setPaperOpen(true))}
         {toOutline ? iconBtn('folder-plus', tx('Pasar a mis bosquejos'), () => { flush(); toOutline(); }) : null}
-        {iconBtn('x', tx('Cerrar las notas'), () => { flush(); onClose(); })}
+        {iconBtn('x', tx('Cerrar las notas'), () => { flush(); pkRef.current?.hideToolPicker(); onClose(); })}
       </View>
 
       {mode === 'mano' ? (
         <>
           <View style={{ flex: 1 }}>
-          {/* La barrita: muestra la herramienta de ahora; al tocarla se abren todas. */}
-          <Pressable onPress={() => setTray((v) => !v)} accessibilityRole="button" accessibilityLabel={tray ? tx('Esconder las herramientas') : tx('Mostrar las herramientas')} accessibilityState={{ expanded: tray }}
+          {/* La barrita: muestra la herramienta de ahora; al tocarla se abren todas. (En iPad está la barra de Apple.) */}
+          {!pk ? <Pressable onPress={() => setTray((v) => !v)} accessibilityRole="button" accessibilityLabel={tray ? tx('Esconder las herramientas') : tx('Mostrar las herramientas')} accessibilityState={{ expanded: tray }}
             style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 12, height: 36, borderRadius: 18, backgroundColor: raised, borderWidth: 1, borderColor: look.line, marginTop: 2 }}>
             <ToolIcon tool={tool} color={pen ? mapColor(pen.c) : ui} ink={ui} size={38} />
             <Text style={{ fontSize: 13, fontWeight: '800', color: ui }}>{TOOLS.find((t) => t.id === tool)!.label()}</Text>
             <Feather name={tray ? 'chevron-up' : 'chevron-down'} size={16} color={look.muted} />
-          </Pressable>
-          {tray ? (
+          </Pressable> : null}
+          {tray && !pk ? (
             // Flota arriba de la hoja (no la empuja): así lo escrito no se corre al abrir o cerrar las herramientas.
             <View style={{ position: 'absolute', top: 44, left: 12, right: 12, zIndex: 10, padding: 10, gap: 10, borderRadius: 16, backgroundColor: raised, borderWidth: 1, borderColor: look.line,
               shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3 }}>
@@ -331,20 +406,31 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
             </View>
           ) : null}
 
-          <View onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...pan.panHandlers}
+          <View onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} {...(pk ? {} : pan.panHandlers)}
             style={[{ flex: 1, margin: 12, marginTop: 8, borderRadius: 14, backgroundColor: paper.bg, overflow: 'hidden', borderWidth: 1, borderColor: look.line },
               Platform.OS === 'web' ? ({ touchAction: 'none', cursor: tool === 'borrador' ? 'cell' : 'crosshair', userSelect: 'none' } as object) : null]}>
             {box.w ? (
               <Svg width={box.w} height={box.h} pointerEvents="none">
                 {paperLines}
+              </Svg>
+            ) : null}
+            {box.w && imgUrl && page?.ink?.iw ? (
+              <Image source={{ uri: imgUrl }} pointerEvents="none" resizeMode="stretch"
+                style={{ position: 'absolute', left: 0, top: 0, width: box.w, height: (box.w * (page.ink.ih ?? box.h)) / page.ink.iw }} />
+            ) : null}
+            {box.w ? (
+              <Svg width={box.w} height={box.h} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0 }}>
                 <Strokes strokes={strokes} k={k} mapColor={mapColor} />
                 {live.length && pen ? <StrokeView s={{ c: pen.c, s: pen.s, p: live, t: tool as InkTool }} k={1} color={mapColor(pen.c)} /> : null}
               </Svg>
             ) : null}
-            {!strokes.length && !live.length && box.w && page ? (
+            {pk && page ? (
+              <PencilCanvas ref={pkRef} style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }} onChange={pkChanged} />
+            ) : null}
+            {!strokes.length && !live.length && !pkHas && !imgUrl && box.w && page ? (
               <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: '40%', alignItems: 'center', paddingHorizontal: 30 }}>
                 <Feather name="pen-tool" size={26} color={paperDark ? '#9AA0A8' : '#8A8F98'} />
-                <Text style={{ marginTop: 8, fontSize: 15, color: paperDark ? '#9AA0A8' : '#8A8F98', textAlign: 'center' }}>{tx('Escribí acá con el lápiz o con el dedo.')}</Text>
+                <Text style={{ marginTop: 8, fontSize: 15, color: paperDark ? '#9AA0A8' : '#8A8F98', textAlign: 'center' }}>{pk ? tx('Escribí acá con el Apple Pencil.') : tx('Escribí acá con el lápiz o con el dedo.')}</Text>
               </View>
             ) : null}
             {!page ? <Text style={{ margin: 16, fontSize: 15, color: error ? colors.red : '#8A8F98' }}>{error || tx('Abriendo tu hoja…')}</Text> : null}
@@ -400,7 +486,7 @@ export function BibleNotesPanel({ book, chapter, title, look, left, onClose }: {
                 </Pressable>
               ))}
             </View>
-            {strokes.length ? (
+            {strokes.length || pkHas ? (
               <Pressable onPress={clearAll} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 }}>
                 <Feather name="trash-2" size={18} color={colors.red} />
                 <Text style={{ fontSize: 15, fontWeight: '700', color: colors.red }}>{tx('Borrar todo lo escrito a mano')}</Text>
