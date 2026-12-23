@@ -38,9 +38,12 @@ export default function Atlas() {
   const [fondo, setFondo] = useMapaFondo();
   const { epoca } = useLocalSearchParams<{ epoca?: string }>();
   const first = Math.max(0, EPOCAS.findIndex((e) => e.key === epoca));
-  const [i, setI] = useState(first);
+  // t: posición en la línea del tiempo (0 = la primera época, 1 = la segunda…), con decimales: entre dos épocas
+  // los reinos que cambian se funden poco a poco de una a la otra; los que no cambian quedan quietos.
+  const [t, setT] = useState(first);
+  const i = Math.round(t);
   const ep = EPOCAS[i];
-  const [region, setRegion] = useState<Region>(regionOf(EPOCAS[first]));
+  const [region, setRegion] = useState<Region>(epoca ? regionOf(EPOCAS[first]) : { latitude: 32.5, longitude: 38.5, latitudeDelta: 18, longitudeDelta: 22 });
   const [pick, setPick] = useState<string | null>(null);
   const [evPick, setEvPick] = useState<number | null>(null);
   const [tradPick, setTradPick] = useState<string | null>(null);
@@ -48,7 +51,7 @@ export default function Atlas() {
   const [ev, setEv] = useState<{ e: Evento[]; orden: number[] } | null>(null);
   const [, setNames] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [follow, setFollow] = useState(true);
+  const [follow, setFollow] = useState(false);
 
   useEffect(() => {
     loadNames().then(() => setNames((n) => n + 1)).catch(() => {});
@@ -57,12 +60,37 @@ export default function Atlas() {
   }, []);
   useEffect(() => { if (follow) setRegion(regionOf(ep)); setPick(null); setEvPick(null); setTradPick(null); }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // "Ver la historia": avanza solo, una época cada 4 segundos.
+  // "Ver la historia": avanza solo y sin saltos, unos 3 segundos por época.
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => setI((n) => { if (n >= EPOCAS.length - 1) { setPlaying(false); return n; } return n + 1; }), 4000);
-    return () => clearTimeout(t);
-  }, [playing, i]);
+    let raf = 0, last = Date.now();
+    const step = () => {
+      const now = Date.now(), dt = Math.min(0.2, (now - last) / 1000);
+      last = now;
+      let end = false;
+      setT((v) => { const n = v + dt / 3; if (n >= EPOCAS.length - 1) { end = true; return EPOCAS.length - 1; } return n; });
+      if (end) { setPlaying(false); return; }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
+  // Lo que se dibuja: la época de antes (A) y la de después (B), mezcladas según dónde está el dedo.
+  const A = Math.min(EPOCAS.length - 1, Math.floor(t)), B = Math.min(EPOCAS.length - 1, A + 1);
+  const frac = t - A;
+  const mix = Math.max(0, Math.min(1, (frac - 0.15) / 0.7)); // cerca de cada puntito la época se ve entera
+  const f = mix * mix * (3 - 2 * mix);
+  const capas = useMemo(() => {
+    const sig = (r: Reino) => r.key + '|' + r.parts.length + '|' + JSON.stringify(r.parts[0]?.slice(0, 6));
+    const enB = new Map(EPOCAS[B].reinos.map((r) => [sig(r), r]));
+    const enA = new Set(EPOCAS[A].reinos.map(sig));
+    const out: { r: Reino; w: number; id: string }[] = [];
+    for (const r of EPOCAS[A].reinos) out.push({ r, w: A !== B && !enB.has(sig(r)) ? 1 - f : 1, id: `${EPOCAS[A].key}-${sig(r)}` });
+    if (A !== B) for (const r of EPOCAS[B].reinos) if (!enA.has(sig(r))) out.push({ r, w: f, id: `${EPOCAS[B].key}-${sig(r)}` });
+    return out.filter((c) => c.w > 0.02);
+  }, [A, B, f]);
+  const anioAhora = Math.round((EPOCAS[A].year + (EPOCAS[B].year - EPOCAS[A].year) * frac) / 10) * 10;
 
   // Los hechos de esta época que tienen lugar en el mapa (uno por lugar).
   const hechos = useMemo(() => {
@@ -102,16 +130,16 @@ export default function Atlas() {
     const w = trackRef.current.w;
     if (!w) return;
     const f = Math.max(0, Math.min(1, (x - 12) / (w - 24)));
-    setI(Math.round(f * (EPOCAS.length - 1)));
+    setT(f * (EPOCAS.length - 1));
   }
   const posOf = (n: number) => 12 + (n / (EPOCAS.length - 1)) * Math.max(0, trackW - 24);
 
   const map = (
     <View style={{ flex: 1, minHeight: 300, borderRadius: wide ? 16 : 0, overflow: 'hidden', backgroundColor: colors.mapBg }}>
       <MapView style={{ flex: 1 }} region={region} onRegionChangeComplete={setRegion} {...fondoProps(fondo)}>
-        {ep.reinos.flatMap((r) => r.parts.map((p, n) => (
-          <Polygon key={`${ep.key}-${r.key}-${r.name}-${n}`} coordinates={p.map(([la, lo]) => ({ latitude: la, longitude: lo }))}
-            strokeColor={r.color} strokeWidth={pick === r.key + r.name ? 3 : 1.5} fillColor={fill(r.color, pick === r.key + r.name ? 0.55 : 0.36)}
+        {capas.flatMap(({ r, w, id }) => r.parts.map((p, n) => (
+          <Polygon key={`${id}-${n}`} coordinates={p.map(([la, lo]) => ({ latitude: la, longitude: lo }))}
+            strokeColor={fill(r.color, w)} strokeWidth={pick === r.key + r.name ? 3 : 1.5} fillColor={fill(r.color, (pick === r.key + r.name ? 0.55 : 0.36) * w)}
             tappable onPress={() => { setPick(r.key + r.name); setEvPick(null); setTradPick(null); }} />
         )))}
         {ep.reinos.map((r) => (
@@ -145,20 +173,20 @@ export default function Atlas() {
   const timeline = (
     <View style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Pressable onPress={() => { setPlaying(false); setI((n) => Math.max(0, n - 1)); }} disabled={i === 0} accessibilityLabel={tx('Época anterior')}
+        <Pressable onPress={() => { setPlaying(false); setT((n) => Math.max(0, Math.ceil(n - 0.01) - 1)); }} disabled={i === 0} accessibilityLabel={tx('Época anterior')}
           style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgSoft, opacity: i === 0 ? 0.4 : 1 }}>
           <Feather name="chevron-left" size={22} color={colors.text} />
         </Pressable>
         <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('Hacia el {y}', { y: anioCorto(ep.year) })}</Text>
+          <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('Hacia el {y}', { y: anioCorto(anioAhora) })}</Text>
           <Text style={{ fontSize: 19, fontWeight: '900', color: colors.text, textAlign: 'center' }} numberOfLines={1}>{tx(ep.name)}</Text>
         </View>
-        <Pressable onPress={() => { if (playing) setPlaying(false); else { if (i >= EPOCAS.length - 1) setI(0); setPlaying(true); } }} accessibilityRole="button"
+        <Pressable onPress={() => { if (playing) setPlaying(false); else { if (t >= EPOCAS.length - 1.01) setT(0); setPlaying(true); } }} accessibilityRole="button"
           accessibilityLabel={playing ? tx('Parar') : tx('Ver la historia')}
           style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: playing ? colors.red : colors.green }}>
           <Feather name={playing ? 'pause' : 'play'} size={18} color="#fff" />
         </Pressable>
-        <Pressable onPress={() => { setPlaying(false); setI((n) => Math.min(EPOCAS.length - 1, n + 1)); }} disabled={i === EPOCAS.length - 1} accessibilityLabel={tx('Época siguiente')}
+        <Pressable onPress={() => { setPlaying(false); setT((n) => Math.min(EPOCAS.length - 1, Math.floor(n + 0.01) + 1)); }} disabled={i === EPOCAS.length - 1} accessibilityLabel={tx('Época siguiente')}
           style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgSoft, opacity: i === EPOCAS.length - 1 ? 0.4 : 1 }}>
           <Feather name="chevron-right" size={22} color={colors.text} />
         </Pressable>
@@ -167,15 +195,15 @@ export default function Atlas() {
       <View onLayout={(e) => setTrackW(e.nativeEvent.layout.width)} {...pan.panHandlers} accessibilityRole="adjustable" accessibilityLabel={tx('Línea del tiempo')}
         accessibilityValue={{ text: `${tx(ep.name)}, ${anioCorto(ep.year)}` }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-        onAccessibilityAction={(e) => setI((n) => Math.max(0, Math.min(EPOCAS.length - 1, n + (e.nativeEvent.actionName === 'increment' ? 1 : -1))))}
+        onAccessibilityAction={(e) => setT((n) => Math.max(0, Math.min(EPOCAS.length - 1, Math.round(n) + (e.nativeEvent.actionName === 'increment' ? 1 : -1))))}
         style={{ height: 46, justifyContent: 'center' }}>
         <View style={{ position: 'absolute', left: 12, right: 12, height: 6, borderRadius: 3, backgroundColor: colors.border }} />
-        <View style={{ position: 'absolute', left: 12, width: Math.max(0, posOf(i) - 12), height: 6, borderRadius: 3, backgroundColor: colors.green }} />
+        <View style={{ position: 'absolute', left: 12, width: Math.max(0, posOf(t) - 12), height: 6, borderRadius: 3, backgroundColor: colors.green }} />
         {trackW ? EPOCAS.map((e, n) => (
-          <View key={e.key} style={{ position: 'absolute', left: posOf(n) - 3, width: 6, height: 6, borderRadius: 3, backgroundColor: n <= i ? '#fff' : colors.muted }} />
+          <View key={e.key} style={{ position: 'absolute', left: posOf(n) - 3, width: 6, height: 6, borderRadius: 3, backgroundColor: n <= t ? '#fff' : colors.muted }} />
         )) : null}
         {trackW ? (
-          <View style={{ position: 'absolute', left: posOf(i) - 13, width: 26, height: 26, borderRadius: 13, backgroundColor: colors.green, borderWidth: 3, borderColor: '#fff',
+          <View style={{ position: 'absolute', left: posOf(t) - 13, width: 26, height: 26, borderRadius: 13, backgroundColor: colors.green, borderWidth: 3, borderColor: '#fff',
             shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 3 }} />
         ) : null}
       </View>
