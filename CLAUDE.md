@@ -74,7 +74,7 @@ App id on both stores: `com.hopeforargentina.lamies`. Store version `0.7.2` (Dec
 for saved passwords and verification codes; Associated Domains is on for the App ID; sent to review with the new screenshots), but `runtimeVersion` is pinned to `"0.7.0"` in app.json so
 over-the-air updates keep reaching 0.7.0, 0.7.1 and 0.7.2 phones.
 `.github/workflows/ios.yml` passes `EXPO_APPLE_TEAM_ID` (8VK7D3J6QX) so EAS can renew the signing profile by itself when a capability changes. Dec 22: version 0.7.3 adds Apple PencilKit (react-native-pencil-kit) for iPad notes, so `ios.runtimeVersion` is "0.7.3"
-(iPhones/iPads on 0.7.0–0.7.2 stop getting updates until they install 0.7.3); Android stays on "0.7.0". Change `runtimeVersion` only when something
+(iPhones/iPads on 0.7.0–0.7.2 would stop getting updates, so since Dec 23 `update.yml` with `plataforma=all` also publishes the same update for iOS runtime "0.7.0"; the JS only uses PencilKit when the native module is there); Android stays on "0.7.0". Change `runtimeVersion` only when something
 native changes (new native module, permission or plugin), and then build both stores again.
 
 ## Database (Supabase)
