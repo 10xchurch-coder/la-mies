@@ -43,3 +43,15 @@ jobs:
         run: |
           eas update --channel preview --platform "$PLAT" --message "$MSG" --environment preview --non-interactive
           eas update --channel production --platform "$PLAT" --message "$MSG" --environment production --non-interactive
+      # Mientras Apple no apruebe la 0.7.3, los iPhone y iPad tienen la 0.7.0–0.7.2 (runtime "0.7.0").
+      # La misma actualización se manda también a ellos (el código nuevo funciona sin PencilKit: lo usa solo si está).
+      # Cuando todos tengan la 0.7.3 se puede borrar este paso.
+      - name: Publicar también para iPhone con la app vieja (runtime 0.7.0)
+        if: inputs.plataforma == 'all'
+        env:
+          MSG: ${{ inputs.mensaje }}
+        run: |
+          node -e "const f='app.json';const j=require('./'+f);j.expo.ios.runtimeVersion='0.7.0';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          eas update --channel production --platform ios --message "$MSG" --environment production --non-interactive
+          eas update --channel preview --platform ios --message "$MSG" --environment preview --non-interactive
+          git checkout app.json
