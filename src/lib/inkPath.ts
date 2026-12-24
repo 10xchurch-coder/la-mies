@@ -8,7 +8,7 @@ export const hasInk = (i: Ink | null | undefined) => !!i && (i.strokes.length > 
 
 /** El cuaderno: lo escrito encima del texto. Cada capítulo guarda cómo estaba armada la página cuando se escribió (versión, letra,
  *  espacio entre renglones, margen, espacio al final), así lo escrito nunca se corre de las palabras. Medidas en una página de 800 de ancho. */
-export type Lay = { v: string; f: number; lh: number; m: number; e: number; /** ancho de la página en que se escribió (antes 800) */ pw?: number };
+export type Lay = { v: string; f: number; lh: number; m: number; e: number; /** ancho de la página en que se escribió (antes 800) */ pw?: number; /** tipo de letra */ fo?: string };
 /** pk: lo escrito con el Apple Pencil (PencilKit, base64) en una hoja de ancho pw; img: su foto para verlo en otros aparatos. */
 export type Sobre = { lay: Lay; strokes: InkStroke[]; pk?: string; img?: string; iw?: number; ih?: number };
 export type BiblePage = { book: number; chapter: number; body: string; ink: Ink | null; updated_at?: string };

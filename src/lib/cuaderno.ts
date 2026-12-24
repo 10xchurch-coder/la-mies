@@ -8,12 +8,12 @@ export const PAGINA = 800;
 export const BORDE = 48; // margen de la página a la izquierda (y a la derecha, además del margen para escribir)
 export const KEY = 'lamies.cuaderno.lay';
 
-export const LETRAS = [{ f: 19, id: 'chica' }, { f: 22, id: 'mediana' }, { f: 26, id: 'grande' }] as const;
-export const RENGLONES = [{ lh: 1.6, id: 'normal' }, { lh: 2.2, id: 'amplio' }, { lh: 2.9, id: 'muy' }] as const;
-export const MARGENES = [{ m: 0, id: 'sin' }, { m: 170, id: 'angosto' }, { m: 280, id: 'ancho' }] as const;
-export const FINALES = [{ e: 260, id: 'poco' }, { e: 560, id: 'medio' }, { e: 1000, id: 'mucho' }] as const;
+export const LETRAS = [{ f: 16, id: 'muychica' }, { f: 18, id: 'chica' }, { f: 21, id: 'mediana' }, { f: 25, id: 'grande' }] as const;
+export const RENGLONES = [{ lh: 1.5, id: 'normal' }, { lh: 1.9, id: 'amplio' }, { lh: 2.6, id: 'muy' }] as const;
+export const MARGENES = [{ m: 0, id: 'sin' }, { m: 150, id: 'angosto' }, { m: 260, id: 'ancho' }] as const;
+export const FINALES = [{ e: 200, id: 'poco' }, { e: 500, id: 'medio' }, { e: 1000, id: 'mucho' }] as const;
 
-export const DEFAULT_LAY = (v: string): Lay => ({ v, f: 22, lh: 2.2, m: 170, e: 560 });
+export const DEFAULT_LAY = (v: string): Lay => ({ v, f: 21, lh: 1.9, m: 150, e: 500, fo: 'lora' });
 
 export function cleanLay(o: unknown, v: string): Lay {
   const x = (o ?? {}) as Partial<Lay>;
@@ -25,6 +25,7 @@ export function cleanLay(o: unknown, v: string): Lay {
     m: MARGENES.some((l) => l.m === x.m) ? (x.m as number) : d.m,
     e: FINALES.some((l) => l.e === x.e) ? (x.e as number) : d.e,
     pw: typeof x.pw === 'number' && x.pw > 200 ? Math.round(x.pw) : undefined,
+    fo: typeof x.fo === 'string' && x.fo ? x.fo : 'lora',
   };
 }
 export async function loadLay(v: string): Promise<Lay> {

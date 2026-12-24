@@ -3,8 +3,8 @@
 // Con el Apple Pencil: el lápiz escribe y el dedo mueve la hoja. Sin lápiz: tocá la manito para escribir con el dedo.
 // Cada capítulo guarda cómo estaba armada su página (versión, letra, renglones, margen) para que lo escrito no se corra.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Image, Modal, Platform, Pressable, ScrollView, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { FlatList, Image, Modal, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Line, Path } from 'react-native-svg';
 import { Feather } from '@expo/vector-icons';
@@ -15,6 +15,11 @@ import { loadPage, pageImageUrl, savePage, savePageImage } from '@/lib/biblePage
 import { PencilCanvas, pencilKitReady, type PencilRef } from '@/components/PencilCanvas';
 import { HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, strokePath, toolStyle, type BiblePage, type InkStroke, type InkTool, type Lay, type Sobre } from '@/lib/inkPath';
 import { BORDE, FINALES, LETRAS, MARGENES, PAGINA, RENGLONES, loadLay, saveLay, touches } from '@/lib/cuaderno';
+import { BIBLE_FONTS, fontOf } from '@/lib/bibleLook';
+import { loadBibleFont } from '@/lib/bibleFonts';
+import { BOOKS } from '@/lib/biblePlan';
+import { OT_COUNT, parseReading } from '@/lib/bible';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -73,6 +78,11 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, W, pen, dedo
   const pw = L.pw ?? PAGINA; // la página se agranda o achica entera para llenar el ancho
   const s = W / pw;
   const version = versionOf(L.v);
+  // La letra (tipo) también queda guardada con la página: si cambia, el texto se correría debajo de lo escrito.
+  const fo = fontOf(L.fo ?? 'sistema');
+  const [fontOk, setFontOk] = useState(fo.id === 'sistema');
+  useEffect(() => { let a = true; loadBibleFont(fo.id).then((ok) => a && setFontOk(ok)); return () => { a = false; }; }, [fo.id]);
+  const font = { regular: fontOk ? fo.regular : undefined, bold: fontOk ? fo.bold : undefined, scale: fontOk ? fo.scale : 1 };
   const ready = useBibleReady([[L.v, book]]);
   const verses = useMemo(() => chapterText(version, book, chapter), [version, book, chapter, ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const strokes = page?.ink?.sobre?.strokes ?? [];
@@ -201,14 +211,17 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, W, pen, dedo
   const liveSt = pen.tool !== 'borrador' ? toolStyle(pen.tool, pen.size * s) : null;
 
   return (
-    <View onLayout={(e) => setPageH(e.nativeEvent.layout.height)} style={{ width: W, marginBottom: 14, backgroundColor: PAPEL }}>
-      <View style={{ paddingTop: 40 * s, paddingLeft: BORDE * s, width: W }}>
-        <Text style={{ width: textW, fontSize: 30 * s, fontWeight: '800', color: TINTA, marginBottom: 18 * s }}>{bookNameIn(version, book)} {chapter}</Text>
+    <View onLayout={(e) => setPageH(e.nativeEvent.layout.height)}
+      style={{ width: W, alignSelf: 'center', marginBottom: 18, backgroundColor: PAPEL, borderRadius: 3, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 3 }}>
+      <View style={{ paddingTop: 34 * s, paddingLeft: BORDE * s, width: W }}>
+        {/* Como una Biblia de papel: el libro chiquito arriba y el número del capítulo grande */}
+        <Text style={{ width: textW, textAlign: 'center', fontSize: 12 * s, letterSpacing: 2.5 * s, color: '#9A8F78', fontFamily: font.regular }}>{bookNameIn(version, book).toUpperCase()}</Text>
+        <Text style={{ width: textW, textAlign: 'center', fontSize: 46 * s, lineHeight: 56 * s, color: TINTA, fontFamily: font.bold, fontWeight: font.bold ? undefined : '700', marginBottom: 14 * s }}>{chapter}</Text>
         <View onLayout={(e) => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })} style={{ width: textW }}>
           {verses.length ? (
-            <Text style={{ fontSize: L.f * s, lineHeight: lineH, color: TINTA }}>
+            <Text style={{ fontSize: L.f * font.scale * s, lineHeight: lineH, color: TINTA, fontFamily: font.regular, textAlign: 'justify' }}>
               {verses.map((v, i) => (
-                <Text key={i}><Text style={{ fontSize: L.f * 0.62 * s, fontWeight: '800', color: '#9A8F78' }}>{i + 1} </Text>{v}{'  '}</Text>
+                <Text key={i}><Text style={{ fontSize: L.f * 0.58 * s, fontWeight: '700', color: '#A3473A', fontFamily: undefined }}>{i + 1}</Text>{'\u2009'}{v}{'  '}</Text>
               ))}
             </Text>
           ) : <Text style={{ fontSize: 16 * s, color: '#9A8F78' }}>{err ? tx('No se pudo abrir. Revisá la conexión.') : tx('Cargando…')}</Text>}
@@ -264,24 +277,41 @@ const TOOLS: { id: Tool; icon: React.ComponentProps<typeof Feather>['name']; lab
   { id: 'borrador', icon: 'delete', label: () => tx('Borrador') },
 ];
 
+const ZOOMS = [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
+const ZKEY = 'lamies.cuaderno.zoom';
+const dist = (t: { pageX: number; pageY: number }[]) => Math.hypot(t[0].pageX - t[1].pageX, t[0].pageY - t[1].pageY);
+
 export default function Cuaderno() {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const params = useLocalSearchParams<{ libro?: string; cap?: string; version?: string }>();
-  const book = Math.max(0, Number(params.libro ?? 42) || 0);
-  const [first, setFirst] = useState(Math.max(1, Number(params.cap ?? 1) || 1));
+  const [place, setPlace] = useState({ book: Math.min(65, Math.max(0, Number(params.libro ?? 42) || 0)), first: Math.max(1, Number(params.cap ?? 1) || 1) });
+  const { book, first } = place;
   const [lay, setLay] = useState<Lay | null>(null);
   useEffect(() => { loadLay(versionOf(params.version).id).then(setLay); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // El tamaño: con los botones − / + o pellizcando con dos dedos. Más grande que la pantalla, se mueve de costado.
+  const [z, setZ] = useState(1);
+  useEffect(() => { AsyncStorage.getItem(ZKEY).then((r) => { const n = Number(r); if (ZOOMS.includes(n)) setZ(n); }).catch(() => undefined); }, []);
+  const setZoom = (n: number) => { const c = ZOOMS.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a), 1); setZ(c); AsyncStorage.setItem(ZKEY, String(c)).catch(() => undefined); };
+  const zStep = (d: 1 | -1) => { const i = ZOOMS.indexOf(z); setZoom(ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + d))]); };
+  const [pinch, setPinch] = useState(1);
+  const pinch0 = useRef(0);
+
   // Las páginas nuevas se arman del ancho de esta pantalla; las ya escritas se agrandan o achican enteras.
   const W = Math.round(width);
+  const pageW = Math.round(W * z - (z <= 1 ? 0 : 0));
+  const boxW = Math.max(W, pageW + (z > 1 ? 24 : 0));
+  // Chiquito: dos páginas lado a lado, como un libro abierto.
+  const cols = pageW * 2 + 36 <= W ? 2 : 1;
   const [tool, setTool] = useState<Tool>('pluma');
   const [colorsOf, setColorsOf] = useState<Record<InkTool, string>>({ pluma: INK_COLORS[0], lapiz: '#4A4F57', marcador: INK_COLORS[1], resaltador: HIGHLIGHT_COLORS[0] });
   const [sizeIx, setSizeIx] = useState(0);
   const [dedo, setDedo] = useState(Platform.OS === 'android');
   const [scroll, setScroll] = useState(true);
   const [armar, setArmar] = useState(false);
+  const [buscar, setBuscar] = useState(false);
+  const listRef = useRef<FlatList<number>>(null);
 
   const pen: Pen = { tool, color: tool === 'borrador' ? '#000' : colorsOf[tool], size: INK_SIZES[sizeIx] };
   const pages = useRef<Record<string, PageApi>>({});
@@ -301,55 +331,93 @@ export default function Cuaderno() {
 
   const caps = useMemo(() => Array.from({ length: Math.max(0, chaptersIn(book) - first + 1) }, (_, i) => first + i), [book, first]);
   const version = versionOf(lay?.v ?? params.version);
+  const go = (b: number, c: number) => { setPlace({ book: b, first: c }); setBuscar(false); setTimeout(() => listRef.current?.scrollToOffset({ offset: 0, animated: false }), 50); };
 
-  const opt = (on: boolean, label: string, onPress: () => void) => (
+  const opt = (on: boolean, label: string, onPress: () => void, family?: string) => (
     <Pressable key={label} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }}
       style={{ paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: on ? colors.blue : colors.border, backgroundColor: on ? colors.blueSoft : colors.bg }}>
-      <Text style={{ fontSize: 14, fontWeight: '700', color: on ? colors.blueText : colors.text }}>{label}</Text>
+      <Text style={{ fontSize: 14, fontWeight: family ? undefined : '700', fontFamily: family, color: on ? colors.blueText : colors.text }}>{label}</Text>
     </Pressable>
   );
   const setL = (p: Partial<Lay>) => { if (!lay) return; const n = { ...lay, ...p }; setLay(n); saveLay(n); };
   const palette = tool === 'resaltador' ? HIGHLIGHT_COLORS : INK_COLORS.slice(0, 6);
+  useEffect(() => { BIBLE_FONTS.forEach((f) => loadBibleFont(f.id)); }, []);
+
+  const iconBtn = (icon: React.ComponentProps<typeof Feather>['name'], label: string, onPress: () => void, disabled?: boolean) => (
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}
+      style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgSoft, opacity: disabled ? 0.35 : 1 }}>
+      <Feather name={icon} size={18} color={colors.text} />
+    </Pressable>
+  );
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#D9D4C7' }}>
-      <Header title={tx('Cuaderno')} subtitle={`${bookNameIn(version, book)} · ${tx('escribí donde quieras')}`} back
+    <View style={{ flex: 1, backgroundColor: '#CFC8B8' }}>
+      <Header title={tx('Cuaderno')} subtitle={tx('escribí donde quieras')} back
         right={
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            {/* El pasaje: tocar para ir a otro libro o capítulo */}
+            <Pressable onPress={() => setBuscar(true)} accessibilityRole="button" accessibilityLabel={tx('Ir a un pasaje')}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 12, borderRadius: 10, backgroundColor: colors.blueSoft }}>
+              <Feather name="search" size={15} color={colors.blueText} />
+              <Text style={{ fontSize: 14, fontWeight: '800', color: colors.blueText }} numberOfLines={1}>{bookNameIn(version, book)} {first}</Text>
+            </Pressable>
+            {iconBtn('minus', tx('Achicar'), () => zStep(-1), z <= ZOOMS[0])}
+            <Pressable onPress={() => setZoom(1)} accessibilityRole="button" accessibilityLabel={tx('Tamaño normal')}><Text style={{ width: 44, textAlign: 'center', fontSize: 13, fontWeight: '800', color: colors.text }}>{Math.round(z * 100)}%</Text></Pressable>
+            {iconBtn('plus', tx('Agrandar'), () => zStep(1), z >= ZOOMS[ZOOMS.length - 1])}
             {pencilKitReady ? (
               <Pressable onPress={() => setDedo(!dedo)} accessibilityRole="switch" accessibilityState={{ checked: dedo }} accessibilityLabel={tx('Escribir con el dedo')} hitSlop={8}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, backgroundColor: dedo ? colors.amberSoft : colors.bgSoft }}>
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 5, height: 34, paddingHorizontal: 10, borderRadius: 10, backgroundColor: dedo ? colors.amberSoft : colors.bgSoft }}>
                 <Feather name={dedo ? 'edit-3' : 'move'} size={16} color={dedo ? colors.amberText : colors.text} />
-                <Text style={{ fontSize: 12, fontWeight: '800', color: dedo ? colors.amberText : colors.muted }}>{dedo ? tx('El dedo escribe') : tx('El dedo mueve')}</Text>
+                {width >= 700 ? <Text style={{ fontSize: 12, fontWeight: '800', color: dedo ? colors.amberText : colors.muted }}>{dedo ? tx('El dedo escribe') : tx('El dedo mueve')}</Text> : null}
               </Pressable>
             ) : null}
-            <Pressable onPress={() => setArmar(true)} accessibilityRole="button" accessibilityLabel={tx('Armar el cuaderno')} hitSlop={10}><Feather name="sliders" size={22} color={colors.text} /></Pressable>
+            {iconBtn('sliders', tx('Armar el cuaderno'), () => setArmar(true))}
           </View>
         } />
       {lay ? (
-        <FlatList
-          data={caps}
-          keyExtractor={(c) => `${book}-${c}`}
-          scrollEnabled={scroll}
-          initialNumToRender={2}
-          windowSize={5}
-          maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
-          contentContainerStyle={{ paddingTop: 10, paddingBottom: (pencilKitReady ? 120 : 140) + insets.bottom }}
-          ListHeaderComponent={first > 1 ? (
-            <Pressable onPress={() => setFirst(first - 1)} style={{ alignSelf: 'center', marginBottom: 16, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.7)' }}>
-              <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('↑ Capítulo {n}', { n: first - 1 })}</Text>
-            </Pressable>
-          ) : undefined}
-          ListFooterComponent={book + 1 < 66 ? (
-            <Pressable onPress={() => router.setParams({ libro: String(book + 1), cap: '1' })} style={{ alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.8)' }}>
-              <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Seguir con {libro} →', { libro: bookNameIn(version, book + 1) })}</Text>
-            </Pressable>
-          ) : undefined}
-          renderItem={({ item }) => (
-            <Capitulo book={book} chapter={item} lay={{ ...lay, pw: W }} W={W} pen={pen} dedo={dedo} onDraw={onDraw} register={register} pushUndo={pushUndo} first={item === first} />
-          )}
-        />
+        <View style={{ flex: 1 }}
+          // Pellizcar con dos dedos: agranda o achica todo (al soltar queda en el tamaño más cercano).
+          onStartShouldSetResponderCapture={(e) => (e.nativeEvent.touches?.length ?? 0) >= 2}
+          onMoveShouldSetResponderCapture={(e) => (e.nativeEvent.touches?.length ?? 0) >= 2}
+          onResponderGrant={(e) => { const t = e.nativeEvent.touches; if (t.length >= 2) pinch0.current = dist(t as never); setScroll(false); }}
+          onResponderMove={(e) => { const t = e.nativeEvent.touches; if (t.length >= 2) { if (!pinch0.current) pinch0.current = dist(t as never); else setPinch(Math.max(0.4, Math.min(2.5, dist(t as never) / pinch0.current))); } }}
+          onResponderRelease={() => { if (pinch !== 1) setZoom(z * pinch); setPinch(1); pinch0.current = 0; setScroll(true); }}
+          onResponderTerminate={() => { setPinch(1); pinch0.current = 0; setScroll(true); }}>
+          <ScrollView horizontal scrollEnabled={scroll && boxW > W} showsHorizontalScrollIndicator={boxW > W} bounces={false} contentContainerStyle={{ width: boxW }}>
+            <FlatList
+              ref={listRef}
+              key={`cols-${cols}`}
+              numColumns={cols}
+              columnWrapperStyle={cols > 1 ? { gap: 18, justifyContent: 'center' } : undefined}
+              data={caps}
+              keyExtractor={(c) => `${book}-${c}`}
+              scrollEnabled={scroll}
+              initialNumToRender={2}
+              windowSize={5}
+              style={{ width: boxW, transform: pinch !== 1 ? [{ scale: pinch }] : undefined }}
+              contentContainerStyle={{ paddingTop: 18, paddingHorizontal: z > 1 ? 12 : 0, paddingBottom: (pencilKitReady ? 120 : 140) + insets.bottom, alignItems: cols > 1 ? undefined : 'center' }}
+              ListHeaderComponent={first > 1 ? (
+                <Pressable onPress={() => setPlace({ book, first: first - 1 })} style={{ alignSelf: 'center', marginBottom: 16, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.75)' }}>
+                  <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('↑ Capítulo {n}', { n: first - 1 })}</Text>
+                </Pressable>
+              ) : undefined}
+              ListFooterComponent={book + 1 < 66 ? (
+                <Pressable onPress={() => go(book + 1, 1)} style={{ alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.8)' }}>
+                  <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('Seguir con {libro} →', { libro: bookNameIn(version, book + 1) })}</Text>
+                </Pressable>
+              ) : undefined}
+              renderItem={({ item }) => (
+                <Capitulo book={book} chapter={item} lay={{ ...lay, pw: W }} W={z < 1 ? Math.round(W * z) - 0 : pageW} pen={pen} dedo={dedo} onDraw={onDraw} register={register} pushUndo={pushUndo} first={item === first} />
+              )}
+            />
+          </ScrollView>
+        </View>
       ) : null}
+
+      {/* Ir a un pasaje: escribirlo o elegir el libro y el capítulo */}
+      <Modal visible={buscar} transparent animationType="fade" onRequestClose={() => setBuscar(false)}>
+        <Pasaje version={version} book={book} onGo={go} onClose={() => setBuscar(false)} />
+      </Modal>
 
       {/* Las herramientas, abajo y flotando (en el iPad con Apple Pencil se usa la barra de Apple) */}
       {pencilKitReady ? null : <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 12, alignItems: 'center' }} pointerEvents="box-none">
@@ -400,7 +468,11 @@ export default function Cuaderno() {
               <>
                 <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('LETRA')}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                  {LETRAS.map((l) => opt(lay.f === l.f, l.id === 'chica' ? tx('Chica') : l.id === 'mediana' ? tx('Mediana') : tx('Grande'), () => setL({ f: l.f })))}
+                  {LETRAS.map((l) => opt(lay.f === l.f, l.id === 'muychica' ? tx('Muy chica') : l.id === 'chica' ? tx('Chica') : l.id === 'mediana' ? tx('Mediana') : tx('Grande'), () => setL({ f: l.f })))}
+                </View>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('TIPO DE LETRA')}</Text>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                  {BIBLE_FONTS.map((f) => opt((lay.fo ?? 'lora') === f.id, f.label, () => setL({ fo: f.id }), f.regular))}
                 </View>
                 <Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>{tx('ESPACIO ENTRE RENGLONES (para escribir entre líneas)')}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -422,6 +494,7 @@ export default function Cuaderno() {
                     </View>
                   </>
                 ) : null}
+                <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 19 }}>{tx('Para ver más o menos texto en la pantalla sin cambiar la página, usá − y + arriba, o pellizcá con dos dedos.')}</Text>
                 <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 19 }}>
                   {tx('Los capítulos donde ya escribiste quedan como estaban (misma letra, versión y espacios), así lo escrito no se corre de las palabras. Lo nuevo se arma así.')}
                 </Text>
@@ -431,5 +504,61 @@ export default function Cuaderno() {
         </View>
       </Modal>
     </View>
+  );
+}
+
+/** Ir a un pasaje: escribir "Juan 3" o elegir el libro y después el capítulo. */
+function Pasaje({ version, book, onGo, onClose }: { version: ReturnType<typeof versionOf>; book: number; onGo: (b: number, c: number) => void; onClose: () => void }) {
+  const { width } = useWindowDimensions();
+  const [q, setQ] = useState('');
+  const [libro, setLibro] = useState<number | null>(null);
+  const hit = q.trim() ? parseReading(q.trim().replace(/:\d.*$/, '')) : null;
+  const cell = width >= 700 ? '15.5%' : '31%';
+  const libroBtn = (i: number) => (
+    <Pressable key={i} onPress={() => setLibro(i)} accessibilityRole="button"
+      style={{ width: cell as `${number}%`, paddingVertical: 9, paddingHorizontal: 6, borderRadius: 9, backgroundColor: i === book ? colors.blueSoft : colors.bgSoft }}>
+      <Text style={{ fontSize: 13, fontWeight: '700', color: i === book ? colors.blueText : colors.text, textAlign: 'center' }} numberOfLines={1}>{bookNameIn(version, i)}</Text>
+    </Pressable>
+  );
+  return (
+    <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center', justifyContent: 'center', padding: 16 }} onPress={onClose}>
+      <Pressable onPress={() => undefined} style={{ width: '100%', maxWidth: 760, maxHeight: '88%', backgroundColor: colors.bg, borderRadius: 18, padding: 16, gap: 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          {libro !== null ? <Pressable onPress={() => setLibro(null)} accessibilityLabel={tx('Volver')} hitSlop={10}><Feather name="chevron-left" size={24} color={colors.text} /></Pressable> : null}
+          <Text style={{ flex: 1, fontSize: 18, fontWeight: '800', color: colors.text }}>{libro !== null ? bookNameIn(version, libro) : tx('Ir a un pasaje')}</Text>
+          <Pressable onPress={onClose} accessibilityLabel={tx('Cerrar')} hitSlop={10}><Feather name="x" size={24} color={colors.muted} /></Pressable>
+        </View>
+        {libro === null ? (
+          <>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 44, paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.bgSoft }}>
+              <Feather name="search" size={17} color={colors.muted} />
+              <TextInput value={q} onChangeText={setQ} autoFocus placeholder={tx('Escribí: Juan 3, Salmo 23, Romanos 8…')} placeholderTextColor={colors.muted}
+                onSubmitEditing={() => { if (hit) onGo(hit.book, hit.chapter); }} returnKeyType="go" autoCorrect={false}
+                style={{ flex: 1, fontSize: 16, color: colors.text }} />
+              {hit ? (
+                <Pressable onPress={() => onGo(hit.book, hit.chapter)} style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: 9, backgroundColor: colors.blue }}>
+                  <Text style={{ color: '#fff', fontWeight: '800' }}>{tx('Ir a {p}', { p: `${bookNameIn(version, hit.book)} ${hit.chapter}` })}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+            <ScrollView contentContainerStyle={{ gap: 10 }}>
+              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('ANTIGUO TESTAMENTO')}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{BOOKS.slice(0, OT_COUNT).map((_, i) => libroBtn(i))}</View>
+              <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('NUEVO TESTAMENTO')}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{BOOKS.slice(OT_COUNT).map((_, i) => libroBtn(OT_COUNT + i))}</View>
+            </ScrollView>
+          </>
+        ) : (
+          <ScrollView contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {Array.from({ length: chaptersIn(libro) }, (_, i) => (
+              <Pressable key={i} onPress={() => onGo(libro, i + 1)} accessibilityRole="button"
+                style={{ width: 52, height: 46, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgSoft }}>
+                <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{i + 1}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
+      </Pressable>
+    </Pressable>
   );
 }
