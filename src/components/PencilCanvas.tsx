@@ -15,6 +15,6 @@ export type PencilRef = {
 
 export const pencilKitReady = false;
 
-export const PencilCanvas = forwardRef<PencilRef, { style?: ViewStyle; onChange?: () => void; onReady?: () => void }>(function PencilCanvas() {
+export const PencilCanvas = forwardRef<PencilRef, { style?: ViewStyle; onChange?: () => void; onReady?: () => void; policy?: 'default' | 'pencilonly' | 'anyinput' }>(function PencilCanvas() {
   return null;
 });

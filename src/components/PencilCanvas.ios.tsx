@@ -22,11 +22,11 @@ try {
 /** true en un iPad con la app nueva: se usa la hoja de Apple. */
 export const pencilKitReady = ok;
 
-export const PencilCanvas = forwardRef<PencilRef, { style?: ViewStyle; onChange?: () => void; onReady?: () => void }>(function PencilCanvas({ style, onChange, onReady }, ref) {
+export const PencilCanvas = forwardRef<PencilRef, { style?: ViewStyle; onChange?: () => void; onReady?: () => void; policy?: 'default' | 'pencilonly' | 'anyinput' }>(function PencilCanvas({ style, onChange, onReady, policy = 'default' }, ref) {
   if (!lib || !ok) return null;
   const View = lib.default;
   return (
-    <View ref={ref as never} style={style} drawingPolicy="default" isOpaque={false} backgroundColor="transparent"
+    <View ref={ref as never} style={style} drawingPolicy={policy} isOpaque={false} backgroundColor="transparent"
       alwaysBounceVertical={false} alwaysBounceHorizontal={false}
       onCanvasViewDrawingDidChange={() => onChange?.()} onCanvasViewDidFinishRendering={() => onReady?.()} />
   );

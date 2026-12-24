@@ -24,6 +24,7 @@ export function cleanLay(o: unknown, v: string): Lay {
     lh: RENGLONES.some((l) => l.lh === x.lh) ? (x.lh as number) : d.lh,
     m: MARGENES.some((l) => l.m === x.m) ? (x.m as number) : d.m,
     e: FINALES.some((l) => l.e === x.e) ? (x.e as number) : d.e,
+    pw: typeof x.pw === 'number' && x.pw > 200 ? Math.round(x.pw) : undefined,
   };
 }
 export async function loadLay(v: string): Promise<Lay> {

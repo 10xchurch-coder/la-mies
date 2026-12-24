@@ -4,12 +4,13 @@ export type InkStroke = { c: string; s: number; p: number[]; /** Con qué se esc
 export type InkTool = 'pluma' | 'lapiz' | 'marcador' | 'resaltador';
 /** pk: el dibujo de Apple (PencilKit, en base64) hecho en iPad; img: su foto en el almacenamiento, para verlo en otros aparatos. */
 export type Ink = { w: number; strokes: InkStroke[]; pk?: string; img?: string; iw?: number; ih?: number; sobre?: Sobre };
-export const hasInk = (i: Ink | null | undefined) => !!i && (i.strokes.length > 0 || !!i.pk || !!i.sobre?.strokes.length);
+export const hasInk = (i: Ink | null | undefined) => !!i && (i.strokes.length > 0 || !!i.pk || !!i.sobre?.strokes.length || !!i.sobre?.pk);
 
 /** El cuaderno: lo escrito encima del texto. Cada capítulo guarda cómo estaba armada la página cuando se escribió (versión, letra,
  *  espacio entre renglones, margen, espacio al final), así lo escrito nunca se corre de las palabras. Medidas en una página de 800 de ancho. */
-export type Lay = { v: string; f: number; lh: number; m: number; e: number };
-export type Sobre = { lay: Lay; strokes: InkStroke[] };
+export type Lay = { v: string; f: number; lh: number; m: number; e: number; /** ancho de la página en que se escribió (antes 800) */ pw?: number };
+/** pk: lo escrito con el Apple Pencil (PencilKit, base64) en una hoja de ancho pw; img: su foto para verlo en otros aparatos. */
+export type Sobre = { lay: Lay; strokes: InkStroke[]; pk?: string; img?: string; iw?: number; ih?: number };
 export type BiblePage = { book: number; chapter: number; body: string; ink: Ink | null; updated_at?: string };
 
 export const INK_COLORS = ['#1F2328', '#1D5FBF', '#C62828', '#1F6B45', '#E0A100', '#7B3FA0', '#E86A1A', '#8A8F98'];

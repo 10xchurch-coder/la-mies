@@ -36,14 +36,14 @@ export async function myPages(): Promise<{ book: number; chapter: number; body: 
 
 
 /** La foto de lo escrito con el Apple Pencil (para verla en el teléfono, la compu o Android). Devuelve el camino con versión. */
-export async function savePageImage(book: number, chapter: number, pngBase64: string): Promise<string> {
+export async function savePageImage(book: number, chapter: number, pngBase64: string, suffix = ''): Promise<string> {
   const { data } = await localUser();
   const me = data.user?.id;
   if (!me) throw new Error(tx('Sin sesión'));
   const bin = atob(pngBase64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const path = `${me}/${book}-${chapter}.png`;
+  const path = `${me}/${book}-${chapter}${suffix}.png`;
   const r = await supabase.storage.from('hojas').upload(path, bytes, { contentType: 'image/png', upsert: true });
   if (r.error) throw r.error;
   return `${path}?v=${Date.now()}`;

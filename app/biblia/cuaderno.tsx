@@ -3,7 +3,7 @@
 // Con el Apple Pencil: el lápiz escribe y el dedo mueve la hoja. Sin lápiz: tocá la manito para escribir con el dedo.
 // Cada capítulo guarda cómo estaba armada su página (versión, letra, renglones, margen) para que lo escrito no se corra.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Modal, Platform, Pressable, ScrollView, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import { FlatList, Image, Modal, Platform, Pressable, ScrollView, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Line, Path } from 'react-native-svg';
@@ -11,8 +11,9 @@ import { Feather } from '@expo/vector-icons';
 import { Header } from '@/components/Screen';
 import { allowedVersions, bookNameIn, chapterText, chaptersIn, versionOf } from '@/lib/bible';
 import { useBibleReady } from '@/lib/bibleReady';
-import { loadPage, savePage } from '@/lib/biblePages';
-import { HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, strokePath, toolStyle, type BiblePage, type InkStroke, type InkTool, type Lay } from '@/lib/inkPath';
+import { loadPage, pageImageUrl, savePage, savePageImage } from '@/lib/biblePages';
+import { PencilCanvas, pencilKitReady, type PencilRef } from '@/components/PencilCanvas';
+import { HIGHLIGHT_COLORS, INK_COLORS, INK_SIZES, strokePath, toolStyle, type BiblePage, type InkStroke, type InkTool, type Lay, type Sobre } from '@/lib/inkPath';
 import { BORDE, FINALES, LETRAS, MARGENES, PAGINA, RENGLONES, loadLay, saveLay, touches } from '@/lib/cuaderno';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
@@ -49,8 +50,8 @@ const Trazos = React.memo(function Trazos({ strokes, k }: { strokes: InkStroke[]
 });
 
 /** Un capítulo: su página con el texto, el margen, el espacio para escribir al final y la tinta encima. */
-const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo, onDraw, register, pushUndo }: {
-  book: number; chapter: number; lay: Lay; s: number; pen: Pen; dedo: boolean;
+const Capitulo = React.memo(function Capitulo({ book, chapter, lay, W, pen, dedo, onDraw, register, pushUndo, first }: {
+  book: number; chapter: number; lay: Lay; W: number; pen: Pen; dedo: boolean; first: boolean;
   onDraw: (on: boolean) => void; register: (key: string, api: PageApi | null) => void; pushUndo: (key: string, prev: InkStroke[]) => void;
 }) {
   const key = `${book}-${chapter}`;
@@ -69,6 +70,8 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
 
   // La página usa cómo estaba armada cuando se escribió; si todavía no tiene nada, usa lo elegido ahora.
   const L = page?.ink?.sobre?.lay ?? lay;
+  const pw = L.pw ?? PAGINA; // la página se agranda o achica entera para llenar el ancho
+  const s = W / pw;
   const version = versionOf(L.v);
   const ready = useBibleReady([[L.v, book]]);
   const verses = useMemo(() => chapterText(version, book, chapter), [version, book, chapter, ready]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -84,16 +87,68 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
   }, []);
   useEffect(() => () => flush(), [flush]);
 
-  const setStrokes = useCallback((next: InkStroke[]) => {
+  const setSobre = useCallback((part: Partial<Sobre>) => {
     const p = latest.current;
     if (!p) return;
-    const lay0 = p.ink?.sobre?.lay ?? lay;
-    const ink = { ...(p.ink ?? { w: PAGINA, strokes: [] }), sobre: next.length ? { lay: lay0, strokes: next } : undefined };
+    const old = p.ink?.sobre;
+    const next: Sobre = { lay: old?.lay ?? lay, strokes: old?.strokes ?? [], ...(old ?? {}), ...part };
+    const empty = !next.strokes.length && !next.pk;
+    const ink = { ...(p.ink ?? { w: PAGINA, strokes: [] }), sobre: empty ? undefined : next };
     const np = { ...p, ink };
     latest.current = np; setPage(np); dirty.current = true; setEstado('');
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(flush, 1200);
   }, [lay, flush]);
+  const setStrokes = useCallback((next: InkStroke[]) => setSobre({ strokes: next }), [setSobre]);
+
+  // ---- iPad con Apple Pencil: la hoja de Apple encima de la página (el lápiz escribe, el dedo mueve)
+  const pkRef = useRef<PencilRef>(null);
+  const pkOn = pencilKitReady;
+  const [pageH, setPageH] = useState(0);
+  const pkLoaded = useRef(false);
+  const pkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const imgTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (!pkOn || !page || !pageH || pkLoaded.current) return;
+    const t = setTimeout(async () => {
+      const b64 = latest.current?.ink?.sobre?.pk;
+      if (b64) { try { await pkRef.current?.loadBase64Data(b64); } catch { /* hoja vacía */ } }
+      pkLoaded.current = true;
+      if (first) pkRef.current?.showToolPicker();
+    }, 350);
+    return () => clearTimeout(t);
+  }, [pkOn, page, pageH, first]);
+  const pkChanged = () => {
+    if (!pkLoaded.current) return;
+    if (pkTimer.current) clearTimeout(pkTimer.current);
+    pkTimer.current = setTimeout(async () => {
+      const data = await pkRef.current?.getBase64Data().catch(() => '');
+      const empty = !data || data.length < 300;
+      setSobre({ pk: empty ? undefined : data, img: empty ? undefined : latest.current?.ink?.sobre?.img });
+      if (imgTimer.current) clearTimeout(imgTimer.current);
+      if (empty) return;
+      // la foto, para ver lo escrito en el celular, Android o la compu
+      imgTimer.current = setTimeout(async () => {
+        try {
+          const png = await pkRef.current?.getBase64PngData({ scale: 1 });
+          if (!png) return;
+          const img = await savePageImage(book, chapter, png, '-c');
+          setSobre({ img, iw: pw, ih: Math.round(pageH / s) });
+        } catch { /* se intenta de nuevo con el próximo cambio */ }
+      }, 5000);
+    }, 700);
+  };
+  useEffect(() => () => { if (pkTimer.current) clearTimeout(pkTimer.current); if (imgTimer.current) clearTimeout(imgTimer.current); }, []);
+
+  // En otros aparatos: la foto de lo escrito en el iPad.
+  const [imgUrl, setImgUrl] = useState<string | null>(null);
+  const imgPath = page?.ink?.sobre?.img;
+  useEffect(() => {
+    if (pkOn || !imgPath) { setImgUrl(null); return; }
+    let alive = true;
+    pageImageUrl(imgPath).then((u) => alive && setImgUrl(u)).catch(() => undefined);
+    return () => { alive = false; };
+  }, [pkOn, imgPath]);
 
   useEffect(() => {
     register(key, { get: () => latest.current?.ink?.sobre?.strokes ?? [], set: setStrokes });
@@ -137,8 +192,7 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
     pts.current = []; setLive([]);
   };
 
-  const W = PAGINA * s;
-  const textW = (PAGINA - BORDE * 2 - L.m) * s;
+  const textW = (pw - BORDE * 2 - L.m) * s;
   const lineH = L.f * L.lh * s;
   const [box, setBox] = useState({ y: 0, h: 0 });
   const textEnd = box.y + box.h;
@@ -147,7 +201,7 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
   const liveSt = pen.tool !== 'borrador' ? toolStyle(pen.tool, pen.size * s) : null;
 
   return (
-    <View style={{ width: W, alignSelf: 'center', marginBottom: 28 * s, backgroundColor: PAPEL, borderRadius: 4, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 3 }}>
+    <View onLayout={(e) => setPageH(e.nativeEvent.layout.height)} style={{ width: W, marginBottom: 14, backgroundColor: PAPEL }}>
       <View style={{ paddingTop: 40 * s, paddingLeft: BORDE * s, width: W }}>
         <Text style={{ width: textW, fontSize: 30 * s, fontWeight: '800', color: TINTA, marginBottom: 18 * s }}>{bookNameIn(version, book)} {chapter}</Text>
         <View onLayout={(e) => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })} style={{ width: textW }}>
@@ -163,13 +217,24 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
       </View>
       {/* renglones suaves en el espacio para escribir del final y la raya del margen */}
       <Svg pointerEvents="none" width={W} height={textEnd + blank} style={{ position: 'absolute', left: 0, top: 0 }}>
-        {L.m ? <Line x1={(PAGINA - BORDE - L.m + 14) * s} x2={(PAGINA - BORDE - L.m + 14) * s} y1={30 * s} y2={textEnd + blank - 20 * s} stroke={RENGLON} strokeWidth={1.2} /> : null}
+        {L.m ? <Line x1={(pw - BORDE - L.m + 14) * s} x2={(pw - BORDE - L.m + 14) * s} y1={30 * s} y2={textEnd + blank - 20 * s} stroke={RENGLON} strokeWidth={1.2} /> : null}
         {Array.from({ length: renglones }, (_, i) => {
           const y = textEnd + lineH * (i + 1);
-          return <Line key={i} x1={BORDE * s} x2={(PAGINA - BORDE) * s} y1={y} y2={y} stroke={RENGLON} strokeWidth={1} />;
+          return <Line key={i} x1={BORDE * s} x2={(pw - BORDE) * s} y1={y} y2={y} stroke={RENGLON} strokeWidth={1} />;
         })}
       </Svg>
-      {/* la tinta, encima de todo */}
+      {imgUrl && page?.ink?.sobre?.iw ? (
+        <Image source={{ uri: imgUrl }} style={{ position: 'absolute', left: 0, top: 0, width: W, height: (page.ink.sobre.ih ?? 0) * (W / page.ink.sobre.iw) }} resizeMode="stretch" pointerEvents="none" />
+      ) : null}
+      {pkOn ? (
+        <>
+          {strokes.length ? <Svg pointerEvents="none" width={W} height={pageH || 1} style={{ position: 'absolute', left: 0, top: 0 }}><Trazos strokes={strokes} k={s} /></Svg> : null}
+          {pageH ? (
+            <PencilCanvas ref={pkRef} policy={dedo ? 'anyinput' : 'pencilonly'} onChange={pkChanged}
+              style={{ position: 'absolute', left: 0, top: 0, width: pw, height: pageH / s, transform: [{ scale: s }], transformOrigin: 'top left' }} />
+          ) : null}
+        </>
+      ) : (
       <View
         style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}
         onStartShouldSetResponder={(e) => !!page && escribe(e, dedo)}
@@ -181,6 +246,7 @@ const Capitulo = React.memo(function Capitulo({ book, chapter, lay, s, pen, dedo
           {live.length >= 2 && liveSt ? <Path d={strokePath(live, s)} stroke={pen.color} strokeOpacity={liveSt.opacity} strokeWidth={liveSt.width} strokeLinecap={liveSt.cap} strokeLinejoin="round" fill="none" /> : null}
         </Svg>
       </View>
+      )}
       {estado ? (
         <Text style={{ position: 'absolute', right: 12 * s, bottom: 8 * s, fontSize: 11, color: estado === 'error' ? colors.red : '#9A8F78' }}>
           {estado === 'guardando' ? tx('Guardando…') : estado === 'guardado' ? tx('Guardado') : tx('No se guardó. Revisá la conexión.')}
@@ -208,7 +274,8 @@ export default function Cuaderno() {
   const [lay, setLay] = useState<Lay | null>(null);
   useEffect(() => { loadLay(versionOf(params.version).id).then(setLay); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const s = Math.min(1.45, (Math.min(width, 1200) - 24) / PAGINA);
+  // Las páginas nuevas se arman del ancho de esta pantalla; las ya escritas se agrandan o achican enteras.
+  const W = Math.round(width);
   const [tool, setTool] = useState<Tool>('pluma');
   const [colorsOf, setColorsOf] = useState<Record<InkTool, string>>({ pluma: INK_COLORS[0], lapiz: '#4A4F57', marcador: INK_COLORS[1], resaltador: HIGHLIGHT_COLORS[0] });
   const [sizeIx, setSizeIx] = useState(0);
@@ -247,7 +314,18 @@ export default function Cuaderno() {
   return (
     <View style={{ flex: 1, backgroundColor: '#D9D4C7' }}>
       <Header title={tx('Cuaderno')} subtitle={`${bookNameIn(version, book)} · ${tx('escribí donde quieras')}`} back
-        right={<Pressable onPress={() => setArmar(true)} accessibilityRole="button" accessibilityLabel={tx('Armar el cuaderno')} hitSlop={10}><Feather name="sliders" size={22} color={colors.text} /></Pressable>} />
+        right={
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            {pencilKitReady ? (
+              <Pressable onPress={() => setDedo(!dedo)} accessibilityRole="switch" accessibilityState={{ checked: dedo }} accessibilityLabel={tx('Escribir con el dedo')} hitSlop={8}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, backgroundColor: dedo ? colors.amberSoft : colors.bgSoft }}>
+                <Feather name={dedo ? 'edit-3' : 'move'} size={16} color={dedo ? colors.amberText : colors.text} />
+                <Text style={{ fontSize: 12, fontWeight: '800', color: dedo ? colors.amberText : colors.muted }}>{dedo ? tx('El dedo escribe') : tx('El dedo mueve')}</Text>
+              </Pressable>
+            ) : null}
+            <Pressable onPress={() => setArmar(true)} accessibilityRole="button" accessibilityLabel={tx('Armar el cuaderno')} hitSlop={10}><Feather name="sliders" size={22} color={colors.text} /></Pressable>
+          </View>
+        } />
       {lay ? (
         <FlatList
           data={caps}
@@ -256,7 +334,7 @@ export default function Cuaderno() {
           initialNumToRender={2}
           windowSize={5}
           maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
-          contentContainerStyle={{ paddingTop: 16, paddingBottom: 140 + insets.bottom }}
+          contentContainerStyle={{ paddingTop: 10, paddingBottom: (pencilKitReady ? 120 : 140) + insets.bottom }}
           ListHeaderComponent={first > 1 ? (
             <Pressable onPress={() => setFirst(first - 1)} style={{ alignSelf: 'center', marginBottom: 16, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.7)' }}>
               <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{tx('↑ Capítulo {n}', { n: first - 1 })}</Text>
@@ -268,13 +346,13 @@ export default function Cuaderno() {
             </Pressable>
           ) : undefined}
           renderItem={({ item }) => (
-            <Capitulo book={book} chapter={item} lay={lay} s={s} pen={pen} dedo={dedo} onDraw={onDraw} register={register} pushUndo={pushUndo} />
+            <Capitulo book={book} chapter={item} lay={{ ...lay, pw: W }} W={W} pen={pen} dedo={dedo} onDraw={onDraw} register={register} pushUndo={pushUndo} first={item === first} />
           )}
         />
       ) : null}
 
-      {/* Las herramientas, abajo y flotando */}
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 12, alignItems: 'center' }} pointerEvents="box-none">
+      {/* Las herramientas, abajo y flotando (en el iPad con Apple Pencil se usa la barra de Apple) */}
+      {pencilKitReady ? null : <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 12, alignItems: 'center' }} pointerEvents="box-none">
         <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: 6, padding: 8, borderRadius: 18, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border, maxWidth: width - 16,
           shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 5 }}>
           {TOOLS.map((t) => (
@@ -308,7 +386,7 @@ export default function Cuaderno() {
             <Text style={{ fontSize: 12, fontWeight: '800', color: dedo ? colors.amberText : colors.muted }}>{dedo ? tx('El dedo escribe') : tx('El dedo mueve')}</Text>
           </Pressable>
         </View>
-      </View>
+      </View>}
 
       <Modal visible={armar} transparent animationType="slide" onRequestClose={() => setArmar(false)}>
         <Pressable style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={() => setArmar(false)} />

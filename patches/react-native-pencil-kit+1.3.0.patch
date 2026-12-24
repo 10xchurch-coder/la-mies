@@ -1,0 +1,68 @@
+diff --git a/node_modules/react-native-pencil-kit/ios/RNPencilKit.mm b/node_modules/react-native-pencil-kit/ios/RNPencilKit.mm
+index 9db79a5..9e4ba1c 100644
+--- a/node_modules/react-native-pencil-kit/ios/RNPencilKit.mm
++++ b/node_modules/react-native-pencil-kit/ios/RNPencilKit.mm
+@@ -16,6 +16,14 @@ getEmitter(const SharedViewEventEmitter emitter) {
+ 
+ @end
+ 
++// La Mies: una sola barra de herramientas de Apple para todas las hojas (así la pluma elegida sirve en cada capítulo).
++static PKToolPicker* RNPKSharedPicker(void) {
++  static PKToolPicker* picker = nil;
++  static dispatch_once_t once;
++  dispatch_once(&once, ^{ picker = [[PKToolPicker alloc] init]; });
++  return picker;
++}
++
+ @implementation RNPencilKit {
+   NSUndoManager* _canvasUndoManager;
+   PKCanvasView* _Nonnull _view;
+@@ -30,7 +38,9 @@ getEmitter(const SharedViewEventEmitter emitter) {
+     _canvasUndoManager = [[NSUndoManager alloc] init];
+     _view = [[PKCanvasView alloc] initWithFrame:frame];
+     _view.delegate = self;
+-    _toolPicker = [[PKToolPicker alloc] init];
++    // La hoja no se desliza sola: el dedo mueve la página de afuera (la Biblia) y el lápiz escribe.
++    _view.scrollEnabled = NO;
++    _toolPicker = RNPKSharedPicker();
+     [_toolPicker addObserver:_view];
+     [_toolPicker addObserver:self];
+     [_toolPicker setVisible:YES forFirstResponder:_view];
+@@ -84,6 +94,20 @@ getEmitter(const SharedViewEventEmitter emitter) {
+   [super updateProps:props oldProps:oldProps];
+ }
+ 
++// La Mies: las páginas que se deslizan alrededor de la hoja solo se mueven con el dedo (o el trackpad), nunca con el Apple Pencil,
++// así el lápiz siempre escribe y el dedo siempre mueve, sin tocar ningún botón.
++- (void)didMoveToWindow {
++  [super didMoveToWindow];
++  if (!self.window) return;
++  UIView* v = self.superview;
++  while (v) {
++    if ([v isKindOfClass:[UIScrollView class]] && v != _view) {
++      ((UIScrollView*)v).panGestureRecognizer.allowedTouchTypes = @[ @(UITouchTypeDirect), @(UITouchTypeIndirectPointer) ];
++    }
++    v = v.superview;
++  }
++}
++
+ - (void)clear {
+   [_view setDrawing:[[PKDrawing alloc] init]];
+ }
+@@ -190,6 +214,7 @@ getEmitter(const SharedViewEventEmitter emitter) {
+   [newView setDrawingPolicy:v.drawingPolicy];
+   [newView setOpaque:v.isOpaque];
+   newView.delegate = self;
++  newView.scrollEnabled = NO;
+   [_toolPicker removeObserver:v];
+   [_toolPicker addObserver:newView];
+   [_toolPicker setVisible:true forFirstResponder:newView];
+@@ -299,6 +324,8 @@ getEmitter(const SharedViewEventEmitter emitter) {
+ 
+ @implementation RNPencilKit (PKCanvasviewDelegate)
+ - (void)canvasViewDidBeginUsingTool:(PKCanvasView*)canvasView {
++  // La barra de Apple sigue a la hoja donde se está escribiendo.
++  if (!canvasView.isFirstResponder) [canvasView becomeFirstResponder];
+   if (auto e = getEmitter(_eventEmitter)) {
+     e->onCanvasViewDidBeginUsingTool({});
+   }
