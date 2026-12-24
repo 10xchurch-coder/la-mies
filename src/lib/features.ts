@@ -173,7 +173,7 @@ export const FEATURES: Feature[] = [
   { key: 'biblia_marcas', parent: 'biblia', get label() { return tx('Notas y resaltados'); }, group: 'La Biblia y crecer',
     get hint() { return tx('Resaltar versículos con color, escribir notas y guardarlos.'); },
     get hides() { return tx('Los colores, las notas y "Mis notas y resaltados". Lo que ya marcaron no se borra.'); },
-    routes: ['/biblia/marcas'] },
+    routes: ['/biblia/marcas', '/biblia/cuaderno'] },
   { key: 'biblia_imagen', parent: 'biblia', get label() { return tx('Imagen con un versículo'); }, group: 'La Biblia y crecer',
     get hint() { return tx('Armar una imagen linda con un versículo para compartir.'); },
     get hides() { return tx('El botón "Imagen" al tocar un versículo.'); },

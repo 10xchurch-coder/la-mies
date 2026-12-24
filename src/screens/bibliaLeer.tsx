@@ -879,6 +879,23 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {viewCard('paginas', tx('Dos páginas'), tx('Como un libro abierto: este capítulo y el siguiente.'), ['b', 'b2'], wide && !!next)}
               {allowedVersions().length > 1 ? viewCard('versiones', tx('Dos versiones'), tx('El mismo capítulo en dos Biblias, versículo por versículo.'), ['b', 'v'], true) : null}
               {fOn('biblia_comentarios') ? viewCard('comentario', tx('Biblia y comentario'), wide ? tx('El capítulo a un lado y el comentario al otro. Tocá un versículo y el comentario va a ese versículo.') : tx('La Biblia arriba y el comentario abajo. Tocá un versículo y el comentario va a ese versículo.'), ['b', 'c'], true) : null}
+              {fOn('biblia_marcas') ? (
+                <Pressable key="cuaderno" onPress={() => { setViewOpen(false); router.push({ pathname: '/biblia/cuaderno', params: { libro: String(book), cap: String(chapter), version: version.id } } as never); }} accessibilityRole="button"
+                  style={{ width: width >= 600 ? '48%' : '100%', flexDirection: 'row', gap: 12, alignItems: 'center', padding: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg }}>
+                  <View style={{ width: 78, height: 54, padding: 4, borderRadius: 8, backgroundColor: look.dark ? '#2A2E33' : '#EEF0F2' }}>
+                    <View style={{ flex: 1, borderRadius: 4, backgroundColor: '#FFFDF7', borderWidth: 1, borderColor: colors.border, padding: 5, gap: 3 }}>
+                      {[0, 1, 2].map((r) => <View key={r} style={{ height: 3, borderRadius: 2, width: '70%', backgroundColor: '#C9CDD2' }} />)}
+                      <View style={{ position: 'absolute', right: 6, top: 8, width: 22, height: 3, borderRadius: 2, backgroundColor: '#1D5FBF', transform: [{ rotate: '-20deg' }] }} />
+                      <View style={{ position: 'absolute', left: 4, top: 11, width: 30, height: 6, borderRadius: 2, backgroundColor: '#FFE24A', opacity: 0.6 }} />
+                    </View>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{tx('Cuaderno')}</Text>
+                    <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 18 }}>{tx('La Biblia como un libro: escribí encima del texto, en el margen y entre capítulos. Ideal con el Apple Pencil.')}</Text>
+                  </View>
+                  <Feather name="chevron-right" size={20} color={colors.muted} />
+                </Pressable>
+              ) : null}
               {fOn('biblia_marcas') ? viewCard('notas', tx('Biblia y notas'), wide ? tx('Escribí a mano o con teclado al lado del capítulo.') : tx('La Biblia arriba y tu hoja de notas abajo: con el teclado o con el dedo.'), notesLeft ? ['n', 'b'] : ['b', 'n'], true) : null}
             </View>
             {mode === 'versiones' && second ? (
@@ -940,6 +957,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
               {fOn('bosquejos') && canPreach(perms) ? toolTile('folder', tx('Mis bosquejos'), tx('Tu biblioteca de prédicas: por tema, por libro y con buscador.'), () => router.push('/bosquejos' as never)) : null}
               {studyAllowed ? toolTile('droplet', tx('Biblia de estudio La Mies'), tx('Los temas por colores, con sus versículos y notas.'), () => router.push('/biblia/temas')) : null}
               {studyAllowed ? toolTile(studyShow ? 'eye-off' : 'eye', studyShow ? tx('Leer sin colores') : tx('Mostrar los colores'), studyShow ? tx('Apaga los colores de la Biblia de estudio. Los volvés a prender acá mismo.') : tx('Prende otra vez los colores de la Biblia de estudio.'), () => setStudyShow(!studyShow)) : null}
+              {fOn('biblia_marcas') ? toolTile('edit-3', tx('Cuaderno'), tx('Escribí encima de la Biblia, como en un libro.'), () => router.push({ pathname: '/biblia/cuaderno', params: { libro: String(book), cap: String(chapter), version: version.id } } as never)) : null}
               {toolTile('columns', tx('Vista'), tx('Una página, dos páginas, dos versiones, comentario o notas.'), () => setViewOpen(true))}
               {toolTile('type', tx('Letra y fondo'), tx('Tamaño, tipo de letra, fondo y espacio.'), () => setMenu(true))}
               {toolTile('info', tx('Acerca de los textos'), tx('De dónde sale cada versión.'), () => router.push('/biblia/textos'))}
