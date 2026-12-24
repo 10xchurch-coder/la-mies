@@ -4,9 +4,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Image, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { router, type Href } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { Header } from '@/components/Screen';
+import { Btn, D, Label, Panel, Pill, typeColor } from '@/components/PresentUi';
 import { PresentSlide } from '@/components/PresentSlide';
 import { StageMini } from '@/components/StageMini';
 import { isYouTube, parseYouTube, ytPath, ytThumb } from '@/lib/youtube';
@@ -162,49 +164,56 @@ function Sets({ onOpen }: { onOpen: (id: string) => void }) {
     ]);
   };
 
+  const role = (icon: IconName, title: string, text: string, onPress: () => void) => (
+    <Pressable key={title} onPress={onPress} accessibilityRole="button"
+      style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ flex: 1, minWidth: 200, gap: 6, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: D.border, backgroundColor: hovered ? D.hover : D.panel })}>
+      <Feather name={icon} size={20} color={D.text} />
+      <Text style={{ fontSize: 14, fontWeight: '800', color: D.text }}>{title}</Text>
+      <Text style={{ fontSize: 12, color: D.muted, lineHeight: 17 }}>{text}</Text>
+    </Pressable>
+  );
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+    <View style={{ flex: 1, backgroundColor: D.bg }}>
       <Header title={tx('Modo presentación')} subtitle={tx('Letras, Biblia, fotos y videos en el proyector')} back />
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 16, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
-        <Card style={{ gap: 10 }}>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{tx('Nueva lista del culto')}</Text>
-          <Field label={tx('Nombre')} hint={tx('(opcional)')} value={name} onChangeText={setName} placeholder={tx('Culto del domingo')} />
-          <Button title={tx('Crear lista')} icon="plus" onPress={create} loading={busy} />
-        </Card>
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 18, width: '100%', maxWidth: 760, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+        <View style={{ gap: 8 }}>
+          <Label>{tx('1 · ELEGÍ LA LISTA DEL CULTO')}</Label>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <TextInput value={name} onChangeText={setName} placeholder={tx('Nombre de una lista nueva (opcional)')} placeholderTextColor={D.faint} onSubmitEditing={create}
+              style={[{ flex: 1, height: 40, paddingHorizontal: 12, borderRadius: 9, backgroundColor: D.panel, borderWidth: 1, borderColor: D.border, color: D.text, fontSize: 14 }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} />
+            <Btn title={tx('Nueva lista')} icon="plus" kind="primary" onPress={create} loading={busy} style={{ height: 40 }} />
+          </View>
+          {rows === null ? <Loading /> : !rows.length ? (
+            <Text style={{ fontSize: 13, color: D.muted, lineHeight: 19, paddingVertical: 6 }}>{tx('Todavía no hay listas. Creá una y sumale canciones, pasajes, fotos y videos.')}</Text>
+          ) : (
+            <View style={{ borderRadius: 12, borderWidth: 1, borderColor: D.border, backgroundColor: D.panel, overflow: 'hidden' }}>
+              {rows.map((r, i) => (
+                <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderTopColor: D.border }}>
+                  <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button"
+                    style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: hovered ? D.hover : 'transparent' })}>
+                    <Feather name="list" size={16} color={D.muted} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 14.5, fontWeight: '800', color: D.text }}>{r.name}</Text>
+                      <Text style={{ fontSize: 11.5, color: D.muted }}>{tx('Último cambio: {toLocaleDateString}', { toLocaleDateString: new Date(r.updated_at).toLocaleDateString(txLocale(), { day: 'numeric', month: 'long' }) })}</Text>
+                    </View>
+                    <Text style={{ fontSize: 13, fontWeight: '800', color: D.blue }}>{tx('Abrir')}</Text>
+                  </Pressable>
+                  <Btn icon="trash-2" kind="quiet" hint={tx('Borrar lista')} onPress={() => remove(r.id, r.name)} style={{ marginRight: 6 }} />
+                </View>
+              ))}
+            </View>
+          )}
+        </View>
 
-        {rows === null ? <Loading /> : !rows.length ? (
-          <Empty icon="monitor" title={tx('Todavía no hay listas')} text={tx('Creá una lista y sumale canciones, pasajes, fotos y videos. Después abrí la pantalla de salida y llevala al proyector.')} />
-        ) : (
-          <Card style={{ padding: 0 }}>
-            {rows.map((r, i) => (
-              <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
-                <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 }}>
-                  <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' }}>
-                    <Feather name="list" size={17} color={colors.green} />
-                  </View>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{r.name}</Text>
-                    <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Último cambio: {toLocaleDateString}', { toLocaleDateString: new Date(r.updated_at).toLocaleDateString(txLocale(), { day: 'numeric', month: 'long' }) })}</Text>
-                  </View>
-                  <Feather name="chevron-right" size={20} color={colors.muted} />
-                </Pressable>
-                <Pressable onPress={() => remove(r.id, r.name)} accessibilityRole="button" accessibilityLabel={tx('Borrar lista')} style={{ padding: 14 }}>
-                  <Feather name="trash-2" size={18} color={colors.red} />
-                </Pressable>
-              </View>
-            ))}
-          </Card>
-        )}
-
-        <Card style={{ gap: 10 }}>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>{tx('Usar este aparato para otra cosa')}</Text>
-          <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 19 }}>
-            {tx('Una persona maneja la lista desde un aparato. Otro aparato puede ser la pantalla (conectado al proyector o a la tele), la vista de escenario (para los que cantan y el que predica: muestra lo que sigue y la hora) o un control para pasar las diapositivas desde el teléfono.')}
-          </Text>
-          <Button title={tx('Ser la pantalla de salida')} icon="monitor" variant="outline" onPress={() => openOutput('salida')} />
-          <Button title={tx('Ser la vista de escenario')} icon="eye" variant="outline" onPress={() => openOutput('escenario')} />
-          <Button title={tx('Ser el control remoto')} icon="smartphone" variant="outline" onPress={() => router.push('/presentar/control' as Href)} />
-        </Card>
+        <View style={{ gap: 8 }}>
+          <Label>{tx('2 · ¿ESTE APARATO VA CONECTADO A UNA PANTALLA?')}</Label>
+          <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>{tx('Lo normal: una computadora maneja la lista y otra pantalla (proyector o tele) la muestra. Si este aparato es esa otra pantalla, elegí qué es:')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {role('monitor', tx('Pantalla del proyector'), tx('Muestra la letra y la Biblia a la iglesia.'), () => openOutput('salida'))}
+            {role('eye', tx('Vista de escenario'), tx('Para los que cantan y el que predica: lo que sigue y la hora.'), () => openOutput('escenario'))}
+            {role('smartphone', tx('Control remoto'), tx('Pasar las diapositivas desde el teléfono.'), () => router.push('/presentar/control' as Href))}
+          </View>
+        </View>
       </ScrollView>
     </View>
   );
@@ -218,6 +227,7 @@ const mediaOf = (i: PresentItem): MediaRef[] =>
 // ---------------------------------------------------------------------------------------------
 function Operator({ setId, churchId, churchName, onClose }: { setId: string; churchId: string; churchName: string; onClose: () => void }) {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const wide = width >= 980;
   const logo = useChurchLogo();
   const [name, setName] = useState('');
@@ -642,7 +652,6 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   if (!items) return <Loading />;
 
   const selected = items.find((i) => i.id === sel) ?? null;
-  const previewW = wide ? 320 : Math.min(width - 32, 520);
 
   // ---------- Lo que sigue ----------
   const nextPos = (() => {
@@ -656,205 +665,69 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const nextSlide = nextPos ? slides.get(nextPos.id)?.[nextPos.slide] : undefined;
   const nextItem = nextPos && nextPos.id !== QUICK ? items.find((i) => i.id === nextPos.id) : undefined;
 
-  // ---------- Lo que está en pantalla y los botones grandes ----------
-  const livePanel = (
-    <Card style={{ gap: 12 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: LIVE_RED }} />
-        <Text style={{ flex: 1, fontSize: 13, fontWeight: '800', color: colors.text }}>{tx('ADELANTE · EN PANTALLA')}</Text>
-        <Text style={{ fontSize: 12, color: status === 'conectado' ? colors.greenText : colors.muted }}>
-          {status === 'conectado' ? tx('Otros aparatos: conectado') : status === 'conectando' ? tx('Conectando…') : tx('Otros aparatos: sin conexión')}
-        </Text>
-      </View>
-      <View style={{ alignSelf: 'center', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: LIVE_RED }}>
-        <PresentSlide live={live} width={previewW} height={Math.round((previewW * 9) / 16)} logoUrl={logo} churchName={churchName} />
-      </View>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Button title={tx('Anterior')} icon="arrow-left" variant="outline" onPress={() => move(-1)} style={{ flex: 1 }} />
-        <Button title={tx('Siguiente')} icon="arrow-right" onPress={() => move(1)} style={{ flex: 1.4 }} />
-      </View>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Button title={tx('Negro')} icon="square" variant={live.mode === 'black' ? 'primary' : 'outline'} onPress={() => toggleMode('black')} style={{ flex: 1 }} />
-        <Button title={tx('Logo')} icon="home" variant={live.mode === 'logo' ? 'primary' : 'outline'} onPress={() => toggleMode('logo')} style={{ flex: 1 }} />
-      </View>
-      {nextSlide ? (
-        <View style={{ gap: 6 }}>
-          <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('SIGUE')}{nextItem && nextItem.id !== liveAt?.id ? ` · ${itemTitle(nextItem)}` : ''}</Text>
-          <Pressable onPress={() => show(nextPos!.id, nextPos!.slide)} accessibilityRole="button" accessibilityLabel={tx('Mostrar lo que sigue')} style={{ alignSelf: 'center', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: colors.border, opacity: 0.9 }}>
-            <Thumb slide={nextSlide} width={Math.round(previewW * 0.62)} bg={nextItem?.bg} dim={nextItem?.dim} />
-          </Pressable>
-        </View>
-      ) : null}
-      {/* La pantalla de atrás (vista de escenario), tal como la ven los que cantan y el que predica. */}
-      <View style={{ gap: 6 }}>
-        <Text style={{ fontSize: 12, fontWeight: '800', color: colors.muted }}>{tx('ATRÁS · VISTA DE ESCENARIO')}</Text>
-        <View style={{ alignSelf: 'center', borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: colors.border }}>
-          <StageMini live={live} width={previewW} logoUrl={logo} churchName={churchName} />
-        </View>
-      </View>
-      {auto ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Text style={{ flex: 1, fontSize: 13, color: colors.muted }}>
-            {paused ? (autoLoop ? tx('Los anuncios están en pausa.') : tx('La letra está en pausa.'))
-              : tx('{pl} cada {v1} segundos.', { pl: autoLoop ? tx('Los anuncios pasan solos') : tx('La letra pasa sola'), v1: Math.round(autoWait / 100) / 10 })}
-          </Text>
-          <Button small title={paused ? tx('Seguir##reproducir') : tx('Pausar')} icon={paused ? 'play' : 'pause'} variant="outline" onPress={() => setPaused((p) => !p)} />
-        </View>
-      ) : null}
-      {live.mode === 'slide' && live.slide?.kind === 'video' ? (
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Button small title={live.slide.playing ? tx('Pausar video') : tx('Seguir video')} icon={live.slide.playing ? 'pause' : 'play'} variant="outline" onPress={() => setVideo({ playing: !(live.slide as { playing: boolean }).playing })} style={{ flex: 1 }} />
-          <Button small title={tx('Desde el principio')} icon="rotate-ccw" variant="outline" onPress={() => setVideo({ playing: true, restart: true })} style={{ flex: 1 }} />
-        </View>
-      ) : null}
-      {live.mode === 'slide' && live.slide?.kind === 'video' && !live.slide.url.includes('youtube') ? (
-        <View style={{ gap: 6 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Feather name={videoGain === 0 ? 'volume-x' : 'volume-2'} size={16} color={colors.muted} />
-            <Text style={{ flex: 1, fontSize: 12, fontWeight: '700', color: colors.muted }}>{tx('Volumen del video')}</Text>
-            <Text style={{ fontSize: 14, fontWeight: '800', color: videoGain > 1 ? colors.orange : colors.text }}>{`${Math.round(videoGain * 100)}%`}</Text>
-          </View>
-          {isWeb ? (
-            // Deslizador: de 0 a 400%. Más de 100% amplifica el sonido del video.
-            React.createElement('input', {
-              type: 'range', min: 0, max: 400, step: 5, value: Math.round(videoGain * 100),
-              'aria-label': tx('Volumen del video'),
-              onChange: (e: { target: { value: string } }) => setVideoGainLive(Number(e.target.value) / 100),
-              style: { width: '100%', accentColor: '#1F6B45', height: 28, cursor: 'pointer' },
-            })
-          ) : (
-            <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
-              {[0.5, 1, 1.5, 2, 3].map((g) => (
-                <Pressable key={g} onPress={() => setVideoGainLive(g)} accessibilityRole="button" accessibilityState={{ selected: videoGain === g }}
-                  style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: videoGain === g ? colors.green : colors.bgSoft }}>
-                  <Text style={{ fontSize: 13, fontWeight: '800', color: videoGain === g ? '#fff' : colors.text }}>{`${Math.round(g * 100)}%`}</Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-          {videoGain > 2 ? <Text style={{ fontSize: 11, color: colors.muted }}>{tx('Muy alto puede sonar distorsionado.')}</Text> : null}
-        </View>
-      ) : null}
-      {sound ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: colors.greenSoft }}>
-          <Feather name="volume-2" size={18} color={colors.greenText} />
-          <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.greenText }} numberOfLines={1}>{sound.playing ? tx('Sonando') : tx('En pausa')}: {sound.name}</Text>
-          <Button small title={sound.playing ? tx('Pausar') : tx('Seguir##reproducir')} variant="outline" onPress={toggleSound} />
-          <Button small title={tx('Parar')} variant="danger" onPress={stopSound} />
-        </View>
-      ) : null}
-      <Button title={tx('Abrir pantalla de salida')} icon="monitor" variant="outline" onPress={() => openOutput('salida')} />
-      <Button title={tx('Abrir vista de escenario')} icon="eye" variant="outline" onPress={() => openOutput('escenario')} />
-      <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
-        {isWeb
-          ? tx('Se abre otra ventana: llevala al proyector y poné pantalla completa. Teclado: flechas o espacio para pasar, B para negro, L para el logo, V para buscar un versículo. La vista de escenario es para los que cantan: muestra lo que sigue y la hora.')
-          : tx('En este aparato la pantalla ocupa todo: tocá la derecha para pasar y la izquierda para volver. Para manejar desde acá y mostrar en otro aparato, abrí la pantalla de salida en el otro. La vista de escenario es para los que cantan: muestra lo que sigue y la hora.')}
-      </Text>
-      {isWeb && wide && !(window as unknown as { lamiesDesktop?: unknown }).lamiesDesktop ? (
-        <Pressable onPress={() => { const mac = /Mac/i.test(navigator.userAgent); window.open(mac ? DESKTOP_MAC : DESKTOP_WIN, '_blank'); }} accessibilityRole="link"
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: colors.bgSoft }}>
-          <Feather name="download" size={16} color={colors.green} />
-          <Text style={{ flex: 1, fontSize: 12, color: colors.text, lineHeight: 17 }}>
-            <Text style={{ fontWeight: '800' }}>{tx('Bajá La Mies para la computadora')}</Text>
-            {' '}{tx('(Mac o Windows): manda la salida al proyector sola, sin pedir permisos.')}
-          </Text>
-        </Pressable>
-      ) : null}
-    </Card>
-  );
+  // ---------- La consola: oscura, chica y clara ----------
+  const liveOn = live.mode === 'slide';
+  const quickOn = liveAt?.id === QUICK && liveOn;
+  const searching = !!quickQ.trim();
+  const mid = !wide && width >= 700; // tablet parada: la lista y las diapositivas lado a lado, lo en vivo arriba en una franja
+  const rightW = wide ? 340 : Math.min(width - 24, 560);
+  const previewW = wide ? rightW - 26 : mid ? 300 : Math.min(width - 48, 380);
+  const statusColor = status === 'conectado' ? D.green : status === 'conectando' ? '#E0A100' : D.faint;
+  const statusText = status === 'conectado' ? tx('Pantallas conectadas') : status === 'conectando' ? tx('Conectando…') : tx('Sin conexión con otras pantallas');
 
-  // ---------- Búsqueda rápida de versículos ----------
-  const quickOn = liveAt?.id === QUICK && live.mode === 'slide';
-  const quickW = wide ? 190 : Math.floor((Math.min(width, 720) - 32 - 32 - 10) / 2);
-  const quickBar = (
-    <Card style={{ gap: 10, borderWidth: quickOn ? 2 : 0, borderColor: LIVE_RED }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 52, paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.bgSoft }}>
-        <Feather name="book-open" size={20} color={colors.green} />
+  // Arriba: volver, el nombre, buscar un versículo y abrir las pantallas.
+  const topBar = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingTop: 8 + insets.top, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: D.border, backgroundColor: D.panel, flexWrap: wide ? 'nowrap' : 'wrap' }}>
+      <Btn icon="chevron-left" kind="quiet" onPress={onClose} hint={tx('Volver a las listas')} />
+      <View style={{ minWidth: wide ? 160 : 110, flexShrink: 1 }}>
+        <TextInput value={name} onChangeText={rename} placeholder={tx('Nombre de la lista')} placeholderTextColor={D.faint} accessibilityLabel={tx('Nombre de la lista')}
+          style={[{ fontSize: 16, fontWeight: '800', color: D.text, paddingVertical: 2 }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} />
+        <Text style={{ fontSize: 11, color: saving === 'error' ? '#FF8B8E' : D.faint }}>{saving === 'ok' ? tx('Guardado') : saving === 'saving' ? tx('Guardando…') : tx('No se guardó')}</Text>
+      </View>
+      <View style={{ flex: 1, minWidth: wide ? 240 : 150, flexDirection: 'row', alignItems: 'center', gap: 8, height: 36, paddingHorizontal: 10, borderRadius: 9, backgroundColor: D.bg, borderWidth: 1, borderColor: quickOn ? D.live : searching ? D.blue : D.border }}>
+        <Feather name="search" size={15} color={D.muted} />
         <TextInput ref={quickInput} value={quickQ} onChangeText={setQuickQ} autoCorrect={false} autoCapitalize="words"
-          placeholder={tx('Versículo al aire: Juan 3:16-18; Romanos 6:23')} placeholderTextColor="#8B918C" accessibilityLabel={tx('Buscar un versículo para mostrar')}
+          placeholder={tx('Buscar un versículo… (Juan 3:16)')} placeholderTextColor={D.faint} accessibilityLabel={tx('Buscar un versículo para mostrar')}
           onSubmitEditing={() => { if (quick.slides.length) show(QUICK, 0); }} returnKeyType="go"
-          style={[{ flex: 1, fontSize: 18, fontWeight: '700', color: colors.text }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} />
-        {quickQ ? <Pressable onPress={() => setQuickQ('')} accessibilityLabel={tx('Borrar')} hitSlop={8}><Feather name="x" size={18} color={colors.muted} /></Pressable> : null}
+          style={[{ flex: 1, fontSize: 14, fontWeight: '600', color: D.text }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} />
+        {searching ? <Pressable onPress={() => setQuickQ('')} accessibilityLabel={tx('Borrar')} hitSlop={8}><Feather name="x" size={15} color={D.muted} /></Pressable>
+          : isWeb ? <Text style={{ fontSize: 11, fontWeight: '800', color: D.faint, borderWidth: 1, borderColor: D.border, borderRadius: 4, paddingHorizontal: 5 }}>V</Text> : null}
       </View>
-      {quickQ.trim() ? (
-        <View style={{ gap: 10 }}>
-          {quick.bad.length ? <Text style={{ fontSize: 13, color: colors.red }}>{tx('No encontré: {x}. Escribilo así: Juan 3:16-18', { x: quick.bad.join(', ') })}</Text> : null}
-          {quick.slides.length ? (
-            <>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                <Button small title={quickOn ? tx('Al aire') : tx('Mostrar ya (Enter)')} icon="play" onPress={() => show(QUICK, 0)} />
-                <Button small title={tx('Agregar a la lista')} icon="plus" variant="outline" onPress={addQuick} />
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
-                  <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Versículos por diapositiva')}</Text>
-                  {[1, 2, 3].map((n) => (
-                    <Pressable key={n} onPress={() => setQuickPer(n)} style={{ width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: quickPer === n ? colors.green : colors.bgSoft }}>
-                      <Text style={{ fontWeight: '800', color: quickPer === n ? '#fff' : colors.text }}>{n}</Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </View>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                {quick.slides.map((sl, i) => {
-                  const on = quickOn && liveAt?.slide === i;
-                  return (
-                    <Pressable key={i} onPress={() => show(QUICK, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })} style={{ gap: 4 }}>
-                      <View style={{ borderRadius: 8, overflow: 'hidden', borderWidth: 3, borderColor: on ? LIVE_RED : colors.border }}>
-                        <Thumb slide={sl} width={quickW} />
-                      </View>
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: on ? LIVE_RED : colors.muted, width: quickW }} numberOfLines={1}>
-                        {i + 1}{sl.kind === 'text' && sl.footer ? ` · ${sl.footer}` : ''}{on ? tx(' · EN PANTALLA') : ''}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </>
-          ) : null}
-        </View>
-      ) : (
-        <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Para mostrar un versículo en el momento, sin tocar la lista. Alcanza con el principio del libro: jua 3:16, rom 6:23, 1 cor 13. Varios: separalos con punto y coma. Tecla rápida: V.')}</Text>
-      )}
-    </Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: statusColor }} accessibilityLabel={statusText} />
+        {wide ? <Text style={{ fontSize: 12, color: D.muted }} numberOfLines={1}>{statusText}</Text> : null}
+      </View>
+      <Btn title={width >= 600 ? tx('Pantalla') : undefined} hint={tx('Pantalla')} icon="monitor" onPress={() => openOutput('salida')} />
+      <Btn title={wide ? tx('Escenario') : undefined} hint={tx('Escenario')} icon="eye" onPress={() => openOutput('escenario')} />
+    </View>
   );
 
-  // ---------- La lista del culto ----------
+  // Izquierda: el orden del culto.
   const playlist = (
-    <Card style={{ gap: 10 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={tx('Volver a las listas')} style={{ padding: 4 }}>
-          <Feather name="chevron-left" size={22} color={colors.green} />
-        </Pressable>
-        <TextInput value={name} onChangeText={rename} placeholder={tx('Nombre de la lista')} placeholderTextColor="#8B918C" accessibilityLabel={tx('Nombre de la lista')}
-          style={{ flex: 1, fontSize: 17, fontWeight: '800', color: colors.text, paddingVertical: 6 }} />
-        <Text style={{ fontSize: 11, color: saving === 'error' ? colors.red : colors.muted }}>{saving === 'ok' ? tx('Guardado') : saving === 'saving' ? tx('Guardando…') : tx('No se guardó')}</Text>
-      </View>
-      {!items.length ? <Text style={{ fontSize: 14, color: colors.muted, lineHeight: 20 }}>{tx('La lista está vacía. Tocá "Agregar" y elegí qué querés mostrar.')}</Text> : null}
-      {items.length > 1 ? <Text style={{ fontSize: 11, color: colors.muted }}>{isWeb ? tx('Para cambiar el orden, arrastrá una parte o usá las flechas.') : tx('Para cambiar el orden, usá las flechas de la parte elegida.')}</Text> : null}
+    <View style={{ gap: 4 }}>
+      <Label right={<Text style={{ fontSize: 11, color: D.faint }}>{items.length ? tx('{n} partes', { n: items.length }) : ''}</Text>}>{tx('ORDEN DEL CULTO')}</Label>
+      {!items.length ? <Text style={{ fontSize: 13, color: D.muted, lineHeight: 19, paddingVertical: 8 }}>{tx('Vacío. Tocá "Agregar" o traé el orden del culto.')}</Text> : null}
       {items.map((it, i) => {
-        const on = it.id === sel;
-        const isLive = liveAt?.id === it.id && live.mode === 'slide';
+        const on = it.id === sel && !searching;
+        const isLive = liveAt?.id === it.id && liveOn;
+        const c = typeColor(it.type);
         const row = (
-          <Pressable key={it.id} testID="presentar-parte" onPress={() => { setSel(it.id); setEdit(false); }} accessibilityRole="button" accessibilityState={{ selected: on }}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 12, borderWidth: 2, borderColor: isLive ? LIVE_RED : on ? colors.green : colors.border, backgroundColor: on ? colors.greenSoft : colors.bg }}>
-            <Text style={{ width: 18, fontSize: 12, fontWeight: '700', color: colors.muted, textAlign: 'center' }}>{i + 1}</Text>
-            <Feather name={typeInfo(it.type).icon as IconName} size={18} color={on ? colors.greenText : colors.muted} />
+          <Pressable key={it.id} testID="presentar-parte" onPress={() => { setSel(it.id); setEdit(false); if (searching) setQuickQ(''); }} accessibilityRole="button" accessibilityState={{ selected: on }}
+            style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 8, paddingRight: 8, paddingLeft: 0, borderRadius: 8,
+              backgroundColor: on ? D.panel2 : hovered ? D.hover : 'transparent', borderWidth: 1, borderColor: isLive ? D.live : on ? D.border : 'transparent' })}>
+            <View style={{ width: 3, alignSelf: 'stretch', borderRadius: 2, backgroundColor: c, marginLeft: 2 }} />
+            <Text style={{ width: 16, fontSize: 11, fontWeight: '700', color: D.faint, textAlign: 'right' }}>{i + 1}</Text>
+            <Feather name={typeInfo(it.type).icon as IconName} size={15} color={c} />
             <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }} numberOfLines={1}>{itemTitle(it)}</Text>
-              <Text style={{ fontSize: 11, color: colors.muted }}>{typeInfo(it.type).label}</Text>
+              <Text style={{ fontSize: 13.5, fontWeight: '700', color: D.text }} numberOfLines={1}>{itemTitle(it)}</Text>
+              <Text style={{ fontSize: 11, color: D.muted }} numberOfLines={1}>{typeInfo(it.type).label}</Text>
             </View>
-            {sound?.id === it.id ? <Feather name="volume-2" size={16} color={colors.green} /> : null}
-            {isLive ? <Tag text={tx('En pantalla')} tone="red" /> : null}
-            {on && items.length > 1 ? (
-              <View style={{ flexDirection: 'row' }}>
-                <Pressable onPress={() => shift(it.id, -1)} disabled={i === 0} accessibilityRole="button" accessibilityLabel={tx('Subir en la lista')} hitSlop={6} style={{ padding: 4, opacity: i === 0 ? 0.3 : 1 }}><Feather name="arrow-up" size={18} color={colors.greenText} /></Pressable>
-                <Pressable onPress={() => shift(it.id, 1)} disabled={i === items.length - 1} accessibilityRole="button" accessibilityLabel={tx('Bajar en la lista')} hitSlop={6} style={{ padding: 4, opacity: i === items.length - 1 ? 0.3 : 1 }}><Feather name="arrow-down" size={18} color={colors.greenText} /></Pressable>
-              </View>
-            ) : isWeb && items.length > 1 ? <Feather name="menu" size={16} color={colors.muted} /> : null}
+            {sound?.id === it.id ? <Feather name="volume-2" size={14} color={c} /> : null}
+            {isLive ? <Pill text={tx('EN VIVO')} color={D.live} solid /> : isWeb && items.length > 1 ? <Feather name="menu" size={13} color={D.faint} /> : null}
           </Pressable>
         );
         if (!isWeb) return row;
-        // En la computadora: se puede arrastrar. La línea verde muestra dónde va a quedar.
-        const line = (at: number) => dragId && dropAt === at && dragId !== it.id ? '3px solid #1F6B45' : '3px solid transparent';
+        const line = (at: number) => dragId && dropAt === at && dragId !== it.id ? `2px solid ${D.blue}` : '2px solid transparent';
         return React.createElement('div', {
           key: it.id, draggable: true,
           onDragStart: (e: { dataTransfer: DataTransfer }) => { setDragId(it.id); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.id); } catch { /* */ } },
@@ -865,155 +738,298 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
           },
           onDrop: (e: { preventDefault: () => void }) => { e.preventDefault(); if (dragId && dropAt !== null) moveTo(dragId, dropAt); setDragId(null); setDropAt(null); },
           onDragEnd: () => { setDragId(null); setDropAt(null); },
-          style: { display: 'flex', flexDirection: 'column', alignSelf: 'stretch', borderTop: line(i), borderBottom: i === items.length - 1 ? line(i + 1) : '3px solid transparent', cursor: 'grab', opacity: dragId === it.id ? 0.5 : 1, margin: '-3px 0' },
+          style: { display: 'flex', flexDirection: 'column', alignSelf: 'stretch', borderTop: line(i), borderBottom: i === items.length - 1 ? line(i + 1) : '2px solid transparent', cursor: 'grab', opacity: dragId === it.id ? 0.5 : 1, margin: '-2px 0' },
         }, row);
       })}
+      <View style={{ height: 6 }} />
       {adding ? (
-        <View style={{ gap: 8 }}>
-          <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>{tx('¿Qué querés agregar?')}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <View style={{ gap: 6, padding: 8, borderRadius: 10, backgroundColor: D.panel2 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: D.muted }}>{tx('¿Qué agregás?')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {ITEM_TYPES.map((t) => (
               <Pressable key={t.type} onPress={() => add(t.type)} accessibilityRole="button"
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, backgroundColor: colors.bgSoft }}>
-                <Feather name={t.icon as IconName} size={16} color={colors.green} />
-                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{t.label}</Text>
+                style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ width: '48%', flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 8, backgroundColor: hovered ? D.hover : D.bg })}>
+                <Feather name={t.icon as IconName} size={14} color={typeColor(t.type)} />
+                <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '700', color: D.text }} numberOfLines={1}>{t.label}</Text>
               </Pressable>
             ))}
           </View>
-          <Button small title={tx('Cancelar')} variant="ghost" onPress={() => setAdding(false)} />
+          <Btn title={tx('Cancelar')} kind="quiet" onPress={() => setAdding(false)} />
         </View>
-      ) : <Button title={tx('Agregar')} icon="plus" variant="outline" onPress={() => setAdding(true)} />}
-      {plans !== null && !adding ? (
-        planOpen ? (
-          <View style={{ gap: 8 }}>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>{tx('¿De qué día?')}</Text>
-            {!plans.length ? <Text style={{ fontSize: 13, color: colors.muted, lineHeight: 19 }}>{tx('Todavía no hay un orden del culto cargado para estos días.')}</Text> : null}
-            {plans.map((p) => (
-              <Pressable key={p.id} onPress={() => { if (!planBusy) importPlan(p); }} accessibilityRole="button"
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, backgroundColor: colors.bgSoft, opacity: planBusy ? 0.5 : 1 }}>
-                <Feather name="calendar" size={16} color={colors.green} />
-                <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: colors.text }} numberOfLines={2}>{planDay(p.service_date)}{p.title ? ` · ${p.title}` : ''}</Text>
-              </Pressable>
-            ))}
-            <Button small title={tx('Cancelar')} variant="ghost" onPress={() => setPlanOpen(false)} />
-          </View>
-        ) : (
-          <Button title={tx('Traer el orden del culto')} icon="download" variant="outline"
-            onPress={() => { setPlanOpen(true); listServicePlans(churchId).then((p) => { if (alive.current && p) setPlans(p); }).catch(() => undefined); }} />
-        )
+      ) : (
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          <Btn title={tx('Agregar')} icon="plus" kind="primary" onPress={() => setAdding(true)} flex={1} />
+          {plans !== null ? <Btn icon="download" hint={tx('Traer el orden del culto')} title={wide ? tx('Orden del culto') : undefined} onPress={() => { setPlanOpen(!planOpen); listServicePlans(churchId).then((p) => { if (alive.current && p) setPlans(p); }).catch(() => undefined); }} on={planOpen} /> : null}
+        </View>
+      )}
+      {planOpen && !adding && plans ? (
+        <View style={{ gap: 4, padding: 8, borderRadius: 10, backgroundColor: D.panel2 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: D.muted }}>{tx('Traer el orden del culto de…')}</Text>
+          {!plans.length ? <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>{tx('Todavía no hay un orden del culto cargado para estos días.')}</Text> : null}
+          {plans.map((p) => (
+            <Pressable key={p.id} onPress={() => { if (!planBusy) importPlan(p); }} accessibilityRole="button"
+              style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 8, backgroundColor: hovered ? D.hover : D.bg, opacity: planBusy ? 0.5 : 1 })}>
+              <Feather name="calendar" size={14} color={D.muted} />
+              <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: D.text }} numberOfLines={2}>{planDay(p.service_date)}{p.title ? ` · ${p.title}` : ''}</Text>
+            </Pressable>
+          ))}
+        </View>
       ) : null}
-    </Card>
+    </View>
   );
 
-  // ---------- La parte elegida: sus diapositivas y cómo cambiarla ----------
+  // Una diapositiva para tocar: el número arriba con el color de la parte; en rojo la que está en vivo, en azul la que sigue.
+  const tile = (s: Slide, i: number, id: string, w: number, color: string, bg?: PresentBg | null, dim?: number) => {
+    const on = liveAt?.id === id && liveAt.slide === i && liveOn;
+    const nx = !on && nextPos?.id === id && nextPos.slide === i;
+    const label = s.kind === 'text' ? (id === QUICK ? s.footer : s.label) : null;
+    return (
+      <Pressable key={`${id}-${i}`} onPress={() => show(id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })}
+        style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ width: w, borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: on ? D.live : nx ? D.blue : hovered ? D.muted : D.border, backgroundColor: D.bg })}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 7, paddingVertical: 4, backgroundColor: on ? D.live : D.panel2 }}>
+          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: on ? '#fff' : color }} />
+          <Text style={{ flex: 1, fontSize: 11, fontWeight: '800', color: on ? '#fff' : D.muted }} numberOfLines={1}>{i + 1}{label ? ` · ${label}` : ''}</Text>
+          {on ? <Text style={{ fontSize: 10, fontWeight: '900', color: '#fff' }}>{tx('EN VIVO')}</Text> : nx ? <Text style={{ fontSize: 10, fontWeight: '900', color: D.blue }}>{tx('SIGUE')}</Text> : null}
+        </View>
+        <Thumb slide={s} width={w - 4} bg={bg} dim={dim} />
+      </Pressable>
+    );
+  };
+
+  // Centro: lo elegido (o el versículo buscado) con sus diapositivas.
+  const tileW = wide ? 232 : mid ? Math.floor((width - 240 - 24 - 28 - 16) / 2) : Math.floor((Math.min(width, 720) - 24 - 24 - 10) / 2);
   const list = selected ? slides.get(selected.id) ?? [] : [];
-  const thumbW = wide ? 210 : Math.floor((Math.min(width, 720) - 32 - 32 - 10) / 2);
-  const detail = !selected ? null : (
-    <Card style={{ gap: 12 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: colors.text }} numberOfLines={2}>{itemTitle(selected)}</Text>
-        <Pressable onPress={() => shift(selected.id, -1)} accessibilityRole="button" accessibilityLabel={tx('Subir en la lista')} style={{ padding: 8 }}><Feather name="arrow-up" size={18} color={colors.muted} /></Pressable>
-        <Pressable onPress={() => shift(selected.id, 1)} accessibilityRole="button" accessibilityLabel={tx('Bajar en la lista')} style={{ padding: 8 }}><Feather name="arrow-down" size={18} color={colors.muted} /></Pressable>
-        <Pressable onPress={() => removeItem(selected)} accessibilityRole="button" accessibilityLabel={tx('Quitar de la lista')} style={{ padding: 8 }}><Feather name="trash-2" size={18} color={colors.red} /></Pressable>
-        <Button small title={edit ? tx('Listo') : tx('Cambiar')} icon={edit ? 'check' : 'edit-2'} variant={edit ? 'primary' : 'outline'} onPress={() => setEdit((e) => !e)} />
+  const center = searching ? (
+    <Panel>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <Pill text={tx('VERSÍCULO')} color={typeColor('passage')} />
+        <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{quickQ}</Text>
+        <Text style={{ fontSize: 12, color: D.muted }}>{tx('Por diapositiva')}</Text>
+        {[1, 2, 3].map((n) => <Btn key={n} title={String(n)} on={quickPer === n} onPress={() => setQuickPer(n)} />)}
+        <Btn title={tx('Agregar a la lista')} icon="plus" onPress={addQuick} disabled={!quick.items.length} />
+        <Btn title={quickOn ? tx('En vivo') : tx('Mostrar (Enter)')} icon="play" kind="live" on={quickOn} onPress={() => show(QUICK, 0)} disabled={!quick.slides.length} />
       </View>
-
-      {edit ? <Editor item={selected} songs={songs} churchId={churchId} patch={(p) => patch(selected.id, p)} slideCount={list.length}
-        refresh={() => refreshCards(selected.id)} refreshing={refreshing === selected.id} /> : null}
-      {edit && BG_TYPES.includes(selected.type) ? (
-        <BgField bg={selected.bg} dim={selected.dim} churchId={churchId}
-          onChange={(bg, dim) => patch(selected.id, (bg ? { bg, dim } : { bg: null, dim: undefined }) as Partial<PresentItem>)}
-          onAll={() => {
-            const all = itemsRef.current.filter((i) => BG_TYPES.includes(i.type)).length;
-            change(itemsRef.current.map((i) => (BG_TYPES.includes(i.type) ? ({ ...i, bg: selected.bg ?? null, dim: selected.dim } as PresentItem) : i)));
-            Alert.alert(tx('Listo'), tx('Ahora las {all} canciones, pasajes y textos de esta lista usan este fondo.', { all }));
-          }} />
-      ) : null}
-
-      {selected.type === 'announcements' ? (
-        <View style={{ gap: 6 }}>
-          {list.length ? <Button title={tx('Empezar los anuncios')} icon="play" onPress={() => show(selected.id, 0)} /> : null}
-          <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
-            {list.length
-              ? tx('Pasan solos cada {secs} segundos y dan vueltas hasta que pasás a otra parte de la lista. {cardsWhen}', { secs: selected.secs, cardsWhen: cardsWhen(selected) })
-              : refreshing === selected.id ? tx('Buscando los anuncios…') : tx('No hay anuncios para toda la iglesia ni eventos en estos días. Tocá "Cambiar" para elegir más días.')}
+      {quick.bad.length ? <Text style={{ fontSize: 13, color: '#FF8B8E' }}>{tx('No encontré: {x}. Escribilo así: Juan 3:16-18', { x: quick.bad.join(', ') })}</Text> : null}
+      {quick.slides.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{quick.slides.map((sl, i) => tile(sl, i, QUICK, tileW, typeColor('passage')))}</View>
+      ) : !quick.bad.length ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Escribí la cita: alcanza con el principio del libro (jua 3:16, rom 6:23, 1 cor 13). Varias: separalas con punto y coma.')}</Text> : null}
+    </Panel>
+  ) : !selected ? (
+    <Panel style={{ alignItems: 'center', paddingVertical: 40 }}>
+      <Feather name="monitor" size={30} color={D.faint} />
+      <Text style={{ fontSize: 16, fontWeight: '800', color: D.text }}>{tx('Elegí una parte del orden del culto')}</Text>
+      <Text style={{ fontSize: 13, color: D.muted, textAlign: 'center', maxWidth: 420, lineHeight: 19 }}>{tx('O agregá una canción o un pasaje para empezar. Para un versículo rápido, escribilo arriba.')}</Text>
+    </Panel>
+  ) : (
+    <Panel>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Pill text={typeInfo(selected.type).label.toUpperCase()} color={typeColor(selected.type)} />
+        <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: D.text }} numberOfLines={1}>{itemTitle(selected)}</Text>
+        <Btn icon="arrow-up" kind="quiet" onPress={() => shift(selected.id, -1)} hint={tx('Subir en la lista')} />
+        <Btn icon="arrow-down" kind="quiet" onPress={() => shift(selected.id, 1)} hint={tx('Bajar en la lista')} />
+        <Btn icon="trash-2" kind="quiet" onPress={() => removeItem(selected)} hint={tx('Quitar de la lista')} />
+        <Btn title={edit ? tx('Listo') : tx('Editar')} icon={edit ? 'check' : 'edit-2'} kind={edit ? 'primary' : 'plain'} onPress={() => setEdit((e) => !e)} />
+      </View>
+      {/* Una línea que dice cómo anda esta parte */}
+      {selected.type === 'song' && list.length ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <Text style={{ flex: 1, fontSize: 12.5, color: D.muted }}>
+            {selected.auto ? tx('La letra pasa sola cada {v1} segundos.', { v1: Math.round(autoMs(selected.secs, selected.speed) / 100) / 10 }) : tx('Pasás la letra con Siguiente (o la flecha).')}
           </Text>
+          {selected.audio ? <Btn title={tx('Empezar con la pista')} icon="headphones" onPress={() => { show(selected.id, 0); playSound(selected.id, selected.audio!); }} /> : null}
         </View>
       ) : null}
-      {selected.type === 'video' && selected.media && !isWeb ? (
-        <Text style={{ fontSize: 13, color: colors.text, lineHeight: 19, padding: 10, borderRadius: 10, backgroundColor: colors.bgSoft }}>
-          {tx('Los videos se ven solo cuando la pantalla de salida está abierta en una computadora (en el navegador). En una tablet o un teléfono todavía no se pueden mostrar. Lo demás (letras, Biblia, fotos, cuenta regresiva y música) anda en todos los aparatos.')}
+      {selected.type === 'announcements' ? (
+        <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>
+          {list.length
+            ? tx('Pasan solos cada {secs} segundos y dan vueltas hasta que pasás a otra parte. {cardsWhen}', { secs: selected.secs, cardsWhen: cardsWhen(selected) })
+            : refreshing === selected.id ? tx('Buscando los anuncios…') : tx('No hay anuncios ni eventos en estos días. Tocá "Editar" para elegir más días.')}
         </Text>
       ) : null}
-
-      {selected.type === 'song' && list.length ? (
-        <View style={{ gap: 6 }}>
-          <Button title={selected.audio ? tx('Empezar la canción con la pista') : tx('Empezar la canción')} icon="play"
-            onPress={() => { show(selected.id, 0); if (selected.audio) playSound(selected.id, selected.audio); }} />
-          <Text style={{ fontSize: 12, color: colors.muted }}>
-            {tx('{v1}Para cambiar esto tocá "Cambiar".', { v1: selected.auto ? tx('La letra pasa sola cada {v1} segundos. ', { v1: Math.round(autoMs(selected.secs, selected.speed) / 100) / 10 }) : tx('Vos pasás la letra con "Siguiente". ') })}
-          </Text>
-        </View>
+      {selected.type === 'video' && selected.media && !isWeb ? (
+        <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>{tx('Los videos se ven cuando la pantalla está abierta en una computadora. En tablet o teléfono todavía no.')}</Text>
       ) : null}
-
       {selected.type === 'music' ? (
         selected.media ? (
-          <View style={{ gap: 8 }}>
-            <Text style={{ fontSize: 14, color: colors.text }}>{selected.media.name}</Text>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {sound?.id === selected.id ? (
-                <>
-                  <Button title={sound.playing ? tx('Pausar') : tx('Seguir##reproducir')} icon={sound.playing ? 'pause' : 'play'} onPress={toggleSound} style={{ flex: 1 }} />
-                  <Button title={tx('Parar')} icon="square" variant="danger" onPress={stopSound} style={{ flex: 1 }} />
-                </>
-              ) : <Button title={tx('Reproducir')} icon="play" onPress={() => playSound(selected.id, selected.media!)} style={{ flex: 1 }} />}
-            </View>
-            <Text style={{ fontSize: 12, color: colors.muted }}>{tx('La música suena en este aparato. La pantalla queda como está.')}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: D.panel2 }}>
+            <Feather name="headphones" size={16} color={typeColor('music')} />
+            <Text style={{ flex: 1, fontSize: 13, color: D.text }} numberOfLines={1}>{selected.media.name}</Text>
+            {sound?.id === selected.id ? (
+              <>
+                <Btn title={sound.playing ? tx('Pausar') : tx('Seguir##reproducir')} icon={sound.playing ? 'pause' : 'play'} onPress={toggleSound} />
+                <Btn title={tx('Parar')} icon="square" kind="danger" onPress={stopSound} />
+              </>
+            ) : <Btn title={tx('Reproducir')} icon="play" kind="primary" onPress={() => playSound(selected.id, selected.media!)} />}
           </View>
-        ) : !edit ? <Text style={{ fontSize: 14, color: colors.muted }}>{tx('Todavía no subiste el audio. Tocá "Cambiar".')}</Text> : null
+        ) : !edit ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Todavía no subiste el audio. Tocá "Editar".')}</Text> : null
+      ) : null}
+
+      {edit ? (
+        // Para editar se usa la hoja clara de siempre (formularios), dentro de la consola.
+        <View style={{ gap: 12, padding: 14, borderRadius: 10, backgroundColor: colors.bg }}>
+          <Editor item={selected} songs={songs} churchId={churchId} patch={(p) => patch(selected.id, p)} slideCount={list.length}
+            refresh={() => refreshCards(selected.id)} refreshing={refreshing === selected.id} />
+          {BG_TYPES.includes(selected.type) ? (
+            <BgField bg={selected.bg} dim={selected.dim} churchId={churchId}
+              onChange={(bg, dim) => patch(selected.id, (bg ? { bg, dim } : { bg: null, dim: undefined }) as Partial<PresentItem>)}
+              onAll={() => {
+                const all = itemsRef.current.filter((i) => BG_TYPES.includes(i.type)).length;
+                change(itemsRef.current.map((i) => (BG_TYPES.includes(i.type) ? ({ ...i, bg: selected.bg ?? null, dim: selected.dim } as PresentItem) : i)));
+                Alert.alert(tx('Listo'), tx('Ahora las {all} canciones, pasajes y textos de esta lista usan este fondo.', { all }));
+              }} />
+          ) : null}
+        </View>
       ) : null}
 
       {selected.type !== 'music' ? (
         list.length ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {list.map((s, i) => {
-              const isLive = liveAt?.id === selected.id && liveAt.slide === i && live.mode === 'slide';
-              return (
-                <Pressable key={i} onPress={() => show(selected.id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })} style={{ gap: 4 }}>
-                  <View style={{ borderRadius: 8, overflow: 'hidden', borderWidth: 3, borderColor: isLive ? LIVE_RED : colors.border }}>
-                    <Thumb slide={s} width={thumbW} bg={selected.bg} dim={selected.dim} />
-                  </View>
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: isLive ? LIVE_RED : colors.muted, width: thumbW }} numberOfLines={1}>
-                    {i + 1}{s.kind === 'text' && s.label ? ` · ${s.label}` : ''}{isLive ? tx(' · EN PANTALLA') : ''}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        ) : !edit && selected.type !== 'announcements' ? <Text style={{ fontSize: 14, color: colors.muted }}>{tx('Esta parte todavía no tiene nada para mostrar. Tocá "Cambiar".')}</Text> : null
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{list.map((s, i) => tile(s, i, selected.id, tileW, typeColor(selected.type), selected.bg, selected.dim))}</View>
+        ) : !edit && selected.type !== 'announcements' ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Esta parte todavía no tiene nada para mostrar. Tocá "Editar".')}</Text> : null
       ) : null}
-      {list.length ? <Text style={{ fontSize: 12, color: colors.muted }}>{tx('Tocá una diapositiva para mandarla a la pantalla.')}</Text> : null}
-    </Card>
+    </Panel>
+  );
+
+  // Derecha: lo que está en vivo y los botones para manejarlo.
+  const livePanel = (
+    <View style={{ gap: 12 }}>
+      <View style={{ gap: 8 }}>
+        <Label dot={D.live} right={live.mode === 'black' ? <Pill text={tx('NEGRO')} color={D.muted} solid /> : live.mode === 'logo' ? <Pill text={tx('LOGO')} color={D.blue} solid /> : null}>{tx('EN VIVO')}</Label>
+        <View style={{ borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: liveOn ? D.live : D.border, alignSelf: 'center' }}>
+          <PresentSlide live={live} width={previewW} height={Math.round((previewW * 9) / 16)} logoUrl={logo} churchName={churchName} />
+        </View>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          <Btn icon="arrow-left" hint={tx('Anterior')} onPress={() => move(-1)} style={{ width: 54 }} />
+          <Btn title={tx('Siguiente')} icon="arrow-right" kind="primary" onPress={() => move(1)} flex={1} style={{ height: 40 }} />
+        </View>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          <Btn title={tx('Negro')} icon="square" on={live.mode === 'black'} onPress={() => toggleMode('black')} flex={1} />
+          <Btn title={tx('Logo')} icon="home" on={live.mode === 'logo'} onPress={() => toggleMode('logo')} flex={1} />
+        </View>
+      </View>
+
+      {auto ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 9, backgroundColor: D.panel2 }}>
+          <Feather name={paused ? 'pause-circle' : 'refresh-cw'} size={15} color={D.muted} />
+          <Text style={{ flex: 1, fontSize: 12, color: D.muted }}>
+            {paused ? (autoLoop ? tx('Los anuncios están en pausa.') : tx('La letra está en pausa.'))
+              : tx('{pl} cada {v1} segundos.', { pl: autoLoop ? tx('Los anuncios pasan solos') : tx('La letra pasa sola'), v1: Math.round(autoWait / 100) / 10 })}
+          </Text>
+          <Btn icon={paused ? 'play' : 'pause'} hint={paused ? tx('Seguir##reproducir') : tx('Pausar')} onPress={() => setPaused((p) => !p)} />
+        </View>
+      ) : null}
+      {liveOn && live.slide?.kind === 'video' ? (
+        <View style={{ gap: 8, padding: 8, borderRadius: 9, backgroundColor: D.panel2 }}>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            <Btn title={live.slide.playing ? tx('Pausar video') : tx('Seguir video')} icon={live.slide.playing ? 'pause' : 'play'} onPress={() => setVideo({ playing: !(live.slide as { playing: boolean }).playing })} flex={1} />
+            <Btn icon="rotate-ccw" hint={tx('Desde el principio')} onPress={() => setVideo({ playing: true, restart: true })} />
+          </View>
+          {!live.slide.url.includes('youtube') ? (
+            <View style={{ gap: 4 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Feather name={videoGain === 0 ? 'volume-x' : 'volume-2'} size={14} color={D.muted} />
+                <Text style={{ flex: 1, fontSize: 12, color: D.muted }}>{tx('Volumen del video')}</Text>
+                <Text style={{ fontSize: 12, fontWeight: '800', color: videoGain > 1 ? '#FF8A3D' : D.text }}>{`${Math.round(videoGain * 100)}%`}</Text>
+              </View>
+              {isWeb ? (
+                React.createElement('input', {
+                  type: 'range', min: 0, max: 400, step: 5, value: Math.round(videoGain * 100), 'aria-label': tx('Volumen del video'),
+                  onChange: (e: { target: { value: string } }) => setVideoGainLive(Number(e.target.value) / 100),
+                  style: { width: '100%', accentColor: D.blue, height: 22, cursor: 'pointer' },
+                })
+              ) : (
+                <View style={{ flexDirection: 'row', gap: 5, flexWrap: 'wrap' }}>
+                  {[0.5, 1, 1.5, 2, 3].map((g) => <Btn key={g} title={`${Math.round(g * 100)}%`} on={videoGain === g} onPress={() => setVideoGainLive(g)} />)}
+                </View>
+              )}
+              {videoGain > 2 ? <Text style={{ fontSize: 11, color: D.muted }}>{tx('Muy alto puede sonar distorsionado.')}</Text> : null}
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+      {sound ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 9, backgroundColor: D.panel2 }}>
+          <Feather name="volume-2" size={15} color={typeColor('music')} />
+          <Text style={{ flex: 1, fontSize: 12, color: D.text }} numberOfLines={1}>{sound.playing ? tx('Sonando') : tx('En pausa')}: {sound.name}</Text>
+          <Btn icon={sound.playing ? 'pause' : 'play'} hint={sound.playing ? tx('Pausar') : tx('Seguir##reproducir')} onPress={toggleSound} />
+          <Btn icon="square" kind="danger" hint={tx('Parar')} onPress={stopSound} />
+        </View>
+      ) : null}
+
+      <View style={{ gap: 6 }}>
+        <Label dot={D.blue}>{tx('SIGUE')}{nextItem && nextItem.id !== liveAt?.id ? ` · ${itemTitle(nextItem)}` : ''}</Label>
+        {nextSlide ? (
+          <Pressable onPress={() => show(nextPos!.id, nextPos!.slide)} accessibilityRole="button" accessibilityLabel={tx('Mostrar lo que sigue')}
+            style={{ alignSelf: 'center', borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: D.border }}>
+            <Thumb slide={nextSlide} width={wide ? previewW : Math.round(previewW * 0.55)} bg={nextItem?.bg} dim={nextItem?.dim} />
+          </Pressable>
+        ) : <Text style={{ fontSize: 12, color: D.faint }}>{tx('Nada más en la lista.')}</Text>}
+      </View>
+      {wide ? <View style={{ gap: 6 }}>
+        <Label>{tx('ESCENARIO · lo que ven los de adelante')}</Label>
+        <View style={{ alignSelf: 'center', borderRadius: 9, overflow: 'hidden', borderWidth: 1, borderColor: D.border }}>
+          <StageMini live={live} width={previewW} logoUrl={logo} churchName={churchName} />
+        </View>
+      </View> : null}
+      <Text style={{ fontSize: 11, color: D.faint, lineHeight: 16 }}>
+        {isWeb
+          ? tx('Teclado: → o espacio pasa · ← vuelve · B negro · L logo · V versículo.')
+          : tx('Tocá "Pantalla" en el otro aparato (el que va al proyector) para que muestre lo que mandás desde acá.')}
+      </Text>
+      {isWeb && wide && !(window as unknown as { lamiesDesktop?: unknown }).lamiesDesktop ? (
+        <Pressable onPress={() => { const mac = /Mac/i.test(navigator.userAgent); window.open(mac ? DESKTOP_MAC : DESKTOP_WIN, '_blank'); }} accessibilityRole="link"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Feather name="download" size={13} color={D.muted} />
+          <Text style={{ flex: 1, fontSize: 11, color: D.muted }}>{tx('La Mies para la computadora: manda la salida al proyector sola.')}</Text>
+        </Pressable>
+      ) : null}
+    </View>
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bgPage }}>
-      <Header title={tx('Modo presentación')} subtitle={name || tx('Lista del culto')} back />
+    <View style={{ flex: 1, backgroundColor: D.bg }}>
+      {topBar}
       {wide ? (
-        <View style={{ flex: 1, flexDirection: 'row', gap: 14, paddingHorizontal: 14, paddingBottom: 14 }}>
-          <ScrollView style={{ width: 300, flexGrow: 0 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
-          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">
-            {quickBar}
-            {detail ?? <Empty icon="monitor" title={tx('Elegí una parte de la lista')} text={tx('A la izquierda está la lista del culto. Agregá una canción o un pasaje para empezar.')} />}
-          </ScrollView>
-          <ScrollView style={{ width: 360, flexGrow: 0 }} contentContainerStyle={{ gap: 12 }} keyboardShouldPersistTaps="handled">{livePanel}</ScrollView>
+        <View style={{ flex: 1, flexDirection: 'row' }}>
+          <ScrollView style={{ width: 270, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
+          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
+          <ScrollView style={{ width: rightW, flexGrow: 0, borderLeftWidth: 1, borderLeftColor: D.border, backgroundColor: D.panel }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{livePanel}</ScrollView>
+        </View>
+      ) : mid ? (
+        <View style={{ flex: 1 }}>
+          <View style={{ flexDirection: 'row', gap: 12, padding: 12, borderBottomWidth: 1, borderBottomColor: D.border, backgroundColor: D.panel }}>
+            <View style={{ gap: 6 }}>
+              <Label dot={D.live}>{tx('EN VIVO')}</Label>
+              <View style={{ borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: liveOn ? D.live : D.border }}>
+                <PresentSlide live={live} width={previewW} height={Math.round((previewW * 9) / 16)} logoUrl={logo} churchName={churchName} />
+              </View>
+            </View>
+            <View style={{ flex: 1, gap: 8, justifyContent: 'flex-end' }}>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                <Btn icon="arrow-left" hint={tx('Anterior')} onPress={() => move(-1)} style={{ width: 54, height: 44 }} />
+                <Btn title={tx('Siguiente')} icon="arrow-right" kind="primary" onPress={() => move(1)} flex={1} style={{ height: 44 }} />
+              </View>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                <Btn title={tx('Negro')} icon="square" on={live.mode === 'black'} onPress={() => toggleMode('black')} flex={1} />
+                <Btn title={tx('Logo')} icon="home" on={live.mode === 'logo'} onPress={() => toggleMode('logo')} flex={1} />
+              </View>
+              {nextSlide ? (
+                <Pressable onPress={() => show(nextPos!.id, nextPos!.slide)} accessibilityRole="button" accessibilityLabel={tx('Mostrar lo que sigue')} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <View style={{ borderRadius: 7, overflow: 'hidden', borderWidth: 1, borderColor: D.border }}><Thumb slide={nextSlide} width={120} bg={nextItem?.bg} dim={nextItem?.dim} /></View>
+                  <Text style={{ flex: 1, fontSize: 12, color: D.muted }} numberOfLines={2}><Text style={{ fontWeight: '800', color: D.blue }}>{tx('SIGUE')}</Text>{nextItem && nextItem.id !== liveAt?.id ? ` · ${itemTitle(nextItem)}` : ''}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
+          <View style={{ flex: 1, flexDirection: 'row' }}>
+            <ScrollView style={{ width: 240, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
+          </View>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
-          {livePanel}
-          {quickBar}
-          {playlist}
-          {detail}
+        <ScrollView contentContainerStyle={{ padding: 12, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+          <Panel>{livePanel}</Panel>
+          <Panel>{playlist}</Panel>
+          {center}
         </ScrollView>
       )}
     </View>
