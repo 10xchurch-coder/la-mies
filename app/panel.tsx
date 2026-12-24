@@ -1,3 +1,5 @@
+import { WEB_URL } from '@/lib/share';
+import { joinMessage } from '@/lib/alta';
 // Panel del pastor: totales por salida / semana / mes, hermanos, código de la iglesia.
 import { hasRole } from '@/lib/perms';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -106,7 +108,7 @@ export default function Panel() {
 
   const shareCode = () => {
     if (!church || !joinCode) return;
-    Share.share({ message: tx('Para usar la app La Mies de {name}: descargala, tocá "Crear cuenta" y poné el código {joinCode}', { name: church.name, joinCode }) });
+    Share.share({ message: joinMessage({ church: church.name, code: joinCode, webUrl: WEB_URL }) });
   };
 
   const t = report?.totals;
@@ -271,6 +273,7 @@ export default function Panel() {
               <Text style={{ fontSize: 13, color: colors.muted }}>{tx('Con este código los hermanos crean su cuenta y entran a tu iglesia. Si se filtra, generá uno nuevo.')}</Text>
               <Text style={{ fontSize: 28, fontWeight: '800', letterSpacing: 2, textAlign: 'center', color: colors.green }}>{joinCode ?? '…'}</Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
+                <Button title={tx('Invitar con QR')} small icon="maximize" onPress={() => router.push('/admin/cartel' as never)} style={{ flex: 1 }} />
                 <Button title={tx('Compartir')} variant="outline" small icon="share-2" onPress={shareCode} style={{ flex: 1 }} />
                 <Button title={tx('Nuevo código')} variant="ghost" small icon="refresh-cw" onPress={rotate} style={{ flex: 1 }} />
               </View>

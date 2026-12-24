@@ -25,7 +25,7 @@ function loadCamera(): CameraMod | null {
 const camera = loadCamera();
 export const scannerAvailable = camera !== null;
 
-function Live({ cam, onCode, onClose }: { cam: CameraMod; onCode: (text: string) => void; onClose: () => void }) {
+function Live({ cam, onCode, onClose, why }: { cam: CameraMod; onCode: (text: string) => void; onClose: () => void; why?: string }) {
   const [perm, ask] = cam.useCameraPermissions();
   const last = useRef<{ t: string; at: number } | null>(null);
   const View_ = cam.CameraView;
@@ -33,7 +33,7 @@ function Live({ cam, onCode, onClose }: { cam: CameraMod; onCode: (text: string)
   if (!perm.granted) {
     return (
       <View style={{ gap: 8 }}>
-        <Text style={{ fontSize: 14, color: colors.text }}>{tx('Para leer las entradas hace falta permitir la cámara.')}</Text>
+        <Text style={{ fontSize: 14, color: colors.text }}>{why ?? tx('Para leer las entradas hace falta permitir la cámara.')}</Text>
         <Button title={tx('Permitir la cámara')} onPress={() => { ask(); }} />
         <Button title={tx('Cerrar')} variant="ghost" onPress={onClose} />
       </View>
@@ -56,7 +56,7 @@ function Live({ cam, onCode, onClose }: { cam: CameraMod; onCode: (text: string)
   );
 }
 
-export function TicketScanner({ onCode, onClose }: { onCode: (text: string) => void; onClose: () => void }) {
+export function TicketScanner({ onCode, onClose, why }: { onCode: (text: string) => void; onClose: () => void; why?: string }) {
   if (!camera) return null;
-  return <Live cam={camera} onCode={onCode} onClose={onClose} />;
+  return <Live cam={camera} onCode={onCode} onClose={onClose} why={why} />;
 }

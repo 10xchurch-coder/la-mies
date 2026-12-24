@@ -15,6 +15,10 @@ import { useAuth } from '@/store/auth';
 import { colors, themed } from '@/theme';
 import type { AccountRow } from '@/types';
 import { tx } from '@/lib/i18n';
+import { openWhatsApp } from '@/lib/messages';
+import { joinLink } from '@/lib/alta';
+
+type Trabada = { id: string; display_name: string; phone: string | null; email: string; created_at: string; motivo: 'correo' | 'entrar' };
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -22,14 +26,29 @@ export default function Cuentas() {
   const { isAdmin, profile } = useAuth();
   const [rows, setRows] = useState<AccountRow[] | null>(null);
   const [q, setQ] = useState('');
+  // Gente que empezó a crear su cuenta con el código de esta iglesia y no terminó.
+  const [stuck, setStuck] = useState<Trabada[]>([]);
+  const [code, setCode] = useState<string | null>(null);
 
   const load = useCallback(() => {
     accountsOverview().then(setRows).catch((e) => {
       Alert.alert(tx('No se pudo cargar'), errorMessage(e));
       setRows([]);
     });
+    supabase.rpc('altas_trabadas').then(({ data }) => setStuck(Array.isArray(data) ? (data as Trabada[]) : []));
+    supabase.rpc('church_join_code').then(({ data }) => setCode(typeof data === 'string' ? data : null));
   }, []);
   useFocusEffect(load);
+
+  const helpMsg = (t: Trabada) => {
+    const first = t.display_name.split(' ')[0] ?? t.display_name;
+    if (t.motivo === 'entrar') return tx('¡Hola {first}! Tu cuenta en la app de la iglesia ya está lista. Abrí la app La Mies y tocá "Entrar" con tu correo y tu contraseña.', { first });
+    return [
+      tx('¡Hola {first}! Vimos que empezaste a crear tu cuenta en la app de la iglesia, pero no llegaste a confirmar tu correo ({email}).', { first, email: t.email }),
+      tx('Si el correo estaba mal escrito, creala de nuevo con este enlace (tu iglesia ya queda elegida):'),
+      code ? joinLink(WEB_URL, code) : null,
+    ].filter(Boolean).join('\n');
+  };
 
   const sendReset = (r: AccountRow) =>
     Alert.alert(tx('Cambiar contraseña'), tx('Le mandamos a {email} un correo con un link para poner una contraseña nueva. ¿Seguimos?', { email: r.email }), [
@@ -83,6 +102,28 @@ export default function Cuentas() {
                 ? tx('1 cuenta nueva en los últimos {d} días. Está arriba de todo. Cualquiera que tenga el código de la iglesia puede entrar: si no la conocés, tocá "Desactivar".', { d: NEW_ACCOUNT_DAYS })
                 : tx('{n} cuentas nuevas en los últimos {d} días. Están arriba de todo. Cualquiera que tenga el código de la iglesia puede entrar: si no conocés a alguien, tocá "Desactivar".', { n: fresh, d: NEW_ACCOUNT_DAYS })}
             </Text>
+          </Card>
+        ) : null}
+        {stuck.length && !s ? (
+          <Card style={{ gap: 10, borderColor: colors.amberSoft, backgroundColor: colors.amberSoft }}>
+            <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+              <Feather name="alert-circle" size={20} color={colors.amberText} />
+              <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', color: colors.amberText }}>
+                {stuck.length === 1 ? tx('1 persona empezó y no terminó') : tx('{n} personas empezaron y no terminaron', { n: stuck.length })}
+              </Text>
+            </View>
+            {stuck.map((t) => (
+              <View key={t.id} style={{ gap: 6, paddingTop: 8, borderTopWidth: 1, borderTopColor: colors.border }}>
+                <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>{t.display_name}</Text>
+                <Text style={{ fontSize: 13, color: colors.muted }}>{t.email}{t.phone ? ` · ${t.phone}` : ''} · {fmtRelativeDay(t.created_at)}</Text>
+                <Text style={{ fontSize: 13, color: colors.text, lineHeight: 18 }}>
+                  {t.motivo === 'correo'
+                    ? tx('No confirmó su correo. Puede ser que lo haya escrito mal: pedile que cree la cuenta de nuevo con el enlace.')
+                    : tx('Confirmó su correo pero todavía no volvió a entrar. Cuando entre, queda en la iglesia solo.')}
+                </Text>
+                {t.phone ? <Button title={tx('Ayudarle por WhatsApp')} small icon="message-circle" onPress={() => openWhatsApp(t.phone, helpMsg(t))} /> : null}
+              </View>
+            ))}
           </Card>
         ) : null}
         {!shown.length ? (

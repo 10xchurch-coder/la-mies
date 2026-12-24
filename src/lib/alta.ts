@@ -14,8 +14,8 @@ export const LA_MIES_TEAM = {
 
 /** FALTA COMPLETAR: los enlaces de las tiendas. Mientras estén vacíos, la app muestra solo la dirección web. */
 export const STORE_LINKS = {
-  ios: '',     // por ejemplo https://apps.apple.com/app/idXXXXXXXXXX
-  android: '', // por ejemplo https://play.google.com/store/apps/details?id=XXXX
+  ios: 'https://apps.apple.com/app/id6831673724',
+  android: 'https://play.google.com/store/apps/details?id=com.hopeforargentina.lamies',
 };
 
 export type HelpLinks = { email: string; mailto: string; whatsapp: string | null; text: string };
@@ -207,6 +207,14 @@ export function presetChanges(current: readonly string[] | null | undefined, tar
 export function joinLink(webUrl: string, code: string): string {
   return `${webUrl.replace(/\/+$/, '')}/registro?invitacion=${encodeURIComponent(code.trim().toUpperCase())}`;
 }
+/** El código que trae un QR leído con la cámara: el enlace de la iglesia (".../registro?invitacion=CODIGO") o el código solo. */
+export function codeFromScan(text: string): string | null {
+  const t = (text ?? '').trim();
+  const m = /[?&]invitacion=([^&#\s]+)/i.exec(t);
+  if (m) { try { return decodeURIComponent(m[1]).toUpperCase(); } catch { return m[1].toUpperCase(); } }
+  if (/^https?:/i.test(t)) return null;
+  return /^[A-Za-z0-9][A-Za-z0-9 _-]{3,40}$/.test(t) ? t.toUpperCase() : null;
+}
 /** El mensaje listo para mandar por WhatsApp al grupo de la iglesia. */
 export function joinMessage(o: { church: string; code: string; webUrl: string; stores?: typeof STORE_LINKS }): string {
   const s = o.stores ?? STORE_LINKS;
@@ -214,13 +222,15 @@ export function joinMessage(o: { church: string; code: string; webUrl: string; s
   return [
     tx('¡Hola! {church} ya tiene su app: La Mies.', { church: o.church }),
     '',
-    tx('Para entrar:'),
-    tx('1) Abrí este enlace: {joinLink}', { joinLink: joinLink(o.webUrl, code) }),
-    tx('2) Tocá "Crear cuenta" y poné tu nombre, tu correo y tu celular.'),
-    tx('3) En "Código de la iglesia" tiene que decir: {code}', { code }),
+    tx('1) Abrí este enlace y creá tu cuenta (tu iglesia ya está elegida):'),
+    joinLink(o.webUrl, code),
+    tx('2) Confirmá tu correo con el mensaje que te llega.'),
+    tx('3) Bajá la app y entrá con tu correo y tu contraseña.'),
     s.ios || s.android ? '' : null,
     s.android ? tx('Para Android: {android}', { android: s.android }) : null,
     s.ios ? tx('Para iPhone: {ios}', { ios: s.ios }) : null,
+    '',
+    tx('Si te piden el código de la iglesia: {code}', { code }),
   ].filter((l) => l !== null).join('\n');
 }
 

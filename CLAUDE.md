@@ -148,6 +148,7 @@ native changes (new native module, permission or plugin), and then build both st
   requests when coming from another tab (`src/lib/navTrail.ts`), never when coming back from a screen.
 - Polling goes through `useFocusedInterval` (`src/lib/useFocusedInterval.ts`): it runs only while the screen is on view. Don't add a bare
   `setInterval` that asks the server. The Iglesia tab asks for the slow things at most every 20 seconds.
+- Joining a church (Dec 24, migration 0154): the church link/QR (`/registro?invitacion=CODE`, made by `joinLink`) shows "Te vas a unir a …" (`church_preview`) and hides the code. Codes are forgiving (`church_for_code`: ignores spaces/dashes/case, accepts 1 wrong letter if only one church matches). Email typos are caught (`src/lib/emailTypo.ts`). On the web, after joining the person lands on `/listo` (download buttons). Admin: `/admin/cartel` (QR, big screen, WhatsApp, copy link); Cuentas lists `altas_trabadas()` (started, not finished) with WhatsApp help. Same for every church.
 - The error screen has "Volver al inicio" (reopens the app at home) next to "Reintentar".
 - Color-coded study Bible (Dec 10, 2026): built, but **in preview, only Benjamin (network owner) sees it**. 16 topics, 848 passages with notes.
   How to edit it and how to open it to everyone: `docs/BIBLIA_ESTUDIO.md`. Don't open it to everyone until he says so.

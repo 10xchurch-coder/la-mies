@@ -1,7 +1,11 @@
 import { PhoneField, phoneInputValue } from '@/components/PhoneField';
 import { formatPhone, phoneProblem } from '@/lib/phone';
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { suggestEmail } from '@/lib/emailTypo';
+import { codeFromScan } from '@/lib/alta';
+import { scannerAvailable, TicketScanner } from '@/components/TicketScanner';
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { draftFromMeta } from '@/lib/alta';
 import { inviteFromSearch, isPastorInvite } from '@/lib/churchSetup';
@@ -36,6 +40,29 @@ export default function Registro() {
   const [phone, setPhone] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  // Vino por el enlace o el QR de su iglesia: la iglesia ya está elegida y no tiene que escribir ningún código.
+  const fromLink = !!linked;
+  const [editCode, setEditCode] = useState(false);
+  const [scan, setScan] = useState(false);
+  // El nombre de la iglesia del código escrito: undefined = todavía no sabemos, null = no hay ninguna con ese código.
+  const [preview, setPreview] = useState<{ name: string; city: string | null } | null | undefined>(undefined);
+  useEffect(() => {
+    const c = code.replace(/[^A-Za-z0-9]/g, '');
+    if (c.length < 6 || isPastorInvite(code)) { setPreview(undefined); return; }
+    let live = true;
+    const t = setTimeout(() => {
+      supabase.rpc('church_preview', { p_code: code }).then(({ data, error }) => {
+        if (!live || error) return;
+        const row = Array.isArray(data) ? data[0] : null;
+        setPreview(row ? { name: String(row.name), city: row.city ? String(row.city) : null } : null);
+      });
+    }, 350);
+    return () => { live = false; clearTimeout(t); };
+  }, [code]);
+  // "gmail.comc", "gmail.com.ar": se propone el correo bueno antes de crear la cuenta (si no, el correo de confirmación no llega).
+  const emailFix = !session ? suggestEmail(email) : null;
+  const [keptEmail, setKeptEmail] = useState<string | null>(null);
+  const askEmail = !!emailFix && keptEmail !== email.trim().toLowerCase();
 
   const join = async (c = code, n = name, ph = phone) => {
     // Invitación de pastor (iglesia nueva): queda como pastor de esa iglesia y sigue con los primeros pasos. Lo valida la base.
@@ -43,7 +70,8 @@ export default function Registro() {
     const { error } = await supabase.rpc('join_church', { p_code: c.trim(), p_display_name: n.trim(), p_phone: formatPhone(ph) });
     if (error) throw error;
     await refreshProfile();
-    router.replace('/');
+    // En el navegador del teléfono (vino por el enlace o el QR): "Ya estás en tu iglesia, ahora bajá la app".
+    router.replace((Platform.OS === 'web' ? '/listo' : '/') as Href);
   };
 
   // Al crear la cuenta se guardan el nombre, el celular y el código. Cuando la persona confirma el correo
@@ -74,6 +102,7 @@ export default function Registro() {
         await join();
         return;
       }
+      if (askEmail) throw new Error(tx('Revisá tu correo: ¿quisiste decir {emailFix}?', { emailFix: emailFix ?? '' }));
       const check = checkPassword(password, [name, email.split('@')[0] ?? '']);
       if (!check.ok) throw new Error(check.problems[0]);
       if (await leakedCount(password)) throw new Error(tx(LEAKED_MSG));
@@ -108,21 +137,60 @@ export default function Registro() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Header title={session ? tx('Unirme a mi iglesia') : tx('Crear cuenta')} back={!session} subtitle={tx('Pedile el código al administrador de tu iglesia')} />
+      <Header title={session ? tx('Unirme a mi iglesia') : tx('Crear cuenta')} back={!session} subtitle={fromLink && preview ? tx('Tu iglesia ya está elegida') : tx('Con el enlace o el QR de tu iglesia, o con su código')} />
       <Screen style={{ gap: 16 }}>
         {!session ? <LangSwitch /> : null}
         {draft?.email && draft.password && !session ? (
           <Text style={styles.msg}>{tx('Ya cargamos tu correo y tu contraseña. Completá tu nombre, tu celular y el código de la iglesia, y tocá "Crear cuenta".')}</Text>
         ) : null}
+        {fromLink && preview && !editCode ? (
+          <View style={styles.church}>
+            <Feather name="check-circle" size={22} color={colors.greenText} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.churchSmall}>{tx('Te vas a unir a')}</Text>
+              <Text style={styles.churchName}>{preview.name}{preview.city ? ` · ${preview.city}` : ''}</Text>
+            </View>
+          </View>
+        ) : null}
         <Field label={tx('Tu nombre')} hint={tx('(como te conocen en la iglesia)')} value={name} onChangeText={setName} autoCapitalize="words" />
         {!session ? (
           <>
             <Field label={tx('Correo')} autoCapitalize="none" keyboardType="email-address" autoComplete="email" value={email} onChangeText={setEmail} />
+            {askEmail && emailFix ? (
+              <View style={styles.fix}>
+                <Text style={styles.fixText}>{tx('¿Quisiste decir {emailFix}?', { emailFix })}</Text>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Button title={tx('Sí, corregir')} small onPress={() => { setEmail(emailFix); setMsg(null); }} style={{ flex: 1 }} />
+                  <Button title={tx('No, está bien')} small variant="outline" onPress={() => { setKeptEmail(email.trim().toLowerCase()); setMsg(null); }} style={{ flex: 1 }} />
+                </View>
+              </View>
+            ) : null}
             <PasswordField label={tx('Contraseña')} value={password} onChangeText={setPassword} personal={[name, email.split('@')[0] ?? '']} />
           </>
         ) : null}
         <PhoneField label={tx('Tu celular')} hint={tx('(obligatorio, con el código de área: así te encontramos si la iglesia ya te tiene cargado)')} value={phone} onChangeText={setPhone} required />
-        <Field label={tx('Código de la iglesia')} autoCapitalize="characters" autoCorrect={false} value={code} onChangeText={setCode} placeholder={tx('Ej: VICTORIA-2026')} />
+        {fromLink && preview && !editCode ? (
+          <Pressable onPress={() => setEditCode(true)} accessibilityRole="button" hitSlop={8}>
+            <Text style={styles.link}>{tx('¿No es tu iglesia? Escribir otro código')}</Text>
+          </Pressable>
+        ) : (
+          <>
+            <Field label={tx('Código de la iglesia')} autoCapitalize="characters" autoCorrect={false} value={code} onChangeText={setCode} placeholder={tx('Ej: VICTORIA-2026')} />
+            {preview ? (
+              <Text style={styles.ok}>✔ {preview.name}{preview.city ? ` · ${preview.city}` : ''}</Text>
+            ) : preview === null ? (
+              <Text style={styles.bad}>{tx('No encontramos una iglesia con ese código. Revisalo o pedile el enlace a tu iglesia.')}</Text>
+            ) : null}
+            {scannerAvailable ? (
+              scan ? (
+                <TicketScanner why={tx('Para leer el QR de tu iglesia hace falta permitir la cámara.')} onClose={() => setScan(false)}
+                  onCode={(t) => { const c = codeFromScan(t); if (c) { setCode(c); setScan(false); } }} />
+              ) : (
+                <Button title={tx('Leer el QR de la iglesia')} icon="camera" variant="outline" onPress={() => setScan(true)} />
+              )
+            ) : null}
+          </>
+        )}
         {msg ? <Text style={styles.msg}>{msg}</Text> : null}
         <Button title={session ? tx('Unirme') : tx('Crear cuenta')} onPress={submit} loading={busy} disabled={!name.trim() || !code.trim() || !!phoneProblem(phone, true) || (!session && (!email || !password))} />
         <Text style={styles.note}>
@@ -135,5 +203,13 @@ export default function Registro() {
 
 const styles = themed(() => StyleSheet.create({
   msg: { color: colors.amberText, backgroundColor: colors.amberSoft, padding: 10, borderRadius: 10, fontSize: 13, lineHeight: 18 },
+  church: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.greenSoft, padding: 14, borderRadius: 12 },
+  churchSmall: { fontSize: 13, color: colors.greenText },
+  churchName: { fontSize: 17, fontWeight: '800', color: colors.greenText },
+  fix: { gap: 8, backgroundColor: colors.amberSoft, padding: 10, borderRadius: 10, marginTop: -6 },
+  fixText: { fontSize: 14, fontWeight: '700', color: colors.amberText },
+  ok: { fontSize: 14, fontWeight: '700', color: colors.green, marginTop: -8 },
+  bad: { fontSize: 13, color: colors.amberText, marginTop: -8, lineHeight: 18 },
+  link: { fontSize: 13, color: colors.green, fontWeight: '700', textAlign: 'center' },
   note: { fontSize: 12, color: colors.muted, lineHeight: 17, textAlign: 'center' },
 }));

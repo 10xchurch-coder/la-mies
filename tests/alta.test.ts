@@ -115,7 +115,7 @@ test('los cambios para pasar a un modelo: solo lo que cambia', () => {
 
 test('el mensaje para compartir el código', () => {
   assert.equal(joinLink('https://ejemplo.org/la-mies/', ' esperanza-2026 '), 'https://ejemplo.org/la-mies/registro?invitacion=ESPERANZA-2026');
-  const m = joinMessage({ church: 'Iglesia Esperanza', code: 'esperanza-2026', webUrl: 'https://ejemplo.org/la-mies' });
+  const m = joinMessage({ church: 'Iglesia Esperanza', code: 'esperanza-2026', webUrl: 'https://ejemplo.org/la-mies', stores: { ios: '', android: '' } });
   assert.ok(m.includes('Iglesia Esperanza') && m.includes('ESPERANZA-2026') && m.includes('https://ejemplo.org/la-mies/registro?invitacion=ESPERANZA-2026'));
   assert.ok(!m.includes('Android'));
   const withStores = joinMessage({ church: 'X', code: 'ABCDEF', webUrl: 'https://a.b', stores: { ios: 'https://apple.ejemplo/app', android: 'https://play.ejemplo/app' } });
@@ -177,3 +177,11 @@ test('ningún modelo prende solo las ofrendas por persona, y lo básico deja la 
   for (const k of BASIC_ON) { const f = FEATURES.find((x) => x.key === k)!; if (f.parent) assert.ok(BASIC_ON.includes(f.parent), k); }
 });
 
+
+test('QR leído con la cámara: saca el código del enlace de la iglesia', async () => {
+  const { codeFromScan } = await import('../src/lib/alta');
+  assert.equal(codeFromScan('https://10xchurch-coder.github.io/la-mies/registro?invitacion=VICTORIA-23D85'), 'VICTORIA-23D85');
+  assert.equal(codeFromScan('victoria-23d85'), 'VICTORIA-23D85');
+  assert.equal(codeFromScan('https://otro.sitio/algo'), null);
+  assert.equal(codeFromScan(''), null);
+});
