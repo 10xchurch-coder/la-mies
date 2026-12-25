@@ -113,8 +113,20 @@ async function openOutput(which: 'salida' | 'escenario' = 'salida') {
     Alert.alert(tx('No encontré otra pantalla'), tx('La computadora ve una sola pantalla. Revisá el cable del proyector o la tele y que las pantallas estén en modo "extendido", no "duplicado". Mientras tanto, la ventana se abrió acá.'));
     return;
   }
-  if (others.length === 1) { openWindow(which, others[0], waited); return; }
   const name = (x: ScreenInfo, i: number) => `${x.label || tx('Pantalla {n}', { n: i + 1 })} (${x.width}×${x.height})`;
+  if (others.length === 1) {
+    // Hay una sola pantalla más: se abre ahí directo, y se avisa dónde (si la tele está apagada o en otra entrada, parece que no pasó nada).
+    openWindow(which, others[0], waited);
+    Alert.alert(
+      tx('Se abrió en la otra pantalla'),
+      tx('La ventana está en: {screen}. Si no la ves, revisá que esa tele o proyector esté prendido y en la entrada de la computadora.', { screen: name(others[0], 0) }),
+      [
+        { text: tx('Traerla a esta pantalla'), onPress: () => openWindow(which, null, false) },
+        { text: tx('OK'), style: 'cancel' as const },
+      ],
+    );
+    return;
+  }
   Alert.alert(
     which === 'salida' ? tx('¿En cuál pantalla va la salida?') : tx('¿En cuál pantalla va la vista de escenario?'),
     tx('Elegí la pantalla. La ventana se abre ahí y la ocupa toda.'),
