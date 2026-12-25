@@ -84,7 +84,18 @@ async function openOutput(which: 'salida' | 'escenario' = 'salida') {
     openWindow(which, null, false);
     const many = (window.screen as Screen & { isExtended?: boolean }).isExtended;
     const safari = /^((?!chrome|android|crios|edg).)*safari/i.test(navigator.userAgent);
-    if ((many || safari) && !toldManual) { toldManual = true; Alert.alert(tx('Para mandarla a otra pantalla'), tx('Este navegador no deja elegir la pantalla. Abrí La Mies en Google Chrome y te va a preguntar en cuál pantalla mostrarla. Si no, llevá la ventana a mano: en la Mac, menú Ventana → "Mover a" y el nombre de la pantalla.')); }
+    if ((many || safari) && !toldManual) {
+      toldManual = true;
+      const mac = /mac/i.test(navigator.platform || navigator.userAgent);
+      Alert.alert(
+        tx('Para mandarla a otra pantalla'),
+        tx('Este navegador no deja elegir la pantalla. Con la app La Mies para la computadora (o con Google Chrome) te pregunta en cuál pantalla mostrarla. Si no, llevá la ventana a mano: en la Mac, menú Ventana → "Mover a" y el nombre de la pantalla.'),
+        [
+          { text: mac ? tx('Bajar la app para Mac') : tx('Bajar la app para Windows'), onPress: () => { window.open(mac ? DESKTOP_MAC : DESKTOP_WIN, '_blank'); } },
+          { text: tx('OK'), style: 'cancel' as const },
+        ],
+      );
+    }
     return;
   }
   const t0 = Date.now();
