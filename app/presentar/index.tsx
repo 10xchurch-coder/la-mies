@@ -11,7 +11,7 @@ import { Header } from '@/components/Screen';
 import { Btn, D, Label, Panel, Pill, typeColor } from '@/components/PresentUi';
 import { PresentSlide } from '@/components/PresentSlide';
 import { StageMini } from '@/components/StageMini';
-import { deviceKind, usePresentControl, type Controller } from '@/lib/presentControl';
+import { deviceKind, usePresentControl } from '@/lib/presentControl';
 import { isYouTube, parseYouTube, ytPath, ytThumb } from '@/lib/youtube';
 import { BgField } from '@/components/PresentBgPicker';
 import { bgUrl } from '@/lib/presentBg';
@@ -162,21 +162,10 @@ async function openOutput(which: 'salida' | 'escenario' = 'salida') {
 
 type Ctrl = ReturnType<typeof usePresentControl>;
 
-/** Pide que este aparato maneje la pantalla. Si ya hay 2, pregunta a cuál reemplazar. */
+/** Activa este aparato para manejar la pantalla. */
 async function askControl(ctrl: Ctrl, who: string) {
-  const label = `${who ? `${who} · ` : ''}${deviceKind()}`;
-  const r = await ctrl.take(label);
-  if (r.ok) return;
-  if (r.error) { Alert.alert(tx('No se pudo'), r.error); return; }
-  const cur: Controller[] = r.current ?? [];
-  Alert.alert(
-    tx('Ya hay 2 aparatos que manejan la pantalla'),
-    tx('Solo 2 aparatos pueden pasar las diapositivas. ¿Cuál deja de manejar para que maneje este?'),
-    [
-      ...cur.map((c) => ({ text: tx('Reemplazar: {name}', { name: c.device_name || tx('Otro aparato') }), onPress: () => { ctrl.take(label, c.device_id); } })),
-      { text: tx('Cancelar'), style: 'cancel' as const },
-    ],
-  );
+  const r = await ctrl.take(`${who ? `${who} · ` : ''}${deviceKind()}`);
+  if (!r.ok) Alert.alert(tx('No se pudo'), r.error ?? tx('Probá de nuevo.'));
 }
 
 export default function Presentar() {
@@ -246,19 +235,19 @@ function Sets({ onOpen, ctrl, who }: { onOpen: (id: string) => void; ctrl: Ctrl;
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: '#123524', borderWidth: 1, borderColor: D.green }}>
               <Feather name="check-circle" size={20} color={D.green} />
               <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: D.text }}>{tx('Este aparato maneja la pantalla')}</Text>
-              <Btn title={tx('Dejar de manejar')} kind="quiet" onPress={() => ctrl.release()} />
+              <Btn title={tx('Desactivar')} kind="quiet" onPress={() => ctrl.release()} />
             </View>
           ) : (
             <View style={{ gap: 10, padding: 14, borderRadius: 12, backgroundColor: D.panel, borderWidth: 1, borderColor: D.border }}>
               <Text style={{ fontSize: 15, fontWeight: '800', color: D.text }}>{tx('Este aparato solo mira')}</Text>
               <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>
                 {ctrl.list?.length
-                  ? tx('Manejan la pantalla: {names}. Desde acá podés ver la letra, pero no cambiarla.', { names: ctrl.list.map((c) => c.device_name || tx('Otro aparato')).join(' y ') })
-                  : tx('Todavía ningún aparato maneja la pantalla. Elegí cuál (hasta 2): el que pasa las diapositivas.')}
+                  ? tx('Manejan la pantalla: {names}. Desde acá podés ver lo que pasa, pero no cambiarlo.', { names: ctrl.list.map((c) => c.device_name || tx('Otro aparato')).join(', ') })
+                  : tx('Todavía ningún aparato está activado para manejar la pantalla. Activá el que va a pasar las diapositivas.')}
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 <Btn title={tx('Ver la letra')} icon="eye" kind="primary" onPress={() => router.push('/presentar/escenario' as Href)} />
-                <Btn title={tx('Manejar desde este aparato')} icon="sliders" onPress={() => askControl(ctrl, who)} />
+                <Btn title={tx('Activar este aparato para manejar')} icon="sliders" onPress={() => askControl(ctrl, who)} />
               </View>
             </View>
           )
@@ -502,8 +491,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
 
   const push = useCallback((s: LiveState) => {
     if (!ctrlRef.current) {
-      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos elegidos para manejar pueden cambiar la pantalla.'), [
-        { text: tx('Manejar desde este aparato'), onPress: () => askControl(ctrl, who) },
+      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos activados para manejar pueden cambiar la pantalla.'), [
+        { text: tx('Activar este aparato para manejar'), onPress: () => askControl(ctrl, who) },
         { text: tx('OK'), style: 'cancel' as const },
       ]);
       return;

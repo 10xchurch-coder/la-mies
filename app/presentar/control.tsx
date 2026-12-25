@@ -56,12 +56,12 @@ export default function Control() {
   }
 
   const send = (c: RemoteCommand) => {
-    // El teléfono también tiene que ser uno de los aparatos que manejan la pantalla (hasta 2 por iglesia).
+    // El teléfono también tiene que ser uno de los aparatos activados para manejar la pantalla.
     if (ctrl.ready && !ctrl.isCtrl) {
-      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos elegidos para manejar pueden cambiar la pantalla.'), [
-        { text: tx('Manejar desde este aparato'), onPress: async () => {
+      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos activados para manejar pueden cambiar la pantalla.'), [
+        { text: tx('Activar este aparato para manejar'), onPress: async () => {
           const r = await ctrl.take(`${profile?.display_name ? `${profile.display_name} · ` : ''}${deviceKind()}`);
-          if (!r.ok) Alert.alert(tx('Ya hay 2 aparatos que manejan la pantalla'), r.error ?? tx('En el Modo presentación de este aparato podés elegir a cuál reemplazar.'));
+          if (!r.ok) Alert.alert(tx('No se pudo'), r.error ?? tx('Probá de nuevo.'));
         } },
         { text: tx('OK'), style: 'cancel' as const },
       ]);

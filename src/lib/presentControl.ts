@@ -1,5 +1,5 @@
-// Modo presentación: qué aparatos manejan la pantalla. Solo 1 o 2 por iglesia ("aparatos de control");
-// los demás ven la letra como vista de escenario y no pueden cambiar nada.
+// Modo presentación: qué aparatos manejan la pantalla. Solo los activados ("aparatos de control", los que la iglesia quiera);
+// los demás ven lo que pasa (la letra, como vista de escenario) y no pueden cambiar nada.
 import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -46,7 +46,7 @@ export function usePresentControl() {
   }, []);
   useEffect(() => { load(); }, [load]);
   const isCtrl = !!me && !!list?.some((c) => c.device_id === me);
-  /** Pide manejar desde este aparato. Si ya hay 2, devuelve cuáles son (para elegir a cuál reemplazar). */
+  /** Activa este aparato para manejar la pantalla. */
   const take = useCallback(async (name: string, replace?: string): Promise<{ ok: boolean; current?: Controller[]; error?: string }> => {
     const id = await deviceId();
     const { data, error } = await supabase.rpc('present_control_take', { p_device: id, p_name: name, p_replace: replace ?? null });

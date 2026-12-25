@@ -1,4 +1,4 @@
--- Modo presentación: solo 1 o 2 aparatos por iglesia manejan la pantalla ("aparatos de control").
+-- Modo presentación: solo los aparatos activados como "aparatos de control" manejan la pantalla (los que la iglesia quiera).
 -- Todos los demás que abren el modo presentación ven la letra como vista de escenario, sin poder cambiarla.
 create table if not exists public.present_controllers (
   church_id uuid not null references public.churches(id) on delete cascade,
@@ -16,17 +16,12 @@ create policy present_controllers_read on public.present_controllers for select 
 
 create or replace function public.present_control_take(p_device text, p_name text, p_replace text default null)
 returns jsonb language plpgsql security definer set search_path = public as $$
-declare v_church uuid := public.current_church_id(); v_n int;
+declare v_church uuid := public.current_church_id();
 begin
   if v_church is null or not public.presentar2_can_present() then raise exception 'Necesitás el permiso del modo presentación'; end if;
   if exists (select 1 from present_controllers where church_id = v_church and device_id = p_device) then
     update present_controllers set device_name = left(coalesce(p_name, ''), 80), user_id = auth.uid() where church_id = v_church and device_id = p_device;
     return jsonb_build_object('ok', true);
-  end if;
-  if p_replace is not null then delete from present_controllers where church_id = v_church and device_id = p_replace; end if;
-  select count(*) into v_n from present_controllers where church_id = v_church;
-  if v_n >= 2 then
-    return jsonb_build_object('ok', false, 'current', (select jsonb_agg(jsonb_build_object('device_id', device_id, 'device_name', device_name) order by created_at) from present_controllers where church_id = v_church));
   end if;
   insert into present_controllers (church_id, device_id, device_name, user_id) values (v_church, p_device, left(coalesce(p_name, ''), 80), auth.uid());
   return jsonb_build_object('ok', true);
