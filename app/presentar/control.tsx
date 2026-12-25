@@ -1,7 +1,7 @@
 // Modo presentación: control remoto. Desde el teléfono se pasa de diapositiva en el aparato que maneja la lista
 // (que tiene que estar abierto en el Modo presentación, con la lista del culto).
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { PresentSlide } from '@/components/PresentSlide';
@@ -11,6 +11,8 @@ import { BLACK, isNewer, type LiveState, type RemoteCommand } from '@/lib/presen
 import { openPresentLink, type LinkStatus, type PresentLink } from '@/lib/presentSync';
 import { canPresent } from '@/lib/perms';
 import { useAuth } from '@/store/auth';
+
+import { deviceKind, usePresentControl } from '@/lib/presentControl';
 import { colors } from '@/theme';
 import { tx } from '@/lib/i18n';
 
@@ -24,6 +26,7 @@ export default function Control() {
   const [status, setStatus] = useState<LinkStatus>('conectando');
   const link = useRef<PresentLink | null>(null);
   const liveRef = useRef<LiveState | null>(null);
+  const ctrl = usePresentControl();
   const churchId = church?.id;
   const allowed = !!churchId && isLeader;
 
@@ -52,7 +55,20 @@ export default function Control() {
     );
   }
 
-  const send = (c: RemoteCommand) => link.current?.sendCommand(c);
+  const send = (c: RemoteCommand) => {
+    // El teléfono también tiene que ser uno de los aparatos que manejan la pantalla (hasta 2 por iglesia).
+    if (ctrl.ready && !ctrl.isCtrl) {
+      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos elegidos para manejar pueden cambiar la pantalla.'), [
+        { text: tx('Manejar desde este aparato'), onPress: async () => {
+          const r = await ctrl.take(`${profile?.display_name ? `${profile.display_name} · ` : ''}${deviceKind()}`);
+          if (!r.ok) Alert.alert(tx('Ya hay 2 aparatos que manejan la pantalla'), r.error ?? tx('En el Modo presentación de este aparato podés elegir a cuál reemplazar.'));
+        } },
+        { text: tx('OK'), style: 'cancel' as const },
+      ]);
+      return;
+    }
+    link.current?.sendCommand(c);
+  };
   const w = Math.min(width - 64, 520);
   const big = (title: string, icon: React.ComponentProps<typeof Feather>['name'], c: RemoteCommand, primary: boolean) => (
     <Pressable onPress={() => send(c)} accessibilityRole="button" accessibilityLabel={title}

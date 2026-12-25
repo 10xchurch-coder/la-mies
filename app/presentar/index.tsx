@@ -11,6 +11,7 @@ import { Header } from '@/components/Screen';
 import { Btn, D, Label, Panel, Pill, typeColor } from '@/components/PresentUi';
 import { PresentSlide } from '@/components/PresentSlide';
 import { StageMini } from '@/components/StageMini';
+import { deviceKind, usePresentControl, type Controller } from '@/lib/presentControl';
 import { isYouTube, parseYouTube, ytPath, ytThumb } from '@/lib/youtube';
 import { BgField } from '@/components/PresentBgPicker';
 import { bgUrl } from '@/lib/presentBg';
@@ -159,9 +160,29 @@ async function openOutput(which: 'salida' | 'escenario' = 'salida') {
   );
 }
 
+type Ctrl = ReturnType<typeof usePresentControl>;
+
+/** Pide que este aparato maneje la pantalla. Si ya hay 2, pregunta a cuál reemplazar. */
+async function askControl(ctrl: Ctrl, who: string) {
+  const label = `${who ? `${who} · ` : ''}${deviceKind()}`;
+  const r = await ctrl.take(label);
+  if (r.ok) return;
+  if (r.error) { Alert.alert(tx('No se pudo'), r.error); return; }
+  const cur: Controller[] = r.current ?? [];
+  Alert.alert(
+    tx('Ya hay 2 aparatos que manejan la pantalla'),
+    tx('Solo 2 aparatos pueden pasar las diapositivas. ¿Cuál deja de manejar para que maneje este?'),
+    [
+      ...cur.map((c) => ({ text: tx('Reemplazar: {name}', { name: c.device_name || tx('Otro aparato') }), onPress: () => { ctrl.take(label, c.device_id); } })),
+      { text: tx('Cancelar'), style: 'cancel' as const },
+    ],
+  );
+}
+
 export default function Presentar() {
   const { church, perms, profile } = useAuth();
   const [setId, setSetId] = useState<string | null>(null);
+  const ctrl = usePresentControl();
   if (!church) return <Loading />;
   if (!canPresent(perms, profile)) {
     return (
@@ -172,14 +193,14 @@ export default function Presentar() {
     );
   }
   return setId
-    ? <Operator key={setId} setId={setId} churchId={church.id} churchName={church.name} onClose={() => setSetId(null)} />
-    : <Sets onOpen={setSetId} />;
+    ? <Operator key={setId} setId={setId} churchId={church.id} churchName={church.name} onClose={() => setSetId(null)} ctrl={ctrl} who={profile?.display_name ?? ''} />
+    : <Sets onOpen={setSetId} ctrl={ctrl} who={profile?.display_name ?? ''} />;
 }
 
 // ---------------------------------------------------------------------------------------------
 // Elegir o crear la lista del culto
 // ---------------------------------------------------------------------------------------------
-function Sets({ onOpen }: { onOpen: (id: string) => void }) {
+function Sets({ onOpen, ctrl, who }: { onOpen: (id: string) => void; ctrl: Ctrl; who: string }) {
   const [rows, setRows] = useState<{ id: string; name: string; updated_at: string }[] | null>(null);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -220,6 +241,28 @@ function Sets({ onOpen }: { onOpen: (id: string) => void }) {
     <View style={{ flex: 1, backgroundColor: D.bg }}>
       <Header title={tx('Modo presentación')} subtitle={tx('Letras, Biblia, fotos y videos en el proyector')} back />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 18, width: '100%', maxWidth: 760, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+        {ctrl.ready ? (
+          ctrl.isCtrl ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: '#123524', borderWidth: 1, borderColor: D.green }}>
+              <Feather name="check-circle" size={20} color={D.green} />
+              <Text style={{ flex: 1, fontSize: 14, fontWeight: '800', color: D.text }}>{tx('Este aparato maneja la pantalla')}</Text>
+              <Btn title={tx('Dejar de manejar')} kind="quiet" onPress={() => ctrl.release()} />
+            </View>
+          ) : (
+            <View style={{ gap: 10, padding: 14, borderRadius: 12, backgroundColor: D.panel, borderWidth: 1, borderColor: D.border }}>
+              <Text style={{ fontSize: 15, fontWeight: '800', color: D.text }}>{tx('Este aparato solo mira')}</Text>
+              <Text style={{ fontSize: 12.5, color: D.muted, lineHeight: 18 }}>
+                {ctrl.list?.length
+                  ? tx('Manejan la pantalla: {names}. Desde acá podés ver la letra, pero no cambiarla.', { names: ctrl.list.map((c) => c.device_name || tx('Otro aparato')).join(' y ') })
+                  : tx('Todavía ningún aparato maneja la pantalla. Elegí cuál (hasta 2): el que pasa las diapositivas.')}
+              </Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                <Btn title={tx('Ver la letra')} icon="eye" kind="primary" onPress={() => router.push('/presentar/escenario' as Href)} />
+                <Btn title={tx('Manejar desde este aparato')} icon="sliders" onPress={() => askControl(ctrl, who)} />
+              </View>
+            </View>
+          )
+        ) : null}
         <View style={{ gap: 8 }}>
           <Label>{tx('1 · ELEGÍ LA LISTA DEL CULTO')}</Label>
           <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -269,7 +312,10 @@ const mediaOf = (i: PresentItem): MediaRef[] =>
 // ---------------------------------------------------------------------------------------------
 // El operador
 // ---------------------------------------------------------------------------------------------
-function Operator({ setId, churchId, churchName, onClose }: { setId: string; churchId: string; churchName: string; onClose: () => void }) {
+function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: string; churchId: string; churchName: string; onClose: () => void; ctrl: Ctrl; who: string }) {
+  // Solo los aparatos de control cambian la pantalla. Los demás pueden armar la lista pero no mandar nada.
+  const ctrlRef = useRef(ctrl.isCtrl);
+  ctrlRef.current = ctrl.isCtrl || !ctrl.ready;
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const wide = width >= 980;
@@ -425,7 +471,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         // Apenas vuelve la conexión, los otros aparatos reciben lo que está en pantalla (sin esperar el próximo aviso).
         if (st === 'conectado' && leader.current && liveRef.current.at > 0) setTimeout(() => link.current?.sendState({ ...liveRef.current, at: Date.now() }), 0);
       },
-      onCommand: (c) => actions.current[c](),
+      onCommand: (c) => { if (ctrlRef.current) actions.current[c](); },
       onState: (s) => {
         // Lo que repite otro aparato que ya vimos (un "latido" viejo) no cambia nada.
         if (s.stamp === liveRef.current.stamp || seen.current.has(s.stamp)) return;
@@ -455,6 +501,13 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   }, [churchId, setId]);
 
   const push = useCallback((s: LiveState) => {
+    if (!ctrlRef.current) {
+      Alert.alert(tx('Este aparato solo mira'), tx('Solo los aparatos elegidos para manejar pueden cambiar la pantalla.'), [
+        { text: tx('Manejar desde este aparato'), onPress: () => askControl(ctrl, who) },
+        { text: tx('OK'), style: 'cancel' as const },
+      ]);
+      return;
+    }
     seen.current.add(s.stamp);
     leader.current = true;
     setOther(false);
@@ -468,6 +521,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const slidesRef = useRef(slides);
   slidesRef.current = slides;
   const show = useCallback(async (id: string, index: number) => {
+    if (!ctrlRef.current) { push(liveRef.current); return; } // avisa que este aparato solo mira
     const s: Slide | undefined = slidesRef.current.get(id)?.[index];
     if (!s) return;
     const mine = ++req.current;
@@ -803,8 +857,8 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const mid = !wide && width >= 700; // tablet parada: la lista y las diapositivas lado a lado, lo en vivo arriba en una franja
   const rightW = wide ? 340 : Math.min(width - 24, 560);
   const previewW = wide ? rightW - 26 : mid ? 300 : Math.min(width - 48, 380);
-  const statusColor = other ? '#E0A100' : status === 'conectado' ? D.green : status === 'conectando' ? '#E0A100' : D.faint;
-  const statusText = other ? tx('Otro aparato cambió la pantalla') : status === 'conectado' ? tx('Pantallas conectadas') : status === 'conectando' ? tx('Conectando…') : tx('Sin conexión con otras pantallas');
+  const statusColor = ctrl.ready && !ctrl.isCtrl ? D.faint : other ? '#E0A100' : status === 'conectado' ? D.green : status === 'conectando' ? '#E0A100' : D.faint;
+  const statusText = ctrl.ready && !ctrl.isCtrl ? tx('Este aparato solo mira') : other ? tx('Otro aparato cambió la pantalla') : status === 'conectado' ? tx('Pantallas conectadas') : status === 'conectando' ? tx('Conectando…') : tx('Sin conexión con otras pantallas');
 
   // Arriba: volver, el nombre, buscar un versículo y abrir las pantallas.
   const topBar = (
