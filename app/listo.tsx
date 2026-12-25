@@ -26,14 +26,15 @@ export default function Listo() {
   useEffect(() => { if (Platform.OS !== 'web') router.replace('/'); }, []);
   const kind = Platform.OS === 'web' && typeof navigator !== 'undefined' ? phoneKind(navigator.userAgent ?? '') : 'otro';
   const stores = [
-    { k: 'ios' as const, label: tx('Bajar para iPhone'), sub: 'App Store', url: STORE_LINKS.ios, icon: 'smartphone' as const },
     { k: 'android' as const, label: tx('Bajar para Android'), sub: 'Google Play', url: STORE_LINKS.android, icon: 'smartphone' as const },
+    { k: 'ios' as const, label: tx('Bajar para iPhone'), sub: 'App Store', url: STORE_LINKS.ios, icon: 'smartphone' as const },
   ].filter((s) => s.url).sort((a, b) => (a.k === kind ? -1 : b.k === kind ? 1 : 0));
 
   return (
     <View style={[styles.wrap, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
       <View style={styles.center}>
         <View style={styles.icon}><Feather name="check" size={44} color={colors.green} /></View>
+        <Text style={styles.kick}>{tx('Correo confirmado ✔')}</Text>
         <Text style={styles.title}>{tx('¡Listo! Ya estás en tu iglesia')}</Text>
         {church?.name ? <Text style={styles.church}>{church.name}</Text> : null}
         <Text style={styles.step}>{tx('Ahora bajá la app')}</Text>
@@ -66,6 +67,7 @@ const styles = themed(() => StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.bg, paddingHorizontal: 24, justifyContent: 'space-between' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14, maxWidth: 440, width: '100%', alignSelf: 'center' },
   icon: { width: 88, height: 88, borderRadius: 44, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' },
+  kick: { fontSize: 15, fontWeight: '800', color: colors.green },
   title: { fontSize: 26, fontWeight: '800', color: colors.text, textAlign: 'center' },
   church: { fontSize: 17, fontWeight: '800', color: colors.green, textAlign: 'center', marginTop: -6 },
   step: { fontSize: 16, fontWeight: '700', color: colors.muted, marginTop: 10 },

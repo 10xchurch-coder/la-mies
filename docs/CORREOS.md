@@ -22,13 +22,13 @@ Confirmá tu cuenta en La Mies
 **Message body**
 ```html
 <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1F2A24">
-  <h2 style="color:#1F6B45;margin:0 0 12px">¡Bienvenido a La Mies!</h2>
-  <p>Hola. Creaste una cuenta en la app de <strong>Iglesia Bautista Victoria</strong>.</p>
-  <p>Para terminar, tocá el botón y confirmá que este correo es tuyo:</p>
+  <h2 style="color:#1F6B45;margin:0 0 12px">¡Último paso!</h2>
+  <p>Hola{{ if .Data.display_name }} {{ .Data.display_name }}{{ end }}. Creaste tu cuenta en <strong>La Mies</strong>, la app de tu iglesia.</p>
+  <p>Tocá el botón para confirmar que este correo es tuyo:</p>
   <p style="margin:24px 0">
     <a href="{{ .ConfirmationURL }}" style="background:#1F6B45;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">Confirmar mi cuenta</a>
   </p>
-  <p>Después de confirmar, entrá a la app con tu correo y tu contraseña, y poné el código de la iglesia.</p>
+  <p>Al confirmar se abre una página que dice <strong>"Ya estás en tu iglesia"</strong>, con los botones para bajar la app (Android o iPhone). Después abrí la app y entrá con tu correo y tu contraseña.</p>
   <p style="color:#6B736D;font-size:13px">Si no fuiste vos, no hagas nada: la cuenta no se activa sin este paso.</p>
   <p style="color:#6B736D;font-size:12px;margin-top:24px">La Mies · Iglesia Bautista Victoria · Posadas</p>
 </div>

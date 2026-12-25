@@ -1,5 +1,5 @@
 import { PasswordField } from '@/components/PasswordField';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -12,6 +12,7 @@ import { colors, themed } from '@/theme';
 import { LangSwitch } from '@/components/LangChoice';
 import { tx } from '@/lib/i18n';
 import { useLang } from '@/lib/i18nStore';
+import { useAuth } from '@/store/auth';
 
 export default function Login() {
   useLang(); // al cambiar de idioma esta pantalla se redibuja sola, sin perder lo escrito
@@ -27,6 +28,14 @@ export default function Login() {
   // Verificación en dos pasos: si la cuenta la tiene, después de la contraseña se pide el código.
   const [factorId, setFactorId] = useState<string | null>(null);
   const [code, setCode] = useState('');
+  // Llegó desde el botón "Confirmar mi cuenta": ya tiene sesión pero todavía no está en la iglesia.
+  // Sigue sola a unirse (con lo que escribió al crear la cuenta) y después a "Ya estás en tu iglesia".
+  const { session, profile } = useAuth();
+  useEffect(() => {
+    if (session && profile && !profile.church_id && !factorId) router.replace('/registro');
+  }, [session, profile, factorId]);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [resent, setResent] = useState(false);
 
   const finish = async () => {
     const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -58,6 +67,7 @@ export default function Login() {
       setBusy(false);
       // El error más común: alguien nuevo escribe su correo acá sin haber creado la cuenta.
       const bad = /invalid login credentials|invalid_credentials/i.test(e.message ?? '');
+      setUnconfirmed(/email not confirmed|email_not_confirmed/i.test(`${e.message ?? ''} ${(e as { code?: string }).code ?? ''}`));
       setError(bad ? tx('Correo o contraseña incorrectos. Si es tu primera vez, todavía no tenés cuenta: tocá "Crear mi cuenta" acá abajo.') : errorMessage(e));
       return;
     }
@@ -141,6 +151,13 @@ export default function Login() {
         <Field label={tx('Correo')} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="username" value={email} onChangeText={setEmail} />
         <PasswordField label={tx('Contraseña')} isNew={false} autoComplete="password" value={password} onChangeText={setPassword} />
         {error ? <Text style={styles.error}>{error}</Text> : null}
+        {unconfirmed && email.trim() ? (
+          <Button title={resent ? tx('Correo enviado ✓') : tx('Mandarme el correo para confirmar de nuevo')} variant="outline" icon="mail" disabled={resent}
+            onPress={async () => {
+              const { error: e } = await supabase.auth.resend({ type: 'signup', email: email.trim().toLowerCase(), options: { emailRedirectTo: `${WEB_URL}/login` } });
+              if (e) setError(errorMessage(e)); else { setResent(true); setError(tx('Te lo mandamos de nuevo. Abrilo y tocá "Confirmar mi cuenta".')); }
+            }} />
+        ) : null}
         <Button title={tx('Entrar')} onPress={signIn} loading={busy} disabled={!email || !password} />
         <Pressable onPress={reset} disabled={resetState !== 'idle'} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}>
           <Text style={{ color: resetState === 'idle' ? colors.green : colors.muted, fontWeight: '600' }}>
