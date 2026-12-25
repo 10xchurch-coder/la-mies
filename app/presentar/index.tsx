@@ -392,30 +392,51 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const liveRef = useRef<LiveState>(BLACK);
   const lastSlide = useRef<LiveState | null>(null);
   const actions = useRef<Record<RemoteCommand, () => void>>({ next: () => undefined, prev: () => undefined, black: () => undefined, logo: () => undefined });
+  // Varios aparatos con el modo presentación abierto: manda el último que tocó algo. Los demás dejan de repetir lo suyo
+  // (si no, cada uno repetía su diapositiva cada 5 segundos y la pantalla saltaba de una a otra) y muestran lo que está al aire.
+  const leader = useRef(false); // manda recién cuando este aparato cambia algo (no al abrirse)
+  const seen = useRef(new Set<string>());
+  const [other, setOther] = useState(false);
   useEffect(() => {
     const l: PresentLink = openPresentLink(churchId, {
       onStatus: (st) => {
         setStatus(st);
         // Apenas vuelve la conexión, los otros aparatos reciben lo que está en pantalla (sin esperar el próximo aviso).
-        if (st === 'conectado' && liveRef.current.at > 0) setTimeout(() => link.current?.sendState({ ...liveRef.current, at: Date.now() }), 0);
+        if (st === 'conectado' && leader.current && liveRef.current.at > 0) setTimeout(() => link.current?.sendState({ ...liveRef.current, at: Date.now() }), 0);
       },
       onCommand: (c) => actions.current[c](),
+      onState: (s) => {
+        // Lo que repite otro aparato que ya vimos (un "latido" viejo) no cambia nada.
+        if (s.stamp === liveRef.current.stamp || seen.current.has(s.stamp)) return;
+        seen.current.add(s.stamp);
+        // Otro aparato cambió la pantalla recién: ahora manda él. Este muestra lo mismo y deja de repetir lo suyo.
+        if (liveRef.current.at > 0 && s.at < liveRef.current.at - 2000) return; // algo más viejo que lo nuestro
+        leader.current = false;
+        liveRef.current = s;
+        if (s.mode === 'slide') lastSlide.current = s;
+        setLive(s);
+        setOther(true);
+      },
     });
     link.current = l;
     // Si se recargó la página en medio del culto, se sigue con lo que ya está en pantalla (no se pone en negro).
     const last = l.lastLocal();
     if (last && Date.now() - last.at < 6 * 3600 * 1000) {
       liveRef.current = last; setLive(last); if (last.mode === 'slide') lastSlide.current = last;
+      seen.current.add(last.stamp);
       // Y se recuerda en qué diapositiva de esta lista se estaba, para que "Siguiente" siga desde ahí.
       const at = readPos(setId);
       if (at && at.stamp === last.stamp) setLiveAt({ id: at.id, slide: at.slide });
     }
     // Se repite cada 5 segundos por si un aparato se conectó tarde o se le cortó la señal.
-    const beat = setInterval(() => { if (liveRef.current.at > 0) l.sendState({ ...liveRef.current, at: Date.now() }); }, 5000);
+    const beat = setInterval(() => { if (leader.current && liveRef.current.at > 0) l.sendState({ ...liveRef.current, at: Date.now() }); }, 5000);
     return () => { clearInterval(beat); l.close(); link.current = null; };
   }, [churchId, setId]);
 
   const push = useCallback((s: LiveState) => {
+    seen.current.add(s.stamp);
+    leader.current = true;
+    setOther(false);
     liveRef.current = s;
     if (s.mode === 'slide') lastSlide.current = s;
     setLive(s);
@@ -695,8 +716,8 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const mid = !wide && width >= 700; // tablet parada: la lista y las diapositivas lado a lado, lo en vivo arriba en una franja
   const rightW = wide ? 340 : Math.min(width - 24, 560);
   const previewW = wide ? rightW - 26 : mid ? 300 : Math.min(width - 48, 380);
-  const statusColor = status === 'conectado' ? D.green : status === 'conectando' ? '#E0A100' : D.faint;
-  const statusText = status === 'conectado' ? tx('Pantallas conectadas') : status === 'conectando' ? tx('Conectando…') : tx('Sin conexión con otras pantallas');
+  const statusColor = other ? '#E0A100' : status === 'conectado' ? D.green : status === 'conectando' ? '#E0A100' : D.faint;
+  const statusText = other ? tx('Otro aparato cambió la pantalla') : status === 'conectado' ? tx('Pantallas conectadas') : status === 'conectando' ? tx('Conectando…') : tx('Sin conexión con otras pantallas');
 
   // Arriba: volver, el nombre, buscar un versículo y abrir las pantallas.
   const topBar = (
