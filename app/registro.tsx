@@ -103,6 +103,12 @@ export default function Registro() {
         return;
       }
       if (askEmail) throw new Error(tx('Revisá tu correo: ¿quisiste decir {emailFix}?', { emailFix: emailFix ?? '' }));
+      // Código que no es de ninguna iglesia (por ejemplo un enlace viejo, de antes de cambiar el código):
+      // se frena acá, antes de crear la cuenta, para que no quede una cuenta sin iglesia.
+      if (code.trim() && !isPastorInvite(code)) {
+        const { data: found } = await supabase.rpc('church_preview', { p_code: code });
+        if (!Array.isArray(found) || !found.length) throw new Error(tx('Ese código de iglesia no sirve (puede ser un enlace viejo). Pedile a tu iglesia el enlace nuevo.'));
+      }
       const check = checkPassword(password, [name, email.split('@')[0] ?? '']);
       if (!check.ok) throw new Error(check.problems[0]);
       if (await leakedCount(password)) throw new Error(tx(LEAKED_MSG));
