@@ -14,7 +14,7 @@ import { homeStep, metersBetween } from './busHome';
 export const BUS_TASK = 'lamies-colectivo';
 const KEY = 'lamies.bus.run';
 const LAST = 'lamies.bus.last';
-const SEND_EVERY_MS = 8000;
+const SEND_EVERY_MS = 3000; // cada 3 segundos: en el mapa se ve andar, no a los saltos
 
 export type BusRunLocal = {
   runId: string; groupId: string; name: string; startedAt: number;
@@ -101,8 +101,8 @@ export async function startBus(groupId: string, name: string): Promise<void> {
   await AsyncStorage.removeItem(LAST);
   await Location.startLocationUpdatesAsync(BUS_TASK, {
     accuracy: Location.Accuracy.High,
-    timeInterval: 8000,
-    distanceInterval: 15,
+    timeInterval: 3000,
+    distanceInterval: 6,
     pausesUpdatesAutomatically: false,
     activityType: Location.ActivityType.AutomotiveNavigation,
     showsBackgroundLocationIndicator: true,
