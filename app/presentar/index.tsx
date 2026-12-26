@@ -2,7 +2,7 @@
 // Para iglesias que no tienen otro programa: letras del Cancionero, pasajes de la Biblia, fotos, videos,
 // cuenta regresiva y música. Se usa desde la computadora y también desde una tablet.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Image, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Alert, Image, PanResponder, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { router, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
@@ -724,6 +724,28 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     change(list);
   };
   const [dragId, setDragId] = useState<string | null>(null);
+  // En el teléfono y la tablet: mantener apretado el ≡ y arrastrar para cambiar el orden.
+  const rowH = useRef(52);
+  const [ndrag, setNdrag] = useState<{ id: string; from: number; dy: number } | null>(null);
+  const ndragRef = useRef<{ id: string; from: number; dy: number } | null>(null);
+  const dragTarget = (d: { from: number; dy: number }, n: number) => Math.max(0, Math.min(n - 1, d.from + Math.round(d.dy / rowH.current)));
+  const panFor = (id: string, i: number) => PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onStartShouldSetPanResponderCapture: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponderCapture: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onShouldBlockNativeResponder: () => true,
+    onPanResponderGrant: () => { const d = { id, from: i, dy: 0 }; ndragRef.current = d; setNdrag(d); },
+    onPanResponderMove: (_e, g) => { if (!ndragRef.current) return; const d = { ...ndragRef.current, dy: g.dy }; ndragRef.current = d; setNdrag(d); },
+    onPanResponderRelease: () => {
+      const d = ndragRef.current; ndragRef.current = null; setNdrag(null);
+      if (!d) return;
+      const to = dragTarget(d, itemsRef.current.length);
+      if (to !== d.from) moveTo(d.id, to > d.from ? to + 1 : to);
+    },
+    onPanResponderTerminate: () => { ndragRef.current = null; setNdrag(null); },
+  }).panHandlers;
   // Volumen de los videos (se recuerda en esta computadora). Más de 100% amplifica el sonido del video.
   const [videoGain, setVideoGain] = useState<number>(() => { try { const v = Number(localStorage.getItem('lamies-video-gain')); return Number.isFinite(v) && v >= 0 && v <= 4 && localStorage.getItem('lamies-video-gain') !== null ? v : 1; } catch { return 1; } });
   const videoGainRef = useRef(videoGain);
@@ -771,8 +793,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         if (Math.abs(target - box.scrollTop) > 8) glide(box, target);
         return;
       }
-      const sv = centerScroll.current as unknown as { getInnerViewNode?: () => number; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
-      const inner = sv?.getInnerViewNode?.();
+      const sv = centerScroll.current as unknown as { getInnerViewRef?: () => unknown; getInnerViewNode?: () => unknown; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
+      const inner = sv?.getInnerViewRef?.() ?? sv?.getInnerViewNode?.();
       if (!sv || inner == null) return;
       (el as Measurable).measureLayout(inner as never, (_x, y) => {
         const H = viewH.current || 600;
@@ -798,8 +820,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         return;
       }
       const el = partRefs.current[sel];
-      const sv = centerScroll.current as unknown as { getInnerViewNode?: () => number; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
-      const inner = sv?.getInnerViewNode?.();
+      const sv = centerScroll.current as unknown as { getInnerViewRef?: () => unknown; getInnerViewNode?: () => unknown; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
+      const inner = sv?.getInnerViewRef?.() ?? sv?.getInnerViewNode?.();
       if (!el || !sv || inner == null) return;
       el.measureLayout(inner as never, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }), () => undefined);
     }, 80);
@@ -811,6 +833,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     onLayout: (e: { nativeEvent: { layout: { height: number } } }) => { viewH.current = e.nativeEvent.layout.height; },
     onScroll: (e: { nativeEvent: { contentOffset: { y: number } } }) => { scrollY.current = e.nativeEvent.contentOffset.y; },
     scrollEventThrottle: 64,
+    scrollEnabled: ndrag === null, // mientras se arrastra una parte, la pantalla no se mueve
   };
 
   if (missing) {
@@ -899,9 +922,29 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
             </View>
             {sound?.id === it.id ? <Feather name="volume-2" size={14} color={c} /> : null}
             {isLive ? <Pill text={tx('EN VIVO')} color={D.live} solid /> : isWeb && items.length > 1 ? <Feather name="menu" size={13} color={D.faint} /> : null}
+            {!isWeb && items.length > 1 ? (
+              <View {...panFor(it.id, i)} hitSlop={8} accessibilityLabel={tx('Mantené apretado y arrastrá para mover')} style={{ paddingHorizontal: 8, paddingVertical: 6 }}>
+                <Feather name="menu" size={18} color={ndrag?.id === it.id ? D.blue : D.muted} />
+              </View>
+            ) : null}
           </Pressable>
         );
-        if (!isWeb) return row;
+        if (!isWeb) {
+          // Mientras se arrastra: la parte sigue al dedo y las otras se corren para hacerle lugar.
+          let dy = 0;
+          if (ndrag) {
+            const to = dragTarget(ndrag, items.length);
+            if (ndrag.id === it.id) dy = ndrag.dy;
+            else if (ndrag.from < to && i > ndrag.from && i <= to) dy = -rowH.current;
+            else if (to < ndrag.from && i >= to && i < ndrag.from) dy = rowH.current;
+          }
+          return (
+            <View key={it.id} onLayout={i === 0 ? (e) => { rowH.current = e.nativeEvent.layout.height + 4; } : undefined}
+              style={{ transform: [{ translateY: dy }], zIndex: ndrag?.id === it.id ? 10 : 0, elevation: ndrag?.id === it.id ? 6 : 0, opacity: ndrag?.id === it.id ? 0.9 : 1 }}>
+              {row}
+            </View>
+          );
+        }
         const line = (at: number) => dragId && dropAt === at && dragId !== it.id ? `2px solid ${D.blue}` : '2px solid transparent';
         return React.createElement('div', {
           key: it.id, draggable: true,
@@ -972,7 +1015,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
   };
 
   // Centro: lo elegido (o el versículo buscado) con sus diapositivas.
-  const tileW = wide ? 232 : mid ? Math.floor((width - 240 - 24 - 28 - 16) / 2) : Math.floor((Math.min(width, 720) - 24 - 24 - 10) / 2);
+  const tileW = wide ? 232 : mid ? Math.floor((width - 240 - 24 - 28 - 16) / 2) : Math.floor((Math.min(width, 720) - 24 - 30 - 10) / 2) - 2;
   // Una parte del culto dentro de la lista larga: la barra que la separa y sus diapositivas.
   const partView = (selected: PresentItem, idx: number) => {
     const list = slides.get(selected.id) ?? [];
@@ -988,9 +1031,14 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{itemTitle(selected)}</Text>
         {isSel ? (
           <>
-            <Btn icon="arrow-up" kind="quiet" onPress={() => shift(selected.id, -1)} hint={tx('Subir en la lista')} />
-            <Btn icon="arrow-down" kind="quiet" onPress={() => shift(selected.id, 1)} hint={tx('Bajar en la lista')} />
-            <Btn icon="trash-2" kind="quiet" onPress={() => removeItem(selected)} hint={tx('Quitar de la lista')} />
+            {/* En el teléfono no entran: se ordena arrastrando el ≡ de la lista y se borra desde "Editar". */}
+            {wide || mid ? (
+              <>
+                <Btn icon="arrow-up" kind="quiet" onPress={() => shift(selected.id, -1)} hint={tx('Subir en la lista')} />
+                <Btn icon="arrow-down" kind="quiet" onPress={() => shift(selected.id, 1)} hint={tx('Bajar en la lista')} />
+                <Btn icon="trash-2" kind="quiet" onPress={() => removeItem(selected)} hint={tx('Quitar de la lista')} />
+              </>
+            ) : null}
             <Btn title={edit ? tx('Listo') : tx('Editar')} icon={edit ? 'check' : 'edit-2'} kind={edit ? 'primary' : 'plain'} onPress={() => setEdit((e) => !e)} />
           </>
         ) : <Text style={{ fontSize: 12, color: D.faint }}>{tx('{n} diap.', { n: list.length })}</Text>}
@@ -1031,6 +1079,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         ) : !edit ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Todavía no subiste el audio. Tocá "Editar".')}</Text> : null
       ) : null}
 
+      {edit && !wide && !mid ? <Btn title={tx('Quitar de la lista')} icon="trash-2" kind="danger" onPress={() => removeItem(selected)} /> : null}
       {edit ? (
         // Para editar se usa la hoja clara de siempre (formularios), dentro de la consola.
         <View style={{ gap: 12, padding: 14, borderRadius: 10, backgroundColor: colors.bg }}>
@@ -1081,7 +1130,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     </Panel>
   ) : (
     <Panel>
-      {(items ?? []).map((it, i) => partView(it, i))}
+      {/* En el teléfono se ve solo la parte elegida (justo debajo del orden del culto); en la tablet y la computadora, todo el culto. */}
+      {(items ?? []).map((it, i) => (!wide && !mid && it.id !== (sel ?? items?.[0]?.id) ? null : partView(it, i)))}
     </Panel>
   );
 
@@ -1186,7 +1236,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
       {topBar}
       {wide ? (
         <View style={{ flex: 1, flexDirection: 'row' }}>
-          <ScrollView style={{ width: 270, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
+          <ScrollView scrollEnabled={ndrag === null} style={{ width: 270, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
           <ScrollView {...followProps} style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
           <ScrollView style={{ width: rightW, flexGrow: 0, borderLeftWidth: 1, borderLeftColor: D.border, backgroundColor: D.panel }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{livePanel}</ScrollView>
         </View>
@@ -1217,7 +1267,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
             </View>
           </View>
           <View style={{ flex: 1, flexDirection: 'row' }}>
-            <ScrollView style={{ width: 240, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
+            <ScrollView scrollEnabled={ndrag === null} style={{ width: 240, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
             <ScrollView {...followProps} style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
           </View>
         </View>
