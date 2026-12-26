@@ -722,6 +722,33 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     }, 60);
     return () => clearTimeout(t);
   }, [liveAt?.id, liveAt?.slide, live.mode]);
+  // Al elegir otra parte (o al empezar la canción que sigue), la lista larga va al principio de esa parte: la barra arriba
+  // y la primera diapositiva a la vista.
+  const partRefs = useRef<Record<string, Measurable | null>>({});
+  useEffect(() => {
+    if (!sel) return;
+    if (liveAtRef.current?.id === sel && liveAtRef.current.slide > 0) return; // se está pasando dentro de esta parte: manda el "seguir"
+    const t = setTimeout(() => {
+      if (isWeb) {
+        const node = document.getElementById(`pres-part-${sel}`);
+        if (!node) return;
+        let box: HTMLElement | null = node.parentElement;
+        while (box && !(box.scrollHeight > box.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+        if (!box) return;
+        const target = Math.max(0, box.scrollTop + node.getBoundingClientRect().top - box.getBoundingClientRect().top - 8);
+        try { box.scrollTo({ top: target, behavior: 'smooth' }); } catch { /* navegador viejo */ }
+        setTimeout(() => { if (Math.abs(box!.scrollTop - target) > 30) box!.scrollTop = target; }, 450);
+        return;
+      }
+      const el = partRefs.current[sel];
+      const sv = centerScroll.current as unknown as { getInnerViewNode?: () => number; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
+      const inner = sv?.getInnerViewNode?.();
+      if (!el || !sv || inner == null) return;
+      el.measureLayout(inner as never, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }), () => undefined);
+    }, 80);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sel]);
   const followProps = {
     ref: centerScroll as never,
     onLayout: (e: { nativeEvent: { layout: { height: number } } }) => { viewH.current = e.nativeEvent.layout.height; },
@@ -889,38 +916,30 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
 
   // Centro: lo elegido (o el versículo buscado) con sus diapositivas.
   const tileW = wide ? 232 : mid ? Math.floor((width - 240 - 24 - 28 - 16) / 2) : Math.floor((Math.min(width, 720) - 24 - 24 - 10) / 2);
-  const list = selected ? slides.get(selected.id) ?? [] : [];
-  const center = searching ? (
-    <Panel>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <Pill text={tx('VERSÍCULO')} color={typeColor('passage')} />
-        <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{quickQ}</Text>
-        <Text style={{ fontSize: 12, color: D.muted }}>{tx('Por diapositiva')}</Text>
-        {[1, 2, 3].map((n) => <Btn key={n} title={String(n)} on={quickPer === n} onPress={() => setQuickPer(n)} />)}
-        <Btn title={tx('Agregar a la lista')} icon="plus" onPress={addQuick} disabled={!quick.items.length} />
-        <Btn title={quickOn ? tx('En vivo') : tx('Mostrar (Enter)')} icon="play" kind="live" on={quickOn} onPress={() => show(QUICK, 0)} disabled={!quick.slides.length} />
-      </View>
-      {quick.bad.length ? <Text style={{ fontSize: 13, color: '#FF8B8E' }}>{tx('No encontré: {x}. Escribilo así: Juan 3:16-18', { x: quick.bad.join(', ') })}</Text> : null}
-      {quick.slides.length ? (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{quick.slides.map((sl, i) => tile(sl, i, QUICK, tileW, typeColor('passage')))}</View>
-      ) : !quick.bad.length ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Escribí la cita: alcanza con el principio del libro (jua 3:16, rom 6:23, 1 cor 13). Varias: separalas con punto y coma.')}</Text> : null}
-    </Panel>
-  ) : !selected ? (
-    <Panel style={{ alignItems: 'center', paddingVertical: 40 }}>
-      <Feather name="monitor" size={30} color={D.faint} />
-      <Text style={{ fontSize: 16, fontWeight: '800', color: D.text }}>{tx('Elegí una parte del orden del culto')}</Text>
-      <Text style={{ fontSize: 13, color: D.muted, textAlign: 'center', maxWidth: 420, lineHeight: 19 }}>{tx('O agregá una canción o un pasaje para empezar. Para un versículo rápido, escribilo arriba.')}</Text>
-    </Panel>
-  ) : (
-    <Panel>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+  // Una parte del culto dentro de la lista larga: la barra que la separa y sus diapositivas.
+  const partView = (selected: PresentItem, idx: number) => {
+    const list = slides.get(selected.id) ?? [];
+    const isSel = selected.id === sel;
+    return (
+      <View key={selected.id} nativeID={`pres-part-${selected.id}`} ref={(r) => { partRefs.current[selected.id] = r as unknown as Measurable | null; }} style={{ gap: 10 }}>
+      {/* La barra que separa una parte de la otra: color de la parte, número, nombre. Tocala para elegir esa parte. */}
+      <Pressable onPress={() => { if (!isSel) { setSel(selected.id); setEdit(false); } }} accessibilityRole="button" accessibilityLabel={itemTitle(selected)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 9,
+          backgroundColor: isSel ? D.panel2 : D.panel, borderLeftWidth: 5, borderLeftColor: typeColor(selected.type), borderWidth: 1, borderColor: isSel ? D.muted : D.border }}>
+        <Text style={{ fontSize: 13, fontWeight: '900', color: D.muted, minWidth: 18 }}>{idx + 1}</Text>
         <Pill text={typeInfo(selected.type).label.toUpperCase()} color={typeColor(selected.type)} />
-        <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: D.text }} numberOfLines={1}>{itemTitle(selected)}</Text>
-        <Btn icon="arrow-up" kind="quiet" onPress={() => shift(selected.id, -1)} hint={tx('Subir en la lista')} />
-        <Btn icon="arrow-down" kind="quiet" onPress={() => shift(selected.id, 1)} hint={tx('Bajar en la lista')} />
-        <Btn icon="trash-2" kind="quiet" onPress={() => removeItem(selected)} hint={tx('Quitar de la lista')} />
-        <Btn title={edit ? tx('Listo') : tx('Editar')} icon={edit ? 'check' : 'edit-2'} kind={edit ? 'primary' : 'plain'} onPress={() => setEdit((e) => !e)} />
-      </View>
+        <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{itemTitle(selected)}</Text>
+        {isSel ? (
+          <>
+            <Btn icon="arrow-up" kind="quiet" onPress={() => shift(selected.id, -1)} hint={tx('Subir en la lista')} />
+            <Btn icon="arrow-down" kind="quiet" onPress={() => shift(selected.id, 1)} hint={tx('Bajar en la lista')} />
+            <Btn icon="trash-2" kind="quiet" onPress={() => removeItem(selected)} hint={tx('Quitar de la lista')} />
+            <Btn title={edit ? tx('Listo') : tx('Editar')} icon={edit ? 'check' : 'edit-2'} kind={edit ? 'primary' : 'plain'} onPress={() => setEdit((e) => !e)} />
+          </>
+        ) : <Text style={{ fontSize: 12, color: D.faint }}>{tx('{n} diap.', { n: list.length })}</Text>}
+      </Pressable>
+      {isSel ? (
+        <>
       {/* Una línea que dice cómo anda esta parte */}
       {selected.type === 'song' && list.length ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -972,11 +991,40 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
         </View>
       ) : null}
 
+        </>
+      ) : null}
       {selected.type !== 'music' ? (
         list.length ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{list.map((s, i) => tile(s, i, selected.id, tileW, typeColor(selected.type), selected.bg, selected.dim))}</View>
         ) : !edit && selected.type !== 'announcements' ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Esta parte todavía no tiene nada para mostrar. Tocá "Editar".')}</Text> : null
       ) : null}
+      </View>
+    );
+  };
+  const center = searching ? (
+    <Panel>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <Pill text={tx('VERSÍCULO')} color={typeColor('passage')} />
+        <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{quickQ}</Text>
+        <Text style={{ fontSize: 12, color: D.muted }}>{tx('Por diapositiva')}</Text>
+        {[1, 2, 3].map((n) => <Btn key={n} title={String(n)} on={quickPer === n} onPress={() => setQuickPer(n)} />)}
+        <Btn title={tx('Agregar a la lista')} icon="plus" onPress={addQuick} disabled={!quick.items.length} />
+        <Btn title={quickOn ? tx('En vivo') : tx('Mostrar (Enter)')} icon="play" kind="live" on={quickOn} onPress={() => show(QUICK, 0)} disabled={!quick.slides.length} />
+      </View>
+      {quick.bad.length ? <Text style={{ fontSize: 13, color: '#FF8B8E' }}>{tx('No encontré: {x}. Escribilo así: Juan 3:16-18', { x: quick.bad.join(', ') })}</Text> : null}
+      {quick.slides.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{quick.slides.map((sl, i) => tile(sl, i, QUICK, tileW, typeColor('passage')))}</View>
+      ) : !quick.bad.length ? <Text style={{ fontSize: 13, color: D.muted }}>{tx('Escribí la cita: alcanza con el principio del libro (jua 3:16, rom 6:23, 1 cor 13). Varias: separalas con punto y coma.')}</Text> : null}
+    </Panel>
+  ) : !(items ?? []).length ? (
+    <Panel style={{ alignItems: 'center', paddingVertical: 40 }}>
+      <Feather name="monitor" size={30} color={D.faint} />
+      <Text style={{ fontSize: 16, fontWeight: '800', color: D.text }}>{tx('Elegí una parte del orden del culto')}</Text>
+      <Text style={{ fontSize: 13, color: D.muted, textAlign: 'center', maxWidth: 420, lineHeight: 19 }}>{tx('O agregá una canción o un pasaje para empezar. Para un versículo rápido, escribilo arriba.')}</Text>
+    </Panel>
+  ) : (
+    <Panel>
+      {(items ?? []).map((it, i) => partView(it, i))}
     </Panel>
   );
 

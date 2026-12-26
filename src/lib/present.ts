@@ -89,6 +89,9 @@ export type Slide =
   | { kind: 'image'; media: MediaRef }
   | { kind: 'video'; media: MediaRef };
 
+/** La diapositiva vacía del final de cada canción (fondo sin letra). */
+export const BLANK_SLIDE = (): Slide => ({ kind: 'text', text: '', label: tx('En blanco'), footer: null });
+
 export const newId = (): string => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const num = (v: unknown, def: number) => (typeof v === 'number' && Number.isFinite(v) ? v : def);
@@ -297,7 +300,11 @@ export function sermonSlides(outline: string, version: BibleVersion, perSlide = 
 export function itemSlides(item: PresentItem, version: BibleVersion): Slide[] {
   switch (item.type) {
     case 'countdown': return [{ kind: 'countdown', minutes: item.minutes, message: item.message }];
-    case 'song': return songSlides(item.lyrics);
+    case 'song': {
+      // Al final de cada canción, una diapositiva en blanco: la pantalla queda limpia antes de lo que sigue.
+      const sl = songSlides(item.lyrics);
+      return sl.length ? [...sl, BLANK_SLIDE()] : sl;
+    }
     case 'passage': return passageSlides(version, parsePassage(item.ref), item.perSlide);
     case 'image': return item.media ? [{ kind: 'image', media: item.media }] : [];
     case 'video': return item.media ? [{ kind: 'video', media: item.media }] : [];
