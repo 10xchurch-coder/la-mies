@@ -8,6 +8,7 @@ import { Button, Card } from '@/components/ui';
 import { PickerModal } from '@/components/Picker';
 import { listProfiles } from '@/lib/api';
 import { getBusRun, startBus, stopBus } from '@/lib/busTask';
+import * as Location from 'expo-location';
 import { errorMessage, supabase } from '@/lib/supabase';
 import { fmtTime } from '@/lib/format';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
@@ -50,6 +51,37 @@ export function BusLive() {
   const [picking, setPicking] = useState<Route | null>(null);
   const [trails, setTrails] = useState<Record<string, { latitude: number; longitude: number }[]>>({});
   const [people, setPeople] = useState<{ id: string; title: string }[]>([]);
+  // Dónde está la iglesia: el colectivo se apaga solo al volver ahí.
+  const [home, setHome] = useState<{ lat: number; lng: number } | null | undefined>(undefined);
+  const [savingHome, setSavingHome] = useState(false);
+  const loadHome = useCallback(() => {
+    supabase.rpc('church_location').then(({ data }) => {
+      const c = Array.isArray(data) ? (data[0] as { lat: number | null; lng: number | null } | undefined) : undefined;
+      setHome(c?.lat != null && c?.lng != null ? { lat: c.lat, lng: c.lng } : null);
+    });
+  }, []);
+  useEffect(() => { loadHome(); }, [loadHome]);
+  const saveHome = () => {
+    Alert.alert(tx('¿Estás en la iglesia ahora?'), tx('Guardamos este lugar como la iglesia. Cuando el colectivo vuelva acá, se apaga solo.'), [
+      { text: tx('Cancelar'), style: 'cancel' },
+      {
+        text: tx('Sí, guardar'),
+        onPress: async () => {
+          setSavingHome(true);
+          try {
+            const perm = await Location.requestForegroundPermissionsAsync();
+            if (perm.status !== 'granted') throw new Error(tx('Necesitamos el permiso de ubicación.'));
+            const here = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+            const { error } = await supabase.rpc('set_church_location', { p_lat: here.coords.latitude, p_lng: here.coords.longitude });
+            if (error) throw error;
+            loadHome();
+            Alert.alert(tx('Listo'), tx('Guardamos el lugar de la iglesia.'));
+          } catch (e) { Alert.alert(tx('No se pudo'), errorMessage(e)); } finally { setSavingHome(false); }
+        },
+      },
+    ]);
+  };
+  const canDriveAny = !!routes?.some((r) => r.can_drive);
 
   const load = useCallback(() => {
     supabase.rpc('bus_live_routes').then(({ data }) => {
@@ -88,7 +120,7 @@ export function BusLive() {
   }, [routes]);
 
   const start = (r: Route) => {
-    Alert.alert(tx('Salimos con el colectivo de {name}', { name: r.name }), tx('Les llega un aviso a los de la ruta y ven el colectivo en el mapa hasta que toques "Llegamos". Dejá el teléfono con batería.'), [
+    Alert.alert(tx('Salimos con el colectivo de {name}', { name: r.name }), tx('Les llega un aviso a los de la ruta y ven el colectivo en el mapa. Cuando vuelvas a la iglesia se apaga solo (o tocá "Llegamos"). Dejá el teléfono con batería.'), [
       { text: tx('Cancelar'), style: 'cancel' },
       {
         text: tx('Salimos'),
@@ -200,8 +232,19 @@ export function BusLive() {
             </Card>
           );
         })}
+        {canDriveAny && Platform.OS !== 'web' && home !== undefined ? (
+          <Card style={{ gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Feather name={home ? 'home' : 'alert-circle'} size={20} color={home ? colors.green : colors.amberText} />
+              <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: colors.text, lineHeight: 19 }}>
+                {home ? tx('El colectivo se apaga solo al volver a la iglesia.') : tx('Guardá dónde está la iglesia para que el colectivo se apague solo al volver. Mientras tanto se usa el lugar de donde sale.')}
+              </Text>
+            </View>
+            <Button title={home ? tx('Cambiar el lugar de la iglesia') : tx('Estoy en la iglesia: guardar este lugar')} icon="map-pin" variant={home ? 'ghost' : 'primary'} small={!!home} onPress={saveHome} loading={savingHome} />
+          </Card>
+        ) : null}
         <Text style={{ fontSize: 12, color: colors.muted, textAlign: 'center', lineHeight: 17 }}>
-          {tx('La ubicación del colectivo se comparte solo mientras está en camino. Se apaga al tocar "Llegamos" o sola si el teléfono deja de mandarla.')}
+          {tx('La ubicación del colectivo se comparte solo mientras está en camino. Se apaga al volver a la iglesia, al tocar "Llegamos" o sola si el teléfono deja de mandarla.')}
         </Text>
       <PickerModal visible={!!picking} title={tx('¿Quién puede prender el colectivo?')} items={people}
         onClose={() => setPicking(null)}
