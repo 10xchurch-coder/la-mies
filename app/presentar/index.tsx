@@ -684,6 +684,51 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     setQuickQ('');
   };
 
+  // Al ir pasando las diapositivas, el centro se mueve solo para que la que está en vivo y las que siguen se vean siempre.
+  const centerScroll = useRef<unknown>(null);
+  type Measurable = { measureLayout: (rel: never, ok: (x: number, y: number, w: number, h: number) => void, fail: () => void) => void };
+  const liveTile = useRef<Measurable | null>(null);
+  const viewH = useRef(0);
+  const scrollY = useRef(0);
+  useEffect(() => {
+    if (live.mode !== 'slide' || !liveAt) return;
+    const t = setTimeout(() => {
+      const el = (isWeb ? document.getElementById('pres-live-tile') : liveTile.current) as unknown;
+      if (!el) return;
+      if (isWeb) {
+        const node = el as HTMLElement;
+        // El contenedor que hace scroll (el centro): se busca hacia arriba.
+        let box: HTMLElement | null = node.parentElement;
+        while (box && !(box.scrollHeight > box.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+        if (!box) return;
+        const r = node.getBoundingClientRect(); const b = box.getBoundingClientRect();
+        const top = r.top - b.top; const bottom = r.bottom - b.top;
+        // Si está muy abajo (o arriba, fuera de vista), se sube hasta quedar en el primer tercio: así se ven las de abajo.
+        if (bottom > b.height * 0.6 || top < 0) {
+          const target = Math.max(0, box.scrollTop + top - b.height * 0.22);
+          try { box.scrollTo({ top: target, behavior: 'smooth' }); } catch { /* navegador viejo */ }
+          // Por si el navegador no hace el movimiento suave (o lo corta), se asegura al final.
+          setTimeout(() => { if (Math.abs(box!.scrollTop - target) > 30) box!.scrollTop = target; }, 450);
+        }
+        return;
+      }
+      const sv = centerScroll.current as unknown as { getInnerViewNode?: () => number; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
+      const inner = sv?.getInnerViewNode?.();
+      if (!sv || inner == null) return;
+      (el as Measurable).measureLayout(inner as never, (_x, y, _w, h) => {
+        const H = viewH.current || 600;
+        if (y + h - scrollY.current > H * 0.6 || y < scrollY.current) sv.scrollTo({ y: Math.max(0, y - H * 0.22), animated: true });
+      }, () => undefined);
+    }, 60);
+    return () => clearTimeout(t);
+  }, [liveAt?.id, liveAt?.slide, live.mode]);
+  const followProps = {
+    ref: centerScroll as never,
+    onLayout: (e: { nativeEvent: { layout: { height: number } } }) => { viewH.current = e.nativeEvent.layout.height; },
+    onScroll: (e: { nativeEvent: { contentOffset: { y: number } } }) => { scrollY.current = e.nativeEvent.contentOffset.y; },
+    scrollEventThrottle: 64,
+  };
+
   if (missing) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -711,6 +756,8 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
 
   // ---------- La consola: oscura, chica y clara ----------
   const liveOn = live.mode === 'slide';
+
+
   const quickOn = liveAt?.id === QUICK && liveOn;
   const searching = !!quickQ.trim();
   const mid = !wide && width >= 700; // tablet parada: la lista y las diapositivas lado a lado, lo en vivo arriba en una franja
@@ -828,7 +875,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
     const nx = !on && nextPos?.id === id && nextPos.slide === i;
     const label = s.kind === 'text' ? (id === QUICK ? s.footer : s.label) : null;
     return (
-      <Pressable key={`${id}-${i}`} onPress={() => show(id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })}
+      <Pressable key={`${id}-${i}`} ref={on ? (liveTile as never) : undefined} nativeID={on ? 'pres-live-tile' : undefined} onPress={() => show(id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })}
         style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ width: w, borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: on ? D.live : nx ? D.blue : hovered ? D.muted : D.border, backgroundColor: D.bg })}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 7, paddingVertical: 4, backgroundColor: on ? D.live : D.panel2 }}>
           <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: on ? '#fff' : color }} />
@@ -1035,7 +1082,7 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       {wide ? (
         <View style={{ flex: 1, flexDirection: 'row' }}>
           <ScrollView style={{ width: 270, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
-          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
+          <ScrollView {...followProps} style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
           <ScrollView style={{ width: rightW, flexGrow: 0, borderLeftWidth: 1, borderLeftColor: D.border, backgroundColor: D.panel }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{livePanel}</ScrollView>
         </View>
       ) : mid ? (
@@ -1066,11 +1113,11 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
           </View>
           <View style={{ flex: 1, flexDirection: 'row' }}>
             <ScrollView style={{ width: 240, flexGrow: 0, borderRightWidth: 1, borderRightColor: D.border }} contentContainerStyle={{ padding: 10, gap: 8 }} keyboardShouldPersistTaps="handled">{playlist}</ScrollView>
-            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
+            <ScrollView {...followProps} style={{ flex: 1 }} contentContainerStyle={{ padding: 12, gap: 12 }} keyboardShouldPersistTaps="handled">{center}</ScrollView>
           </View>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 12, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+        <ScrollView {...followProps} contentContainerStyle={{ padding: 12, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
           <Panel>{livePanel}</Panel>
           <Panel>{playlist}</Panel>
           {center}
@@ -1223,7 +1270,12 @@ function SongPicker({ songs, onPick }: { songs: Song[] | null; onPick: (s: Song)
   const [q, setQ] = useState('');
   const shown = useMemo(() => {
     const k = searchKey(q);
-    return (songs ?? []).filter((s) => !k || searchKey(`${s.title} ${s.author ?? ''} ${s.lyrics}`).includes(k)).slice(0, 40);
+    const all = songs ?? [];
+    if (!k) return all.slice(0, 60);
+    // Primero las que tienen eso en el nombre; después las que lo tienen en la letra.
+    const byName = all.filter((s) => searchKey(`${s.title} ${s.author ?? ''}`).includes(k));
+    const byLyrics = all.filter((s) => !byName.includes(s) && searchKey(s.lyrics).includes(k));
+    return [...byName, ...byLyrics].slice(0, 60);
   }, [songs, q]);
   if (songs === null) return <Loading />;
   if (!songs.length) {
@@ -1236,10 +1288,14 @@ function SongPicker({ songs, onPick }: { songs: Song[] | null; onPick: (s: Song)
   }
   return (
     <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 44, paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.bgSoft }}>
-        <Feather name="search" size={18} color={colors.muted} />
-        <TextInput value={q} onChangeText={setQ} placeholder={tx('Buscar en el Cancionero')} placeholderTextColor="#8B918C" style={{ flex: 1, fontSize: 15, color: colors.text }} autoCorrect={false} />
+      {/* El buscador bien visible arriba (antes era del mismo color que el fondo y no se veía). */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.bg, borderWidth: 2, borderColor: colors.green }}>
+        <Feather name="search" size={20} color={colors.green} />
+        <TextInput value={q} onChangeText={setQ} placeholder={tx('Buscar canción por nombre…')} placeholderTextColor="#8B918C" autoFocus
+          accessibilityLabel={tx('Buscar canción por nombre')} style={[{ flex: 1, fontSize: 16, fontWeight: '600', color: colors.text }, isWeb ? ({ outlineStyle: 'none' } as object) : null]} autoCorrect={false} />
+        {q ? <Pressable onPress={() => setQ('')} hitSlop={8} accessibilityLabel={tx('Borrar búsqueda')}><Feather name="x-circle" size={18} color={colors.muted} /></Pressable> : null}
       </View>
+      <Text style={{ fontSize: 12, color: colors.muted }}>{q ? tx('{n} encontradas', { n: shown.length }) : tx('{n} canciones en el Cancionero', { n: songs.length })}</Text>
       {!shown.length ? <Text style={{ fontSize: 14, color: colors.muted }}>{tx('No encontré ninguna con eso.')}</Text> : null}
       {shown.map((s) => (
         <Pressable key={s.id} onPress={() => onPick(s)} accessibilityRole="button"
