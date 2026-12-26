@@ -246,7 +246,8 @@ function Sets({ onOpen, ctrl, who }: { onOpen: (id: string) => void; ctrl: Ctrl;
                   : tx('Todavía ningún aparato está activado para manejar la pantalla. Activá el que va a pasar las diapositivas.')}
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                <Btn title={tx('Ver la letra')} icon="eye" kind="primary" onPress={() => router.push('/presentar/escenario' as Href)} />
+                <Btn title={tx('Ver la pantalla principal')} icon="monitor" kind="primary" onPress={() => router.push('/presentar/salida' as Href)} />
+                <Btn title={tx('Ver la vista de escenario')} icon="eye" kind="primary" onPress={() => router.push('/presentar/escenario' as Href)} />
                 <Btn title={tx('Activar este aparato para manejar')} icon="sliders" onPress={() => askControl(ctrl, who)} />
               </View>
             </View>
