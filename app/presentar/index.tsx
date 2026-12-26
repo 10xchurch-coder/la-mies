@@ -45,7 +45,28 @@ const DESKTOP_MAC = `${DESKTOP_REL}La-Mies-Mac.dmg`;
 const DESKTOP_WIN = `${DESKTOP_REL}La-Mies-Windows.exe`;
 
 const opened: Partial<Record<'salida' | 'escenario', Window | null>> = {}; // las ventanas que abrió este operador
-let toldManual = false; // el aviso de "llevala a mano" se muestra una sola vez por sesión
+let toldManual = false;
+// Movimiento suave y parejo de la lista (como ProPresenter): una animación propia, que se corta si llega otra.
+let scrollAnim = 0;
+function glide(box: HTMLElement, target: number) {
+  cancelAnimationFrame(scrollAnim);
+  const from = box.scrollTop; const dist = target - from;
+  if (Math.abs(dist) < 2) return;
+  const ms = Math.min(420, 220 + Math.abs(dist) * 0.25);
+  const t0 = performance.now();
+  const stepFn = (now: number) => {
+    const k = Math.min(1, (now - t0) / ms);
+    const e = 1 - Math.pow(1 - k, 3); // empieza rápido y frena suave
+    box.scrollTop = from + dist * e;
+    if (k < 1) scrollAnim = requestAnimationFrame(stepFn);
+  };
+  scrollAnim = requestAnimationFrame(stepFn);
+}
+function scrollBoxOf(node: HTMLElement): HTMLElement | null {
+  let box: HTMLElement | null = node.parentElement;
+  while (box && !(box.scrollHeight > box.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+  return box;
+} // el aviso de "llevala a mano" se muestra una sola vez por sesión
 type ScreenInfo = { label?: string; isPrimary?: boolean; availLeft: number; availTop: number; availWidth: number; availHeight: number; width: number; height: number };
 
 /** Abre la ventana. Con `scr`, la abre ya puesta en esa pantalla (proyector, tele) y ocupándola toda. */
@@ -697,27 +718,22 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
       if (!el) return;
       if (isWeb) {
         const node = el as HTMLElement;
-        // El contenedor que hace scroll (el centro): se busca hacia arriba.
-        let box: HTMLElement | null = node.parentElement;
-        while (box && !(box.scrollHeight > box.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+        const box = scrollBoxOf(node);
         if (!box) return;
-        const r = node.getBoundingClientRect(); const b = box.getBoundingClientRect();
-        const top = r.top - b.top; const bottom = r.bottom - b.top;
-        // Si está muy abajo (o arriba, fuera de vista), se sube hasta quedar en el primer tercio: así se ven las de abajo.
-        if (bottom > b.height * 0.6 || top < 0) {
-          const target = Math.max(0, box.scrollTop + top - b.height * 0.22);
-          try { box.scrollTo({ top: target, behavior: 'smooth' }); } catch { /* navegador viejo */ }
-          // Por si el navegador no hace el movimiento suave (o lo corta), se asegura al final.
-          setTimeout(() => { if (Math.abs(box!.scrollTop - target) > 30) box!.scrollTop = target; }, 450);
-        }
+        // La fila de la diapositiva en vivo queda siempre a la misma altura (un cuarto desde arriba): así la lista corre
+        // pareja, fila por fila, y abajo se ven las que siguen.
+        const top = node.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        const target = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + top - box.clientHeight * 0.25));
+        if (Math.abs(target - box.scrollTop) > 8) glide(box, target);
         return;
       }
       const sv = centerScroll.current as unknown as { getInnerViewNode?: () => number; scrollTo: (o: { y: number; animated: boolean }) => void } | null;
       const inner = sv?.getInnerViewNode?.();
       if (!sv || inner == null) return;
-      (el as Measurable).measureLayout(inner as never, (_x, y, _w, h) => {
+      (el as Measurable).measureLayout(inner as never, (_x, y) => {
         const H = viewH.current || 600;
-        if (y + h - scrollY.current > H * 0.6 || y < scrollY.current) sv.scrollTo({ y: Math.max(0, y - H * 0.22), animated: true });
+        const target = Math.max(0, y - H * 0.25);
+        if (Math.abs(target - scrollY.current) > 8) sv.scrollTo({ y: target, animated: true });
       }, () => undefined);
     }, 60);
     return () => clearTimeout(t);
@@ -727,17 +743,14 @@ function Operator({ setId, churchId, churchName, onClose }: { setId: string; chu
   const partRefs = useRef<Record<string, Measurable | null>>({});
   useEffect(() => {
     if (!sel) return;
-    if (liveAtRef.current?.id === sel && liveAtRef.current.slide > 0) return; // se está pasando dentro de esta parte: manda el "seguir"
+    if (liveAtRef.current?.id === sel) return; // la parte cambió porque pasó la diapositiva en vivo: la lista la sigue sola
     const t = setTimeout(() => {
       if (isWeb) {
         const node = document.getElementById(`pres-part-${sel}`);
         if (!node) return;
-        let box: HTMLElement | null = node.parentElement;
-        while (box && !(box.scrollHeight > box.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+        const box = scrollBoxOf(node);
         if (!box) return;
-        const target = Math.max(0, box.scrollTop + node.getBoundingClientRect().top - box.getBoundingClientRect().top - 8);
-        try { box.scrollTo({ top: target, behavior: 'smooth' }); } catch { /* navegador viejo */ }
-        setTimeout(() => { if (Math.abs(box!.scrollTop - target) > 30) box!.scrollTop = target; }, 450);
+        glide(box, Math.max(0, box.scrollTop + node.getBoundingClientRect().top - box.getBoundingClientRect().top - 8));
         return;
       }
       const el = partRefs.current[sel];
