@@ -38,28 +38,42 @@ Deno.serve(async (req) => {
     ? 'Esta es una captura de la app de un banco de Argentina. Devolvé SOLO un JSON: {"balance": número o null, "currency": "ARS" o "USD" o null}. "balance" es el saldo disponible de la cuenta en pesos (si hay varias, la cuenta en pesos principal). Usá punto decimal y sin separador de miles. Si no se ve el saldo, null.'
     : `Este es un ticket, factura o recibo de Argentina. Devolvé SOLO un JSON: {"total": número o null, "currency": "ARS" o "USD" o null, "vendor": "nombre del comercio" o null, "date": "AAAA-MM-DD" o null, "category": una de [${categories.map((c) => JSON.stringify(c)).join(', ')}] o null}. "total" es el importe total pagado (no el subtotal). Usá punto decimal y sin separador de miles.`;
 
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: Deno.env.get('RECEIPT_MODEL') ?? 'claude-haiku-5-5',
-      max_tokens: 300,
-      messages: [{ role: 'user', content: [
-        { type: 'image', source: { type: 'base64', media_type: file.type || 'image/jpeg', data: b64 } },
-        { type: 'text', text: ask },
-      ] }],
-    }),
-  });
-  if (!r.ok) {
-    // Se guarda el motivo para poder ver qué pasó (falta de saldo en la cuenta de la IA, clave vencida, foto rechazada…).
-    const detalle = (await r.text().catch(() => '')).slice(0, 400);
-    console.error('leer-recibo: la IA respondió', r.status, detalle);
-    return json({ error: 'lectura', status: r.status, detalle }, 502);
+  // Se pregunta hasta dos veces: a veces la IA no devuelve el JSON (foto rara, respuesta vacía) y la segunda sale bien.
+  const askAI = async (extra: string, maxTokens: number) => {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: Deno.env.get('RECEIPT_MODEL') ?? 'claude-haiku-5-5',
+        max_tokens: maxTokens,
+        system: 'Leés fotos de tickets y capturas de bancos de Argentina. Respondés siempre con un único objeto JSON, sin texto antes ni después. Si algo no se ve, ponés null.',
+        messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: file.type && file.type.startsWith('image/') ? file.type : 'image/jpeg', data: b64 } },
+          { type: 'text', text: ask + extra },
+        ] }],
+      }),
+    });
+    if (!r.ok) {
+      // Se guarda el motivo para poder ver qué pasó (falta de saldo en la cuenta de la IA, clave vencida, foto rechazada…).
+      const detalle = (await r.text().catch(() => '')).slice(0, 400);
+      console.error('leer-recibo: la IA respondió', r.status, detalle);
+      return { error: json({ error: 'lectura', status: r.status, detalle }, 502) };
+    }
+    const out = await r.json();
+    const blocks: { type: string; text?: string }[] = Array.isArray(out?.content) ? out.content : [];
+    const text = blocks.filter((c) => c.type === 'text').map((c) => c.text ?? '').join('\n');
+    const m = text.match(/\{[\s\S]*\}/);
+    if (!m) console.error('leer-recibo: respuesta sin JSON', JSON.stringify({ stop: out?.stop_reason, tipos: blocks.map((b) => b.type), texto: text.slice(0, 300) }));
+    return { m };
+  };
+  let res = await askAI('', 400);
+  if (res.error) return res.error;
+  if (!res.m) {
+    res = await askAI(' Respondé solo con el JSON, aunque la foto se vea mal (con null donde no se lea).', 800);
+    if (res.error) return res.error;
   }
-  const out = await r.json();
-  const text: string = out?.content?.find((c: { type: string }) => c.type === 'text')?.text ?? '';
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) { console.error('leer-recibo: respuesta sin JSON', text.slice(0, 300)); return json({ error: 'lectura', detalle: 'sin_json' }, 502); }
+  const m = res.m;
+  if (!m) return json({ error: 'lectura', detalle: 'sin_json' }, 502);
   try {
     const p = JSON.parse(m[0]);
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 100) / 100 : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null);
