@@ -41,7 +41,8 @@ export default function Registro() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   // Vino por el enlace o el QR de su iglesia: la iglesia ya está elegida y no tiene que escribir ningún código.
-  const fromLink = !!linked;
+  const [scanned, setScanned] = useState(false); // leyó el QR con la cámara de la app: igual que venir por el enlace
+  const fromLink = !!linked || scanned;
   const [editCode, setEditCode] = useState(false);
   // Sin enlace: la persona escanea el QR (entra directo) o busca su iglesia por nombre (manda un pedido que la iglesia acepta).
   const [mode, setMode] = useState<'elegir' | 'codigo'>('elegir');
@@ -235,7 +236,7 @@ export default function Registro() {
                 {scannerAvailable ? (
                   scan ? (
                     <TicketScanner why={tx('Para leer el QR de tu iglesia hace falta permitir la cámara.')} onClose={() => setScan(false)}
-                      onCode={(t) => { const c = codeFromScan(t); if (c) { setCode(c); setScan(false); setMode('codigo'); } }} />
+                      onCode={(t) => { const c = codeFromScan(t); if (c) { setCode(c); setScan(false); setMode('codigo'); setScanned(true); setEditCode(false); } }} />
                   ) : (
                     <Button title={tx('Escanear el QR de la iglesia')} icon="camera" onPress={() => setScan(true)} />
                   )
@@ -268,7 +269,7 @@ export default function Registro() {
             {scannerAvailable ? (
               scan ? (
                 <TicketScanner why={tx('Para leer el QR de tu iglesia hace falta permitir la cámara.')} onClose={() => setScan(false)}
-                  onCode={(t) => { const c = codeFromScan(t); if (c) { setCode(c); setScan(false); } }} />
+                  onCode={(t) => { const c = codeFromScan(t); if (c) { setCode(c); setScan(false); setScanned(true); setEditCode(false); } }} />
               ) : (
                 <Button title={tx('Leer el QR de la iglesia')} icon="camera" variant="outline" onPress={() => setScan(true)} />
               )
