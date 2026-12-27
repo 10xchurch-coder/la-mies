@@ -23,9 +23,9 @@ import { useBibleReady } from '@/lib/bibleReady';
 import { pickPresentMedia, presentUrl, removePresentFiles } from '@/lib/files';
 import {
   BG_TYPES, BLACK, ITEM_TYPES, SECS_MAX, SECS_MIN, SPEEDS, autoMs, autoNext, autoOf, cleanItems, clock, itemSlides, itemTitle, newId, newItem, parsePassage, stageOf, step, typeInfo,
-  type AnnouncementsItem, type LiveSlide, type PresentBg, type LiveState, type MediaRef, type PresentItem, type PresentItemType, type RemoteCommand, type Slide,
+  type AnnouncementsItem, type LiveSlide, type PresentBg, type LiveState, type MediaRef, type GroupSlide, type PresentItem, type PresentItemType, type RemoteCommand, type Slide,
 } from '@/lib/present';
-import { getServicePlanEntries, listServicePlans, loadAnnouncementCards, type ServicePlanRow } from '@/lib/presentData';
+import { createGroup, deleteGroup, getGroup, getServicePlanEntries, listGroups, listServicePlans, loadAnnouncementCards, saveGroup, type PresentGroup, type ServicePlanRow } from '@/lib/presentData';
 import { planToItems } from '@/lib/presentExtras';
 import { openPresentLink, type LinkStatus, type PresentLink } from '@/lib/presentSync';
 import { canPresent } from '@/lib/perms';
@@ -356,6 +356,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
       setSel(list[0]?.id ?? null);
       // Los anuncios se traen de nuevo cada vez que se abre la lista (si no hay conexión, quedan los guardados).
       list.filter((i) => i.type === 'announcements').forEach((i) => refreshCards(i.id, true));
+      // Los grupos de anuncios también: lo último que se cambió en el grupo.
+      list.filter((i) => i.type === 'group').forEach((i) => refreshGroup(i.id));
     }).catch(() => setMissing(true));
     listSongs().then(setSongs).catch(() => setSongs([]));
     // El orden del culto es otra parte de la app: si todavía no está, el botón no aparece.
@@ -418,6 +420,20 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     } catch (e) {
       if (!quiet && alive.current) Alert.alert(tx('No se pudieron traer los anuncios'), errorMessage(e));
     } finally { if (alive.current && !quiet && cardsReq.current[id] === mine) setRefreshing(null); }
+  };
+
+  /** Trae lo último de un grupo de anuncios (si no hay conexión, queda la copia guardada en la lista). */
+  const refreshGroup = async (id: string) => {
+    const it = itemsRef.current.find((i) => i.id === id);
+    if (!it || it.type !== 'group' || !it.groupId) return;
+    try {
+      const g = await getGroup(it.groupId);
+      if (!alive.current || !g) return;
+      const now = itemsRef.current.find((i) => i.id === id);
+      if (!now || now.type !== 'group') return;
+      if (now.title === g.name && now.secs === g.secs && JSON.stringify(now.slides) === JSON.stringify(g.slides)) return;
+      patch(id, { title: g.name, secs: g.secs, slides: g.slides, loadedAt: Date.now() } as Partial<PresentItem>);
+    } catch { /* sin conexión: queda lo guardado */ }
   };
 
   // Los pasajes en una versión que se baja de a un libro (King James) se arman de nuevo cuando el libro llega.
@@ -510,7 +526,8 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
   const req = useRef(0);
   const slidesRef = useRef(slides);
   slidesRef.current = slides;
-  const show = useCallback(async (id: string, index: number) => {
+  // `hold`: la tocaron a mano en un grupo que da vueltas: queda quieta esa sola (no pasa a la siguiente) hasta tocar "Seguir".
+  const show = useCallback(async (id: string, index: number, hold = false) => {
     if (!ctrlRef.current) { push(liveRef.current); return; } // avisa que este aparato solo mira
     const s: Slide | undefined = slidesRef.current.get(id)?.[index];
     if (!s) return;
@@ -532,7 +549,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     }
     setLiveAt({ id, slide: index });
     if (id !== QUICK) setSel(id);
-    setPaused(false);
+    setPaused(hold);
     // Para la vista de escenario: qué parte es y qué diapositiva sigue.
     const list = itemsRef.current;
     // Los versículos de la búsqueda rápida también le muestran a los de atrás lo que sigue.
@@ -565,7 +582,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
       const chosen = list.findIndex((i) => i.id === sel);
       if (chosen >= 0 && counts[chosen] > 0) next = { item: chosen, slide: 0 };
     }
-    if (next) show(list[next.item].id, next.slide);
+    if (next) show(list[next.item].id, next.slide, !!autoOf(list[next.item])?.loop);
   };
   const toggleMode = (mode: 'black' | 'logo') => {
     if (liveRef.current.mode === mode) {
@@ -685,6 +702,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
       setEdit(false);
       setPlanOpen(false);
       fresh.filter((i) => i.type === 'announcements').forEach((i) => refreshCards(i.id, true));
+      fresh.filter((i) => i.type === 'group').forEach((i) => refreshGroup(i.id));
       const noLyrics = fresh.filter((i) => i.type === 'song' && !i.songId).length;
       Alert.alert(
         fresh.length === 1 ? tx('Se sumó 1 parte') : tx('Se sumaron {n} partes', { n: fresh.length }),
@@ -1002,7 +1020,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
     const nx = !on && nextPos?.id === id && nextPos.slide === i;
     const label = s.kind === 'text' ? (id === QUICK ? s.footer : s.label) : null;
     return (
-      <Pressable key={`${id}-${i}`} ref={on ? (liveTile as never) : undefined} nativeID={on ? 'pres-live-tile' : undefined} onPress={() => show(id, i)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })}
+      <Pressable key={`${id}-${i}`} ref={on ? (liveTile as never) : undefined} nativeID={on ? 'pres-live-tile' : undefined} onPress={() => show(id, i, !!autoOf(itemsRef.current.find((x) => x.id === id))?.loop)} accessibilityRole="button" accessibilityLabel={tx('Mostrar diapositiva {v1}', { v1: i + 1 })}
         style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ width: w, borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: on ? D.live : nx ? D.blue : hovered ? D.muted : D.border, backgroundColor: D.bg })}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 7, paddingVertical: 4, backgroundColor: on ? D.live : D.panel2 }}>
           <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: on ? '#fff' : color }} />
@@ -1029,6 +1047,10 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         <Text style={{ fontSize: 13, fontWeight: '900', color: D.muted, minWidth: 18 }}>{idx + 1}</Text>
         <Pill text={typeInfo(selected.type).label.toUpperCase()} color={typeColor(selected.type)} />
         <Text style={{ flex: 1, fontSize: 16, fontWeight: '800', color: D.text }} numberOfLines={1}>{itemTitle(selected)}</Text>
+        {/* Grupos de anuncios: un toque y pasan solas desde la primera, dando vueltas. */}
+        {selected.type === 'group' && list.length > 1 ? (
+          <Btn title={tx('Pasar solas')} icon="play" kind="primary" onPress={() => show(selected.id, 0, false)} hint={tx('Mostrar las diapositivas una tras otra, cada {secs} seg, dando vueltas', { secs: selected.secs })} />
+        ) : null}
         {isSel ? (
           <>
             {/* En el teléfono no entran: se ordena arrastrando el ≡ de la lista y se borra desde "Editar". */}
@@ -1157,7 +1179,7 @@ function Operator({ setId, churchId, churchName, onClose, ctrl, who }: { setId: 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 8, borderRadius: 9, backgroundColor: D.panel2 }}>
           <Feather name={paused ? 'pause-circle' : 'refresh-cw'} size={15} color={D.muted} />
           <Text style={{ flex: 1, fontSize: 12, color: D.muted }}>
-            {paused ? (autoLoop ? tx('Los anuncios están en pausa.') : tx('La letra está en pausa.'))
+            {paused ? (autoLoop ? tx('Queda quieta esta diapositiva. Tocá ▶ para que pasen solas.') : tx('La letra está en pausa.'))
               : tx('{pl} cada {v1} segundos.', { pl: autoLoop ? tx('Los anuncios pasan solos') : tx('La letra pasa sola'), v1: Math.round(autoWait / 100) / 10 })}
           </Text>
           <Btn icon={paused ? 'play' : 'pause'} hint={paused ? tx('Seguir##reproducir') : tx('Pausar')} onPress={() => setPaused((p) => !p)} />
@@ -1466,6 +1488,132 @@ function SongPicker({ songs, onPick }: { songs: Song[] | null; onPick: (s: Song)
   );
 }
 
+const GROUP_SECS = [5, 8, 10, 15, 20, 30];
+
+/**
+ * Un grupo de anuncios: elegir cuál (o crear uno) y armar sus diapositivas (fotos o textos) y cada cuántos segundos pasan.
+ * Lo que se cambia acá se guarda en el grupo: se ve igual en todos los cultos que lo usan.
+ */
+function GroupEditor({ item, churchId, patch }: { item: Extract<PresentItem, { type: 'group' }>; churchId: string; patch: (p: Partial<PresentItem>) => void }) {
+  const [groups, setGroups] = useState<PresentGroup[] | null>(null);
+  const [newName, setNewName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [tTitle, setTTitle] = useState('');
+  const [tBody, setTBody] = useState('');
+  const [adding, setAdding] = useState(false);
+  const saveT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => { listGroups().then(setGroups).catch(() => setGroups([])); }, []);
+  const box = { gap: 12, padding: 12, borderRadius: 12, backgroundColor: colors.bgSoft } as const;
+
+  // Cambia el grupo (guardado con una pausita, para no guardar en cada letra) y la copia de esta lista.
+  const change = (next: { name?: string; secs?: number; slides?: GroupSlide[] }) => {
+    if (!item.groupId) return;
+    const g = { id: item.groupId, name: next.name ?? item.title, secs: next.secs ?? item.secs, slides: next.slides ?? item.slides };
+    patch({ title: g.name, secs: g.secs, slides: g.slides, loadedAt: Date.now() } as Partial<PresentItem>);
+    setGroups((list) => (list ?? []).map((x) => (x.id === g.id ? { ...x, ...g } : x)));
+    if (saveT.current) clearTimeout(saveT.current);
+    saveT.current = setTimeout(() => { saveGroup(g).catch((e) => Alert.alert(tx('No se pudo guardar el grupo'), errorMessage(e))); }, 600);
+  };
+  const use = (g: PresentGroup) => patch({ groupId: g.id, title: g.name, secs: g.secs, slides: g.slides, loadedAt: Date.now() } as Partial<PresentItem>);
+  const create = async () => {
+    setBusy(true);
+    try { const g = await createGroup(newName || tx('Anuncios')); setGroups((l) => [...(l ?? []), g]); use(g); setNewName(''); }
+    catch (e) { Alert.alert(tx('No se pudo crear el grupo'), errorMessage(e)); } finally { setBusy(false); }
+  };
+  const addPhoto = async () => {
+    setBusy(true);
+    try { const m = await pickPresentMedia(churchId, 'image'); if (m) change({ slides: [...item.slides, { id: newId(), kind: 'image', media: m }] }); }
+    catch (e) { Alert.alert(tx('No se pudo subir'), errorMessage(e)); } finally { setBusy(false); }
+  };
+  const addText = () => {
+    if (!tTitle.trim() && !tBody.trim()) return;
+    change({ slides: [...item.slides, { id: newId(), kind: 'text', title: tTitle.trim(), body: tBody.trim() }] });
+    setTTitle(''); setTBody(''); setAdding(false);
+  };
+  const moveSlide = (i: number, d: -1 | 1) => {
+    const j = i + d; if (j < 0 || j >= item.slides.length) return;
+    const a = [...item.slides]; [a[i], a[j]] = [a[j], a[i]]; change({ slides: a });
+  };
+  const removeSlide = (i: number) => {
+    const g = item.slides[i];
+    Alert.alert(tx('¿Quitar esta diapositiva del grupo?'), tx('Se quita en todos los cultos que usan este grupo.'), [
+      { text: tx('Cancelar'), style: 'cancel' },
+      { text: tx('Quitar'), style: 'destructive', onPress: () => change({ slides: item.slides.filter((_, k) => k !== i) }) },
+    ]);
+    void g;
+  };
+  const removeGroup = () => {
+    if (!item.groupId) return;
+    const gid = item.groupId;
+    Alert.alert(tx('¿Borrar el grupo "{name}"?', { name: item.title }), tx('Se borra para todos los cultos. Las listas que lo tenían se quedan con lo último que mostraron.'), [
+      { text: tx('Cancelar'), style: 'cancel' },
+      { text: tx('Borrar'), style: 'destructive', onPress: async () => {
+        try { await deleteGroup(gid); setGroups((l) => (l ?? []).filter((x) => x.id !== gid)); patch({ groupId: null } as Partial<PresentItem>); }
+        catch (e) { Alert.alert(tx('No se pudo borrar'), errorMessage(e)); }
+      } },
+    ]);
+  };
+
+  if (!item.groupId) {
+    return (
+      <View style={box}>
+        <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('Elegí un grupo de anuncios')}</Text>
+        <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>{tx('Un grupo es como una carpeta de diapositivas: lo armás una vez y lo agregás a cualquier culto. Pasan solas y vuelven a empezar.')}</Text>
+        {groups === null ? <Loading /> : groups.map((g) => (
+          <Pressable key={g.id} onPress={() => use(g)} accessibilityRole="button"
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg }}>
+            <Feather name="layers" size={18} color={colors.green} />
+            <Text style={{ flex: 1, fontSize: 15, fontWeight: '700', color: colors.text }}>{g.name}</Text>
+            <Text style={{ fontSize: 12, color: colors.muted }}>{tx('{n} diap. · {secs} seg', { n: g.slides.length, secs: g.secs })}</Text>
+          </Pressable>
+        ))}
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
+          <View style={{ flex: 1 }}><Field label={tx('Grupo nuevo')} value={newName} onChangeText={setNewName} placeholder={tx('Ej: Anuncios de enero')} /></View>
+          <Button title={tx('Crear')} icon="plus" onPress={create} loading={busy} />
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <View style={box}>
+      <Field label={tx('Nombre del grupo')} value={item.title} onChangeText={(name) => change({ name })} />
+      <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text }}>{tx('Cada cuántos segundos pasa a la siguiente')}</Text>
+      <Chips options={GROUP_SECS.map((v) => ({ value: v, label: tx('{v} seg', { v }) }))} value={GROUP_SECS.includes(item.secs) ? item.secs : -1} onChange={(secs) => change({ secs })} />
+      <Stepper label={tx('Otro tiempo')} value={item.secs} text={tx('{secs} seg', { secs: item.secs })} min={SECS_MIN} max={SECS_MAX} onChange={(secs) => change({ secs })} />
+
+      <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text }}>{tx('Diapositivas ({n})', { n: item.slides.length })}</Text>
+      {item.slides.map((g, i) => (
+        <View key={g.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: colors.bg, borderWidth: 1, borderColor: colors.border }}>
+          <Feather name={g.kind === 'image' ? 'image' : 'type'} size={16} color={colors.muted} />
+          <Text style={{ flex: 1, fontSize: 14, color: colors.text }} numberOfLines={1}>{g.kind === 'image' ? g.media.name : g.title || g.body}</Text>
+          <Pressable onPress={() => moveSlide(i, -1)} hitSlop={6} accessibilityLabel={tx('Subir')}><Feather name="arrow-up" size={18} color={i === 0 ? colors.border : colors.muted} /></Pressable>
+          <Pressable onPress={() => moveSlide(i, 1)} hitSlop={6} accessibilityLabel={tx('Bajar')}><Feather name="arrow-down" size={18} color={i === item.slides.length - 1 ? colors.border : colors.muted} /></Pressable>
+          <Pressable onPress={() => removeSlide(i)} hitSlop={6} accessibilityLabel={tx('Quitar')}><Feather name="trash-2" size={18} color={colors.red} /></Pressable>
+        </View>
+      ))}
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button title={tx('Agregar foto o diseño')} icon="image" onPress={addPhoto} loading={busy} style={{ flex: 1 }} />
+        <Button title={tx('Agregar texto')} icon="type" variant="outline" onPress={() => setAdding((a) => !a)} style={{ flex: 1 }} />
+      </View>
+      {adding ? (
+        <View style={{ gap: 8 }}>
+          <Field label={tx('Título')} value={tTitle} onChangeText={setTTitle} placeholder={tx('Ej: Campamento de jóvenes')} />
+          <Field label={tx('Texto')} value={tBody} onChangeText={setTBody} multiline placeholder={tx('Ej: Sábado 10 de enero. Anotate con tu líder.')} />
+          <Button title={tx('Agregar al grupo')} icon="check" onPress={addText} disabled={!tTitle.trim() && !tBody.trim()} />
+        </View>
+      ) : null}
+      <Text style={{ fontSize: 12, color: colors.muted, lineHeight: 17 }}>
+        {tx('Al aire pasan solas y vuelven a empezar. Si tocás una diapositiva, queda quieta esa sola; tocá "Seguir" para que vuelvan a pasar. Lo que cambies se guarda en el grupo y se ve en todos los cultos que lo usan.')}
+      </Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button small title={tx('Usar otro grupo')} icon="repeat" variant="ghost" onPress={() => patch({ groupId: null } as Partial<PresentItem>)} />
+        <Button small title={tx('Borrar el grupo')} icon="trash-2" variant="ghost" onPress={removeGroup} />
+      </View>
+    </View>
+  );
+}
+
 function Editor({ item, songs, churchId, patch, slideCount, refresh, refreshing }: {
   item: PresentItem; songs: Song[] | null; churchId: string; patch: (p: Partial<PresentItem>) => void; slideCount: number;
   /** Solo para "Anuncios de la app": traerlos de nuevo. */
@@ -1578,6 +1726,7 @@ function Editor({ item, songs, churchId, patch, slideCount, refresh, refreshing 
         </View>
       );
     }
+    case 'group': return <GroupEditor item={item} churchId={churchId} patch={patch} />;
     case 'sermon':
       return (
         <View style={box}>

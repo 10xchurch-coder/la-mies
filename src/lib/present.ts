@@ -9,7 +9,7 @@ import { tx } from './i18n';
 /** Un archivo que subió la iglesia (foto, video o música) en el depósito "present". */
 export type MediaRef = { path: string; name: string };
 
-export type PresentItemType = 'countdown' | 'song' | 'passage' | 'image' | 'video' | 'music' | 'text' | 'notice' | 'announcements' | 'sermon';
+export type PresentItemType = 'countdown' | 'song' | 'passage' | 'image' | 'video' | 'music' | 'text' | 'notice' | 'announcements' | 'sermon' | 'group';
 
 /** Fondo de las diapositivas de texto: una foto de las que trae la app (Unsplash) o una de la colección de la iglesia. */
 export type PresentBg = { photo: string } | { media: MediaRef };
@@ -65,7 +65,15 @@ export type AnnouncementsItem = Base & {
 };
 /** La prédica: se pega el bosquejo y salen el título, un punto por diapositiva y los versículos de cada cita. */
 export type SermonItem = Base & { type: 'sermon'; outline: string; version: string; perSlide: number };
-export type PresentItem = CountdownItem | SongItem | PassageItem | ImageItem | VideoItem | MusicItem | TextItem | NoticeItem | AnnouncementsItem | SermonItem;
+/** Una diapositiva de un grupo de anuncios: una foto (o diseño) o un texto. */
+export type GroupSlide = { id: string; kind: 'image'; media: MediaRef } | { id: string; kind: 'text'; title: string; body: string };
+/**
+ * Un grupo de anuncios (como una carpeta): se arma una vez y se agrega a cualquier culto. Las diapositivas pasan solas
+ * cada `secs` segundos y vuelven a empezar. Lo que se cambia en el grupo se ve en todos los cultos que lo usan
+ * (al abrir la lista se trae de nuevo); acá se guarda una copia para que ande sin conexión.
+ */
+export type GroupItem = Base & { type: 'group'; groupId: string | null; secs: number; slides: GroupSlide[]; loadedAt: number };
+export type PresentItem = CountdownItem | SongItem | PassageItem | ImageItem | VideoItem | MusicItem | TextItem | NoticeItem | AnnouncementsItem | SermonItem | GroupItem;
 
 export const ITEM_TYPES: { type: PresentItemType; label: string; icon: string }[] = [
   { type: 'song', get label() { return tx('Canción'); }, icon: 'music' },
@@ -76,6 +84,7 @@ export const ITEM_TYPES: { type: PresentItemType; label: string; icon: string }[
   { type: 'music', get label() { return tx('Música'); }, icon: 'headphones' },
   { type: 'text', get label() { return tx('Texto libre'); }, icon: 'type' },
   { type: 'notice', get label() { return tx('Anuncio'); }, icon: 'volume-2' },
+  { type: 'group', get label() { return tx('Grupo de anuncios'); }, icon: 'layers' },
   { type: 'announcements', get label() { return tx('Anuncios de la app'); }, icon: 'bell' },
   { type: 'sermon', get label() { return tx('Prédica (bosquejo)'); }, icon: 'align-left' },
 ];
@@ -91,6 +100,23 @@ export type Slide =
 
 /** La diapositiva vacía del final de cada canción (fondo sin letra). */
 export const BLANK_SLIDE = (): Slide => ({ kind: 'text', text: '', label: tx('En blanco'), footer: null });
+
+/** Las diapositivas de un grupo, limpias (de la base o de una lista guardada). Hasta 60. */
+export function cleanGroupSlides(v: unknown): GroupSlide[] {
+  if (!Array.isArray(v)) return [];
+  const out: GroupSlide[] = [];
+  for (const raw of v.slice(0, 60)) {
+    const r = raw as Record<string, unknown> | null;
+    if (!r || typeof r !== 'object') continue;
+    const sid = typeof r.id === 'string' && r.id.length <= 40 ? r.id : newId();
+    if (r.kind === 'image') { const m = cleanMedia(r.media); if (m) out.push({ id: sid, kind: 'image', media: m }); }
+    else if (r.kind === 'text') {
+      const title = str(r.title, 200).trim(); const body = str(r.body, 1500).trim();
+      if (title || body) out.push({ id: sid, kind: 'text', title, body });
+    }
+  }
+  return out;
+}
 
 export const newId = (): string => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -114,6 +140,7 @@ export function newItem(type: PresentItemType): PresentItem {
     case 'notice': return { id, type, title: tx('Anuncio'), body: '' };
     case 'announcements': return { id, type, title: tx('Anuncios'), secs: 10, days: 7, ahead: 14, anns: true, events: true, weekly: false, cards: [], loadedAt: 0 };
     case 'sermon': return { id, type, title: tx('Prédica'), outline: '', version: 'rv1909', perSlide: 1 };
+    case 'group': return { id, type, title: tx('Anuncios'), groupId: null, secs: 8, slides: [], loadedAt: 0 };
   }
 }
 
@@ -175,6 +202,10 @@ export function cleanItems(raw: unknown): PresentItem[] {
         cards: cleanCards(r.cards), loadedAt: Math.max(0, num(r.loadedAt, 0)),
       }); break;
       case 'sermon': out.push({ id, type: 'sermon', title, outline: str(r.outline, 20000), version: str(r.version, 20, 'rv1909'), perSlide: clamp(Math.round(num(r.perSlide, 1)), 1, 4) }); break;
+      case 'group': out.push({
+        id, type: 'group', title, groupId: typeof r.groupId === 'string' && r.groupId.length <= 60 ? r.groupId : null,
+        secs: clamp(Math.round(num(r.secs, 8)), SECS_MIN, SECS_MAX), slides: cleanGroupSlides(r.slides), loadedAt: Math.max(0, num(r.loadedAt, 0)),
+      }); break;
       default: break;
     }
     const last = out[out.length - 1];
@@ -313,6 +344,7 @@ export function itemSlides(item: PresentItem, version: BibleVersion): Slide[] {
     case 'notice': return item.title.trim() || item.body.trim() ? [{ kind: 'notice', title: item.title.trim(), body: item.body.trim() }] : [];
     case 'announcements': return item.cards.map((c) => ({ kind: 'notice' as const, title: c.title, body: c.body }));
     case 'sermon': return sermonSlides(item.outline, version, item.perSlide);
+    case 'group': return item.slides.map((g) => (g.kind === 'image' ? { kind: 'image' as const, media: g.media } : { kind: 'notice' as const, title: g.title, body: g.body }));
   }
 }
 
@@ -328,7 +360,7 @@ export function itemTitle(item: PresentItem): string {
 export function autoOf(item: PresentItem | null | undefined): { ms: number; loop: boolean } | null {
   if (!item) return null;
   if (item.type === 'song' && item.auto) return { ms: autoMs(item.secs, item.speed), loop: false };
-  if (item.type === 'announcements') return { ms: autoMs(item.secs, 1), loop: true };
+  if (item.type === 'announcements' || item.type === 'group') return { ms: autoMs(item.secs, 1), loop: true };
   return null;
 }
 

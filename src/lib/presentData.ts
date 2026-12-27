@@ -1,7 +1,7 @@
 // Modo presentación: lo que se trae de otras partes de la app (anuncios, calendario y orden del culto).
 import { listAnnouncements, listEvents } from './api';
 import { supabase } from './supabase';
-import type { AnnouncementsItem, NoticeCard } from './present';
+import { cleanGroupSlides, type AnnouncementsItem, type GroupSlide, type NoticeCard } from './present';
 import { announcementCards } from './presentExtras';
 import { cleanItems as cleanPlanItems, type PlanItem } from './servicePlan';
 
@@ -42,4 +42,35 @@ export async function getServicePlanEntries(id: string): Promise<PlanItem[] | nu
     if (error || !data) return null;
     return cleanPlanItems((data as { items?: unknown }).items);
   } catch { return null; }
+}
+
+// --- Grupos de anuncios (como carpetas): se arman una vez y se usan en cualquier culto ---
+export type PresentGroup = { id: string; name: string; secs: number; slides: GroupSlide[]; updated_at: string };
+
+export async function listGroups(): Promise<PresentGroup[]> {
+  const { data, error } = await supabase.from('present_groups').select('id, name, secs, slides, updated_at').order('name');
+  if (error) throw error;
+  return (data ?? []).map((g) => ({ ...(g as PresentGroup), slides: cleanGroupSlides((g as { slides: unknown }).slides) }));
+}
+
+export async function getGroup(id: string): Promise<PresentGroup | null> {
+  const { data, error } = await supabase.from('present_groups').select('id, name, secs, slides, updated_at').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data ? { ...(data as PresentGroup), slides: cleanGroupSlides((data as { slides: unknown }).slides) } : null;
+}
+
+export async function createGroup(name: string): Promise<PresentGroup> {
+  const { data, error } = await supabase.from('present_groups').insert({ name: name.trim().slice(0, 80) || 'Anuncios' }).select('id, name, secs, slides, updated_at').single();
+  if (error) throw error;
+  return { ...(data as PresentGroup), slides: [] };
+}
+
+export async function saveGroup(g: { id: string; name: string; secs: number; slides: GroupSlide[] }): Promise<void> {
+  const { error } = await supabase.from('present_groups').update({ name: g.name.trim().slice(0, 80) || 'Anuncios', secs: g.secs, slides: g.slides }).eq('id', g.id);
+  if (error) throw error;
+}
+
+export async function deleteGroup(id: string): Promise<void> {
+  const { error } = await supabase.from('present_groups').delete().eq('id', id);
+  if (error) throw error;
 }
