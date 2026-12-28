@@ -7,6 +7,7 @@ import { eventSpans, weekBars } from '@/lib/calSpans';
 import { addDays, isoDate } from '@/lib/format';
 import { tx, txList } from '@/lib/i18n';
 import { colors, toneOf, type Tone } from '@/theme';
+import type { Holiday } from '@/lib/holidays';
 import type { ChurchEvent } from '@/types';
 
 export type WeeklyLine = { key: string; dow: number; time: string; title: string; main?: boolean };
@@ -17,15 +18,22 @@ const TONES: Tone[] = ['green', 'blue', 'amber', 'violet', 'teal', 'pink'];
 const BAR_H = 20;
 const TOP = 28;
 
-function toneFor(id: string): Tone {
+// El color sale del nombre, no de cada actividad: lo que se repite (el estudio de las mujeres cada jueves,
+// las partes de una conferencia "Conferencia de la familia: culto") queda siempre del mismo color.
+export function colorKey(title: string): string {
+  return title.split(/:| - | – /)[0].replace(/\(.*?\)/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function toneFor(title: string): Tone {
+  const k = colorKey(title);
   let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
   return TONES[h % TONES.length];
 }
 const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
-export function MonthCalendar({ events, weekly, onOpen, onDay }: {
+export function MonthCalendar({ events, weekly, onOpen, onDay, holidays }: {
   events: ChurchEvent[];
+  holidays?: Map<string, Holiday>;
   weekly: WeeklyLine[];
   onOpen: (ev: ChurchEvent, date: string) => void;
   onDay?: (date: string) => void;
@@ -84,9 +92,16 @@ export function MonthCalendar({ events, weekly, onOpen, onDay }: {
               const iso = isoDate(d);
               const inMonth = d.getMonth() === ym.m;
               const isToday = iso === today;
+              const hol = holidays?.get(iso);
               return (
-                <Pressable key={iso} onPress={() => onDay?.(iso)} accessibilityLabel={iso}
-                  style={{ flex: 1, borderLeftWidth: i ? 1 : 0, borderColor: colors.border, backgroundColor: i >= 5 ? colors.bgSoft : 'transparent' }}>
+                <Pressable key={iso} onPress={() => onDay?.(iso)} accessibilityLabel={hol ? `${iso} · ${hol.name}` : iso}
+                  style={{ flex: 1, borderLeftWidth: i ? 1 : 0, borderColor: colors.border, backgroundColor: hol || i >= 5 ? colors.bgSoft : 'transparent' }}>
+                  {hol ? (
+                    // Feriado: de fondo, en gris, para que se vea sin tapar lo de la iglesia.
+                    <Text numberOfLines={2} style={{ position: "absolute", left: 6, top: 4, right: 34, fontSize: 10, lineHeight: 12, fontStyle: 'italic', color: colors.muted, opacity: inMonth ? 0.85 : 0.5 }}>
+                      {hol.name}
+                    </Text>
+                  ) : null}
                   <View style={{ alignItems: 'flex-end', paddingTop: 4, paddingRight: 6 }}>
                     <View style={{ minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: isToday ? colors.red : 'transparent' }}>
                       <Text style={{ fontSize: 14, fontWeight: isToday ? '900' : '600', color: isToday ? '#FFF' : inMonth ? colors.text : colors.muted, opacity: inMonth || isToday ? 1 : 0.55 }}>
@@ -105,7 +120,7 @@ export function MonthCalendar({ events, weekly, onOpen, onDay }: {
               );
             })}
             {bars.map((b) => {
-              const t = toneOf(toneFor(b.span.ev.id));
+              const t = toneOf(toneFor(b.span.ev.title));
               const multi = b.span.end > b.span.start;
               const timed = !b.span.ev.all_day && !multi;
               return (

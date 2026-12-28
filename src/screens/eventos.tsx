@@ -9,6 +9,7 @@ import { Alert, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { EventImage } from '@/components/EventImage';
 import { MonthCalendar } from '@/components/MonthCalendar';
+import { holidaysFor, type Holiday } from '@/lib/holidays';
 import { useLayout } from '@/lib/layout';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
@@ -76,7 +77,7 @@ function mondayOf(d: Date): Date {
   return addDays(d, -((d.getDay() + 6) % 7));
 }
 
-function MonthGrid({ ym, occ, sel, onSel }: { ym: { y: number; m: number }; occ: Occ[]; sel: string | null; onSel: (d: string) => void }) {
+function MonthGrid({ ym, occ, sel, onSel, holidays }: { ym: { y: number; m: number }; occ: Occ[]; sel: string | null; onSel: (d: string) => void; holidays: Map<string, Holiday> }) {
   const first = new Date(ym.y, ym.m, 1);
   const start = mondayOf(first);
   const today = isoDate(new Date());
@@ -95,10 +96,11 @@ function MonthGrid({ ym, occ, sel, onSel }: { ym: { y: number; m: number }; occ:
             const inMonth = d.getMonth() === ym.m;
             const n = byDay.get(iso) ?? 0;
             const on = sel === iso;
+            const hol = holidays.get(iso);
             return (
-              <Pressable key={iso} onPress={() => onSel(iso)} accessibilityRole="button" accessibilityLabel={`${d.getDate()} ${n ? tx(', {n} actividades', { n }) : ''}`}
-                style={{ flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 10, backgroundColor: on ? colors.green : iso === today ? colors.greenSoft : 'transparent' }}>
-                <Text style={{ fontSize: 15, fontWeight: n ? '800' : '500', color: on ? '#FFF' : inMonth ? colors.text : colors.border }}>{d.getDate()}</Text>
+              <Pressable key={iso} onPress={() => onSel(iso)} accessibilityRole="button" accessibilityLabel={`${d.getDate()} ${hol ? `· ${hol.name}` : ''}${n ? tx(', {n} actividades', { n }) : ''}`}
+                style={{ flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 10, backgroundColor: on ? colors.green : iso === today ? colors.greenSoft : hol && inMonth ? colors.bgSoft : 'transparent' }}>
+                <Text style={{ fontSize: 15, fontWeight: n ? '800' : '500', fontStyle: hol && !n ? 'italic' : 'normal', color: on ? '#FFF' : !inMonth ? colors.border : hol && !n ? colors.muted : colors.text }}>{d.getDate()}</Text>
                 {n ? <View style={{ width: 6, height: 6, borderRadius: 3, marginTop: 2, backgroundColor: on ? '#FFF' : colors.amber }} /> : <View style={{ height: 8 }} />}
               </Pressable>
             );
@@ -110,7 +112,8 @@ function MonthGrid({ ym, occ, sel, onSel }: { ym: { y: number; m: number }; occ:
 }
 
 export default function Eventos() {
-  const { can, session } = useAuth();
+  const { can, session, church } = useAuth();
+  const holidays = useMemo(() => holidaysFor(church), [church]);
   const isStaff = can('cal.editar');
   const router = useRouter();
   const { isWide } = useLayout();
@@ -236,7 +239,7 @@ export default function Eventos() {
       <Screen>
         {events === null ? <Loading /> : (
           <>
-            {isWide ? <MonthCalendar events={events} weekly={week} onOpen={(ev, d) => open(ev, d)} /> : null}
+            {isWide ? <MonthCalendar events={events} weekly={week} holidays={holidays} onOpen={(ev, d) => open(ev, d)} /> : null}
             <SectionTitle>{tx('Cada semana')}</SectionTitle>
             <Card style={{ padding: 0 }}>
               {WEEK_ORDER.filter((d) => week.some((w) => w.dow === d)).map((d, di, arr) => (
@@ -290,10 +293,11 @@ export default function Eventos() {
                     <Feather name="chevron-right" size={22} color={colors.text} />
                   </Pressable>
                 </View>
-                <MonthGrid ym={ym} occ={occ} sel={sel} onSel={(d) => setSel(d === sel ? null : d)} />
+                <MonthGrid ym={ym} occ={occ} sel={sel} holidays={holidays} onSel={(d) => setSel(d === sel ? null : d)} />
                 {sel ? (
                   <View style={{ gap: 8 }}>
                     <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{cap(new Date(`${sel}T12:00:00`).toLocaleDateString(txLocale(), { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
+                    {holidays.get(sel) ? <Text style={{ fontSize: 13, fontStyle: 'italic', color: colors.muted }}>{tx('Feriado: {name}', { name: holidays.get(sel)!.name })}</Text> : null}
                     {selList.map((o) => <EventCard key={`${o.ev.id}-${o.date}`} o={o} />)}
                     {selWeekly.map((w) => <Text key={w.key} style={{ fontSize: 13, color: colors.muted }}>{tx('{time} · {title} (cada semana)', { time: w.time, title: w.title })}</Text>)}
                     {!selList.length && !selWeekly.length ? <Text style={{ fontSize: 13, color: colors.muted }}>{tx('No hay nada ese día.')}</Text> : null}
