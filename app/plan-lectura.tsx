@@ -1,13 +1,15 @@
 // Plan de lectura de la Biblia: la persona elige un plan (toda la Biblia, el Nuevo o el Antiguo Testamento en un año),
 // cada día ve qué capítulos le tocan y los tilda cuando los leyó.
 import React, { useCallback, useMemo, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { PlanCover } from '@/components/PlanCover';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Header, Screen } from '@/components/Screen';
 import { Button, Card, Loading, SectionTitle } from '@/components/ui';
-import { markReading, myBiblePlan, saveBiblePlanDone, startBiblePlan, stopBiblePlan, type BiblePlanRow } from '@/lib/api';
+import { markReading, myBiblePlan, saveBiblePlanDone, setPlanRemindHour, startBiblePlan, stopBiblePlan, type BiblePlanRow } from '@/lib/api';
+import { REMIND_HOURS } from '@/lib/planReminder';
+import { liveSupported } from '@/lib/planLive';
 import { parseReading } from '@/lib/bible';
 import { PLANS, planDays, planReadings, planStatus, type PlanId } from '@/lib/biblePlan';
 import { addDays, isoDate } from '@/lib/format';
@@ -163,6 +165,38 @@ export default function PlanLectura() {
                   {Array.from({ length: 14 }, (_, i) => status.day + 1 + i).filter((d) => d < readings.length && readings[d]).slice(0, 7).map((d) => line(d))}
                 </Card>
               </>
+            ) : null}
+
+            {status.done < status.total ? (
+              <Card style={{ gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Feather name="bell" size={16} color={colors.text} />
+                  <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', color: colors.text }}>{tx('Si no leí, avisame a las…')}</Text>
+                </View>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {REMIND_HOURS.map((h) => {
+                    const on = (row.remind_hour ?? 21) === h;
+                    return (
+                      <Pressable key={h} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={tx('{h} horas', { h })}
+                        onPress={() => {
+                          if (on) return;
+                          setRow({ ...row, remind_hour: h });
+                          setPlanRemindHour(h).catch((e) => { setRow(row); Alert.alert(tx('No se pudo'), errorMessage(e)); });
+                        }}
+                        style={{ flex: 1, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: on ? colors.green : colors.border, backgroundColor: on ? colors.green : 'transparent' }}>
+                        <Text style={{ fontSize: 16, fontWeight: '800', color: on ? '#FFF' : colors.text }}>{`${h}:00`}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <Text style={{ fontSize: 13, color: colors.muted }}>
+                  {Platform.OS === 'web'
+                    ? tx('El aviso llega al teléfono que tiene la app.')
+                    : liveSupported()
+                      ? tx('A esa hora, si todavía no hiciste la lectura, vas a ver en la pantalla bloqueada cuánto falta para terminar el día. Se va sola cuando marcás la lectura o a la medianoche.')
+                      : tx('A esa hora te llega un aviso si todavía no hiciste la lectura. Con la próxima versión de la app vas a ver también una cuenta regresiva en la pantalla bloqueada.')}
+                </Text>
+              </Card>
             ) : null}
 
             <Button title={tx('Cambiar de plan')} variant="ghost" small icon="refresh-cw" onPress={change} />

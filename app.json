@@ -2,7 +2,7 @@
   "expo": {
     "name": "La Mies",
     "slug": "la-mies",
-    "version": "0.7.4",
+    "version": "0.7.5",
     "orientation": "default",
     "scheme": "lamies",
     "icon": "./assets/icon.png",
@@ -30,7 +30,7 @@
       "config": {
         "usesNonExemptEncryption": false
       },
-      "runtimeVersion": "0.7.3"
+      "runtimeVersion": "0.7.5"
     },
     "android": {
       "package": "com.hopeforargentina.lamies",
@@ -125,6 +125,12 @@
           "nfcPermission": "La Mies usa el lector NFC para leer y grabar las credenciales con chip en la puerta de un evento.",
           "includeNdefEntitlement": false
         }
+      ],
+      [
+        "expo-live-activity",
+        {
+          "enablePushNotifications": true
+        }
       ]
     ],
     "experiments": {
@@ -138,7 +144,7 @@
         "projectId": "e56b4a45-747b-4dfa-8424-ed0b9c479a58"
       }
     },
-    "runtimeVersion": "0.7.0",
+    "runtimeVersion": "0.7.5",
     "web": {
       "bundler": "metro",
       "output": "single",

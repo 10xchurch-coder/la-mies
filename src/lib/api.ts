@@ -1053,19 +1053,46 @@ export async function saveLiveNotes(video: string, body: string): Promise<void> 
 }
 
 // ---------- Plan de lectura de la Biblia (uno por persona) ----------
-export type BiblePlanRow = { plan: PlanId; started_on: string; done: number[] };
+export type BiblePlanRow = { plan: PlanId; started_on: string; done: number[]; remind_hour?: number };
 export async function myBiblePlan(): Promise<BiblePlanRow | null> {
   const { data: u } = await localUser();
   if (!u.user) return null;
-  const { data, error } = await supabase.from('bible_plans').select('plan, started_on, done').eq('profile_id', u.user.id).maybeSingle();
+  // "*": así anda igual antes y después de que la base tenga remind_hour (migración 0160).
+  const { data, error } = await supabase.from('bible_plans').select('*').eq('profile_id', u.user.id).maybeSingle();
   if (error) throw error;
-  return (data as BiblePlanRow | null) ?? null;
+  if (!data) return null;
+  const r = data as BiblePlanRow & { remind_hour?: number | null };
+  return { plan: r.plan, started_on: r.started_on, done: r.done ?? [], remind_hour: r.remind_hour ?? 21 };
+}
+/** A qué hora le avisa a esta persona si todavía no hizo la lectura (20 a 23 h). */
+export async function setPlanRemindHour(hour: number): Promise<void> {
+  const { data: u } = await localUser();
+  if (!u.user) return;
+  ok(await supabase.from('bible_plans').update({ remind_hour: hour, updated_at: new Date().toISOString() }).eq('profile_id', u.user.id));
+  import('./planReminder').then((m) => m.syncPlanReminders()).catch(() => undefined);
+}
+/** Las lecturas de los próximos días, para que el servidor sepa qué poner en la tarjeta del iPhone. */
+export async function savePlanUpcoming(upcoming: Record<string, { day: number; reading: string }>): Promise<void> {
+  const { data: u } = await localUser();
+  if (!u.user) return;
+  await supabase.from('bible_plans').update({ upcoming }).eq('profile_id', u.user.id);
+}
+/** La "llave" de este iPhone para que el servidor prenda la cuenta regresiva a la hora elegida. */
+export async function savePlanLiveToken(token: string | null): Promise<void> {
+  const { data: u } = await localUser();
+  if (!u.user) return;
+  if (!token) { await supabase.from('plan_live_tokens').delete().eq('profile_id', u.user.id); return; }
+  await supabase.from('plan_live_tokens').upsert({ profile_id: u.user.id, token, updated_at: new Date().toISOString() }, { onConflict: 'profile_id' });
+}
+export async function planLiveReady(): Promise<boolean> {
+  const { data, error } = await supabase.rpc('plan_live_ready');
+  return !error && data === true;
 }
 export async function startBiblePlan(plan: PlanId, startedOn: string): Promise<void> {
   const { data: u } = await localUser();
   if (!u.user) throw new Error(tx('Tenés que entrar con tu cuenta.'));
   ok(await supabase.from('bible_plans').upsert({ profile_id: u.user.id, plan, started_on: startedOn, done: [], updated_at: new Date().toISOString() }, { onConflict: 'profile_id' }));
-  import('./planReminder').then((m) => m.syncPlanReminders({ plan, started_on: startedOn, done: [] })).catch(() => undefined);
+  import('./planReminder').then((m) => m.syncPlanReminders()).catch(() => undefined);
 }
 export async function saveBiblePlanDone(done: number[]): Promise<void> {
   const { data: u } = await localUser();
