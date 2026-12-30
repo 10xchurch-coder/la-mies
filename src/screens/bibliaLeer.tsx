@@ -36,7 +36,8 @@ import { canPreach } from '@/lib/bosquejos';
 import { markChapterRead, loadRead, onPlanMarked, recentPlanNote } from '@/lib/bibleRead';
 import { DEFAULT_PREFS, SIZES, loadBiblePrefs, saveBiblePrefs } from '@/lib/bibleStore';
 import { WEB_URL, shareText } from '@/lib/share';
-import { loadNarrated, narratedUrl, playNarration, stopNarration } from '@/lib/bibleAudio';
+import { loadNarrated, narratedUrl, pauseNarration, playNarration, stopNarration } from '@/lib/bibleAudio';
+import Svg, { Circle } from 'react-native-svg';
 import { useFeatures } from '@/lib/useFeatures';
 import { medidasEn, type Trozo } from '@/lib/medidas';
 import { MedidaSheet } from '@/components/MedidaSheet';
@@ -134,6 +135,9 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
   const [speaking, setSpeaking] = useState(-1);
+  // Grabación del capítulo: en pausa (sigue desde ahí al tocar play) y cuánto va, de 0 a 1 (anillo del botón).
+  const [paused, setPaused] = useState(false);
+  const [heard, setHeard] = useState(0);
   // La grabación con varias voces, si este capítulo ya la tiene.
   const [narrReady, setNarrReady] = useState(0);
   useEffect(() => { loadNarrated().then(() => setNarrReady((n) => n + 1)); }, []);
@@ -219,7 +223,7 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
     setMarksState({});
     chapterMarks(book, chapter).then(setMarksState).catch(() => undefined);
     setNextMarks({});
-    return () => { stopNarration(); setSpeaking(-1); };
+    return () => { stopNarration(); setSpeaking(-1); setPaused(false); setHeard(0); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [book, chapter]);
   useEffect(() => {
@@ -366,10 +370,17 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
   const openNote = () => { setNoteText(marks[sorted[0]]?.note ?? ''); setNoteOpen(true); };
 
   // Solo se escucha la grabación de la Biblia Gómez (RVG). La voz del teléfono se sacó: sonaba mal.
+  // Tocar mientras suena = pausa. Tocar de nuevo = sigue desde donde quedó (no desde el principio).
   const listen = () => {
-    if (speaking >= 0) { stopNarration(); setSpeaking(-1); return; }
+    if (speaking >= 0 && !paused) { pauseNarration(); setPaused(true); return; }
     const url = narrReady ? narratedUrl(version.id, book, chapter) : null;
-    if (url) { setSpeaking(0); playNarration(url, () => setSpeaking(-1)); }
+    if (!url) return;
+    setSpeaking(0);
+    setPaused(false);
+    playNarration(url, () => { setSpeaking(-1); setPaused(false); setHeard(0); }, (part, playing) => {
+      setHeard(part);
+      setPaused(!playing && part < 1);
+    });
   };
 
   const family = (bold = false) => (font.regular ? { fontFamily: bold ? font.bold : font.regular } : bold ? { fontWeight: '800' as const } : null);
@@ -606,7 +617,19 @@ export function BibleReader({ start, embedded }: { start: ReaderStart; embedded?
       {!picked.length ? (
         <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: (embedded ? 0 : insets.bottom) + 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22 }}>
           {roundBtn('chevron-left', pagesOn ? tx('Páginas anteriores') : tx('Capítulo anterior'), goPrev, false, !prev)}
-          {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? roundBtn(speaking >= 0 ? 'square' : 'play', speaking >= 0 ? tx('Parar la lectura') : tx('Escuchar el capítulo'), listen, true) : <View />}
+          {narrReady > 0 && !!narratedUrl(version.id, book, chapter) && fOn('biblia_audio') ? (
+            <View style={{ width: 76, height: 76, alignItems: 'center', justifyContent: 'center' }}>
+              {/* Anillo alrededor del botón: se va llenando a medida que avanza el capítulo. */}
+              {speaking >= 0 ? (
+                <Svg width={76} height={76} style={{ position: 'absolute' }} pointerEvents="none">
+                  <Circle cx={38} cy={38} r={35} stroke={look.dark ? '#4A5058' : '#DDE3DA'} strokeWidth={4} fill={look.dark ? '#2A2E33' : '#FFFFFF'} />
+                  <Circle cx={38} cy={38} r={35} stroke={colors.green} strokeWidth={4} fill="none" strokeLinecap="round"
+                    strokeDasharray={`${2 * Math.PI * 35}`} strokeDashoffset={2 * Math.PI * 35 * (1 - heard)} transform="rotate(-90 38 38)" />
+                </Svg>
+              ) : null}
+              {roundBtn(speaking >= 0 && !paused ? 'pause' : 'play', speaking >= 0 && !paused ? tx('Pausar la lectura') : paused ? tx('Seguir escuchando') : tx('Escuchar el capítulo'), listen, true)}
+            </View>
+          ) : <View />}
           {roundBtn('chevron-right', pagesOn ? tx('Páginas siguientes') : tx('Capítulo siguiente'), goNext, false, !next)}
         </View>
       ) : null}

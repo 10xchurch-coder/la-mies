@@ -26,19 +26,43 @@ export function narratedUrl(version: string, book: number, chapter: number): str
 }
 
 let player: AudioPlayer | null = null;
-/** Para la grabación que esté sonando. */
+let playerUrl: string | null = null;
+let progressCb: ((part: number, playing: boolean) => void) | null = null;
+
+/** Para la grabación que esté sonando y la cierra (al cambiar de capítulo o salir). */
 export function stopNarration(): void {
   try { player?.pause(); player?.remove(); } catch { /* ya estaba cerrado */ }
   player = null;
+  playerUrl = null;
+  progressCb = null;
 }
-/** Hace sonar una grabación. onEnd avisa cuando termina sola (o si no se pudo). */
-export function playNarration(url: string, onEnd: () => void): void {
+
+/** Pausa: queda en el mismo lugar, y "play" sigue desde ahí. */
+export function pauseNarration(): void {
+  try { player?.pause(); } catch { /* ya estaba cerrado */ }
+}
+
+/**
+ * Hace sonar una grabación. Si es la misma que estaba en pausa, sigue desde donde quedó.
+ * onEnd avisa cuando termina sola (o si no se pudo). onProgress da cuánto va, de 0 a 1 (para el anillo del botón).
+ */
+export function playNarration(url: string, onEnd: () => void, onProgress?: (part: number, playing: boolean) => void): void {
+  progressCb = onProgress ?? null;
+  if (player && playerUrl === url) {
+    try { player.play(); return; } catch { stopNarration(); }
+  }
   stopNarration();
+  progressCb = onProgress ?? null;
   try {
     setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(() => undefined);
-    const p = createAudioPlayer({ uri: url });
+    const p = createAudioPlayer({ uri: url }, { updateInterval: 500 });
     player = p;
-    p.addListener('playbackStatusUpdate', (s) => { if (s.didJustFinish && player === p) { stopNarration(); onEnd(); } });
+    playerUrl = url;
+    p.addListener('playbackStatusUpdate', (s) => {
+      if (player !== p) return;
+      if (s.duration > 0) progressCb?.(Math.min(1, s.currentTime / s.duration), s.playing);
+      if (s.didJustFinish) { progressCb?.(1, false); stopNarration(); onEnd(); }
+    });
     p.play();
     lockScreenOn(p, tx('La Biblia'));
   } catch { stopNarration(); onEnd(); }
