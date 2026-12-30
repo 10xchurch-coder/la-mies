@@ -83,11 +83,17 @@ def main():
         print(len(todos), 'pedazos de Dios en', len({t["id"].split("#")[0] for t in todos}), 'capítulos,', len(tandas), 'tandas')
     elif cmd == 'armar':
         audio, hechos = sys.argv[2], json.load(open(sys.argv[3]))
+        # Solo los capítulos con TODOS sus pedazos de Dios ya grabados, y una sola vez cada uno (dios/armados.json).
+        ids = json.load(open(os.path.join(AQUI, 'dios', 'pedidos.json')))['ids']
+        falta = {k.split('#')[0] for k in ids if k not in hechos}
+        apath = os.path.join(AQUI, 'dios', 'armados.json')
+        armados = set(json.load(open(apath))) if os.path.exists(apath) else set()
         por = {}
         for k, name in hechos.items():
             key, i = k.split('#'); por.setdefault(key, {})[int(i)] = name
         tmp = tempfile.mkdtemp()
         for key, d in sorted(por.items()):
+            if key in falta or key in armados: continue
             ll, cc = key.split('-')
             mp3 = os.path.join(audio, ll, f'{cc}.mp3')
             nuevos = {}
@@ -97,7 +103,10 @@ def main():
                 nuevos[i] = dst
             out = f'{tmp}/{key}.mp3'
             msg = cambiar(key, mp3, nuevos, out)
-            if 'NO se tocó' not in msg: os.replace(out, mp3)
+            if 'NO se tocó' not in msg:
+                os.replace(out, mp3)
+                armados.add(key)
+                json.dump(sorted(armados), open(apath, 'w'))
             print(msg, flush=True)
     elif cmd == 'probar':
         ll, cc, mp3, nuevo, salida = sys.argv[2:7]
