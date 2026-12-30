@@ -17,11 +17,11 @@ import json, os, re, subprocess, sys, tempfile, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
 VIEJA = '6f98d3dd-324f-4845-8c28-c1d1647a06cd'   # Marcus
 BASE = 'https://d8j0ntlcm91z4.cloudfront.net/user_3MOp2KrVxlULBbdqXUEM1sjRuXl/'
-F = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-18:TP=-2'
+F = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetnsamples=n=1024,loudnorm=I=-18:TP=-2'
 
 
 def ff(*a):
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *a], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', *a], check=True)
 
 
 def plan(key):
